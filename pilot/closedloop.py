@@ -159,7 +159,10 @@ class LapSim:
         self.s_max, self.sv_max = lim["s_max"], lim["sv_max"]
         self.Ts = mc["Ts"]
         self.n_sub = int(round(self.Ts / dt))
-        vplan = track.plan(scn.a_lat, scn.v_cap, cfg["speed_plan"].get("friction_ellipse", False))
+        # optional fixed cautious plan (speed_plan.a_lat_cap): drive at most this lateral level, whatever a_lat asks for
+        cap, fe = cfg["speed_plan"].get("a_lat_cap"), cfg["speed_plan"].get("friction_ellipse", False)
+        self.a_lat_plan = scn.a_lat if cap is None else min(scn.a_lat, cap)
+        vplan = track.plan(self.a_lat_plan, scn.v_cap, fe)
         # periodic lookups on arrays built once (called several times per physics step)
         s_ext, L_ref = np.r_[ref.s, ref.length], ref.length
         v_ext = np.r_[vplan, vplan[0]]
@@ -170,6 +173,8 @@ class LapSim:
         self.aplan_at = lambda s: np.interp(np.mod(s, L_ref), s_ext, a_ext)  # noqa: E731
         self.plan_lap_time = float(np.sum(ref.ds / vplan))
         self.t_max = cfg["qualifying"]["timeout_factor"] * self.plan_lap_time
+        # lap times are judged against the REQUESTED a_lat plan, so a cap cannot loosen the lap-time rule
+        self.ref_lap_time = float(np.sum(ref.ds / track.plan(scn.a_lat, scn.v_cap, fe)))
 
         set_plant(cfg.get("model", "st"), cfg.get("tire"))
         self.a_max = vehicle_params(scn.mu_scale)["a_max"]
@@ -204,7 +209,7 @@ class LapSim:
             sw_ = lc["slip_mpc"]
             ell = None
             if sw_.get("friction_ellipse", False):
-                ell = dict(ax_max=sw_.get("ax_max", cfg["speed_plan"]["a_dec"]), ay_max=scn.a_lat,
+                ell = dict(ax_max=sw_.get("ax_max", cfg["speed_plan"]["a_dec"]), ay_max=self.a_lat_plan,
                            n_facets=sw_["n_facets"])
             # nominal parameters (mu0, linear stiffness): the slip-aware MPC never sees the true mu or tire curve
             self.smpc = SlipMPC(vehicle_params(1.0), self.Ts, mc["N"],
@@ -221,13 +226,13 @@ class LapSim:
             vp_ = vehicle_params(scn.mu_scale)
             ell = None
             if lm.get("friction_ellipse", False):
-                ell = dict(ax_max=lm.get("ax_max", cfg["speed_plan"]["a_dec"]), ay_max=scn.a_lat,
+                ell = dict(ax_max=lm.get("ax_max", cfg["speed_plan"]["a_dec"]), ay_max=self.a_lat_plan,
                            n_facets=lm["n_facets"], slack_l1=lm["slack_l1"], slack_l2=lm["slack_l2"])
             self.cmpc = CoupledMPC(NOMINAL_PARAMS["lf"], NOMINAL_PARAMS["lr"], self.Ts, mc["N"],
                                    {k: mc[k] for k in ("q_y", "q_psi", "r_du", "q_terminal")}, lm,
                                    self.s_max, self.sv_max * self.Ts, vp_["a_max"], vp_["v_switch"], ellipse=ell)
         # measured acceleration usage, same ellipse for every controller: a_x,max = speed_plan.a_dec, a_y,max = a_lat
-        self.ell_ax, self.ell_ay = cfg["speed_plan"]["a_dec"], scn.a_lat
+        self.ell_ax, self.ell_ay = cfg["speed_plan"]["a_dec"], self.a_lat_plan
         self.ell_max, self.n_ell_over, self.max_ay, self.min_ax = 0.0, 0, 0.0, 0.0
         self.tau = mc["delay_comp_s"]
         self.spin_beta_max = cfg["geometry"].get("spin_beta_max_rad")  # None: no spin check
@@ -460,7 +465,7 @@ class LapSim:
             first_off_track_progress=self.first_off_progress, progress_m=self.progress, progress_frac=self.progress / ref.length,
             fail_s=None if outcome == "completed" else float(self.s),
             lap_time=t if outcome == "completed" else None, plan_lap_time=self.plan_lap_time,
-            lap_time_ratio=t / self.plan_lap_time if outcome == "completed" else None,
+            lap_time_ratio=t / self.ref_lap_time if outcome == "completed" else None,
             mean_speed=self.progress / max(t, 1e-9), mean_abs_dv=self.sum_dv / max(self.n_ey, 1),
             rms_ey=np.sqrt(self.sum_ey2 / max(self.n_ey, 1)), max_ey=self.max_ey,
             sat_mag_frac=self.n_sat_mag / max(self.n_ctrl, 1), sat_rate_frac=self.n_sat_rate / max(self.step, 1),

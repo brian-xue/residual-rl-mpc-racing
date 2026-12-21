@@ -1,6 +1,6 @@
 # Audit before any change: a multi-body plant, and the reward
 
-Branch `explore/history-window-mu`. **Status: analysis only. No controller, reward, config or training change; nothing under `pilot/` or `configs/` was written.** The two audits are independent: neither uses the other's outputs.
+Branch `explore/history-window-mu`. **Status: the studies below are analysis only (no controller, reward or training change). Afterwards the fixed cautious plan was added as an opt-in setting (section 7).** The two audits are independent: neither uses the other's outputs.
 
 **Questions.** Two ideas came out of reading another team's slides (MuJoCo car, MPCC vs PPO):
 1. Our plant (ST + saturating Pacejka) differs from SlipMPC's model only at the grip limit. Would CommonRoad's multi-body model (MB, in Gym-Khana) give a more realistic mismatch, and so a stronger case for the residual?
@@ -336,7 +336,12 @@ Script: [`results/analysis/mu_error/mu_error.py`](../results/analysis/mu_error/m
 1. ~~Can the failures be recovered at all?~~ **Done (section 3):** walls mostly yes, spins mostly no; slowing to √μ is the strongest lever.
 2. ~~Whole-lap μ-dependent speed plan with the true μ.~~ **Done (section 4):** with arm R it removes 40 of 44 crashes and keeps the qualifying laps.
    - ~~The same cap with an imperfect μ̂.~~ **Done (section 5):** it needs a cautious estimate (start low, lower cap), and then gains about 2 % over the fixed plan.
-   - **Default for now: the fixed cautious plan.** It matches perfect μ on safety and needs no estimator.
+   - **Decided (2026-12-21): use the fixed cautious plan, no μ estimator.** It matches perfect μ on safety.
+     - Setting: `speed_plan.a_lat_cap: 4.93906` (0.8 × 0.6 μ₀g) in `configs/pilot_st_pacejka_slip_res_cap.yaml`. It is opt-in; configs without the key behave as before.
+     - Lap times are still judged against the *requested* a_lat plan, so the cap cannot loosen the 5 % rule.
+     - Check (`mu_plan/verify_cap.py`): 256 of 256 capped laps match the tested `fixed 0.8` laps, and 48 of 48 uncapped laps are unchanged.
+     - Known cost: 296 qualifying laps instead of 383 for arm R, because a_lat 6 and 8 requests are driven slower.
+     - Arm R was trained without the cap. Nothing has been retrained.
    - **Only if ≈ 2 % lap time matters:** run the real Stage 0 probe in closed loop (trained on several tracks, starting low, cap 0.7–0.75) against `fixed 0.8`, on new cells with more low-grip laps. Predict a low quantile of μ rather than its mean, since overestimating is the costly error.
 3. **If a richer plant is still wanted for external validity:** use STD or mb_sttire with the nominal model *refit*, so that the remaining mismatch is the structural ≈ 3 cm. Run arm R (trained on ST-Pacejka, unchanged) closed loop across the grid as a transfer test, not a new training target. Report the MB parameter set as an assumption.
 4. **Wall hits R could avoid with its own authority** (16 of 35 at the alarm). If the residual is to fix them itself, an observation change (add SlipMPC's slack, which R does not see) is cheaper and more direct than a reward term, since slack is the best non-privileged predictor here. Expect a modest gain at best: the right action is lap-specific (best single action: 7 of 35). Spins need action before the warning.
@@ -355,6 +360,7 @@ uv run python results/analysis/recovery/recover.py run      # 2,021 partial laps
 uv run python results/analysis/recovery/recover.py report
 uv run python results/analysis/mu_plan/mu_plan.py run          # 2,400 laps, 8 workers, resumable
 uv run python results/analysis/mu_plan/mu_plan.py report
+uv run python results/analysis/mu_plan/verify_cap.py           # a_lat_cap setting = tested laps, ~2 min
 uv run python results/analysis/mu_error/mu_error.py check
 uv run python results/analysis/mu_error/mu_error.py run        # 6,048 laps, 8 workers, resumable
 uv run python results/analysis/mu_error/mu_error.py report
