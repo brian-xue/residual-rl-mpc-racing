@@ -1,0 +1,168 @@
+1. mean reward per step, by controller and mu (off_track not available, = 0):
+                r_progress    r_ey   r_res  r_dres  r_ares  r_beta  r_crash  reward
+cls   mu_scale                                                                     
+R     0.6           1.0015 -0.1344 -0.0020 -0.0005 -0.0050 -0.0299  -0.0274  0.8025
+      0.7           1.0014 -0.0211 -0.0020 -0.0005 -0.0053 -0.0028  -0.0106  0.9592
+      0.8           1.0019 -0.0126 -0.0021 -0.0004 -0.0050 -0.0001   0.0000  0.9816
+      0.9           1.0034 -0.0129 -0.0021 -0.0005 -0.0050 -0.0001   0.0000  0.9828
+      1.0           1.0041 -0.0135 -0.0021 -0.0004 -0.0050 -0.0000   0.0000  0.9831
+SE    0.6           0.9957 -0.1979  0.0000  0.0000  0.0000 -0.0558  -0.0609  0.6810
+      0.7           0.9918 -0.0977  0.0000  0.0000  0.0000 -0.0103  -0.0505  0.8333
+      0.8           0.9952 -0.0229  0.0000  0.0000  0.0000 -0.0000  -0.0258  0.9465
+      0.9           0.9951 -0.0204  0.0000  0.0000  0.0000 -0.0000  -0.0203  0.9543
+      1.0           0.9943 -0.0232  0.0000  0.0000  0.0000 -0.0000  -0.0167  0.9544
+SE097 0.6           0.9635 -0.3570  0.0000  0.0000  0.0000 -0.0428  -0.0530  0.5107
+      0.7           0.9645 -0.0480  0.0000  0.0000  0.0000 -0.0007  -0.0367  0.8790
+      0.8           0.9663 -0.0186  0.0000  0.0000  0.0000 -0.0000  -0.0189  0.9288
+      0.9           0.9653 -0.0259  0.0000  0.0000  0.0000 -0.0000  -0.0175  0.9219
+      1.0           0.9654 -0.0192  0.0000  0.0000  0.0000 -0.0000  -0.0092  0.9370
+
+   share of |reward| by term:
+       r_progress    r_ey  r_res  r_dres  r_ares  r_beta  r_crash
+cls                                                              
+R          0.9549  0.0287  0.002  0.0004  0.0048  0.0042   0.0050
+SE         0.9168  0.0493  0.000  0.0000  0.0000  0.0073   0.0265
+SE097      0.9132  0.0615  0.000  0.0000  0.0000  0.0050   0.0204
+
+2. discounted 600-step returns (gamma 0.99), mu <= 0.7, by controller:
+          n  ret_mean  crash_frac
+cls                              
+R      3627    77.774       0.216
+SE      989    61.086       0.395
+SE097  1090    53.033       0.394
+   all mu:
+                ret_mean  crash_frac
+cls   mu_scale                      
+R     0.6         63.060       0.302
+      0.7         91.661       0.136
+      0.8         98.059       0.000
+      0.9         98.272       0.000
+      1.0         98.245       0.000
+SE    0.6         45.601       0.433
+      0.7         72.852       0.367
+      0.8         84.512       0.270
+      0.9         87.849       0.137
+      1.0         88.402       0.197
+SE097 0.6         25.148       0.511
+      0.7         78.849       0.286
+      0.8         85.026       0.198
+      0.9         85.383       0.204
+      1.0         90.229       0.083
+   cells where both qualify: 267; mean R 99.11 vs SE097 96.03
+
+3. early warning: AUC for 'fails within H s' vs qualifying-lap steps (R, 3 seeds):
+H                                                 0.25   0.50   1.00   2.00
+failure        signal                privileged                            
+spin           -wall gap             False       0.664  0.725  0.763  0.774
+               MPC slack (max)       False       1.000  0.982  0.973  0.955
+               MPC slack (stage 0)   False       1.000  0.944  0.879  0.841
+               front force util      True        0.993  0.957  0.945  0.930
+               front slip / peak     True        0.993  0.957  0.945  0.930
+               rear force util       True        0.999  0.973  0.960  0.931
+               rear slip / peak      True        1.000  0.974  0.961  0.931
+               steering rate         False       0.738  0.784  0.803  0.758
+               v / v_plan            False       0.683  0.701  0.626  0.488
+               |beta| (reward hinge) False       1.000  0.951  0.924  0.900
+               |e_y|                 False       0.984  0.979  0.959  0.943
+wall_collision -wall gap             False       0.650  0.590  0.543  0.482
+               MPC slack (max)       False       0.822  0.822  0.814  0.821
+               MPC slack (stage 0)   False       0.305  0.287  0.400  0.530
+               front force util      True        0.986  0.988  0.975  0.957
+               front slip / peak     True        0.986  0.988  0.975  0.957
+               rear force util       True        0.964  0.967  0.956  0.947
+               rear slip / peak      True        0.964  0.967  0.956  0.947
+               steering rate         False       0.580  0.593  0.663  0.683
+               v / v_plan            False       0.335  0.310  0.283  0.276
+               |beta| (reward hinge) False       0.922  0.925  0.913  0.909
+               |e_y|                 False       0.969  0.908  0.865  0.787
+   positives per H: failure         H   ; spin            0.25      54;                 0.50      99;                 1.00     189;                 2.00     369; wall_collision  0.25     210;                 0.50     384;                 1.00     734;                 2.00    1435
+
+   lead time at the 1 % false-alarm threshold (last 5 s before failure):
+       failure                signal  privileged  thr_p99_ok  laps  alarmed  lead_median_s  alarmed_by_0p5s
+          spin      rear slip / peak        True       0.423     9        9           3.60                9
+          spin     front slip / peak        True       0.458     9        9           3.50                8
+          spin       rear force util        True       0.887     9        9           3.60                9
+          spin      front force util        True       0.910     9        9           3.50                8
+          spin |beta| (reward hinge)       False       0.150     9        9           3.55                9
+          spin       MPC slack (max)       False       0.000     9        9           3.90                9
+          spin   MPC slack (stage 0)       False       0.000     9        9           3.70                9
+          spin                 |e_y|       False       0.165     9        9           3.20                9
+          spin             -wall gap       False      -0.114     9        6           2.20                6
+          spin         steering rate       False       0.901     9        9           2.90                9
+          spin            v / v_plan       False       1.135     9        4           0.00                2
+wall_collision      rear slip / peak        True       0.423    35       35           2.45               35
+wall_collision     front slip / peak        True       0.458    35       35           2.10               35
+wall_collision       rear force util        True       0.887    35       35           2.45               35
+wall_collision      front force util        True       0.910    35       35           2.10               35
+wall_collision |beta| (reward hinge)       False       0.150    35       33           2.35               33
+wall_collision       MPC slack (max)       False       0.000    35       32           2.30               32
+wall_collision   MPC slack (stage 0)       False       0.000    35       28           2.05               28
+wall_collision                 |e_y|       False       0.165    35       32           1.65               28
+wall_collision             -wall gap       False      -0.114    35       13           0.00                8
+wall_collision         steering rate       False       0.901    35       31           1.60               30
+wall_collision            v / v_plan       False       1.135    35        0           0.00                0
+
+   same, negatives only from hard conditions (mu <= 0.7, a_lat >= 6; 68206 steps), alarm window 3 s:
+       failure                signal  privileged  thr_p99 alarmed  lead_median_s  auc_0.25  auc_0.5  auc_1.0
+          spin      rear slip / peak        True    0.718     9/9           3.00     1.000    0.950    0.890
+          spin     front slip / peak        True    0.649     9/9           3.00     0.967    0.907    0.869
+          spin       rear force util        True    0.986     9/9           2.65     0.980    0.938    0.883
+          spin      front force util        True    0.977     9/9           3.00     0.965    0.906    0.868
+          spin |beta| (reward hinge)       False    0.234     9/9           3.00     0.999    0.933    0.871
+          spin       MPC slack (max)       False    0.000     9/9           3.00     0.999    0.978    0.966
+          spin   MPC slack (stage 0)       False    0.000     9/9           3.00     0.999    0.941    0.875
+          spin                 |e_y|       False    0.398     9/9           2.80     0.977    0.971    0.952
+          spin             -wall gap       False   -0.112     6/9           2.20     0.644    0.706    0.748
+          spin         steering rate       False    1.008     9/9           2.25     0.737    0.784    0.802
+          spin            v / v_plan       False    1.065     8/9           1.70     0.730    0.753    0.680
+wall_collision      rear slip / peak        True    0.718   23/35           1.85     0.826    0.835    0.835
+wall_collision     front slip / peak        True    0.649   24/35           1.30     0.913    0.920    0.910
+wall_collision       rear force util        True    0.986   24/35           1.85     0.826    0.835    0.835
+wall_collision      front force util        True    0.977   24/35           1.30     0.913    0.920    0.910
+wall_collision |beta| (reward hinge)       False    0.234   28/35           1.85     0.827    0.830    0.825
+wall_collision       MPC slack (max)       False    0.000   27/35           1.95     0.789    0.790    0.786
+wall_collision   MPC slack (stage 0)       False    0.000   23/35           1.15     0.302    0.285    0.396
+wall_collision                 |e_y|       False    0.398   20/35           0.10     0.952    0.892    0.850
+wall_collision             -wall gap       False   -0.112   13/35           0.00     0.622    0.562    0.516
+wall_collision         steering rate       False    1.008   24/35           1.45     0.583    0.596    0.664
+wall_collision            v / v_plan       False    1.065    0/35           0.00     0.389    0.361    0.330
+
+   R, mu <= 0.7: mean return of windows that end in a crash vs not: crashed; False    97.25; True      7.17
+
+4. total steering smoothness, median per-lap RMS steering rate [rad/s]:
+                       laps  rms_rate  rms_res_rate    sat
+cls   status                                              
+R     lateral_error       3     0.283         0.087  0.000
+      off_track           2     0.386         0.142  0.003
+      qualifying        383     0.253         0.082  0.000
+      spin                9     0.438         0.115  0.002
+      wall_collision     35     0.333         0.099  0.000
+SE    lateral_error       7     0.245         0.000  0.000
+      qualifying         79     0.182         0.000  0.000
+      spin                9     0.319         0.000  0.000
+      wall_collision     49     0.289         0.000  0.000
+SE097 lateral_error       5     0.314         0.000  0.000
+      qualifying         89     0.179         0.000  0.000
+      speed_tolerance     1     0.314         0.000  0.001
+      spin                5     0.288         0.000  0.001
+      wall_collision     44     0.254         0.000  0.000
+   qualifying laps only: cls; R        0.253; SE       0.182; SE097    0.179
+
+5. v / v_plan in corners (|kappa| > 0.05), by mu:
+mu_scale    0.6    0.7    0.8    0.9    1.0
+cls                                        
+R         1.008  1.000  0.998  0.999  0.999
+SE        1.005  1.001  1.001  1.001  0.999
+SE097     0.973  0.972  0.972  0.970  0.970
+   last 2 s before failures, mean v / v_plan, rear slip / peak:
+                      v_over_plan  ar_rel   n
+cls   status                                 
+R     lateral_error         1.004   0.127   3
+      spin                  1.004   0.915   9
+      wall_collision        0.969   0.479  35
+SE    lateral_error         0.995   0.120   7
+      spin                  1.026   0.910   9
+      wall_collision        0.976   0.277  49
+SE097 lateral_error         0.965   0.129   5
+      spin                  0.977   1.086   5
+      wall_collision        0.956   0.285  44

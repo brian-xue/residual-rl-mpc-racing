@@ -1,0 +1,89 @@
+failure,signal,privileged,H,auc,n_pos
+spin,rear slip / peak,True,0.25,1.0,54
+spin,rear slip / peak,True,0.5,0.9741948632169312,99
+spin,rear slip / peak,True,1.0,0.9605650017605384,189
+spin,rear slip / peak,True,2.0,0.9310747290405037,369
+spin,front slip / peak,True,0.25,0.9931720672144537,54
+spin,front slip / peak,True,0.5,0.9569355672876765,99
+spin,front slip / peak,True,1.0,0.9448572858656401,189
+spin,front slip / peak,True,2.0,0.9300173871845742,369
+spin,rear force util,True,0.25,0.9988174581627942,54
+spin,rear force util,True,0.5,0.9734581379545727,99
+spin,rear force util,True,1.0,0.9601774117401856,189
+spin,rear force util,True,2.0,0.9308164197893466,369
+spin,front force util,True,0.25,0.9930333219926984,54
+spin,front force util,True,0.5,0.9568610830107341,99
+spin,front force util,True,1.0,0.944819037182886,189
+spin,front force util,True,2.0,0.9299801575138391,369
+spin,|beta| (reward hinge),False,0.25,0.9999806127328473,54
+spin,|beta| (reward hinge),False,0.5,0.9510849335795296,99
+spin,|beta| (reward hinge),False,1.0,0.9236244050826046,189
+spin,|beta| (reward hinge),False,2.0,0.899614304421364,369
+spin,MPC slack (max),False,0.25,0.9999999567248501,54
+spin,MPC slack (max),False,0.5,0.9823749795672446,99
+spin,MPC slack (max),False,1.0,0.9725795173151602,189
+spin,MPC slack (max),False,2.0,0.9549452492830707,369
+spin,MPC slack (stage 0),False,0.25,0.9999999567248501,54
+spin,MPC slack (stage 0),False,0.5,0.9435879387436319,99
+spin,MPC slack (stage 0),False,1.0,0.879064638545856,189
+spin,MPC slack (stage 0),False,2.0,0.8407410943303801,369
+spin,|e_y|,False,0.25,0.9841369961420204,54
+spin,|e_y|,False,0.5,0.9785530717586568,99
+spin,|e_y|,False,1.0,0.9589971787693351,189
+spin,|e_y|,False,2.0,0.9427815989207389,369
+spin,-wall gap,False,0.25,0.6641538085377543,54
+spin,-wall gap,False,0.5,0.7246449067410684,99
+spin,-wall gap,False,1.0,0.7633114391985689,189
+spin,-wall gap,False,2.0,0.7738361029693138,369
+spin,steering rate,False,0.25,0.737817895993584,54
+spin,steering rate,False,0.5,0.7844493415946046,99
+spin,steering rate,False,1.0,0.8029388257260607,189
+spin,steering rate,False,2.0,0.7575730241891068,369
+spin,v / v_plan,False,0.25,0.6832907505858373,54
+spin,v / v_plan,False,0.5,0.7006833185509356,99
+spin,v / v_plan,False,1.0,0.6264031642789603,189
+spin,v / v_plan,False,2.0,0.4882837914667632,369
+wall_collision,rear slip / peak,True,0.25,0.9643022447747575,210
+wall_collision,rear slip / peak,True,0.5,0.9673196237658468,384
+wall_collision,rear slip / peak,True,1.0,0.9557553456026874,734
+wall_collision,rear slip / peak,True,2.0,0.9473416386789912,1435
+wall_collision,front slip / peak,True,0.25,0.9862430721894413,210
+wall_collision,front slip / peak,True,0.5,0.9875989087359545,384
+wall_collision,front slip / peak,True,1.0,0.9746081775069767,734
+wall_collision,front slip / peak,True,2.0,0.9568245436867275,1435
+wall_collision,rear force util,True,0.25,0.9643022447747575,210
+wall_collision,rear force util,True,0.5,0.9673196237658468,384
+wall_collision,rear force util,True,1.0,0.9557533621386645,734
+wall_collision,rear force util,True,2.0,0.9473316642846863,1435
+wall_collision,front force util,True,0.25,0.9862430721894413,210
+wall_collision,front force util,True,0.5,0.9875989087359545,384
+wall_collision,front force util,True,1.0,0.9746081265672908,734
+wall_collision,front force util,True,2.0,0.9568245078603316,1435
+wall_collision,|beta| (reward hinge),False,0.25,0.9221890740756196,210
+wall_collision,|beta| (reward hinge),False,0.5,0.9249275117573172,384
+wall_collision,|beta| (reward hinge),False,1.0,0.9133215588371679,734
+wall_collision,|beta| (reward hinge),False,2.0,0.9092529410722963,1435
+wall_collision,MPC slack (max),False,0.25,0.8220135537769468,210
+wall_collision,MPC slack (max),False,0.5,0.8221366307374735,384
+wall_collision,MPC slack (max),False,1.0,0.8144127378505267,734
+wall_collision,MPC slack (max),False,2.0,0.8206463195808149,1435
+wall_collision,MPC slack (stage 0),False,0.25,0.30488025549648495,210
+wall_collision,MPC slack (stage 0),False,0.5,0.2865356930731631,384
+wall_collision,MPC slack (stage 0),False,1.0,0.3995067557962597,734
+wall_collision,MPC slack (stage 0),False,2.0,0.5300032426959445,1435
+wall_collision,|e_y|,False,0.25,0.9690710655238318,210
+wall_collision,|e_y|,False,0.5,0.9076256669782478,384
+wall_collision,|e_y|,False,1.0,0.8645611776873351,734
+wall_collision,|e_y|,False,2.0,0.7869772093232495,1435
+wall_collision,-wall gap,False,0.25,0.6498321913330385,210
+wall_collision,-wall gap,False,0.5,0.5904046537555256,384
+wall_collision,-wall gap,False,1.0,0.5433425571308477,734
+wall_collision,-wall gap,False,2.0,0.4822980035537342,1435
+wall_collision,steering rate,False,0.25,0.5795875860483548,210
+wall_collision,steering rate,False,0.5,0.5930270386203773,384
+wall_collision,steering rate,False,1.0,0.6626422871188001,734
+wall_collision,steering rate,False,2.0,0.683234103112424,1435
+wall_collision,v / v_plan,False,0.25,0.3346553273409615,210
+wall_collision,v / v_plan,False,0.5,0.3100108627387977,384
+wall_collision,v / v_plan,False,1.0,0.28333188367476986,734
+wall_collision,v / v_plan,False,2.0,0.27630002489527394,1435

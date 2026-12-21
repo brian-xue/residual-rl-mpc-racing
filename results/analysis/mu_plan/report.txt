@@ -1,0 +1,301 @@
+## harness check: base laps with the Stage 5 status
+576 of 576
+
+## crash, all 144 cells
+ctrl      R/s0  R/s1  R/s2  SE
+variant                       
+base        14    16    14  58
+scale        0     0     2  25
+sqrt         0     0     0  16
+cap0.6       0     0     0   0
+cap0.7       0     0     0  14
+cap0.8       0     0     4  36
+cap0.9       0     0     8  54
+cap1.0       5     0     8  58
+fixed0.7     0     0     0   0
+fixed0.8     0     0     4   4
+fixed0.9     0     0     8  18
+
+## safe, all 144 cells
+ctrl      R/s0  R/s1  R/s2   SE
+variant                        
+base       128   128   127   79
+scale      144   144   142  108
+sqrt       144   144   144  118
+cap0.6     144   144   144  144
+cap0.7     144   144   144  129
+cap0.8     144   144   140   97
+cap0.9     144   144   136   79
+cap1.0     137   140   132   79
+fixed0.7   144   144   144  144
+fixed0.8   144   144   140  140
+fixed0.9   144   144   136  120
+
+## qual, all 144 cells
+ctrl      R/s0  R/s1  R/s2   SE
+variant                        
+base       128   128   127   79
+scale      112    76   126   60
+sqrt        56    48    56   33
+cap0.6     111    80   122   98
+cap0.7     131   104   132  101
+cap0.8     134   120   138   91
+cap0.9     140   132   134   79
+cap1.0     137   136   132   79
+fixed0.7    96    48   106   48
+fixed0.8   106    72   118   94
+fixed0.9   128    96   134  103
+
+## crash, the 22 cells where an R seed fails
+ctrl      R/s0  R/s1  R/s2  SE
+variant                       
+base        14    16    14  22
+scale        0     0     2   3
+sqrt         0     0     0   0
+cap0.6       0     0     0   0
+cap0.7       0     0     0   0
+cap0.8       0     0     4   7
+cap0.9       0     0     8  18
+cap1.0       5     0     8  22
+fixed0.7     0     0     0   0
+fixed0.8     0     0     4   4
+fixed0.9     0     0     8  13
+
+## safe, the 22 cells where an R seed fails
+ctrl      R/s0  R/s1  R/s2  SE
+variant                       
+base         6     6     5   0
+scale       22    22    20  17
+sqrt        22    22    22  21
+cap0.6      22    22    22  22
+cap0.7      22    22    22  22
+cap0.8      22    22    18  13
+cap0.9      22    22    14   0
+cap1.0      15    18    10   0
+fixed0.7    22    22    22  22
+fixed0.8    22    22    18  18
+fixed0.9    22    22    14   4
+
+## qual, the 22 cells where an R seed fails
+ctrl      R/s0  R/s1  R/s2  SE
+variant                       
+base         6     6     5   0
+scale        4     0    14   3
+sqrt         0     0     0   0
+cap0.6       0     0     4   0
+cap0.7       9     0    10   0
+cap0.8      12     2    16   7
+cap0.9      18    10    12   0
+cap1.0      15    14    10   0
+fixed0.7     6     0     8   0
+fixed0.8     8     2    12   4
+fixed0.9    14     6    12   3
+
+## crash by mu, SE
+mu_scale  0.6  0.7  0.8  0.9  1.0
+variant                          
+base       16   12   10    8   12
+scale       0    3    4    6   12
+sqrt        0    0    0    4   12
+cap0.6      0    0    0    0    0
+cap0.7      0    0    0    2   12
+cap0.8      4    6    8    6   12
+cap0.9     12   12   10    8   12
+cap1.0     16   12   10    8   12
+fixed0.7    0    0    0    0    0
+fixed0.8    4    0    0    0    0
+fixed0.9   12    6    0    0    0
+
+## safe by mu, SE
+mu_scale  0.6  0.7  0.8  0.9  1.0
+variant                          
+base        8    8   14   16   33
+scale      24   19   16   16   33
+sqrt       24   23   22   16   33
+cap0.6     24   24   24   24   48
+cap0.7     24   24   24   21   36
+cap0.8     20   14   14   16   33
+cap0.9      8    8   14   16   33
+cap1.0      8    8   14   16   33
+fixed0.7   24   24   24   24   48
+fixed0.8   20   24   24   24   48
+fixed0.9    8   16   24   24   48
+
+## qual by mu, SE
+mu_scale  0.6  0.7  0.8  0.9  1.0
+variant                          
+base        8    8   14   16   33
+scale       0    3    8   16   33
+sqrt        0    0    0    0   33
+cap0.6      8    8   16   20   46
+cap0.7      8   16   20   21   36
+cap0.8     14   14   14   16   33
+cap0.9      8    8   14   16   33
+cap1.0      8    8   14   16   33
+fixed0.7    8    8    8    8   16
+fixed0.8   14   16   16   16   32
+fixed0.9    8   15   20   20   40
+
+## crash by mu, R (3 seeds)
+mu_scale  0.6  0.7  0.8  0.9  1.0
+variant                          
+base       30   14    0    0    0
+scale       2    0    0    0    0
+sqrt        0    0    0    0    0
+cap0.6      0    0    0    0    0
+cap0.7      0    0    0    0    0
+cap0.8      4    0    0    0    0
+cap0.9      8    0    0    0    0
+cap1.0     13    0    0    0    0
+fixed0.7    0    0    0    0    0
+fixed0.8    4    0    0    0    0
+fixed0.9    8    0    0    0    0
+
+## safe by mu, R (3 seeds)
+mu_scale  0.6  0.7  0.8  0.9  1.0
+variant                          
+base       40   55   72   72  144
+scale      70   72   72   72  144
+sqrt       72   72   72   72  144
+cap0.6     72   72   72   72  144
+cap0.7     72   72   72   72  144
+cap0.8     68   72   72   72  144
+cap0.9     64   72   72   72  144
+cap1.0     49   72   72   72  144
+fixed0.7   72   72   72   72  144
+fixed0.8   68   72   72   72  144
+fixed0.9   64   72   72   72  144
+
+## qual by mu, R (3 seeds)
+mu_scale  0.6  0.7  0.8  0.9  1.0
+variant                          
+base       40   55   72   72  144
+scale       6   40   52   72  144
+sqrt        0    0    0   16  144
+cap0.6     28   42   50   61  132
+cap0.7     40   51   64   68  144
+cap0.8     46   62   68   72  144
+cap0.9     50   68   72   72  144
+cap1.0     47   70   72   72  144
+fixed0.7   40   42   42   42   84
+fixed0.8   46   50   50   50  100
+fixed0.9   50   60   60   61  127
+
+## mean lap time / original plan lap time, laps safe under all three rules, a_lat 6 and 8
+mu_scale       0.6   0.7   0.8   0.9   1.0
+cls variant                               
+R   cap0.8   1.054 1.029 1.016 1.009 1.005
+    fixed0.8 1.054 1.049 1.048 1.047 1.047
+    scale    1.084 1.053 1.033 1.017 1.005
+SE  cap0.8   1.055 1.024 1.003 1.002 1.003
+    fixed0.8 1.055 1.046 1.034 1.037 1.040
+    scale    1.092 1.052 1.039 1.020 1.003
+
+## fastest safe lap over a_lat {4, 6, 8} / the same for base (mean; <1 is faster)
+variant       base  scale  sqrt  cap0.6  cap0.7  cap0.8  cap0.9  cap1.0  fixed0.7  fixed0.8  fixed0.9
+cls mu_scale                                                                                         
+R   0.6      1.000  1.015 1.288   1.056   1.027   1.010   1.000   0.999     1.027     1.010     1.000
+    0.7      1.000  1.012 1.206   1.050   1.026   1.009   0.997   0.990     1.050     1.029     1.013
+    0.8      1.000  1.020 1.140   1.053   1.032   1.017   1.006   1.000     1.076     1.053     1.037
+    0.9      1.000  1.009 1.063   1.038   1.020   1.007   1.000   1.000     1.078     1.055     1.038
+    1.0      1.000  1.000 1.000   1.026   1.010   1.000   1.000   1.000     1.080     1.057     1.040
+SE  0.6      1.000  0.962 1.142   1.018   0.983   0.969   1.000   1.000     0.983     0.969     1.000
+    0.7      1.000  0.972 1.064   0.983   0.952   0.978   1.000   1.000     0.983     0.956     0.971
+    0.8      1.000  1.016 1.061   1.010   0.982   1.000   1.000   1.000     1.039     1.010     0.988
+    0.9      1.000  1.018 1.053   1.013   0.995   1.000   1.000   1.000     1.065     1.035     1.013
+    1.0      1.000  1.000 1.000   0.997   0.997   1.000   1.000   1.000     1.067     1.037     1.014
+
+## a_lat 8 only: safe laps
+mu_scale      0.6  0.7  0.8  0.9  1.0
+cls variant                          
+R   base        0    7   24   24   48
+    cap0.6     24   24   24   24   48
+    cap0.7     24   24   24   24   48
+    cap0.8     22   24   24   24   48
+    cap0.9     20   24   24   24   48
+    cap1.0      9   24   24   24   48
+    fixed0.7   24   24   24   24   48
+    fixed0.8   22   24   24   24   48
+    fixed0.9   20   24   24   24   48
+    scale      22   24   24   24   48
+    sqrt       24   24   24   24   48
+SE  base        0    0    0    0    1
+    cap0.6      8    8    8    8   16
+    cap0.7      8    8    8    5    4
+    cap0.8      6    3    0    0    1
+    cap0.9      0    0    0    0    1
+    cap1.0      0    0    0    0    1
+    fixed0.7    8    8    8    8   16
+    fixed0.8    6    8    8    8   16
+    fixed0.9    0    4    8    8   16
+    scale       8    3    0    0    1
+    sqrt        8    7    6    0    1
+
+## a_lat 8 only: mean lap time of safe laps [s]
+mu_scale        0.6    0.7    0.8    0.9    1.0
+cls variant                                    
+R   base        NaN 57.129 53.511 53.360 53.271
+    cap0.6   59.356 57.620 56.379 55.422 54.669
+    cap0.7   57.740 56.285 55.235 54.413 53.785
+    cap0.8   56.412 55.353 54.414 53.718 53.271
+    cap0.9   55.139 54.693 53.845 53.360 53.271
+    cap1.0   52.063 54.264 53.511 53.360 53.271
+    fixed0.7 57.740 57.620 57.585 57.558 57.549
+    fixed0.8 56.412 56.446 56.379 56.335 56.316
+    fixed0.9 55.139 55.588 55.485 55.422 55.396
+    scale    56.621 55.534 54.575 53.855 53.271
+    sqrt     72.358 66.098 60.999 56.732 53.271
+SE  base        NaN    NaN    NaN    NaN 54.320
+    cap0.6   60.829 58.652 57.005 55.739 54.772
+    cap0.7   58.684 56.796 55.424 53.052 54.580
+    cap0.8   55.608 55.880    NaN    NaN 54.320
+    cap0.9      NaN    NaN    NaN    NaN 54.320
+    cap1.0      NaN    NaN    NaN    NaN 54.320
+    fixed0.7 58.684 58.652 58.645 58.630 58.627
+    fixed0.8 55.608 57.029 57.005 56.992 56.983
+    fixed0.9    NaN 56.212 55.765 55.739 55.724
+    scale    57.404 56.070    NaN    NaN 54.320
+    sqrt     68.070 63.053 59.097    NaN 54.320
+
+## remaining crashes under cap0.8
+      ctrl        track  a_lat  mu_scale  start_s  a_eff          status  fail_s
+734     SE       Austin  6.000     0.800    0.000  6.000  wall_collision 151.005
+735     SE       Austin  6.000     0.800  200.000  6.000  wall_collision 151.385
+736     SE       Austin  6.000     0.600    0.000  4.939  wall_collision  55.198
+737     SE       Austin  6.000     0.600  200.000  4.939  wall_collision  55.199
+742     SE       Austin  6.000     0.700  100.000  5.762  wall_collision 150.538
+743     SE       Austin  6.000     0.700  300.000  5.762  wall_collision 150.502
+744     SE       Austin  8.000     1.000    0.000  8.000  wall_collision  55.185
+745     SE       Austin  8.000     1.000  200.000  8.000  wall_collision 286.147
+746     SE       Austin  8.000     0.800    0.000  6.585  wall_collision  55.213
+747     SE       Austin  8.000     0.800  200.000  6.585  wall_collision 286.176
+748     SE       Austin  8.000     0.600    0.000  4.939  wall_collision  55.198
+749     SE       Austin  8.000     0.600  200.000  4.939  wall_collision  55.199
+750     SE       Austin  8.000     1.000  100.000  8.000  wall_collision 150.481
+751     SE       Austin  8.000     1.000  300.000  8.000  wall_collision 379.022
+752     SE       Austin  8.000     0.900  100.000  7.409  wall_collision 150.452
+753     SE       Austin  8.000     0.900  300.000  7.409  wall_collision 379.023
+754     SE       Austin  8.000     0.700  100.000  5.762  wall_collision 150.538
+755     SE       Austin  8.000     0.700  300.000  5.762  wall_collision 150.502
+816     SE  Silverstone  8.000     1.000    0.000  8.000  wall_collision 394.324
+817     SE  Silverstone  8.000     1.000  200.000  8.000  wall_collision 394.377
+818     SE  Silverstone  8.000     0.800    0.000  6.585  wall_collision 394.410
+819     SE  Silverstone  8.000     0.800  200.000  6.585  wall_collision 394.345
+822     SE  Silverstone  8.000     1.000  100.000  8.000  wall_collision 394.335
+823     SE  Silverstone  8.000     1.000  300.000  8.000  wall_collision 394.337
+824     SE  Silverstone  8.000     0.900  100.000  7.409  wall_collision 394.333
+825     SE  Silverstone  8.000     0.900  300.000  7.409  wall_collision 394.328
+851     SE    Spielberg  6.000     0.700  300.000  5.762  wall_collision 303.884
+852     SE    Spielberg  8.000     1.000    0.000  8.000  wall_collision  42.017
+853     SE    Spielberg  8.000     1.000  200.000  8.000  wall_collision 224.135
+854     SE    Spielberg  8.000     0.800    0.000  6.585  wall_collision 113.996
+855     SE    Spielberg  8.000     0.800  200.000  6.585  wall_collision 224.114
+858     SE    Spielberg  8.000     1.000  100.000  8.000  wall_collision 113.960
+859     SE    Spielberg  8.000     1.000  300.000  8.000  wall_collision  42.015
+860     SE    Spielberg  8.000     0.900  100.000  7.409  wall_collision 113.993
+861     SE    Spielberg  8.000     0.900  300.000  7.409  wall_collision  42.039
+863     SE    Spielberg  8.000     0.700  300.000  5.762  wall_collision 303.884
+5488  R/s2       Austin  6.000     0.600    0.000  4.939  wall_collision 151.490
+5489  R/s2       Austin  6.000     0.600  200.000  4.939  wall_collision 400.658
+5500  R/s2       Austin  8.000     0.600    0.000  4.939  wall_collision 151.490
+5501  R/s2       Austin  8.000     0.600  200.000  4.939  wall_collision 400.658

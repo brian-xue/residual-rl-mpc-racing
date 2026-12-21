@@ -1,0 +1,36 @@
+    plant           cond  max_abs_eig  max_real_eig  rk4_dt_max_ms
+   st_pac     straight_5    16.888393  0.000000e+00     164.610099
+   st_pac corner_5_d0.08    13.113422  0.000000e+00     211.996541
+      std     straight_5  3683.287945  1.485989e-11       0.754760
+      std corner_5_d0.08  3816.456658  0.000000e+00       0.728424
+       mb     straight_5  1973.671230  0.000000e+00       1.408543
+       mb corner_5_d0.08  2689.296554  0.000000e+00       1.033728
+mb_sttire     straight_5  1913.037749  0.000000e+00       1.453186
+mb_sttire corner_5_d0.08  2012.791475  0.000000e+00       1.381166
+
+    plant  dt_ms  finite    pos_err_m        r_err     beta_err        v_err  sec_per_sim_sec
+   st_pac   10.0    True 4.619459e-07 6.985056e-06 7.308046e-07 0.000000e+00         0.001484
+   st_pac    5.0    True 2.964622e-08 4.173010e-07 4.158390e-08 0.000000e+00         0.002878
+   st_pac    2.0    True 7.631058e-10 1.036732e-08 1.005325e-09 0.000000e+00         0.006998
+   st_pac    1.0    True 4.756049e-11 6.389733e-10 6.142021e-11 0.000000e+00         0.013235
+   st_pac    0.5    True 2.839372e-12 3.739559e-11 3.579453e-12 0.000000e+00         0.026285
+      std   10.0    True 1.753093e+00 1.651468e+00 2.769168e-01 1.580573e+00         0.008305
+      std    5.0    True 9.735231e-01 8.328266e-01 1.911226e-01 1.028242e+00         0.016637
+      std    2.0    True 2.467211e-01 2.378119e-01 2.507094e-02 2.104144e-01         0.041017
+      std    1.0    True 1.392442e-02 1.152650e-02 8.294181e-04 8.916476e-03         0.080265
+      std    0.5    True 2.810901e-10 4.073476e-08 3.892709e-10 2.820952e-09         0.162422
+       mb   10.0   False          NaN          NaN          NaN          NaN              NaN
+       mb    5.0   False          NaN          NaN          NaN          NaN              NaN
+       mb    2.0    True 1.684050e-01 1.577879e-01 4.283880e-03 1.853517e-02         0.088505
+       mb    1.0    True 4.383068e-03 1.472357e-02 2.312636e-04 1.193072e-03         0.175438
+       mb    0.5    True 9.697169e-06 6.158239e-04 1.936606e-05 4.197052e-06         0.354939
+mb_sttire   10.0   False          NaN          NaN          NaN          NaN              NaN
+mb_sttire    5.0   False          NaN          NaN          NaN          NaN              NaN
+mb_sttire    2.0    True 1.695358e-03 1.679266e-02 7.727706e-04 1.309492e-03         0.090488
+mb_sttire    1.0    True 1.316728e-10 6.564602e-08 5.431801e-10 5.298702e-08         0.181614
+mb_sttire    0.5    True 5.822387e-12 2.511595e-09 2.873744e-11 1.804669e-09         0.364930
+
+st_pac: straight coast 1 s, change in [v, r, beta] = [0. 0. 0.]
+std: straight coast 1 s, change in [v, r, beta] = [-0. -0.  0.]
+mb: straight coast 1 s, change in [v, r, beta] = [-2.0e-05 -7.2e-04  2.1e-04]
+mb_sttire: straight coast 1 s, change in [v, r, beta] = [-0.e+00 -7.e-04  7.e-05]
