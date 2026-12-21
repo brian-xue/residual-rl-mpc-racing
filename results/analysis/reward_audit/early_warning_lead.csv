@@ -1,0 +1,23 @@
+failure,signal,privileged,thr_p99_ok,laps,alarmed,lead_median_s,alarmed_by_0p5s
+spin,rear slip / peak,True,0.42282036492120034,9,9,3.6000000000000005,9
+spin,front slip / peak,True,0.45848424396799714,9,9,3.5,8
+spin,rear force util,True,0.8873507233127104,9,9,3.6000000000000005,9
+spin,front force util,True,0.9101346927177173,9,9,3.5,8
+spin,|beta| (reward hinge),False,0.1502476000000001,9,9,3.5500000000000007,9
+spin,MPC slack (max),False,2.1439200000000186e-18,9,9,3.8999999999999986,9
+spin,MPC slack (stage 0),False,5.11379600000002e-19,9,9,3.7,9
+spin,|e_y|,False,0.1650152000000002,9,9,3.2,9
+spin,-wall gap,False,-0.11414584216097634,9,6,2.1999999999999993,6
+spin,steering rate,False,0.9014491599999959,9,9,2.9000000000000004,9
+spin,v / v_plan,False,1.1351576587893737,9,4,0.0,2
+wall_collision,rear slip / peak,True,0.42282036492120034,35,35,2.450000000000001,35
+wall_collision,front slip / peak,True,0.45848424396799714,35,35,2.1000000000000014,35
+wall_collision,rear force util,True,0.8873507233127104,35,35,2.450000000000001,35
+wall_collision,front force util,True,0.9101346927177173,35,35,2.1000000000000014,35
+wall_collision,|beta| (reward hinge),False,0.1502476000000001,35,33,2.3500000000000014,33
+wall_collision,MPC slack (max),False,2.1439200000000186e-18,35,32,2.3000000000000007,32
+wall_collision,MPC slack (stage 0),False,5.11379600000002e-19,35,28,2.0500000000000007,28
+wall_collision,|e_y|,False,0.1650152000000002,35,32,1.6500000000000004,28
+wall_collision,-wall gap,False,-0.11414584216097634,35,13,0.0,8
+wall_collision,steering rate,False,0.9014491599999959,35,31,1.6000000000000014,30
+wall_collision,v / v_plan,False,1.1351576587893737,35,0,0.0,0
