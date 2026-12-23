@@ -16,6 +16,7 @@ servo every simulator step) are applied after the correction and are identical f
 from __future__ import annotations
 
 import os
+import pathlib
 import time
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
@@ -31,6 +32,9 @@ from .reference import Reference, speed_plan, wall_safe_raceline
 from .sim import (NOMINAL_PARAMS, SteeringServo, agent, make_env, plant_model, reset_to_state, set_env_params,
                   set_plant, vehicle_params)
 from .trim import trim_state
+
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 @dataclass
@@ -71,6 +75,12 @@ class Track:
                              max_shift_m=float(np.abs(n_raw - n_safe).max()))
         else:
             xs, ys = c.xs, c.ys
+        if rc.get("line_file"):  # optional: a saved line (columns x, y) instead of the one above (pilot.line)
+            xs, ys = np.loadtxt(ROOT / rc["line_file"], delimiter=",", comments="#", usecols=(0, 1)).T
+        if rc.get("direction", "forward") == "reverse":  # the same line driven the other way, from the same first point
+            xs, ys = (np.r_[z[0], np.asarray(z)[:0:-1]] for z in (xs, ys))
+        elif rc.get("direction", "forward") != "forward":
+            raise ValueError(f"reference.direction must be forward or reverse, got {rc['direction']!r}")
         self.ref = Reference(xs, ys, ds=rc["ds"], smooth_sigma_m=rc["smooth_sigma_m"], kappa_sigma_m=rc["kappa_sigma_m"])
         self.info.update(wall_cells_map=int(self.geo.n_wall_cells_map), wall_cells_kept=len(self.geo.wall_boxes),
                          centerline_frac_curve=float(self.geo.curve_mask.mean()))
@@ -154,12 +164,15 @@ class LapSim:
     with the MPC's previous commands set to match; ``dv0`` offsets the start speed from the plan.
     ``controller`` (optional, ``pilot.control``): an object with ``reset`` and ``act`` that replaces the built-in
     MPCs. It sees only ``Observation`` and ``ReferenceData``, never this object or the friction.
+    ``goal_m`` (optional): end after this distance instead of one lap, without a reset at the line. The time limit
+    grows in proportion. ``progress`` then starts at ``self.progress0`` = lap length - goal, because the run ends when
+    it reaches one lap length (in the Rust kernel too).
     Defaults reproduce the pilot exactly.
     """
 
     def __init__(self, track: Track, scn: Scenario, K: float, cfg, log=True, steer_planner=None, env=None,
                  ey0=0.0, epsi0=0.0, steady_init=False, residual_logged=False, trim_init=False, dv0=0.0,
-                 controller=None):
+                 controller=None, goal_m=None):
         ref, dt = track.ref, cfg["dt"]
         self.track, self.scn, self.K, self.cfg, self.log = track, scn, K, cfg, log
         self.ref, self.dt, self.geo = ref, dt, track.geo
@@ -182,6 +195,9 @@ class LapSim:
         self.aplan_at = lambda s: np.interp(np.mod(s, L_ref), s_ext, a_ext)  # noqa: E731
         self.plan_lap_time = float(np.sum(ref.ds / vplan))
         self.t_max = cfg["qualifying"]["timeout_factor"] * self.plan_lap_time
+        self.progress0 = 0.0
+        if goal_m is not None:
+            self.progress0, self.t_max = ref.length - goal_m, self.t_max * goal_m / ref.length
         # lap times are judged against the REQUESTED a_lat plan, so a cap cannot loosen the lap-time rule
         self.ref_lap_time = float(np.sum(ref.ds / track.plan(scn.a_lat, scn.v_cap, fe)))
 
@@ -255,7 +271,7 @@ class LapSim:
         self.residual_logged = residual_logged
 
         s0, _, self.i_g = ref.project(x0, y0)
-        self.progress, self.s_prev = 0.0, s0
+        self.progress, self.s_prev = self.progress0, s0
         self.delta_mpc_prev, self.delta_cmd = 0.0, 0.0
         if trim_init:
             self.delta_mpc_prev = self.delta_cmd = d0

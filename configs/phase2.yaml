@@ -1,0 +1,49 @@
+# Phase II benchmark (docs/phase2_plan.md, docs/phase2_benchmark.md). Vehicle, tires, MPC, line and policy settings are
+# those of the frozen base config; only the speed-plan limits listed in "plans" change.
+# Fixed before the first ranked lap. "python -m pilot.bench scenarios" turns this into benchmarks/phase2/.
+base: configs/phase1.yaml
+a_lat: 8.0                     # requested level; the base config's cap (4.93906) is what is driven, as in Phase I
+
+controllers: ["slip-mpc", "slip-rl:0", "slip-rl:1", "slip-rl:2"]   # slip-rl:<seed>, frozen Phase I policies
+
+plans:                         # full grid of three independent limits; the first entry of each is Phase I
+  v_cap: [8.4, 10.0, 12.0, 14.0]     # [m/s]
+  a_acc: [4.0, 4.93906]              # [m/s^2]
+  a_dec: [4.0, 4.93906]              # [m/s^2], braking magnitude
+
+tracks:
+  dev: [Austin, Catalunya, Silverstone, Spielberg]
+  val: [BrandsHatch, Monza, Oschersleben, Sakhir, Spa, Zandvoort]
+  final_new: [Montreal, Shanghai]    # both directions; maps not downloaded, lines from pilot.line
+  final_reverse: [Budapest, Hockenheim, Melbourne, MexicoCity, MoscowRaceway, Nuerburgring, SaoPaulo, Sepang, Sochi, YasMarina]
+
+mu_scale:
+  main: [0.6, 0.65, 0.8, 1.0]
+  stress: [0.55]                     # reported separately, never part of a gate
+
+laps:                          # single laps: safety and regression
+  starts: 3                          # Phase I standard starts, stored as map positions
+
+p2:                            # disturbed starts, 3 s each
+  offsets: {e_y: 0.20, heading: 0.10, speed: 0.50}   # uniform within +- [m, rad, m/s]
+  draws_per_track: 100               # 25 per main friction level
+  duration_s: 3.0
+  max_increase_points: 1.0           # accepted rise of the failure rate over Phase I, per seed, over the split
+  min_wall_clearance_m: 0.05
+  max_grip_use: 0.9                  # v^2 |kappa| / (mu g) at the start, on the fastest plan of the grid
+
+recovery:                      # the first draws of the P2 list, driven for a whole lap, against the same lap undisturbed
+  draws_per_track: 20                # 5 per main friction level
+  band: {e_y: 0.05, speed: 0.20}     # recovered: this close to the undisturbed lap at the same place [m, m/s] ...
+  hold_s: 1.0                        # ... for this long without leaving the band
+
+stints:                        # one start per track (start 0), which is also the start/finish gate
+  warmup_laps: 1
+  timed_laps: 5
+  overrun_m: 3.0                     # driven past the last crossing, so that it can be interpolated
+
+sectors:                       # corner = curvature that forces the Phase I plan below its top speed (cap / v_cap^2)
+  merge_gap_m: 5.0                   # corners closer than this are one
+  min_length_m: 1.0
+
+min_gain_percent: 1.0          # smaller gains do not count as progress

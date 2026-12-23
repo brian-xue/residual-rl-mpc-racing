@@ -52,19 +52,25 @@ class Result:
     cfg: dict
 
 
-def run(track: Track, controller, a_lat=8.0, mu_scale=1.0, start_s=0.0, ey0=0.0, epsi0=0.0, dv0=0.0) -> Result:
+def run(track: Track, controller, a_lat=8.0, mu_scale=1.0, start_s=0.0, ey0=0.0, epsi0=0.0, dv0=0.0, goal_m=None,
+        duration=None) -> Result:
     """One lap from a steady cornering state (``pilot.trim``). ``a_lat``: requested lateral level of the speed plan, on
-    top of the config's cap. ``ey0`` [m], ``epsi0`` [rad], ``dv0`` [m/s]: disturbance of the start state."""
+    top of the config's cap. ``ey0`` [m], ``epsi0`` [rad], ``dv0`` [m/s]: disturbance of the start state.
+    ``goal_m``: distance to drive instead of one lap [m]. ``duration``: stop after this time [s], with outcome None if
+    nothing ended the run before."""
     cfg = track.cfg
     sim = LapSim(track, Scenario(float(a_lat), float(mu_scale), float(start_s)), 0.0, cfg, ey0=ey0, epsi0=epsi0, dv0=dv0,
-                 trim_init=True, controller=controller)
+                 trim_init=True, controller=controller, goal_m=goal_m)
+    n_max = float("inf") if duration is None else round(duration / sim.Ts)
     try:
-        while not sim.done:
+        while not sim.done and sim.n_ctrl < n_max:
             sim.plan()
             sim.apply()
             sim.advance_interval()
         sm, log = sim.summary(), pd.DataFrame(sim.rows)
-        end = dict(t=sim.t, s=float(sim.s), progress=float(sim.progress), e_y=float(sim.e_y), outcome=sim.outcome,
+        if goal_m is not None:
+            log["progress"] -= sim.progress0
+        end = dict(t=sim.t, s=float(sim.s), progress=float(sim.progress - sim.progress0), e_y=float(sim.e_y), outcome=sim.outcome,
                    **dict(zip(STATE, map(float, agent(sim.env).state[:7]))))
     finally:
         sim.close()
