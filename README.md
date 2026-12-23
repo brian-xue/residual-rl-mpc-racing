@@ -43,15 +43,22 @@ cd residual-rl-mpc-racing && uv sync --no-group rust
 Drive one lap of Austin with the MPC on the recommended speed plan. The track map is downloaded on first use:
 
 ```bash
-PYTHONPATH=results/analysis/generalization uv run --no-group rust python -c "
-from common import drive, job, starts
-r = drive(job('SE', 'Austin', 8, 1.0, starts('Austin')[0]))   # controller, track, speed level, mu/mu0, start
-print(r['outcome'], r['lap_time'], 's; largest distance from the line', r['max_ey'], 'm')"
+uv run --no-group rust python -m pilot.demo --track Austin --controller slip-mpc
 ```
 
-It should print `completed` and about 60.3 s. Change `1.0` to `0.6` to see it crash.
+It should finish in about 60.3 s. Now make the road slippery, and it hits the wall in the first corner:
 
-**The trained steering policy is not in the repository.** Its checkpoints are git-ignored and have not been published, so running the full controller (`'R/s2'` instead of `'SE'`) means retraining it first, about 40 minutes on an Apple M4. That, the optional Rust core and the other commands are in [docs/reproducing.md](docs/reproducing.md).
+```bash
+uv run --no-group rust python -m pilot.demo --track Austin --controller slip-mpc --mu-scale 0.6 --replay
+```
+
+`--replay` saves an animation in `runs/`. To put both controllers on that same lap:
+
+```bash
+uv run --no-group rust python -m pilot.compare --track Austin --controllers slip-mpc slip-rl --mu-scale 0.6 --replay
+```
+
+**This last command needs the trained steering policy, which is not published yet.** Its files are not in the repository or in a release. If you have them, put them in `checkpoints/`; otherwise you can retrain, about 40 minutes on an Apple M4. Both are described in [docs/reproducing.md](docs/reproducing.md#get-the-policy), along with telemetry, replays, the optional Rust core and the baseline checks.
 
 ## How it works
 
@@ -127,17 +134,20 @@ The full story, with the reasoning at each step and the ideas that failed, is in
 
 The policy was *not* trained as a steering-only controller. It was trained with both outputs, with random friction, on speed plans without the corner cap and with a top speed of 8.0 m/s. The acceleration output was disabled afterwards, because the seeds used it in opposite ways and two of them overrode the planner. If one training seed is needed, use seed 2: on the validation tracks it followed the line best, while failures were nearly equal across seeds.
 
-There is no single config or command for this combination yet. It is assembled in the evaluation code; [docs/reproducing.md](docs/reproducing.md#drive-the-current-controller) shows where.
+All of this is in [configs/phase1.yaml](configs/phase1.yaml), and `pilot.demo --controller slip-rl` drives it. It is **frozen** as the baseline for later work: on 352 laps the packaged version gave exactly the same commands and trajectories as the code of the original experiment ([baselines/phase1/](baselines/phase1/manifest.json)).
 
 ## Implementation and performance
 
 | Path | Contents |
 | --- | --- |
-| [pilot/](pilot/) | plant and tires, speed planner, MPCs, lap simulation, RL environment, training, evaluation |
+| [pilot/](pilot/) | plant and tires, speed planner, controllers, lap simulation, telemetry and replay, RL environment, training |
 | [pilot_core/](pilot_core/) | optional Rust core for the simulation loop and the kinematic MPC |
-| [configs/](configs/) | one YAML file per experiment family |
+| [configs/](configs/) | [phase1.yaml](configs/phase1.yaml), the recommended controller, and one YAML file per experiment family |
+| [baselines/](baselines/phase1/), [tests/](tests/) | the frozen baseline and its regression tests |
 | [results/](results/), [results_st_pacejka/](results_st_pacejka/) | result tables and analysis scripts |
 | [docs/](docs/README.md) | documentation and experiment records |
+
+A controller is a small object with two methods, `reset` and `act`. It receives the measured state and the reference, never the friction, so a new one can be tried without touching the simulator: [docs/architecture.md](docs/architecture.md).
 
 Measured on an Apple M4:
 
@@ -148,7 +158,11 @@ Measured on an Apple M4:
 
 Details: [docs/performance_profile.md](docs/performance_profile.md).
 
-**Videos.** The [results-v1 release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/results-v1) has lap GIFs of the *early* controllers from stages 1–5, for example [three controllers racing at low friction](https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/results-v1/results_st_pacejka-residual-lap_time.gif). There is no video of the current controller yet.
+![Replay of both controllers in Austin's first corner at low friction](docs/assets/phase1_replay.png)
+
+*A frame of `pilot.replay`, at the moment SlipMPC touches the wall. Both laps are drawn from saved telemetry at the same simulation time.*
+
+**Videos.** The [results-v1 release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/results-v1) has lap GIFs of the *early* controllers from stages 1–5, for example [three controllers racing at low friction](https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/results-v1/results_st_pacejka-residual-lap_time.gif). A video of the current controller is prepared but not published; the commands above make one.
 
 ## Limitations
 
@@ -173,16 +187,17 @@ Phase I is done. Phases II and III are directions to explore, not commitments.
 - Use learning where an experiment shows that it is needed.
 
 **Phase III: A small racing game and simulation engine (later).**
-- Turn the vehicle dynamics and controllers into a reusable backend that runs in real time.
+- Build on the controller interface, telemetry and replay of Phase I to get a backend that runs in real time.
 - Human and autonomous driving, and controller-versus-controller races.
-- Visualization, replay and telemetry.
+- Richer visualization.
 - Possibly several cars on track, with overtaking.
 
 ## Documentation
 
 - [Research journey](docs/research_journey.md): what was tried, in order, and why
 - [Results](docs/results.md): numbers by test, with definitions
-- [Reproducing](docs/reproducing.md): install, run, retrain, missing files
+- [Reproducing](docs/reproducing.md): install, run, compare, record, check the baseline, retrain
+- [Architecture](docs/architecture.md): the parts, and how to add a controller
 - [Documentation index](docs/README.md): all experiment records by stage and topic, and a glossary of controller names
 - Former READMEs: [linear tires](docs/history/linear_tire_study.md), [Pacejka stage](docs/history/pacejka_stage.md)
 

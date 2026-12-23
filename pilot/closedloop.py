@@ -16,12 +16,14 @@ servo every simulator step) are applied after the correction and are identical f
 from __future__ import annotations
 
 import os
+import time
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
 
+from .control import Observation, ReferenceData
 from .geometry import TrackGeometry
 from .kernel import KERNELS, make_kernel, rust_available
 from .mpc import CoupledMPC, KinematicMPC, SlipMPC
@@ -150,11 +152,14 @@ class LapSim:
     and yaw rate of the reference curvature instead of delta = r = 0. ``trim_init`` starts in the plant's steady
     cornering state (``pilot.trim``: sideslip, steering and yaw rate at the lap's friction, course along the line)
     with the MPC's previous commands set to match; ``dv0`` offsets the start speed from the plan.
+    ``controller`` (optional, ``pilot.control``): an object with ``reset`` and ``act`` that replaces the built-in
+    MPCs. It sees only ``Observation`` and ``ReferenceData``, never this object or the friction.
     Defaults reproduce the pilot exactly.
     """
 
     def __init__(self, track: Track, scn: Scenario, K: float, cfg, log=True, steer_planner=None, env=None,
-                 ey0=0.0, epsi0=0.0, steady_init=False, residual_logged=False, trim_init=False, dv0=0.0):
+                 ey0=0.0, epsi0=0.0, steady_init=False, residual_logged=False, trim_init=False, dv0=0.0,
+                 controller=None):
         ref, dt = track.ref, cfg["dt"]
         self.track, self.scn, self.K, self.cfg, self.log = track, scn, K, cfg, log
         self.ref, self.dt, self.geo = ref, dt, track.geo
@@ -214,8 +219,9 @@ class LapSim:
         self.kv = lc["kv"]
         # longitudinal mode: "pfb" = plan feedforward + P (pilot default), "mpc" = coupled steering + speed MPC
         self.cmpc, self.smpc, self.a_mpc, self.a_prev = None, None, None, 0.0
+        self.controller, self.command, self.act_times = controller, None, []
         self.a_res, self.sum_abs_ares = 0.0, 0.0  # longitudinal residual [m/s^2], held over the control interval
-        if lc.get("mode", "pfb") == "slip" and self.planner is None:
+        if lc.get("mode", "pfb") == "slip" and self.planner is None and controller is None:
             sw_ = lc["slip_mpc"]
             ell = None
             if sw_.get("friction_ellipse", False):
@@ -231,7 +237,7 @@ class LapSim:
                 self.smpc.set_limit_scale(sw_["limit_scale"], sw_["limit_scale"])
             if "speed_scale" in sw_:  # diagnostic: constant speed-reference scale for the whole lap (default: none)
                 self.smpc.set_speed_scale(sw_["speed_scale"])
-        if lc.get("mode", "pfb") == "mpc" and self.planner is None:
+        if lc.get("mode", "pfb") == "mpc" and self.planner is None and controller is None:
             lm = lc["mpc"]
             vp_ = vehicle_params(scn.mu_scale)
             ell = None
@@ -273,6 +279,11 @@ class LapSim:
         self.kernel = make_kernel(self) if kernel == "rust" else None
         # with the Rust kernel the kinematic MPC step (previews, QP, OSQP) also runs in Rust (bit-identical)
         self.rqp = self.mpc.rust_qp() if self.kernel is not None else None
+        if controller is not None:
+            controller.reset(self.reference_data(), self.delta_mpc_prev, self.a_prev)
+
+    def reference_data(self) -> ReferenceData:
+        return ReferenceData(self.ref, self.vplan_at, self.aplan_at, self.track.wall_side_clearance)
 
     # ------------------------------------------------------------------ per physics step
     def _pre(self):
@@ -357,6 +368,8 @@ class LapSim:
     # ------------------------------------------------------------------ per control instant (20 Hz)
     def plan(self):
         """MPC (or alternative planner) + K v^2 kappa feedforward at the current control instant."""
+        if self.controller is not None:
+            return self._plan_controller()
         ref, mc, st = self.ref, self.mc, self.st
         delta, v, e_y, e_psi, s = st[2], self.v, self.e_y, self.e_psi, self.s
         tau, L, Ts = self.tau, self.L, self.Ts
@@ -401,6 +414,19 @@ class LapSim:
         self.d_mpc, self.s_p = d_mpc, s_p
         self.d_ff = d_ff if d_ff is not None else self.K * v**2 * ref.kappa_at(s_p)
 
+    def _plan_controller(self):
+        """Ask the external controller for this interval's command; ``apply()`` then clips and logs it."""
+        obs = Observation(self.t, self.s, self.e_y, self.e_psi, self.vp, *(float(z) for z in self.st[:7]))
+        t0 = time.perf_counter()
+        cmd = self.command = self.controller.act(obs)
+        self.act_times.append(time.perf_counter() - t0)
+        if not (np.isfinite(cmd.steer) and np.isfinite(cmd.accel)):
+            raise ValueError(f"controller returned a non-finite command: {cmd}")
+        self.solve_times.append(cmd.solve_s)
+        self.n_fail += not cmd.ok
+        self.solver_ok = cmd.ok
+        self.d_mpc, self.a_mpc, self.d_ff = cmd.steer, cmd.accel, 0.0
+
     def apply(self, d_res=0.0, a_res=0.0):
         """Add the residual(s), clip to the steering limit, log. The servo enforces the rate limit; ``a_res``
         (dual-channel residual) is added to the speed command at every physics step of the interval."""
@@ -429,6 +455,8 @@ class LapSim:
             if self.residual_logged:
                 row["delta_res"] = self.d_res
                 row["a_res"] = self.a_res
+            if self.controller is not None:
+                row.update(accel_cmd=self.a_mpc, act_ms=self.act_times[-1] * 1e3, **self.command.info)
             self.rows.append(row)
 
     def advance_interval(self):

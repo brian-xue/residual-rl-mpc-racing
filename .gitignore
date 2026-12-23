@@ -36,3 +36,7 @@ snapshot*.md
 # Lap GIFs: written by the evaluation scripts, published as GitHub release assets (results-v1), not committed
 *.gif
 release-assets/
+
+# Phase I policies (python -m pilot.checkpoints) and output of pilot.demo / pilot.compare / pilot.replay
+/checkpoints/
+/runs/
