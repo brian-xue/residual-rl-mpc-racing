@@ -2,7 +2,7 @@
 
 How the project got from a feasibility pilot to the current controller, in ten stages. Each stage says what the problem was, what was tried, what happened, and why the next step followed. The numbers are only the ones needed to follow the argument. The full tables are in the linked reports, and [results.md](results.md) explains which numbers may be compared with each other.
 
-**Status labels:** *confirmed* = repeated on fresh cells or tracks, or under criteria fixed beforehand; *exploratory* = seen once, or chosen after looking; *superseded* = still a valid record, but later work replaced the conclusion.
+**Status labels:** *confirmed* = the finding held again on starts, tracks or seeds that were not used to reach it; *tested once* = a planned test, usually with criteria fixed beforehand, but not repeated on fresh conditions; *diagnostic* = analysis of existing laps, or replays of them, without retraining; *exploratory* = chosen or noticed after looking at the results; *superseded* = still a valid record, but later work replaced the conclusion.
 
 ## The thread: who is responsible for what
 
@@ -14,11 +14,11 @@ Three components can decide how the car drives: the **speed planner** (how fast 
 | 2–3 Pacejka, better control | adds the friction ellipse | steering **and acceleration**, with slip limits | – |
 | 4–5 Dual residual | target speed | steering only (kinematic) | steering **and acceleration** |
 | 6 Arm R | target speed | steering and acceleration, slip limits | corrects both |
-| 7 Low friction | (found to be the lever that works) | unchanged | could not learn to infer friction usefully |
-| 8 Capped plan | **safety margin for low grip** | unchanged | acceleration turns out to be hidden extra speed |
+| 7 Low friction | (slowing down looks like the best lever) | unchanged | history observations do not help |
+| 8 Capped plan | **safety margin for low grip** | unchanged | acceleration acts as an undeclared speed plan |
 | 9–10 Current | margin **and** top speed | steering and acceleration | **steering correction only** |
 
-The learned part ended up with less authority than it had in the middle of the project, and the system became safer. Most of the safety and most of the speed came from decisions that can be written in the planner's configuration. What stayed with the policy is a small steering correction that a retuned MPC did not reproduce.
+The learned part ended up with less authority than it had in the middle of the project, and the system had fewer failures. The largest safety gain and most of the later speed gain came from decisions that can be written in the planner's configuration. What stayed with the policy is a small steering correction that a retuned MPC did not reproduce.
 
 ---
 
@@ -40,7 +40,7 @@ The learned part ended up with less authority than it had in the middle of the p
 - **Learned.** The K·v²·κ formula could not fix this, because more steering does not help a tire that is already at its limit. Braking and cornering have to be planned together.
 - **Next.** Give the planner and the MPC a notion of grip.
 
-*Confirmed. Record: [pacejka_stage.md](history/pacejka_stage.md).*
+*Tested once (Austin). Record: [pacejka_stage.md](history/pacejka_stage.md).*
 
 ## 3. Stronger model-based control
 
@@ -50,7 +50,7 @@ The learned part ended up with less authority than it had in the middle of the p
 - **Learned.** The remaining failures were different: the car stayed stable but ran wide into walls at corner exits. Adding K·v²·κ on top of SlipMPC brought the spins back, because the term is added after the MPC and so bypasses its slip limits. That became the main worry about putting anything learned on top of SlipMPC.
 - **Next.** In parallel, see how far learning gets on the simpler kinematic MPC.
 
-*Confirmed. S-E is still the baseline and the base controller today. Record: [pacejka_stage.md](history/pacejka_stage.md).*
+*Confirmed on three other tracks. S-E is still the baseline and the base controller today. Record: [pacejka_stage.md](history/pacejka_stage.md).*
 
 ## 4. Residual RL: steering, then steering and acceleration
 
@@ -73,7 +73,7 @@ The learned part ended up with less authority than it had in the middle of the p
 - **Learned.** With one seed, most of the earlier comparisons between policies were inside the noise. Choosing the checkpoint on four Austin laps was part of the problem. From here on every learned controller has at least three seeds, except in short pilots, and a fixed selection protocol.
 - **Next.** The policies were spending their effort on relearning what SlipMPC already does. Put the residual on SlipMPC.
 
-*Confirmed (including the negative parts). Records: [rl_analysis.md](rl_analysis.md), [multiseed](../results/analysis/multiseed/REPORT.md), [multitrack](../results/analysis/multitrack/REPORT.md).*
+*(b) Confirmed: the spread is large. (a) One training seed. (c) Tested once, ambiguous. Records: [rl_analysis.md](rl_analysis.md), [multiseed](../results/analysis/multiseed/REPORT.md), [multitrack](../results/analysis/multitrack/REPORT.md).*
 
 ## 6. SlipMPC plus RL: arm R
 
@@ -83,45 +83,45 @@ The learned part ended up with less authority than it had in the middle of the p
 - **Learned.** A good base controller makes learning repeatable. The worry from stage 3 did not come true: arm R spent less time beyond the slip limits than SlipMPC alone. All of its remaining failures were at μ/μ₀ 0.6–0.7. Training on three tracks had nothing left to fix, so the Austin-only policy was kept.
 - **Next.** The low-friction failures.
 
-*Confirmed. The arm R checkpoints are the ones still in use. Record: [slip_rl_plan.md](slip_rl_plan.md).*
+*Tested once, with three seeds and a decision rule fixed beforehand. The arm R checkpoints are the ones still in use. Record: [slip_rl_plan.md](slip_rl_plan.md).*
 
 ## 7. Why does it still fail at low friction?
 
-Four attempts, mostly negative, and together the most useful part of the project.
+Four questions, answered in different ways. Only the first involved retraining policies; the other three are diagnostic work on existing controllers and laps.
 
-| Hypothesis | Result |
-| --- | --- |
-| The policy lacks information. Give it a short history so it can infer friction. | A probe could read friction from the history well (R² 0.83 on a track left out of its fit, during hard cornering), but the retrained policy did **not** use it to fail less: median 24 low-friction failures, against 14 for arm R. |
-| The plant is too simple; use a multi-body model. | Not supported. Its extra mismatch was mostly one wrong stiffness constant. |
-| The reward is wrong. | Not supported. The existing sideslip term already flags every spin about 3 s ahead. |
-| The failures can be recovered once the warning comes. | Walls often, spins hardly ever. Slowing to a friction-aware speed saved 27 of 35 wall laps from the moment of the warning, and only 1 of 9 spins. |
+| Hypothesis | How it was examined | Result |
+| --- | --- | --- |
+| The policy lacks information. Give it a short history so it can infer friction. | **Retrained**, three seeds, plus a control without past frames | A probe could read friction from the history well (R² 0.83 on a track left out of its fit, during hard cornering), but the retrained policy did not turn that into fewer failures: median 24 at low friction, against 14 for arm R and 14 for the control. |
+| The plant is too simple; use a multi-body model. | Model comparison and a few laps with SlipMPC; no policy was trained or tested on it | No case for switching. Its extra mismatch was mostly one wrong stiffness constant. |
+| The reward is wrong. | Offline analysis of existing laps; **none of the proposed terms was trained** | No evidence for the proposed terms. The sideslip measure already in the reward flagged all 9 spins, with a median lead of about 3 s. Whether a new term would change what a policy learns is untested. |
+| The failures can be recovered once the warning comes. | Replays of the 44 failed laps with another controller or a fixed correction taking over | Walls often, spins rarely. Slowing down with knowledge of the *true* friction, which no real controller here has, saved 27 of 35 wall laps and 1 of 9 spins. A constant correction within the policy's range, held for 1 s and picked in hindsight from 15, saved 16 of 35 and 0 of 9. |
 
-- **Learned.** The car arrives too fast. By the time anything reacts, a spin is already decided. The right lever is the speed target *before* the corner, and that belongs to the planner.
+- **Learned.** History observations did not improve performance. The failure analysis suggested that reducing speed earlier was more promising than additional reward shaping, and the speed target belongs to the planner. The replays tried few actions, for a short time, so they do not show that a spin is unavoidable at the warning, or that a retrained policy could not learn to slow down before it.
 - **Next.** Change the plan, not the policy.
 
-*Confirmed as negative results. Records: [history_mu_plan.md](history_mu_plan.md), [plant_reward_audit.md](plant_reward_audit.md).*
+*History: tested once, negative. Plant, reward and recoverability: diagnostic. Records: [history_mu_plan.md](history_mu_plan.md), [plant_reward_audit.md](plant_reward_audit.md).*
 
 ## 8. A cautious plan, and what the acceleration residual was really doing
 
 - **Problem.** The plan used the same corner speed whatever the grip.
-- **Hypothesis.** Capping the planned lateral acceleration at 80 % of the *lowest* grip considered (4.94 m/s²) removes the failures without estimating friction.
+- **Hypothesis.** Capping the planned lateral acceleration at 80% of the grip at the lowest training friction (4.94 m/s² at μ/μ₀ 0.6) removes most failures without estimating friction.
 - **Observed.**
   - Arm R's crashes fell from 44 to 4 of 432 laps, and S-E's from 58 to 4 of 144. No retraining was involved. The price: arm R's qualifying laps fell from 383 to 296, because they are judged against the faster plan.
-  - Knowing the true friction would be worth 2–4 % lap time. A realistic estimate would give about 2 %, and errors on the optimistic side cause crashes.
-  - Retraining on the capped plan made the policy push past it. The fine-tuned policies had 24 unsafe laps, against 6 for the frozen ones.
+  - Knowing the true friction would be worth 2–4% lap time. With simulated estimation errors about 2% is left, and errors on the optimistic side cause crashes. No real estimator was run.
+  - In a short retraining pilot on the capped plan (two seeds), the fine-tuned policies pushed past it: 24 unsafe laps, against 6 for the frozen ones. Policies trained from scratch had 6 as well, with no clear gain.
   - The acceleration residual had no common purpose: two seeds used it to accelerate, one to brake. Where it gained time, it did so mostly by going faster than the planned top speed or by breaking the corner cap.
-  - With the acceleration residual switched off, all three seeds had 0 unsafe laps.
-- **Learned.** The acceleration residual was a second, undeclared speed plan. A limiter could make it respect the cap, but then it kept only 62 % of the gain, short of the required two thirds.
+  - With the acceleration residual switched off, all three seeds had 0 unsafe laps of 176 each.
+- **Learned.** The acceleration residual acted like a second, undeclared speed plan. A limiter could make it respect the cap, but then it kept only 62% of the gain, short of the required two thirds.
 - **Next.** If more speed is wanted, ask for it in the planner.
 
-*Confirmed. Records: [plant_reward_audit.md](plant_reward_audit.md) sections 4–5, [fixed_cap_retrain_plan.md](fixed_cap_retrain_plan.md), [accel_scale_plan.md](accel_scale_plan.md), [accel_limiter_plan.md](accel_limiter_plan.md).*
+*The cap (with arm R) and the acceleration findings: confirmed on fresh starts, same four tracks. The retraining pilot: exploratory. Records: [plant_reward_audit.md](plant_reward_audit.md) sections 4–5, [fixed_cap_retrain_plan.md](fixed_cap_retrain_plan.md), [accel_scale_plan.md](accel_scale_plan.md), [accel_limiter_plan.md](accel_limiter_plan.md).*
 
 ## 9. Frozen steering residual, faster planner
 
 - **Problem.** Recover the lap time that the acceleration residual had provided, openly.
 - **Hypothesis.** Raising the planned top speed from 8.0 to 8.4 m/s, with the steering residual only, gives most of it safely.
-- **Observed.** On fresh starts, 2.6–2.7 % faster than S-E at 8.0 m/s for every seed. There were no unsafe laps apart from one badly chosen start position that puts any controller in the wall. SlipMPC alone at 8.4 m/s is also faster (2.4 % in the earlier sweep), but it still fails at μ/μ₀ 0.6.
-- **Learned.** The speed comes from the planner. The steering residual adds only 0.2–0.3 %; its real job is to keep those laps safe.
+- **Observed.** On fresh starts, 2.6–2.7% faster than S-E at 8.0 m/s for every seed. There were no unsafe laps apart from one badly chosen start position (mid-corner, wheels straight) from which nearly every lap hit the wall at once. SlipMPC alone at 8.4 m/s is also faster (2.4% in the earlier sweep), but it still fails at μ/μ₀ 0.6.
+- **Learned.** Most of the speed comes from the planner. The steering residual adds only 0.2–0.3%; its main contribution is fewer failures at low friction.
 - **Next.** Everything so far used four tracks. Test on tracks that no controller has driven.
 
 *Confirmed on fresh starts, same four tracks. Record: [accel_limiter_plan.md](accel_limiter_plan.md).*
@@ -130,11 +130,11 @@ Four attempts, mostly negative, and together the most useful part of the project
 
 - **Problem.** Does it hold elsewhere, and is SlipMPC a fair opponent if nobody retuned it for this plan?
 - **Hypothesis.** The frozen residual is at least as safe as SlipMPC on new tracks. Criteria were fixed first, with six validation tracks and ten test tracks driven once.
-- **Observed.** On the ten test tracks: no unsafe laps of 145 for any seed, against 5 for SlipMPC, on the same speed plan. Perturbed starts failed about half as often. The lap-time gain was 0.2–0.3 %. Of 64 SlipMPC settings, the tuning rule kept the published one.
-- **Learned.** The residual transfers. Its advantage is narrow: SlipMPC's five failures are at one friction level and at three places on two tracks. It also costs tracking accuracy and smoothness.
-- **Next.** More training of the same kind is not justified: there is nothing left to fix on this test. The open question is speed, which leads to [Phase II](../README.md#roadmap).
+- **Observed.** On the ten test tracks: no unsafe laps of 145 for any seed, against 5 for SlipMPC, on the same speed plan. Perturbed starts failed about half as often. The residual was 0.2–0.3% faster than SlipMPC. Of 64 SlipMPC settings, the tuning rule kept the published one.
+- **Learned.** The residual transfers to these tracks without retraining. Its advantage on nominal starts is narrow: SlipMPC's five failures are at one friction level and at three places on two tracks. It also costs tracking accuracy and smoothness.
+- **Next.** More training of the same kind is not justified: this test leaves no failures to fix. The open question is speed, which leads to [Phase II](../README.md#roadmap).
 
-*Confirmed in this simulator. Record: [generalization_plan.md](generalization_plan.md).*
+*Confirmed on held-out tracks, in this simulator. Record: [generalization_plan.md](generalization_plan.md).*
 
 ---
 
@@ -144,10 +144,10 @@ Four attempts, mostly negative, and together the most useful part of the project
 | --- | --- |
 | K·v²·κ on top of SlipMPC | bypasses the slip limits, brings spins back |
 | Learned speed scale inside the MPC (P′) | drifts toward driving too slowly |
-| Speed penalty term in the reward (stage 5) | fewer qualifying laps: median 58 of 144, against 91 |
+| Reward penalty for driving slower than the plan (stage 5, retrained) | fewer qualifying laps: median 58 of 144, against 91 |
 | Training on three tracks | no clear gain on the held-out track, in either base controller |
-| Observation history to infer friction | friction becomes visible to the policy, failures do not drop |
-| Multi-body plant, new reward terms | audited before building; no evidence they would help |
+| Observation history to infer friction | friction can be partly decoded from the network, but failures do not drop |
+| Multi-body plant; reward terms for tire use, wall distance, total steering | not tried in training: the audit of existing laps gave no reason to |
 | Fine-tuning on the capped plan | learns to overspeed the plan |
-| Acceleration residual, scaled or limited | either breaks the cap or loses most of its gain |
+| Acceleration residual, scaled or limited | either breaks the cap or keeps less than the required two thirds of its gain |
 | Retuning SlipMPC's weights | nothing clearly better than the published setting |

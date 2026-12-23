@@ -12,22 +12,22 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 
 These are the original records. They were written at the time, so branch names, "next steps" and "best controller so far" are as of then. Most plans fixed their criteria before the runs and were not edited afterwards.
 
-**Status:** *confirmed* = repeated on fresh cells or tracks, or judged by criteria fixed beforehand; *exploratory* = seen once or chosen after looking; *superseded* = valid record, but a later stage replaced the conclusion.
+**Status:** *confirmed* = held again on starts, tracks or seeds not used to reach it; *tested once* = a planned test, not repeated on fresh conditions; *diagnostic* = analysis or replay of existing laps, no retraining; *exploratory* = chosen or noticed after looking; *superseded* = valid record, but a later stage replaced the conclusion.
 
 | Stage | Record | Question | Status |
 | --- | --- | --- | --- |
 | 1 | [history/linear_tire_study.md](history/linear_tire_study.md) | Can a steering correction help a mismatched MPC? (linear tires; STD appendix) | superseded; appendix exploratory |
 | 2–5 | [history/pacejka_stage.md](history/pacejka_stage.md) | The former main README: saturating tires, SlipMPC, first residual policies, Rust core | model-based part confirmed; RL ranking superseded |
-| 5 | [rl_analysis.md](rl_analysis.md) | What did the first policies learn, and why do they fail? | confirmed for those policies |
+| 5 | [rl_analysis.md](rl_analysis.md) | What did the first policies learn, and why do they fail? | diagnostic |
 | 5 | [followup/REPORT.md](../results/analysis/followup/REPORT.md) | Follow-up checks: throughput, checkpoint choice, first friction probe | exploratory |
 | 5 | [multiseed/REPORT.md](../results/analysis/multiseed/REPORT.md) | Do the results hold over seeds? | confirmed: large spread |
 | 5 | [multitrack_plan.md](multitrack_plan.md), [multitrack/REPORT.md](../results/analysis/multitrack/REPORT.md) | Does training on three tracks help on a fourth? | ambiguous |
 | 5 | [ares_sweep/REPORT.md](../results/analysis/ares_sweep/REPORT.md), [ares_validation/REPORT.md](../results/analysis/ares_validation/REPORT.md) | How much acceleration residual did the stage 5 policy need? | superseded by stage 8 |
-| 6 | [slip_rl_plan.md](slip_rl_plan.md) | RL on SlipMPC: arms R and P′ | **confirmed**; source of the current policy |
-| 7 | [history_mu_plan.md](history_mu_plan.md) | Can the policy infer friction from history? | confirmed negative |
-| 7–8 | [plant_reward_audit.md](plant_reward_audit.md) | Better plant or reward? Recoverability; the capped plan | confirmed |
-| 8 | [fixed_cap_retrain_plan.md](fixed_cap_retrain_plan.md) | Retrain on the capped plan? | stopped at the pilot (2 seeds) |
-| 8 | [accel_scale_plan.md](accel_scale_plan.md) | How much acceleration authority is needed? | confirmed: none |
+| 6 | [slip_rl_plan.md](slip_rl_plan.md) | RL on SlipMPC: arms R and P′ | tested once, three seeds; **source of the current policy** |
+| 7 | [history_mu_plan.md](history_mu_plan.md) | Can the policy infer friction from history? | tested once, three seeds: no |
+| 7–8 | [plant_reward_audit.md](plant_reward_audit.md) | Better plant or reward? Recoverability; the capped plan | audits and recoverability diagnostic; **the cap confirmed** |
+| 8 | [fixed_cap_retrain_plan.md](fixed_cap_retrain_plan.md) | Retrain on the capped plan? | exploratory pilot, 2 seeds; stopped |
+| 8 | [accel_scale_plan.md](accel_scale_plan.md) | How much acceleration authority is needed? | confirmed: none needed |
 | 8–9 | [accel_limiter_plan.md](accel_limiter_plan.md) | A limiter, or the planner? 8.4 m/s | **confirmed**; source of the current plan |
 | 10 | [generalization_plan.md](generalization_plan.md) | Unseen tracks, start states, retuned SlipMPC | **confirmed**; current controller |
 

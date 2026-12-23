@@ -1,30 +1,30 @@
 # Residual RL + MPC Racing
 
-A playground for autonomous racing and vehicle control. A simulated 1/10-scale race car has to lap a track quickly **without being told how slippery the road is**. A model predictive controller drives, and a small neural network trained with reinforcement learning corrects its steering.
+A playground for autonomous racing and vehicle control. A simulated 1/10-scale race car has to lap a track quickly **without being told how slippery the road is**. A model predictive controller (MPC) drives, and a small neural network trained with reinforcement learning corrects its steering.
 
-The project started with the question of whether learning can rescue a controller whose model is wrong. The answer turned out to be more interesting than yes or no: the biggest safety gain came from a more cautious speed plan, most of the extra speed from a higher top speed in that plan, and the network ended up with a small, specific job. It handles the few slippery corners where the MPC alone still crashes.
+The project started with the question of whether learning can rescue a controller whose model is wrong. The answer turned out to be mixed: the biggest safety gain came from a more cautious speed plan, most of the extra speed from a higher top speed in that plan, and the network ended up with a small, specific job. It helps the car negotiate difficult low-grip corners and recover from disturbances that the MPC alone sometimes fails to handle.
 
 ![SlipMPC alone hits the wall in Austin's first corner; with the steering residual it stays on the line](docs/assets/austin_turn1.png)
 
-*Same car, same speed plan, 60 % of the friction the controller assumes. Alone, the MPC runs 25 cm wide after the hairpin and touches the wall. With the learned steering correction it stays within 5 cm. This corner was chosen because the MPC fails there; on most laps both controllers finish safely.*
+*Same car, same speed plan, 60% of the friction the controller assumes. Alone, the MPC runs 25 cm wide after the hairpin and touches the wall. With the learned steering correction it stays within 5 cm. This corner was chosen because the MPC fails there; on most laps both controllers finish safely.*
 
 **Contents:** [Key results](#key-results) · [Quick start](#quick-start) · [How it works](#how-it-works) · [The car and the mismatch](#the-car-and-the-mismatch) · [Research journey](#research-journey) · [Recommended controller](#recommended-controller) · [Implementation](#implementation-and-performance) · [Limitations](#limitations) · [Roadmap](#roadmap) · [Documentation](#documentation)
 
 ## Key results
 
-A lap is **safe** if the car finishes, stays on the track and stays within 0.5 m of the racing line. It is **qualifying** if it is also within 5 % of the requested lap time. A **crash** is a wall hit or a spin. μ/μ₀ is the true friction divided by the friction the controller assumes.
+A lap is **safe** if the car finishes, keeps at least one tire on the track, stays within 0.5 m of the racing line, and the MPC's solver never fails; otherwise it is **unsafe**. It is **qualifying** if it is also at most 5% slower than the requested speed plan. A **crash** is a wall hit or a spin. μ/μ₀ is the true friction divided by the friction the controller assumes.
 
-Each row below isolates one change. **The rows use different tests, so compare within a row, not between rows.**
+Each row below looks at one change. **The rows use different tests, so compare within a row, not between rows.** "MPC alone" is SlipMPC without the network, on the same speed plan as the controller it is compared with.
 
 | What changed | What happened | Test |
 | --- | --- | --- |
-| **Cautious corner speed** in the planner, no retraining | crashes 44 → 4 of 432 laps with the RL controller, 58 → 4 of 144 with the MPC alone | 4 known tracks |
-| **Higher top speed** in the planner, 8.0 → 8.4 m/s | MPC alone 2.4 % faster | 4 known tracks |
-| **Learned acceleration correction** | +1.8 %, −1.8 % and +3.0 % lap time for three training seeds, by exceeding the plan; 6 unsafe laps of 528. **Switched off** | 4 known tracks |
-| **Learned steering correction**, same speed plan | unsafe laps: 0 of 145 for each of three seeds, against 5 for the MPC alone; 0.2–0.3 % faster | **10 unseen tracks** |
-| The same, from **disturbed starts** | 3.5–3.8 % failures against 6.8 % (medium disturbance) | 10 unseen tracks |
+| **Cautious corner speed** in the planner, no retraining | crashes 44 → 4 of 432 laps with the MPC plus both learned corrections, 58 → 4 of 144 with the MPC alone | 4 known tracks |
+| **Higher top speed** in the planner, 8.0 → 8.4 m/s | MPC alone 2.4% faster than at 8.0 m/s; unsafe laps 5 against 3 of 176, too close to tell apart | 4 known tracks |
+| **Learned acceleration correction**, used together with the steering one | 1.8% faster, 1.8% slower and 3.0% faster than the MPC alone across three training seeds. The two faster seeds exceed the plan's limits. 6 unsafe laps of 528, against 0 with it **switched off** | 4 known tracks |
+| **Learned steering correction**, same speed plan | unsafe laps: 0 of 145 for each of three seeds, against 5 for the MPC alone; 0.2–0.3% faster than the MPC alone | **10 unseen tracks** |
+| The same, from **disturbed starts** | 3.5–3.8% of starts fail, against 6.8% for the MPC alone (medium disturbance) | 10 unseen tracks |
 
-The steering correction has a price: the car follows the line less precisely (2.4–6.3 cm RMS against 2.0 cm), and its steering changes are 17–26 % larger.
+The steering correction has a price: the car follows the line less precisely (2.4–6.3 cm RMS against 2.0 cm), and its steering changes are 17–26% larger.
 
 All numbers, definitions and caveats are in [docs/results.md](docs/results.md).
 
@@ -77,11 +77,11 @@ Both the MPC and the policy receive the car's measured state at every step (not 
 
 $$v(s) = \min\left(v_\text{top},\ \sqrt{a_\text{lat}/|\kappa(s)|}\right), \qquad \left(\frac{a_x}{4}\right)^2 + \left(\frac{v^2\kappa}{a_\text{lat}}\right)^2 \le 1$$
 
-The second condition stops the car from being asked for full braking and full cornering at once. The planner is where the safety margin lives: a_lat is capped at 4.94 m/s², which is 80 % of the grip on the slipperiest road considered.
+The second condition stops the car from being asked for full braking and full cornering at once. The planner is where the safety margin lives: a_lat is capped at 4.94 m/s², which is 80% of the grip at the lowest friction used in training (μ/μ₀ 0.6). This limits what is *planned*. It does not guarantee what the car does: braking and corrections also need grip, and the driven laps peak about 5% above the cap.
 
-**SlipMPC.** Every 50 ms it plans the next second of steering and acceleration on a linearized bicycle model that includes sideslip and yaw rate. It has soft limits on the tires' slip angles, which keep it from asking for more than the tires give. It assumes nominal friction and linear tires, and both assumptions are wrong on purpose.
+**SlipMPC.** Every 50 ms it plans the next second of steering and acceleration on a linearized bicycle model that includes sideslip and yaw rate. Soft constraints on tire slip angles discourage the controller from demanding excessive lateral forces. It assumes nominal friction and linear tires, and both assumptions are wrong on purpose.
 
-**Residual policy.** A small network (two layers of 128 units) sees the tracking errors, the upcoming curvature and speed, the distance to the walls, and what the MPC just decided. It adds up to ±0.2 rad to the steering. It never sees the friction.
+**Residual policy.** A small network (two layers of 128 units) sees the tracking errors, the upcoming curvature and speed, the distance to the walls, and what the MPC just decided. It adds up to ±0.2 rad to the steering. Friction was varied during training, but the network is never told its value.
 
 ## The car and the mismatch
 
@@ -89,12 +89,12 @@ The plant is the single-track model of [Gym-Khana](https://pypi.org/project/gymk
 
 $$F_y = \mu F_z \sin\left(C \arctan(B\alpha)\right)$$
 
-The lateral force grows with the slip angle α, peaks, and falls off again. Past the peak, more steering gives less grip. In the plant this happens at about 1.05 g on the nominal road and 0.63 g at μ/μ₀ 0.6.
+The lateral force grows with the slip angle α, peaks, and falls off again. Past the peak, more steering gives less grip. The plant can corner at up to about 1.05 g at nominal friction and 0.63 g at μ/μ₀ 0.6.
 
 | | The controller believes | The car has |
 | --- | --- | --- |
 | Tires | force proportional to slip angle | saturating Pacejka curve |
-| Friction | nominal, always | 0.6 to 1.0 × nominal (0.55 in stress tests) |
+| Friction | nominal, always | 0.6 to 1.0 × nominal in training and the main tests; 0.55 in separate stress tests |
 | Actuators | a fixed delay compensation | delay plus angle and rate limits |
 
 ## Research journey
@@ -109,12 +109,12 @@ The full story, with the reasoning at each step and the ideas that failed, is in
 | 4 | Residual RL: steering, then also acceleration | Fast on the training track, 0 of 18 laps on two others |
 | 5 | Wall observations, more seeds, more tracks | Seeing walls helps; the spread between seeds was larger than most earlier differences |
 | 6 | RL on top of SlipMPC | 127–128 of 144 qualifying laps for every seed, against 79 for SlipMPC |
-| 7 | Low-friction failures: history, reward, recoverability | More information and new rewards do not help. The car simply arrives too fast |
-| 8 | Cautious plan; dissecting the acceleration output | The plan removes most crashes. The acceleration output was a hidden second speed plan |
+| 7 | Low-friction failures: history, reward, recoverability | History observations did not improve performance. Failure analysis suggested that earlier speed reduction was more promising than additional reward shaping |
+| 8 | Cautious plan; dissecting the acceleration output | The plan removes most crashes. The acceleration output acted like a second, undeclared speed plan |
 | 9 | Steering output only, faster planner | Most of the speed comes back, openly, from the planner |
 | 10 | Unseen tracks, retuned SlipMPC | The steering correction transfers; its advantage is real but narrow |
 
-**How the roles shifted.** Early on, the network was meant to fix everything, including speed. By the end the planner owns speed and margin, the MPC owns driving, and the network owns a small steering correction. Each time a job moved from the network to the planner, the result became easier to explain and safer.
+**How the roles shifted.** Early on, the network was meant to fix everything, including speed. By the end the planner owns speed and margin, the MPC owns driving, and the network owns a small steering correction. Moving speed decisions from the network to the planner made the result easier to explain, and no less safe in the tests.
 
 ## Recommended controller
 
@@ -125,7 +125,7 @@ The full story, with the reasoning at each step and the ideas that failed, is in
 | Policy | "arm R", trained on Austin only, **frozen** |
 | Policy outputs | steering correction used; **acceleration correction forced to zero** |
 
-The policy was *not* trained as a steering-only controller. It was trained with both outputs, on a faster plan without the cap, and the acceleration output was disabled afterwards because it worked against the planner. If one training seed is needed, use seed 2: it follows the line best and did best on the validation tracks.
+The policy was *not* trained as a steering-only controller. It was trained with both outputs, with random friction, on speed plans without the corner cap and with a top speed of 8.0 m/s. The acceleration output was disabled afterwards, because the seeds used it in opposite ways and two of them overrode the planner. If one training seed is needed, use seed 2: on the validation tracks it followed the line best, while failures were nearly equal across seeds.
 
 There is no single config or command for this combination yet. It is assembled in the evaluation code; [docs/reproducing.md](docs/reproducing.md#drive-the-current-controller) shows where.
 
@@ -153,10 +153,10 @@ Details: [docs/performance_profile.md](docs/performance_profile.md).
 ## Limitations
 
 - **Simulation only.** One vehicle model, one tire law, no sensor noise, constant friction over a lap, and no roll or lateral load transfer. Nothing here has run on a real car.
-- **The advantage is narrow.** On the unseen tracks, SlipMPC's five unsafe laps are all at the lowest friction and come from three places on two tracks. At μ/μ₀ 0.65 and above it was as safe as the full controller.
+- **The advantage is narrow.** On the unseen tracks, SlipMPC's five unsafe laps are all at μ/μ₀ 0.6 and come from three places on two tracks. In that test, neither controller had an unsafe lap at 0.65 or above.
 - **Laps are not independent.** The simulator is deterministic, and laps from different starts meet the same corners. Zero failures is a count, not a safety guarantee.
-- **It breaks below the training range.** At μ/μ₀ 0.55 the three seeds had 17, 2 and 5 unsafe laps of 29, and SlipMPC had 29.
-- **The speed plan is conservative.** Because friction is never estimated, the car wastes grip on a good road.
+- **It is not reliable below the training range.** At μ/μ₀ 0.55 the three seeds had 17, 2 and 5 unsafe laps of 29, and SlipMPC had 29.
+- **The speed plan is conservative.** Because friction is never estimated, the car leaves grip unused on a good road.
 - **The ten test tracks have been used.** The next study needs new ones.
 
 ## Roadmap
@@ -165,7 +165,7 @@ Phase I is done. Phases II and III are directions to explore, not commitments.
 
 **Phase I: Robust racing under model mismatch (completed).** Everything above.
 
-**Phase II: Faster and more consistent racing (next).** The car now follows a cautious plan almost perfectly, so lap time has to come from a better plan.
+**Phase II: Faster and more consistent racing (next).** The car already laps within about 0.2% of its cautious plan's time, so faster laps have to come mainly from a better plan.
 - Optimize the racing line; so far it is given.
 - Optimize the speed profile instead of using one cap everywhere.
 - Map the trade-off between speed and robustness, and drive closer to the handling limits.
