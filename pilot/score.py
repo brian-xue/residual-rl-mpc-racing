@@ -98,6 +98,13 @@ def failures(d: pd.DataFrame) -> pd.DataFrame:
                                                                           controllers=("controller", lambda x: ", ".join(sorted(set(x))))).sort_values("runs", ascending=False).reset_index()
 
 
+def fail_for_all(d: pd.DataFrame) -> pd.Series:
+    """Per plan: disturbed starts that no controller survives. They say more about the start than about a controller."""
+    d = _main(d)
+    bad = ~d.groupby(["plan", *KEY], sort=False).safe.any()
+    return bad.groupby("plan", sort=False).sum()
+
+
 def table(runs: dict, ref_plan: str) -> pd.DataFrame:
     """One line per plan and controller, each against the same controller on ``ref_plan``."""
     first = next(d for k, d in runs.items() if k != "sectors")
@@ -119,7 +126,7 @@ def table(runs: dict, ref_plan: str) -> pd.DataFrame:
                           "worst sd ms": k["sd_max_ms"], **({"start spread ms": k["start_spread_ms"]} if "start_spread_ms" in k else {})})
             if "recovery" in runs:
                 k = recovery(pick(runs["recovery"], p, c))
-                r.update({"recovery failed": f"{k['failed']} of {k['runs']}", "not recovered": k["not_recovered"], "recovery s": k["recovery_s_median"], "lost ms": k["time_lost_ms_mean"]})
+                r.update({"recovery failed": f"{k['failed']} of {k['runs'] - k['no_reference']}", "no reference": k["no_reference"], "not recovered": k["not_recovered"], "recovery s": k["recovery_s_median"], "lost ms": k["time_lost_ms_mean"]})
             rows.append(r)
     return pd.DataFrame(rows)
 
@@ -137,6 +144,8 @@ def report(folder, ref_plan) -> str:
     for k, d in runs.items():
         if k != "sectors" and (~d.safe).any():
             out += ["", f"failed {k}, by place", failures(d).to_string(index=False)]
+    if "p2" in runs:
+        out += ["", f"P2 starts that fail for every controller ({runs['p2'].controller.nunique()} driven), per plan", fail_for_all(runs["p2"]).to_string()]
     if "laps" in runs and (st := runs["laps"][~runs["laps"].mu_scale.isin(spec()["mu_scale"]["main"])]).size:
         out += ["", "stress level, reported only", st.groupby(["plan", "controller"], sort=False).safe.agg(["sum", "size"]).to_string()]
     return "\n".join(out)

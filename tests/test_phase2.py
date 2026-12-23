@@ -128,6 +128,20 @@ class Phase2Driving(unittest.TestCase):
         self.assertGreater(row["recovery_s"], 0.0)
         self.assertLess(abs(row["time_lost"]), 0.5)
 
+    def test_failure_place_and_traces(self):
+        from pilot import telemetry
+
+        job = dict(kind="laps", plan=bench.reference_plan(), controller="slip-mpc", track="Austin", direction="forward", mu_scale=0.6, scenario=0)
+        with tempfile.TemporaryDirectory() as tmp:
+            row, _ = bench.simulate(job, traces=tmp)
+            tel = telemetry.load(next(pathlib.Path(tmp).glob("laps/*.csv.gz")))
+        self.assertEqual((row["failure"], row["fail_sector"]), ("wall_collision", "S2"))
+        self.assertEqual(tel.meta["end"]["s"], row["fail_s"])
+        log = self.lap.log.copy()
+        log.loc[100:104, "e_y"] = 0.6
+        with mock.patch.object(self.lap, "log", log):
+            self.assertEqual(bench.failure_place("tracking", self.lap), (log.s[100], log.progress[100]))
+
     def test_reverse(self):
         fwd, rev = self.tk, bench.bench_track("Austin", "reverse")
         a, b = fwd.ref, rev.ref
@@ -185,6 +199,11 @@ class Phase2Scores(unittest.TestCase):
         ref = rows("r", [1] * 400, starts=100)
         for failed, ok in ((4, True), (5, False)):
             self.assertEqual(score.disturbances(ref, rows("c", [0] * failed + [1] * (400 - failed), starts=100))["ok"], ok)
+
+    def test_starts_that_nobody_survives_are_counted(self):
+        a = rows("p", [0, 0, 1, 1], starts=1)
+        b = rows("p", [0, 1, 0, 1], starts=1).assign(controller="d")
+        self.assertEqual(score.fail_for_all(pd.concat([a, b])).to_dict(), {"p": 1})
 
     def test_consistency(self):
         d = rows("p", [1, 1, 1, 0], starts=1).assign(**{f"lap{i}": 60 + 0.01 * i for i in range(1, 6)})

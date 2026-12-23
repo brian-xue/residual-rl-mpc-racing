@@ -33,7 +33,8 @@ import pandas as pd  # noqa: E402
 import yaml  # noqa: E402
 from scipy.optimize import brentq  # noqa: E402
 
-from .checkpoints import CheckpointError, find, manifest, sha256  # noqa: E402
+from . import telemetry  # noqa: E402
+from .checkpoints import CheckpointError, find, identify, manifest, sha256  # noqa: E402
 from .closedloop import ROOT, Track  # noqa: E402
 from .control import make_controller  # noqa: E402
 from .runner import load_config, run, standard_starts  # noqa: E402
@@ -167,8 +168,6 @@ def _scenarios_of(name):
 def write_scenarios(out=DIR, force=False):
     import datetime
 
-    from .telemetry import _git, versions
-
     out = pathlib.Path(out)
     if (out / "manifest.json").exists() and not force:
         sys.exit(f"error: {out} exists. The scenarios are fixed; a new version needs its own folder (--out)")
@@ -182,14 +181,14 @@ def write_scenarios(out=DIR, force=False):
         d[["track", *[c for c in d if c != "track"]]].to_csv(out / f, index=False, float_format="%.6f")
         files[f] = sha256(out / f)
     maps = pathlib.Path.home() / ".gymkhana/maps"
-    m = dict(name="phase2", version=1, created=datetime.date.today().isoformat(), git=_git(), config="configs/phase2.yaml", settings=spec(),
+    m = dict(name="phase2", version=1, created=datetime.date.today().isoformat(), git=telemetry._git(), config="configs/phase2.yaml", settings=spec(),
              base_config=load_config(ROOT / spec()["base"]), plans=plans(),
              sha256={**files, "configs/phase2.yaml": sha256(CONFIG), spec()["base"]: sha256(ROOT / spec()["base"]),
                      **{f: sha256(ROOT / f) for f in ("pilot/bench.py", "pilot/score.py", "pilot/line.py", "pilot/closedloop.py", "pilot/control.py", "pilot/runner.py",
                                                       "pilot/mpc.py", "pilot/reference.py", "pilot/tires.py", "pilot_core/src/kernel.rs", "uv.lock")}},
              checkpoints=[{k: e[k] for k in ("seed", "asset", "sha256")} for e in manifest()["checkpoints"]],
              maps={t: {f.name: sha256(f) for f in sorted((maps / t).iterdir()) if f.is_file()} for t in names},
-             versions=versions(), p2_rejected={n: r[1] for n, r in zip(names, res)},
+             versions=telemetry.versions(), p2_rejected={n: r[1] for n, r in zip(names, res)},
              final_tracks="not generated: starts, gates and draws of the final tracks come from the same code in step 5")
     (out / "manifest.json").write_text(json.dumps(m, indent=1) + "\n")
     print(f"wrote {out}: " + ", ".join(files))
@@ -271,6 +270,23 @@ def failure(m: dict) -> str:
     return "off_track" if m["off_track_steps"] else "solver" if m["solver_failures"] else "tracking" if m["max_ey"] > 0.5 else ""
 
 
+def failure_place(why: str, res):
+    """(s, progress) where a run failed: where it ended, or the first sample that broke the rule."""
+    if not why:
+        return None, None
+    log = res.log
+    if why == "off_track":
+        i = np.flatnonzero(log.n_tires_in == 0)
+    elif why == "solver":
+        i = np.flatnonzero(~log.solver_ok.astype(bool))
+    elif why == "tracking":
+        i = np.flatnonzero(log.e_y.abs() > 0.5)
+    else:
+        return res.end["s"], res.end["progress"]
+    k = int(i[0]) if len(i) else int(log.e_y.abs().argmax())  # between two samples: the largest error is next to it
+    return float(log.s.iloc[k]), float(log.progress.iloc[k])
+
+
 def sector_at(gates: pd.DataFrame, s: float, start_s: float, length: float) -> str:
     r = np.mod(gates.s.to_numpy() - start_s, length)
     r[0] = 0.0
@@ -290,10 +306,9 @@ def _row(job, res, track, gates):
     ax = np.diff(log.v.to_numpy()) / np.maximum(np.diff(log.t.to_numpy()), 1e-9) if len(log) > 1 else np.zeros(1)
     why = failure(m)
     ref, sp_ = track.ref, track.cfg["speed_plan"]
-    s0 = float(gates.s.iloc[0])
+    s0, (s_f, p_f) = float(gates.s.iloc[0]), failure_place(why, res)
     return {**job, "failure": why, "safe": why == "", "outcome": m["outcome"], "time_s": res.end["t"], "lap_time": m["lap_time"], "lap_time_exact": exact_lap_time(res, ref.length), "plan_time": m["plan_lap_time"],
-            "progress_m": res.end["progress"], "fail_s": m["fail_s"] if m["outcome"] not in ("completed", "running") else None,
-            "fail_sector": sector_at(gates, m["fail_s"], s0, ref.length) if m["outcome"] not in ("completed", "running") else None,
+            "progress_m": res.end["progress"], "fail_s": s_f, "fail_progress": p_f, "fail_sector": sector_at(gates, s_f, s0, ref.length) if why else None,
             **{k: m[k] for k in ("off_track_steps", "solver_failures", "max_ey", "rms_ey", "vmax", "beta_max", "dsteer_rms")},
             # each limit against its own setting; LapSim's ellipse measure divides both by the braking limit
             "peak_accel": float(ax.max()), "peak_brake": float(-ax.min()), "accel_use": float(ax.max() / sp_["a_acc"]), "brake_use": float(-ax.min() / sp_["a_dec"]),
@@ -315,8 +330,9 @@ def recovery(res, twin, length: float) -> dict:
     return dict(recovered=bool(len(held)), recovery_s=float(a.t.iloc[held[0]]) if len(held) else None, time_lost=lost, twin_safe=True)
 
 
-def simulate(job):
-    """One run. Returns (run row, sector rows). ``job``: kind, plan, controller, track, direction, mu_scale, scenario."""
+def simulate(job, traces=None):
+    """One run. Returns (run row, sector rows). ``job``: kind, plan, controller, track, direction, mu_scale, scenario.
+    ``traces``: folder for the full telemetry of the run (docs/telemetry.md); pilot.replay can draw it."""
     base = bench_track(job["track"], job["direction"])
     key = ("plan", job["track"], job["direction"], job["plan"])
     if key not in _C:
@@ -329,17 +345,25 @@ def simulate(job):
     ctrl, a_lat, L = _C[kc], spec()["a_lat"], tk.ref.length
     gates, starts, draws = (scenarios_of(job["track"], job["direction"])[k] for k in ("gates", "starts", "p2_draws"))
     kind, k, sectors = job["kind"], job["scenario"], []
+
+    def drive_one(s, twin=False, **kw):
+        r = run(tk, ctrl, a_lat, job["mu_scale"], s, **kw)
+        if traces:
+            stem = "_".join([job["plan"], job["track"], job["direction"], f"mu{job['mu_scale']:g}", f"n{k}", job["controller"].replace(":", "")] + ["undisturbed"] * twin)
+            telemetry.save(telemetry.from_result(r, tk, identify(find(int(seed))) if seed else None), pathlib.Path(traces) / kind / stem)
+        return r
+
     if kind in ("laps", "stints"):
         s = float(starts.s.iloc[k])
         if kind == "laps":
-            return _row({**job, "start_s": s}, run(tk, ctrl, a_lat, job["mu_scale"], s), tk, gates), sectors
+            return _row({**job, "start_s": s}, drive_one(s), tk, gates), sectors
         st = spec()["stints"]
         n = st["warmup_laps"] + st["timed_laps"]
-        r = run(tk, ctrl, a_lat, job["mu_scale"], s, goal_m=n * L + st["overrun_m"])
+        r = drive_one(s, goal_m=n * L + st["overrun_m"])
         t = gate_times(r, tk, gates, s, n - 1)
         laps = np.diff(t[:, [0, -1]], axis=1)[:, 0]
         row = _row({**job, "start_s": s}, r, tk, gates)
-        row.update(lap_time=None, lap_time_exact=None, failed_lap=int(r.end["progress"] // L) if not row["safe"] else None, **{f"lap{i + 1}": x for i, x in enumerate(laps)})
+        row.update(lap_time=None, lap_time_exact=None, failed_lap=int(row["fail_progress"] // L) if not row["safe"] else None, **{f"lap{i + 1}": x for i, x in enumerate(laps)})
         if row["safe"] and np.isnan(laps).any():
             raise RuntimeError(f"a gate crossing is missing in a safe stint: {job}")
         ids = {c: job[c] for c in ("plan", "controller", "track", "direction", "mu_scale")}
@@ -347,10 +371,9 @@ def simulate(job):
     d = draws.iloc[k]
     pert = {c: float(d[c]) for c in ("ey0", "epsi0", "dv0")}
     if kind == "p2":
-        r = run(tk, ctrl, a_lat, job["mu_scale"], float(d.s), **pert, duration=spec()["p2"]["duration_s"])
+        r = drive_one(float(d.s), **pert, duration=spec()["p2"]["duration_s"])
         return _row({**job, "start_s": float(d.s), **pert}, r, tk, gates), sectors
-    r = run(tk, ctrl, a_lat, job["mu_scale"], float(d.s), **pert)
-    twin = run(tk, ctrl, a_lat, job["mu_scale"], float(d.s))
+    r, twin = drive_one(float(d.s), **pert), drive_one(float(d.s), twin=True)
     return {**_row({**job, "start_s": float(d.s), **pert}, r, tk, gates), **recovery(r, twin, L)}, sectors
 
 
@@ -370,11 +393,11 @@ def make_jobs(kinds, plan_names, controllers, tracks, direction="forward", stres
     return out
 
 
-def _many(js):
-    return [simulate(j) for j in js]
+def _many(js, traces=None):
+    return [simulate(j, traces) for j in js]
 
 
-def drive(jobs, workers=8):
+def drive(jobs, workers=8, traces=None):
     """All jobs in parallel, same-track batches. Returns {kind: runs, "sectors": sector times}; row order does not depend on timing."""
     cost = dict(laps=1.0, p2=0.06, recovery=2.0, stints=6.0)
     batches = []
@@ -391,7 +414,7 @@ def drive(jobs, workers=8):
     batches.sort(key=lambda b: -sum(cost[j["kind"]] for _, j in b))
     got, t0 = {}, time.time()
     with ProcessPoolExecutor(min(workers, len(batches))) as ex:
-        fs = {ex.submit(_many, [j for _, j in b]): b for b in batches}
+        fs = {ex.submit(_many, [j for _, j in b], traces): b for b in batches}
         for f in as_completed(fs):
             got.update(zip([i for i, _ in fs[f]], f.result()))
     print(f"{len(jobs)} runs, {time.time() - t0:.0f} s", flush=True)
@@ -452,6 +475,7 @@ def main():
     r.add_argument("--tracks", nargs="+", help="only these tracks of the split")
     r.add_argument("--reverse", action="store_true", help="drive the tracks the other way round")
     r.add_argument("--stress", action="store_true", help="add the stress friction level to the single laps")
+    r.add_argument("--traces", action="store_true", help="also save the telemetry of every run (large; for a few runs)")
     r.add_argument("--out", required=True, help="new folder for the results")
     p = sub.add_parser("report", help="score saved runs against a reference plan")
     p.add_argument("folder")
@@ -474,10 +498,8 @@ def main():
         out = pathlib.Path(a.out)
         if out.exists() and any(out.iterdir()):
             sys.exit(f"error: {out} is not empty")
-        from .telemetry import _git
-
-        git = _git()
-        res = drive(make_jobs(a.kinds, names, available(a.controllers), tracks, "reverse" if a.reverse else "forward", a.stress), a.workers)
+        git = telemetry._git()
+        res = drive(make_jobs(a.kinds, names, available(a.controllers), tracks, "reverse" if a.reverse else "forward", a.stress), a.workers, out / "traces" if a.traces else None)
         out.mkdir(parents=True, exist_ok=True)
         for k, d in res.items():
             d.to_csv(out / f"{k}.csv", index=False)
