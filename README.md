@@ -185,7 +185,7 @@ Phase I is done. Phases II and III are directions to explore, not commitments.
 
 **Phase I: Robust racing under model mismatch (completed).** Everything above.
 
-**Phase II: Faster and more consistent racing (next).** The car already laps within about 0.2% of its cautious plan's time, so faster laps have to come mainly from a better plan.
+**Phase II: Faster and more consistent racing (next).** The car already laps within about 0.2% of its cautious plan's time, so faster laps have to come mainly from a better plan. The [Phase II plan](docs/phase2_plan.md) starts with a benchmark and the fastest reliable fixed speed plan; the rest follows from what that shows.
 - Optimize the racing line; so far it is given.
 - Optimize the speed profile instead of using one cap everywhere.
 - Map the trade-off between speed and robustness, and drive closer to the handling limits.

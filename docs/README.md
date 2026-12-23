@@ -9,6 +9,7 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [reproducing.md](reproducing.md) | Install, run, compare, record, check the baseline, retrain; what a fresh clone lacks |
 | [architecture.md](architecture.md) | The parts of the code, the controller interface, design decisions |
 | [telemetry.md](telemetry.md) | The saved-lap format |
+| [phase2_plan.md](phase2_plan.md) | Phase II plan: evaluation rules, steps, exploratory evidence. No results yet |
 | [releases/v1.0.0.md](releases/v1.0.0.md) | Notes of the Phase I release |
 
 ## Experiment records by stage
