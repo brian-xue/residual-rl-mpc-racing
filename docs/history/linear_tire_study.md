@@ -1,5 +1,7 @@
 # Residual RL on MPC for Vehicle Racing under Model Mismatch
 
+> **Historical record** (formerly `README-simple-st-tire.md`). Only this note and the link targets were changed. The tires here are **linear**: friction scales cornering stiffness and there is no grip limit, so the lap times are not physically meaningful at speed. The project moved to saturating tires for that reason; see the [research journey](../research_journey.md).
+
 > **Tire model: simple ST (linear tires).** Every result in this document uses Gym-Khana 1.2.0's single-track (ST) plant. Its tire forces are linear in slip angle and never saturate, so μ only scales cornering stiffness and there is no grip limit (sections 1 and 6). The exploratory Pacejka (STD) runs in the appendix are the only exception.
 
 This is the minimal feasibility pilot for the proposal *Residual RL on MPC for Vehicle Control under Model Mismatch* (v2). It answers one question:
@@ -103,7 +105,7 @@ All settings are in the `residual:` section of `configs/pilot.yaml`.
 
 **Results (one training seed, 3M steps; selected checkpoint `ckpt_1750000`):**
 
-![residual lap time](results/residual/lap_time_comparison.png)
+![residual lap time](../../results/residual/lap_time_comparison.png)
 
 | μ/μ₀ | Nominal MPC | MPC + Kv²κ | MPC + RL residual | Residual gain vs Kv²κ |
 | --- | --- | --- | --- | --- |
@@ -197,7 +199,7 @@ uv run python -m pilot.longitudinal --from-grid        # rebuild tables and char
 
 Four longitudinal controllers, each with steering MPC and with MPC + K·v²·κ: **P** (pilot), **P-E** (pilot speed control on the ellipse plan), **C** (coupled MPC, standard plan) and **C-E** (coupled MPC with the ellipse constraint, on the ellipse plan). The qualifying rule is unchanged, with the lap-time ratio taken against each controller's own plan.
 
-![longitudinal](results/longitudinal/Austin/lap_time_comparison.png)
+![longitudinal](../../results/longitudinal/Austin/lap_time_comparison.png)
 
 **Austin, steering MPC + K·v²·κ** (sweep: qualifying laps of 18; best lap in seconds with its a_lat level):
 
