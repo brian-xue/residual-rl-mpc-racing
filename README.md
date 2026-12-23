@@ -52,13 +52,19 @@ It should finish in about 60.3 s. Now make the road slippery, and it hits the wa
 uv run --no-group rust python -m pilot.demo --track Austin --controller slip-mpc --mu-scale 0.6 --replay
 ```
 
-`--replay` saves an animation in `runs/`. To put both controllers on that same lap:
+`--replay` saves an animation in `runs/`. To add the learned steering correction, download the trained policies (1.7 MB) from the [v1.0.0 release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0):
+
+```bash
+uv run --no-group rust python -m pilot.checkpoints --download https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/v1.0.0
+```
+
+Then put both controllers on that same lap. The one with the correction finishes, in about 60.3 s:
 
 ```bash
 uv run --no-group rust python -m pilot.compare --track Austin --controllers slip-mpc slip-rl --mu-scale 0.6 --replay
 ```
 
-**This last command needs the trained steering policy, which is not published yet.** Its files are not in the repository or in a release. If you have them, put them in `checkpoints/`; otherwise you can retrain, about 40 minutes on an Apple M4. Both are described in [docs/reproducing.md](docs/reproducing.md#get-the-policy), along with telemetry, replays, the optional Rust core and the baseline checks.
+[docs/reproducing.md](docs/reproducing.md) covers the policies, telemetry, replays, the optional Rust core, the baseline checks and retraining.
 
 ## How it works
 
@@ -162,7 +168,7 @@ Details: [docs/performance_profile.md](docs/performance_profile.md).
 
 *A frame of `pilot.replay`, at the moment SlipMPC touches the wall. Both laps are drawn from saved telemetry at the same simulation time.*
 
-**Videos.** The [results-v1 release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/results-v1) has lap GIFs of the *early* controllers from stages 1–5, for example [three controllers racing at low friction](https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/results-v1/results_st_pacejka-residual-lap_time.gif). A video of the current controller is prepared but not published; the commands above make one.
+**Videos.** The [v1.0.0 release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0) has this lap as GIFs: [the whole lap at 4× speed](https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/v1.0.0/phase1_austin_full_lap.gif) and [the first corner at half speed](https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/v1.0.0/phase1_austin_turn1_slow.gif). The [results-v1 release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/results-v1) has lap GIFs of the *early* controllers from stages 1–5, for example [three controllers racing at low friction](https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/results-v1/results_st_pacejka-residual-lap_time.gif).
 
 ## Limitations
 

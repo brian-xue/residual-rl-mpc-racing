@@ -22,6 +22,7 @@ import pathlib
 import platform
 import sys
 import time
+import types
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
@@ -97,6 +98,14 @@ def max_diff(a, b) -> float:
     return float("inf") if (np.isnan(a) != np.isnan(b)).any() else float(np.nanmax(d))
 
 
+def use_policy(com, path, force=False):
+    """Let the original runner load ``path``. It only knows the training folders, which hold no policy in a fresh clone."""
+    def from_rc(p, rc):
+        return residual_env.ResidualPolicy.from_rc(str(path) if force or not pathlib.Path(p).is_file() else p, rc)
+
+    com.ResidualPolicy = types.SimpleNamespace(from_rc=from_rc)
+
+
 def pair(job, checkpoint=None):
     """Drive one lap with both runners. Returns (key + metrics of the packaged lap, {quantity: max difference})."""
     tname, arm, (a_lat, mu, i), perturbed = job
@@ -109,6 +118,8 @@ def pair(job, checkpoint=None):
     with Recorder() as obs_new:
         r = run(tk, ctrl, a_lat, mu, start, **pert)
     j = com.job(f"R/s{seed}" if seed else "SE", tname, a_lat, mu, com.starts(tname)[i], **pert)
+    if path:
+        use_policy(com, path, force=checkpoint is not None)
     with Recorder() as obs_old:
         old, tr = com.drive(j, trace=True)
     log = r.log

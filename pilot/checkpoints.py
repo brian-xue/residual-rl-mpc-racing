@@ -112,7 +112,7 @@ def download(base_url: str, directory=LOCAL, seeds=None):
 def main():
     ap = argparse.ArgumentParser(description="Check, download or export the frozen Phase I policies.")
     ap.add_argument("--checkpoint-dir", help="folder to look in (default: checkpoints/, then the training folders)")
-    ap.add_argument("--download", metavar="URL", help="base address of the release files; nothing is published yet, so there is no default")
+    ap.add_argument("--download", metavar="URL", help="base address of the release files, for example https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/v1.0.0")
     ap.add_argument("--export", metavar="DIR", help="copy the verified files to DIR under their release names")
     ap.add_argument("--seed", type=int, nargs="+", help="only these seeds")
     a = ap.parse_args()

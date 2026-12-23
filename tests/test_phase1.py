@@ -93,16 +93,18 @@ class Phase1(unittest.TestCase):
 
     def test_stand_in_policy_equals_original(self):
         """Runs without the policy files: the original wrapper and ours must treat any policy the same way."""
-        com = baseline.original()
-
-        def policy(arm):
-            g = residual_env.ResidualPolicy.from_rc(str(self.fake), com.CFG["residual"])()
-            g.reset()
-            return com.Steer(g)
-
-        with mock.patch.object(com, "policy", policy):
-            _, d = baseline.pair(("Austin", "slip-rl:2", (8.0, 0.8, 0), False), checkpoint=self.fake)
+        _, d = baseline.pair(("Austin", "slip-rl:2", (8.0, 0.8, 0), False), checkpoint=self.fake)
         self.assertEqual({k: v for k, v in d.items() if v}, {})
+
+    def test_original_runner_finds_a_downloaded_policy(self):
+        """In a fresh clone the policy is in checkpoints/ and the training folders are empty."""
+        com = baseline.original()
+        with mock.patch.object(com, "ResidualPolicy", com.ResidualPolicy):
+            baseline.use_policy(com, self.fake)
+            g = com.ResidualPolicy.from_rc(str(self.tmp / "training_folder/ckpt.zip"), com.CFG["residual"])
+            self.assertEqual(g.model_path, str(self.fake))
+            g = com.ResidualPolicy.from_rc(str(self.fake), com.CFG["residual"])
+            self.assertEqual(g.model_path, str(self.fake))
 
     def test_comparison_notices_a_change(self):
         cfg = load_config(track="Austin")

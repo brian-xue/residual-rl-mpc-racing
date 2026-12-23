@@ -4,7 +4,7 @@
   "default_seed": 2,
   "controller": "slip-rl",
   "controller_config": "configs/phase1.yaml",
-  "published": false,
+  "published": true,
   "requires": {
     "python": ">=3.11",
     "stable-baselines3": ">=2.4",
