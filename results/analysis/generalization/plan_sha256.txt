@@ -1,0 +1,3 @@
+fb24de53cbd903d3fcc764341580655f0788c134d4efdfbd1af59503ad48c9a8  docs/generalization_plan.md
+    8050 docs/generalization_plan.md
+eec45d0612f79d6e6d5c4b34251551499b126e96976b96c99d135b2dd9a56d2e  docs/generalization_plan.md
