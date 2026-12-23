@@ -1,0 +1,70 @@
+## arms
+                laps  unsafe  qual_a8  of  lat_share  lat_peak  over8  max_ey
+ctrl mode                                                                    
+R/s0 k=0         112       3        0  96     0.0013    1.0507 0.0000  0.1738
+     k=1         112       3       15  96     0.0543    1.2539 0.3403  0.3630
+     v84+steer   112       3       48  96     0.0016    1.0523 0.4791  0.1738
+R/s1 k=0         112       4        0  96     0.0014    1.0514 0.0000  0.2032
+     k=1         112       4        0  96     0.0015    1.0429 0.0000  0.1843
+     v84+steer   112       4       48  96     0.0017    1.0530 0.4804  0.2032
+R/s2 k=0         112       3        0  96     0.0014    1.0512 0.0000  0.1230
+     k=1         112      11       48  96     0.1088    1.2202 0.3083  0.2379
+     v84+steer   112       3       48  96     0.0017    1.0528 0.4794  0.1230
+SE   base        112       8        0  96     0.0014    1.0503 0.0000  0.4283
+     v84         112       7       48  96     0.0016    1.0517 0.4815  0.4034
+
+## unsafe laps
+                                                     laps  max_ey  s_min  s_max
+ctrl mode      track  a_lat mu_scale outcome                                   
+R/s0 k=0       Austin 8.0   0.60     wall_collision     1    0.09 152.05 152.05
+                            0.65     wall_collision     1    0.08 152.05 152.05
+                            0.75     wall_collision     1    0.07 152.13 152.13
+     k=1       Austin 8.0   0.60     wall_collision     1    0.08 152.02 152.02
+                            0.65     wall_collision     1    0.08 152.10 152.10
+                            0.75     wall_collision     1    0.07 152.10 152.10
+     v84+steer Austin 8.0   0.60     wall_collision     1    0.09 152.05 152.05
+                            0.65     wall_collision     1    0.08 152.05 152.05
+                            0.75     wall_collision     1    0.08 152.13 152.13
+R/s1 k=0       Austin 8.0   0.60     wall_collision     1    0.09 152.05 152.05
+                            0.65     wall_collision     1    0.09 152.05 152.05
+                            0.75     wall_collision     1    0.08 152.05 152.05
+                            0.95     wall_collision     1    0.08 152.13 152.13
+     k=1       Austin 8.0   0.60     wall_collision     1    0.09 152.04 152.04
+                            0.65     wall_collision     1    0.09 152.04 152.04
+                            0.75     wall_collision     1    0.08 152.04 152.04
+                            0.95     wall_collision     1    0.08 152.12 152.12
+     v84+steer Austin 8.0   0.60     wall_collision     1    0.09 152.05 152.05
+                            0.65     wall_collision     1    0.09 152.05 152.05
+                            0.75     wall_collision     1    0.08 152.05 152.05
+                            0.95     wall_collision     1    0.08 152.13 152.13
+R/s2 k=0       Austin 8.0   0.60     wall_collision     1    0.09 152.05 152.05
+                            0.65     wall_collision     1    0.08 152.05 152.05
+                            0.75     wall_collision     1    0.08 152.13 152.13
+     k=1       Austin 8.0   0.60     wall_collision     8    0.14  55.78 400.66
+                            0.65     wall_collision     1    0.09 152.06 152.06
+                            0.75     wall_collision     1    0.08 152.06 152.06
+                            0.95     wall_collision     1    0.07 152.14 152.14
+     v84+steer Austin 8.0   0.60     wall_collision     1    0.09 152.05 152.05
+                            0.65     wall_collision     1    0.08 152.05 152.05
+                            0.75     wall_collision     1    0.08 152.13 152.13
+SE   base      Austin 8.0   0.60     wall_collision     5    0.32  55.16 151.97
+                            0.65     wall_collision     1    0.09 152.05 152.05
+                            0.75     wall_collision     1    0.09 152.05 152.05
+                            0.95     wall_collision     1    0.08 152.13 152.13
+     v84       Austin 8.0   0.60     wall_collision     4    0.24  55.19 151.97
+                            0.65     wall_collision     1    0.09 152.05 152.05
+                            0.75     wall_collision     1    0.09 152.05 152.05
+                            0.95     wall_collision     1    0.08 152.13 152.13
+
+## paired gain over S-E [%], a_lat 8
+      cells   k=0    k=1  v84+steer  v84+steer mu .6  share
+seed                                                       
+0        88 0.297  1.577      2.695            2.766  1.709
+1        88 0.220 -1.775      2.612            2.679 -1.472
+2        85 0.266  2.655      2.687            2.802  1.012
+
+## decision
+{'1_safe': True, '2_cap': True, '3_benefit': True}
+confirmed: True
+
+solver failures: 0; failed (seed, track) pairs for v84+steer: 3 of 12
