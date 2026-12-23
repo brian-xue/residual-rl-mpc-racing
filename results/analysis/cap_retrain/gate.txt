@@ -1,0 +1,45 @@
+unsafe distinct laps, two seeds summed:
+arm
+R           6
+SE          3
+ft         24
+scratch     6
+
+lap time / requested plan on common safe cells:
+            4.0     8.0     all
+arm                            
+R        0.9622  1.0532  1.0030
+SE       1.0006  1.0803  1.0363
+ft       0.9326  1.0173  0.9706
+scratch  0.9666  1.0461  1.0023
+
+unsafe laps by policy and track (starts share corners, so these are the independent units):
+ctrl        track      
+R/s2        Austin         6
+ft/s0       Catalunya      6
+ft/s2       Catalunya      6
+            Silverstone    6
+            Spielberg      6
+scratch/s2  Catalunya      6
+
+qualifying laps, protocol grid, by requested a_lat and mu (8 laps per cell, 16 at mu 1.0):
+a_req      4.0                 6.0                 8.0                
+mu_scale   0.6 0.7 0.8 0.9 1.0 0.6 0.7 0.8 0.9 1.0 0.6 0.7 0.8 0.9 1.0
+ctrl                                                                  
+R/s0         8   8   8   8  16   8   8   8   8  16   0   2   2   2   4
+R/s2         8   8   8   8  16   6   8   8   8  16   4   4   4   4   8
+SE           8   8   8   8  16   6   8   8   8  16   0   0   0   0   0
+ft/s0        8   8   8   8  16   6   8   8   8  16   6   8   8   8  16
+ft/s2        8   8   8   8  16   2   8   8   8  16   2   8   8   8  16
+scratch/s0   8   8   8   8  16   8   8   8   8  16   4   4   4   4   8
+scratch/s2   8   8   8   8  16   6   8   8   8  16   4   4   4   4   8
+
+steering residual only (a_res = 0): lap time / plan at a_lat 8, unsafe laps
+                   ratio  unsafe
+ctrl                            
+R/s0-noacc        1.0774       0
+R/s2-noacc        1.0776       0
+ft/s0-noacc       1.0772       0
+ft/s2-noacc       1.0766       0
+scratch/s0-noacc  1.0765       0
+scratch/s2-noacc  1.0769       0

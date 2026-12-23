@@ -1,0 +1,9 @@
+== env
+config keys that differ from arm R's: ['residual.out', 'speed_plan.a_lat_cap']
+ mu      s0  steps  cap8_equals_uncapped_at_cap  recomputed_max_err  plan_gap_seen  differs_from_uncapped8  a_lat4_unchanged   ok
+  1       0    163                         True             5.8e-08           0.96                       5              True True
+0.8 1.2e+02    156                         True               3e-08            1.4                     1.8              True True
+0.6 2.1e+02     89                         True             6.3e-09              0                       0              True True
+0.7 3.3e+02    161                         True             3.8e-08            1.7                     1.2              True True
+0.6      60    187                         True               3e-08            1.7                     3.3              True True
+ENV CHECK PASS
