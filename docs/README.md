@@ -6,7 +6,10 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | --- | --- |
 | [research_journey.md](research_journey.md) | The ten stages: problem, hypothesis, observation, lesson |
 | [results.md](results.md) | Headline results by protocol, definitions, what may be compared with what |
-| [reproducing.md](reproducing.md) | Install, run, retrain; what a fresh clone lacks |
+| [reproducing.md](reproducing.md) | Install, run, compare, record, check the baseline, retrain; what a fresh clone lacks |
+| [architecture.md](architecture.md) | The parts of the code, the controller interface, design decisions |
+| [telemetry.md](telemetry.md) | The saved-lap format |
+| [releases/v1.0.0.md](releases/v1.0.0.md) | Draft notes for the Phase I release (not published) |
 
 ## Experiment records by stage
 

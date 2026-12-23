@@ -69,7 +69,7 @@ def tracks(name):
 def jobs(full: bool, arms=ARMS):
     if not full:
         return [("Austin", c, k, False) for c in arms if c in ("slip-mpc", "slip-rl:2") for k in ((8.0, 1.0, 0), (8.0, 0.6, 0), (4.0, 0.6, 1))] + \
-               [("Austin", c, (8.0, 0.65, 2), True) for c in arms if c in ("slip-mpc", "slip-rl:2")]
+               [("Austin", c, (8.0, 0.6, 0), True) for c in arms if c in ("slip-mpc", "slip-rl:2")]
     return [(t, c, (a, m, i), False) for t in TRACKS for c in arms for a, m in CONDITIONS for i in range(3)] + \
            [(t, c, (8.0, 0.6, 0), True) for t in TRACKS for c in arms]
 

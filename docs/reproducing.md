@@ -26,34 +26,95 @@ Gym-Khana downloads a track map the first time it is used, into `~/.gymkhana/map
 | --- | --- | --- |
 | Source, configs, result tables, reports | yes | – |
 | Checkpoints of the early policies (`results/residual`, `results/ff_residual`, `results_st_pacejka/{residual,residual_dual,residual_dual_wall}`) | yes, one each | – |
-| **Arm R checkpoints: the recommended steering residual** | **no** (git-ignored, not in a release) | retrain, see below |
+| **Arm R checkpoints: the recommended steering residual** | **no** (git-ignored, not in a release) | [get the policy](#get-the-policy) |
 | Checkpoints of the multi-seed, multi-track, history and capped-plan runs | no | retrain with the script named in each report |
 | Lap GIFs | no | release [`results-v1`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/results-v1); early controllers only |
 | Track maps | no | downloaded by Gym-Khana. The unseen-track study used 16 maps from [F1TENTH_Racetracks](https://github.com/TeoIlie/F1TENTH_Racetracks) v1.4.0; hashes in [maps_sha256.txt](../results/analysis/generalization/maps_sha256.txt) |
 | Some raw traces and rollouts (for example slip_rl stage 5, the friction-probe rollouts) | no, too large | rerun the script named in the report |
 
-## Drive the current controller
+## Drive a lap
 
-**There is no config file or command for the recommended controller.** Its three deviations from the arm R config are set in the evaluation code, [common.py](../results/analysis/generalization/common.py):
-
-| Setting | Where it is set |
-| --- | --- |
-| Corner cap 4.94 m/s² | [pilot_st_pacejka_slip_res_cap.yaml](../configs/pilot_st_pacejka_slip_res_cap.yaml), `speed_plan.a_lat_cap` |
-| Top speed 8.4 m/s | `common.py`, overrides the config's 8.0 |
-| Acceleration output forced to 0 | `common.py`, class `Steer` |
-
-From the repository root:
+SlipMPC alone works in a fresh clone:
 
 ```bash
-PYTHONPATH=results/analysis/generalization uv run python -c "
-from common import drive, job, starts
-r = drive(job('SE', 'Austin', 8, 1.0, starts('Austin')[0]))   # controller, track, a_lat, mu/mu0, start
-print(r['outcome'], r['lap_time'], r['max_ey'])"
+uv run python -m pilot.demo --track Austin --controller slip-mpc --mu-scale 0.6
 ```
 
-- `'SE'` is SlipMPC alone on the recommended plan. It works in a fresh clone and completes this lap in about 60.3 s.
-- `'R/s2'` adds the steering residual (also `'R/s0'`, `'R/s1'`). It needs the arm R checkpoint and otherwise stops with `FileNotFoundError`.
-- At μ/μ₀ 0.6, `'SE'` hits the wall in turn 1 and `'R/s2'` completes the lap. That pair is drawn in [austin_turn1.png](assets/austin_turn1.png) by [austin_turn1.py](assets/austin_turn1.py).
+SlipMPC with the steering residual needs [the policy](#get-the-policy):
+
+```bash
+uv run python -m pilot.demo --track Austin --controller slip-rl --seed 2 --mu-scale 0.6
+```
+
+Several controllers on the same lap, with the same plan, friction and start state:
+
+```bash
+uv run python -m pilot.compare --track Austin --controllers slip-mpc slip-rl --mu-scale 0.6
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--track` | any Gym-Khana map |
+| `--mu-scale` | true friction / nominal friction. The controllers are not told |
+| `--a-lat` | requested cornering level of the speed plan [m/s²], default 8. The config caps it at 4.94, so only lower values change the lap |
+| `--start 1`, `2`, `3` or `--start-s METERS` | one of the standard start positions, or any other |
+| `--seed` or `--checkpoint FILE` | Phase I policy 0, 1 or 2 (default 2), or any compatible policy file |
+| `--config` | default [configs/phase1.yaml](../configs/phase1.yaml). Copy it to try other settings |
+| `--telemetry`, `--replay`, `--out` | save the lap, save an animation, and where (default `runs/`, git-ignored) |
+
+With the default `--a-lat 8` a finished lap is reported as **not qualifying**. That is the rule of the experiments: a qualifying lap may be at most 5% slower than the *requested* plan, and the cap makes the driven plan about 11% slower than that on Austin. *Safe* is the relevant line then.
+
+## Get the policy
+
+The three policy files (about 0.5 MB each) are listed with their SHA-256 in [checkpoints.json](../baselines/phase1/checkpoints.json). **They are not published yet.** To see which ones you have, and whether they are intact:
+
+```bash
+uv run python -m pilot.checkpoints
+```
+
+- **You have the files:** put them in `checkpoints/` as `arm-r-seed0.zip`, `arm-r-seed1.zip`, `arm-r-seed2.zip`, or point to them with `--checkpoint-dir` or `--checkpoint`. Policies chosen by seed must match their checksum.
+- **They are published somewhere:** `python -m pilot.checkpoints --download URL` fetches them from that address and keeps only files that match. There is no default address, because no release has them.
+- **Neither:** [retrain](#retrain-arm-r). A retrained policy will not match the checksums; pass it with `--checkpoint`.
+
+If a policy is missing or does not fit, the commands stop with an error. They never fall back to another controller. Policy files contain pickled Python objects, so load only files you trust.
+
+## Record and replay a lap
+
+```bash
+uv run python -m pilot.compare --mu-scale 0.6 --telemetry --out runs
+```
+
+This writes two files per lap: `.csv.gz` with one row per 50 ms, and `.json` with the settings, result, versions and a description of every column. [telemetry.md](telemetry.md) describes the format. A replay needs only these files and the track map, not the policy:
+
+```bash
+uv run python -m pilot.replay runs/Austin_mu0.6_alat8_s0_slip-mpc.csv.gz runs/Austin_mu0.6_alat8_s0_slip-rl_seed2.csv.gz --out runs/replay.gif
+```
+
+Use `--t0`, `--t1`, `--rate` and `--window` for a slow close-up, or `--still 7.95 --out frame.png` for one frame. Laps are synchronized by simulation time. `.mp4` works if `ffmpeg` is installed.
+
+## Check the baseline
+
+The [Phase I baseline](../baselines/phase1/manifest.json) records the commit, config, policies, maps, versions and 352 reference laps. Three checks, from quick to thorough:
+
+```bash
+uv run python -m unittest discover -s tests
+```
+
+```bash
+uv run python -m pilot.baseline check
+```
+
+```bash
+uv run python -m pilot.baseline check --full
+```
+
+| Check | What it covers | Time |
+| --- | --- | --- |
+| unit tests (also in CI) | equality with the original experiment on a few Austin laps, resets, zero acceleration residual, equal starts, bad checkpoints, telemetry | about 50 s |
+| `check` | 8 laps on Austin, driven by the packaged code and by the original [common.py](../results/analysis/generalization/common.py) | about 25 s |
+| `check --full` | 352 laps: four tracks, seven conditions, three starts, all policies, plus disturbed starts | about 5 min on 8 cores |
+
+The two programs must agree **exactly**: start state, speed plan, policy inputs, commands, every logged state, outcome and errors. The checks also compare with saved laps. Those were made on one Mac; on other hardware or library versions small differences are likely there, and `--tolerance` sets what is accepted. Without the policy files, `check` skips those controllers and says so, and the unit tests use an untrained stand-in.
 
 ## Retrain arm R
 
@@ -87,4 +148,4 @@ The exact commands of each study are at the end of its report. Those for the uns
 
 ## Verified in December 2026
 
-On an Apple M4 under macOS: install without Rust in a fresh clone, `pilot.sim_checks`, the `'SE'` lap above in that clone, `pilot.kernel_check`, `pilot.eval_residual` with a committed checkpoint, and the `'R/s2'` lap with the original local checkpoint. The training commands were **not** rerun.
+On an Apple M4 under macOS, with the original local policies: every command above except the training commands and a download from a real address (that code was tested with local files). `pilot.sim_checks`, `pilot.kernel_check` and `pilot.eval_residual` with a committed checkpoint were run as well. The training commands were **not** rerun.
