@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "arm R: steering and acceleration residual on SlipMPC, trained on Austin; Phase I uses the steering output only",
+  "default_seed": 2,
+  "controller": "slip-rl",
+  "controller_config": "configs/phase1.yaml",
+  "published": false,
+  "requires": {
+    "python": ">=3.11",
+    "stable-baselines3": ">=2.4",
+    "torch": ">=2.5",
+    "gymnasium": ">=0.29"
+  },
+  "selection": "protocol_selected.txt in each training folder: chosen on validation laps, before the test laps",
+  "checkpoints": [
+    {
+      "seed": 0,
+      "training_steps": 2250000,
+      "asset": "arm-r-seed0.zip",
+      "size_bytes": 564332,
+      "sha256": "1ea34b2a1c3a4a52481f02eafead6e64d5e118c862d3d2c9182f06b6198b9f97",
+      "original_path": "results_st_pacejka/slip_rl/R/s0/ckpt_2250000.zip",
+      "training_config": "results_st_pacejka/slip_rl/R/s0/train_config.yaml"
+    },
+    {
+      "seed": 1,
+      "training_steps": 3000000,
+      "asset": "arm-r-seed1.zip",
+      "size_bytes": 564351,
+      "sha256": "d109b7701aca57931e1a95f1494fbea6eec087875d2b2281d53978a3af0259c8",
+      "original_path": "results_st_pacejka/slip_rl/R/s1/ckpt_3000000.zip",
+      "training_config": "results_st_pacejka/slip_rl/R/s1/train_config.yaml"
+    },
+    {
+      "seed": 2,
+      "training_steps": 2500000,
+      "asset": "arm-r-seed2.zip",
+      "size_bytes": 564353,
+      "sha256": "3c24fff969057582cab815636ab0564906e550b645d83770bd0e979b0bd8d61c",
+      "original_path": "results_st_pacejka/slip_rl/R/s2/ckpt_2500000.zip",
+      "training_config": "results_st_pacejka/slip_rl/R/s2/train_config.yaml"
+    }
+  ]
+}
