@@ -1,0 +1,5 @@
+v8.4_a4_b4 dev 20 of 400  val 16 of 600
+v10_a4_b4 dev 26 of 400  val 21 of 600
+v10_a4.94_b4.94 dev 26 of 400  val 21 of 600
+v12_a4.94_b4.94 dev 30 of 400  val 28 of 600
+v14_a4.94_b4.94 dev 33 of 400  val 32 of 600

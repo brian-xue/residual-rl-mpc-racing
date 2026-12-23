@@ -40,6 +40,7 @@ flowchart LR
 | Policy files | [checkpoints.py](../pilot/checkpoints.py) |
 | Recording, drawing | [telemetry.py](../pilot/telemetry.py), [replay.py](../pilot/replay.py) |
 | Baseline checks | [baseline.py](../pilot/baseline.py) |
+| Phase II [benchmark](phase2_benchmark.md): scenarios and gate timing, scores, generated lines | [bench.py](../pilot/bench.py), [score.py](../pilot/score.py), [line.py](../pilot/line.py) |
 
 ## The controller interface
 

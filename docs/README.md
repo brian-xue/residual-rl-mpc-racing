@@ -10,6 +10,7 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [architecture.md](architecture.md) | The parts of the code, the controller interface, design decisions |
 | [telemetry.md](telemetry.md) | The saved-lap format |
 | [phase2_plan.md](phase2_plan.md) | Phase II plan: evaluation rules, steps, exploratory evidence. No results yet |
+| [phase2_benchmark.md](phase2_benchmark.md) | The Phase II benchmark: scenarios, timing, scores, checks |
 | [releases/v1.0.0.md](releases/v1.0.0.md) | Notes of the Phase I release |
 
 ## Experiment records by stage
