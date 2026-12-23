@@ -1,0 +1,277 @@
+{
+ "name": "phase1",
+ "version": 1,
+ "created": "2026-12-23",
+ "source_commit": "71ea4985df14d03e91926977d246871a006a3b78",
+ "source_sha256": {
+  "configs/phase1.yaml": "b0f33d265c03e442ae85226edc63db7e82325c32a9f1ef26fa577d179f19899a",
+  "pilot/closedloop.py": "87f2fdfc7d8401972b436306891e97ba6d73aba62531b50d4fd46742f6613d28",
+  "pilot/control.py": "ae8f77d73d057c86f0cca2a4d757f88d105c60e79890cf8957e6810450949048",
+  "pilot/geometry.py": "ec4545fae238c2af073eed3205b992a44dc3d3393089b4a1fcebd9f8c59d5804",
+  "pilot/mpc.py": "da12ed99f3571074a2e53a748b4776c89db0d05e06b53d80629ce583dcc5b860",
+  "pilot/reference.py": "b9f7a105d4e76f8e2d17378b3ec3625ec855cd3aafa5a2fa60ac2149911a8c25",
+  "pilot/residual_env.py": "e1f85d5e83235649c6fc837843874e52fdfd65079340fc6d9660525d9bfab828",
+  "pilot/runner.py": "0b790f8bfcb59caddb5fba574db894b98464df9368d435cbacf8ab3936f0dade",
+  "pilot/sim.py": "698e61cbd02973ed13d477c39659eab976a620b7baf79c25e30b88003c725fe4",
+  "pilot/tires.py": "817ca2577cb8d300f0eea929ebf3e3d458de2730804c84ba356e9d7c461a033d",
+  "pilot/trim.py": "226d3496a41a66f0de5a53cb90e57e72980fcb392c7749819e38e569b1650331",
+  "pilot_core/src/kernel.rs": "39724ca97e65aeda5cac200b7a6f620aa42edf952594c8fd36e880136574e9cd",
+  "uv.lock": "3f2781b0f203375f8495d5bb46924e67e584d5bd9a2ba568399ddec05735ee70",
+  "results/analysis/generalization/common.py": "1eb36ccd3f9c08f8b457e1a01e06d071458a295aaae5d54b2715db7bbe3f2ca9"
+ },
+ "controller_config": "configs/phase1.yaml",
+ "config": {
+  "track": "Austin",
+  "model": "st",
+  "tire": {
+   "model": "pacejka",
+   "C": 1.3,
+   "stiffness_scales_with_mu": false,
+   "drive_split_front": null,
+   "brake_split_front": null,
+   "derate": "peak"
+  },
+  "out": "results_st_pacejka",
+  "dt": 0.01,
+  "workers": 8,
+  "steer_mode": "steering_speed",
+  "kernel": "rust",
+  "reference": {
+   "source": "raceline",
+   "wall_margin_m": 0.1,
+   "wall_search_m": 1.5,
+   "wall_lookaround_m": 2.0,
+   "offset_smooth_sigma_m": 0.5,
+   "ds": 0.1,
+   "smooth_sigma_m": 0.2,
+   "kappa_sigma_m": 0.6
+  },
+  "geometry": {
+   "white_line_width_m": 0.05,
+   "tire_half_track_m": 0.12,
+   "tire_patch_length_m": 0.04,
+   "tire_patch_width_m": 0.045,
+   "spin_beta_max_rad": 1.0,
+   "walls": {
+    "remove_on_curves": true,
+    "curve_kappa_threshold": 0.05,
+    "curve_extend_m": 3.0
+   }
+  },
+  "speed_plan": {
+   "v_cap": 8.4,
+   "a_acc": 4.0,
+   "a_dec": 4.0,
+   "a_lat_cap": 4.93906,
+   "friction_ellipse": true
+  },
+  "longitudinal": {
+   "kv": 3.0,
+   "mode": "slip",
+   "mpc": {
+    "q_v": 2.0,
+    "q_a": 0.1,
+    "r_da": 1.0,
+    "da_max": 2.0,
+    "friction_ellipse": false,
+    "ax_max": 4.0,
+    "n_facets": 8,
+    "slack_l1": 100.0,
+    "slack_l2": 1000.0
+   },
+   "slip_mpc": {
+    "q_v": 2.0,
+    "q_a": 0.1,
+    "r_da": 1.0,
+    "da_max": 2.0,
+    "alpha_f_max": 0.25,
+    "alpha_r_max": 0.12,
+    "friction_ellipse": false,
+    "ax_max": 4.0,
+    "n_facets": 8,
+    "slack_l1": 100.0,
+    "slack_l2": 1000.0
+   }
+  },
+  "limits": {
+   "s_max": 0.4189,
+   "sv_max": 3.2
+  },
+  "mpc": {
+   "Ts": 0.05,
+   "N": 20,
+   "q_y": 10.0,
+   "q_psi": 3.0,
+   "r_du": 10.0,
+   "q_terminal": 5.0,
+   "delay_comp_s": 0.03
+  },
+  "qualifying": {
+   "max_abs_ey_m": 0.5,
+   "max_lap_time_ratio": 1.05,
+   "max_solver_failures": 0,
+   "timeout_factor": 1.5
+  },
+  "residual": {
+   "r_max": 0.2,
+   "accel_r_max": 2.0,
+   "apply_accel": false,
+   "obs_wall_clearance": true,
+   "obs_a_mpc": true,
+   "base_K": 0.0
+  }
+ },
+ "checkpoints": [
+  {
+   "seed": 0,
+   "asset": "arm-r-seed0.zip",
+   "sha256": "1ea34b2a1c3a4a52481f02eafead6e64d5e118c862d3d2c9182f06b6198b9f97"
+  },
+  {
+   "seed": 1,
+   "asset": "arm-r-seed1.zip",
+   "sha256": "d109b7701aca57931e1a95f1494fbea6eec087875d2b2281d53978a3af0259c8"
+  },
+  {
+   "seed": 2,
+   "asset": "arm-r-seed2.zip",
+   "sha256": "3c24fff969057582cab815636ab0564906e550b645d83770bd0e979b0bd8d61c"
+  }
+ ],
+ "default_seed": 2,
+ "maps": {
+  "source": "github.com/TeoIlie/F1TENTH_Racetracks v1.4.0 (via gymkhana)",
+  "sha256": {
+   "Austin": {
+    ".DS_Store": "79a88ed4e02cb80bb84eab20fe58bda0fa839ea433bf585db1c355e25c8a59fe",
+    "Austin.png": "16501f0cf2333305c305efb6cc3110c7a31e2843263067ddc52edfe826633318",
+    "Austin_DonkeySim_waypoints.txt": "5e035baf438957f194904fbc5c168b8e1aaea8a087020afee6195d6609470412",
+    "Austin_centerline.csv": "74b5f86d89ca0a276e6b158c923161a0e47ed88404729852b6c13ada05d5af04",
+    "Austin_map.yaml": "2520c406ce885fec026fe76d2b66f1c59db9f1260d4ed963db44e4f6b213d5bb",
+    "Austin_raceline.csv": "f984fc20bc0a08eb584be75ef7dfad137a95747981f0f1dc0afcbf4332671779"
+   },
+   "Catalunya": {
+    "Catalunya.png": "fe7087e601144ba869496859de1194a0f9eaddaed6b20db523186e51bd28e79c",
+    "Catalunya_DonkeySim_waypoints.txt": "852830ad50ca09220c25235db57925575baed7eae0951b7dc9abb11780d80637",
+    "Catalunya_centerline.csv": "f1276de8d59c63f0285cdb79d8626b4ccddad5e97bd69b9bf0b6b1cc13a98365",
+    "Catalunya_map.yaml": "5df00f13873da44208c52f5b7897deb8f41fa07c0593faea13eda228bfeca4a3",
+    "Catalunya_raceline.csv": "3dfca97d061702b712fefa114cb709ed1a10fbcb35b8ac19650bb3bef19e43c3"
+   },
+   "Silverstone": {
+    "Silverstone_DonkeySim_waypoints.txt": "5c64b11f5994223db6258f341ab02b33e9edf62ae5ea5790dee1837f5d1fe655",
+    "Silverstone_centerline.csv": "c32b892aadee729368c56ece2064471be09d7b42f464491e2f28675d24d3150a",
+    "Silverstone_map.png": "074bfe8080ab70b18068c77ab19179f8c289305b1964888ad72a503d4c7baf4a",
+    "Silverstone_map.yaml": "4e29dd02649b98f94f4676bc9542f367de6de895ec6e0884751476ff03d78d40",
+    "Silverstone_raceline.csv": "cc2925c22468c3cb57b225dc88eab933589c037805af4de6823fff340a64fd97"
+   },
+   "Spielberg": {
+    "Spielberg.png": "3378ea1da231e00b4c41015311f7f3a63fb62420d8c54aaa23b6d1ca7c947e56",
+    "Spielberg_DonkeySim_waypoints.txt": "9b904759007e39cb1255c2eeb0e2840bdd9525bf43875eaa229deacc4e39d49f",
+    "Spielberg_centerline.csv": "3c690173dda7772bffc36190e6d6f0e11e61be86a65e3910cd78cdd0c098c602",
+    "Spielberg_map.yaml": "43fa0026ecb663ce8a68f6d8959f01303bbcda122379070edcbd9f332747e6de",
+    "Spielberg_raceline.csv": "4b79179d42e712c9121ffbfb045cd0b06689d96607ffa5701324360450d1f0bd"
+   }
+  }
+ },
+ "platform": {
+  "system": "Darwin",
+  "release": "27.2.0",
+  "machine": "arm64",
+  "python": "3.11.18"
+ },
+ "versions": {
+  "gymkhana": "1.2.0",
+  "gymnasium": "0.29.1",
+  "numpy": "2.4.6",
+  "osqp": "1.1.3",
+  "scipy": "1.17.1",
+  "shapely": "2.2.0",
+  "stable-baselines3": "2.9.2",
+  "torch": "2.15.0",
+  "pilot-core": "0.1.0"
+ },
+ "conditions": {
+  "tracks": [
+   "Austin",
+   "Catalunya",
+   "Silverstone",
+   "Spielberg"
+  ],
+  "a_lat_mu_scale": [
+   [
+    8.0,
+    1.0
+   ],
+   [
+    8.0,
+    0.8
+   ],
+   [
+    8.0,
+    0.65
+   ],
+   [
+    8.0,
+    0.6
+   ],
+   [
+    8.0,
+    0.55
+   ],
+   [
+    4.0,
+    0.6
+   ],
+   [
+    3.0,
+    1.0
+   ]
+  ],
+  "starts": "pilot.runner.standard_starts (3 per track)",
+  "init": "trim",
+  "perturbed": {
+   "a_lat": 8.0,
+   "mu_scale": 0.6,
+   "start": 1,
+   "ey0": 0.2,
+   "epsi0": -0.1,
+   "dv0": 0.5
+  }
+ },
+ "definitions": {
+  "safe": "completed, never fully off track, no solver failure, max |e_y| <= 0.5 m"
+ },
+ "verified": {
+  "laps": 352,
+  "against": "results/analysis/generalization/common.py",
+  "largest_difference": 0.0,
+  "also_equal_to_saved_study_laps": 288
+ },
+ "reference_laps": "reference_laps.csv",
+ "summary_standard_starts_mu_from_0_6": {
+  "slip-mpc": {
+   "laps": 72,
+   "completed": 69,
+   "safe": 69,
+   "mean_rms_ey_completed_m": 0.01687
+  },
+  "slip-rl:0": {
+   "laps": 72,
+   "completed": 72,
+   "safe": 72,
+   "mean_rms_ey_completed_m": 0.04697
+  },
+  "slip-rl:1": {
+   "laps": 72,
+   "completed": 72,
+   "safe": 72,
+   "mean_rms_ey_completed_m": 0.06335
+  },
+  "slip-rl:2": {
+   "laps": 72,
+   "completed": 72,
+   "safe": 72,
+   "mean_rms_ey_completed_m": 0.02489
+  }
+ }
+}

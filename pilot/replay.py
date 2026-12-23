@@ -68,13 +68,15 @@ def load_track(meta):
     return Track(meta["config"])
 
 
-def render(tels, path, track=None, t0=0.0, t1=None, rate=4.0, fps=15, window=9.0, still=None, dpi=80):
+def render(tels, path, track=None, t0=0.0, t1=None, rate=4.0, fps=12.5, window=9.0, still=None, dpi=80):
     """``rate``: simulated seconds per second of video. ``window``: width of the follow view [m]. Returns the path."""
     path = pathlib.Path(path)
     if len({t.meta["scenario"]["track"] for t in tels}) != 1:
         raise ValueError("the laps are on different tracks")
     if path.suffix == ".mp4" and still is None and not FFMpegWriter.isAvailable():
         raise ValueError(".mp4 needs ffmpeg, which is not installed; use .gif")
+    if path.suffix == ".gif":  # GIF frame times are whole 1/100 s; keep the stated playback speed exact
+        fps = 100 / max(round(100 / fps), 2)
     track = track or load_track(tels[0].meta)
     cars = []
     for i, tel in enumerate(tels):
@@ -138,7 +140,8 @@ def render(tels, path, track=None, t0=0.0, t1=None, rate=4.0, fps=15, window=9.0
     def update(t):
         for c, (ax, trail, body, nose, info, flag), dot in zip(cars, views, dots):
             p, over = c.at(t), t >= c.t[-1]
-            m = (c.t >= t - 2.5) & (c.t <= t)
+            tc = min(t, c.t[-1])  # a finished car keeps its trail
+            m = (c.t >= tc - 2.5) & (c.t <= tc)
             trail.set_data(np.r_[c.x[m], p["x"]], np.r_[c.y[m], p["y"]])
             b = c.body(p)
             body.set_xy(b)
@@ -180,7 +183,7 @@ def main():
     ap.add_argument("--t0", type=float, default=0.0, help="start [s of simulation time]")
     ap.add_argument("--t1", type=float, help="end [s] (default: end of the longest lap)")
     ap.add_argument("--rate", type=float, default=4.0, help="playback speed, 1 = real time (default: %(default)s)")
-    ap.add_argument("--fps", type=int, default=15)
+    ap.add_argument("--fps", type=float, default=12.5, help="frames per second (default: %(default)s)")
     ap.add_argument("--window", type=float, default=9.0, help="width of the follow view [m] (default: %(default)s)")
     ap.add_argument("--still", type=float, metavar="T", help="save one frame at time T instead of an animation")
     a = ap.parse_args()
