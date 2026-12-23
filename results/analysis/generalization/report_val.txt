@@ -1,0 +1,173 @@
+## val: arms, main cells (stress = mu/mu0 0.55)
+        laps  unsafe  crash  bad_tracks  stress_unsafe  stress_laps  rms_ey  max_ey   viol   peak  dsteer  res_abs  fails  solve_p99_ms
+arm                                                                                                                                    
+R/s0      90       0      0           0             17           18  0.0470  0.2158 0.0016 1.0599  0.0122   0.0266      0        1.5237
+R/s1      90       0      0           0              6           18  0.0686  0.1900 0.0018 1.0601  0.0110   0.0340      0        1.6374
+R/s2      90       0      0           0              6           18  0.0250  0.1084 0.0017 1.0591  0.0118   0.0172      0        1.5299
+SE        90       0      0           0             15           18  0.0188  0.2249 0.0016 1.0607  0.0095   0.0000      0        1.5970
+SE:c22    90       3      3           1             15           18  0.0175  0.2689 0.0001 1.0325  0.0110   0.0000      0        1.8870
+SE:c35    90       3      3           1             12           18  0.0166  0.2056 0.0016 1.0607  0.0126   0.0000      0        1.6303
+SE:c54    90       4      4           1             15           18  0.0180  0.2421 0.0008 1.0487  0.0119   0.0000      0        2.0679
+SE:c58    90       9      9           2             15           18  0.0187  0.3377 0.0021 1.0612  0.0171   0.0000      0        2.9998
+
+## seen tracks: arms, main cells
+        laps  unsafe  crash  bad_tracks  stress_unsafe  stress_laps  rms_ey  max_ey   viol   peak  dsteer  res_abs  fails  solve_p99_ms
+arm                                                                                                                                    
+R/s0      60       0      0           0              6           12  0.0478  0.1351 0.0015 1.0530  0.0123   0.0280      0        1.5499
+R/s1      60       0      0           0              3           12  0.0644  0.1938 0.0016 1.0535  0.0110   0.0323      0        1.8269
+R/s2      60       0      0           0              6           12  0.0243  0.0758 0.0015 1.0534  0.0118   0.0173      0        1.4993
+SE        60       3      3           1             12           12  0.0218  0.3866 0.0015 1.0512  0.0097   0.0000      0        1.6593
+SE:c07    60       3      3           1             12           12  0.0140  0.1721 0.0000 1.0239  0.0159   0.0000      0        1.5857
+SE:c17    60       3      3           1             12           12  0.0208  0.2487 0.0035 1.0599  0.0082   0.0000      0        1.5790
+SE:c22    60       2      2           1             12           12  0.0200  0.3580 0.0000 1.0244  0.0111   0.0000      0        1.8135
+SE:c23    60       9      9           1              7           12  0.0125  0.1618 0.0006 1.0284  0.0212   0.0000      0        1.6507
+SE:c32    60       3      3           1             12           12  0.0175  0.1946 0.0000 1.0166  0.0096   0.0000      0        1.7026
+SE:c35    60       3      3           1              9           12  0.0165  0.1797 0.0019 1.0467  0.0126   0.0000      0        1.6496
+SE:c41    60       3      3           1              9           12  0.0248  0.2785 0.0000 1.0357  0.0081   0.0000      0        1.6205
+SE:c44    60       3      3           1             12           12  0.0163  0.1615 0.0000 1.0137  0.0106   0.0000      0        1.6265
+SE:c50    60       3      3           1             12           12  0.0159  0.2642 0.0024 1.0545  0.0119   0.0000      0        1.6224
+SE:c51    60       6      6           1              9           12  0.0135  0.1374 0.0000 1.0230  0.0165   0.0000      0        1.6420
+SE:c54    60       1      0           1             11           12  0.0194  0.5001 0.0002 1.0416  0.0119   0.0000      0        1.9661
+SE:c58    60       1      1           1             12           12  0.0202  0.4344 0.0021 1.0571  0.0174   0.0000      0        2.9238
+
+## val: paired lap-time gain over S-E [%], by track
+          mean   cells   worst    best  BrandsHatch   Monza  Oschersleben  Sakhir     Spa  Zandvoort
+R/s1    0.2410 90.0000  0.1930  0.3040       0.2500  0.1900        0.2900  0.2000  0.2100     0.3000
+R/s0    0.2777 90.0000  0.1676  0.3987       0.2800  0.1700        0.4000  0.2400  0.2300     0.3500
+R/s2    0.2691 90.0000  0.1397  0.4086       0.2400  0.1400        0.4100  0.2700  0.2300     0.3300
+SE:c54 -0.0257 86.0000 -0.0582 -0.0057      -0.0100 -0.0200       -0.0600 -0.0200 -0.0300    -0.0200
+SE:c58  0.0291 81.0000 -0.0041  0.0468       0.0400 -0.0000        0.0400  0.0300  0.0100     0.0500
+SE:c35  0.0087 87.0000  0.0001  0.0201       0.0000  0.0100        0.0200  0.0000  0.0100     0.0100
+SE:c22 -0.0028 87.0000 -0.0082  0.0025      -0.0000 -0.0000       -0.0000 -0.0100 -0.0100     0.0000
+
+## Experiment 4 trigger
+{'unsafe': False, 'perturbed': False, 'tuned_ahead': False, 'median_unsafe': np.float64(0.0), 'median_P12': 0.0208, 'gain_over_tuned': np.float64(0.269), 'retrain': False}
+
+## val: failures
+                                                   laps    s_min    s_max  max_ey
+arm    track        a_lat mu_scale why                                           
+R/s0   BrandsHatch  8.0   0.55     lateral_error      2      NaN      NaN  0.5117
+       Monza        8.0   0.55     wall_collision     3  79.0000 202.0000  0.6548
+       Oschersleben 8.0   0.55     spin               3 225.0000 225.0000  0.1096
+       Sakhir       8.0   0.55     spin               3 329.0000 329.0000  0.1170
+       Spa          8.0   0.55     spin               3 236.0000 525.0000  0.1889
+       Zandvoort    8.0   0.55     spin               3 200.0000 279.0000  0.5479
+R/s1   Monza        8.0   0.55     wall_collision     3  79.0000 225.0000  0.2207
+       Oschersleben 8.0   0.55     spin               3 225.0000 225.0000  0.2032
+R/s2   Monza        8.0   0.55     wall_collision     3  79.0000 225.0000  0.1273
+       Oschersleben 8.0   0.55     wall_collision     3 216.0000 216.0000  0.1211
+SE     Monza        8.0   0.55     spin               2  74.0000 393.0000  0.2825
+                                   wall_collision     1 201.0000 201.0000  0.2536
+       Oschersleben 8.0   0.55     spin               1  65.0000  65.0000  0.1638
+                                   wall_collision     2 216.0000 216.0000  0.1256
+       Sakhir       8.0   0.55     wall_collision     3 224.0000 224.0000  0.2059
+       Spa          8.0   0.55     spin               1 236.0000 236.0000  0.0862
+                                   wall_collision     2 214.0000 215.0000  0.2195
+       Zandvoort    8.0   0.55     spin               2 280.0000 280.0000  0.5390
+                                   wall_collision     1  45.0000  45.0000  0.5062
+SE:c22 Monza        8.0   0.55     spin               1  74.0000  74.0000  0.2851
+                                   wall_collision     2 202.0000 417.0000  2.0668
+       Oschersleben 8.0   0.55     spin               1  65.0000  65.0000  0.1968
+                                   wall_collision     2 216.0000 216.0000  0.1189
+                          0.60     wall_collision     3 231.0000 232.0000  0.2689
+       Sakhir       8.0   0.55     spin               2 329.0000 329.0000  0.1735
+                                   wall_collision     1 223.0000 223.0000  0.3056
+       Spa          8.0   0.55     spin               1 236.0000 236.0000  0.0954
+                                   wall_collision     2 214.0000 217.0000  0.8185
+       Zandvoort    8.0   0.55     spin               3 201.0000 280.0000  0.4417
+SE:c35 Monza        8.0   0.55     spin               3  72.0000 391.0000  0.1144
+       Oschersleben 8.0   0.55     spin               3  64.0000 192.0000  0.8741
+                          0.60     spin               3  64.0000 225.0000  0.2056
+       Spa          8.0   0.55     spin               3 235.0000 235.0000  0.1437
+       Zandvoort    8.0   0.55     spin               3 202.0000 280.0000  0.4292
+SE:c54 Monza        8.0   0.55     wall_collision     3  81.0000 423.0000  1.7010
+                          0.60     wall_collision     3  79.0000  79.0000  0.2325
+                          0.65     wall_collision     1  79.0000  79.0000  0.2231
+       Oschersleben 8.0   0.55     spin               1  65.0000  65.0000  0.1877
+                                   wall_collision     2 215.0000 216.0000  0.1344
+       Sakhir       8.0   0.55     wall_collision     3 224.0000 318.0000  0.5715
+       Spa          8.0   0.55     spin               1 237.0000 237.0000  0.2108
+                                   wall_collision     2 214.0000 214.0000  0.2251
+       Zandvoort    8.0   0.55     spin               3  75.0000  77.0000  0.3486
+SE:c58 Monza        8.0   0.55     wall_collision     3  79.0000 201.0000  0.6763
+                          0.60     wall_collision     3  79.0000  79.0000  0.3377
+                          0.65     wall_collision     3  79.0000  79.0000  0.2208
+       Oschersleben 8.0   0.55     wall_collision     3  47.0000 215.0000  0.2867
+                          0.60     wall_collision     3 216.0000 216.0000  0.1708
+       Sakhir       8.0   0.55     wall_collision     3  84.0000 318.0000  0.6805
+       Spa          8.0   0.55     wall_collision     3 215.0000 532.0000  0.3011
+       Zandvoort    8.0   0.55     spin               3 202.0000 202.0000  0.4723
+
+## val: unsafe main laps by track
+track   BrandsHatch  Monza  Oschersleben  Sakhir  Spa  Zandvoort
+arm                                                             
+R/s0              0      0             0       0    0          0
+R/s1              0      0             0       0    0          0
+R/s2              0      0             0       0    0          0
+SE                0      0             0       0    0          0
+SE:c22            0      0             3       0    0          0
+SE:c35            0      0             3       0    0          0
+SE:c54            0      4             0       0    0          0
+SE:c58            0      6             3       0    0          0
+
+## val: unsafe laps by mu (a_lat 8)
+mu_scale  0.55  0.60  0.65  0.80  1.00
+arm                                   
+R/s0        17     0     0     0     0
+R/s1         6     0     0     0     0
+R/s2         6     0     0     0     0
+SE          15     0     0     0     0
+SE:c22      15     3     0     0     0
+SE:c35      12     3     0     0     0
+SE:c54      15     3     1     0     0
+SE:c58      15     6     3     0     0
+
+## val: Experiment 2 verdict
+{'1_safe': True, '2_no_gap': True, '3_not_slower': True, '4_cap': True, 'generalizes': True, 'helps': False, 'unsafe_rate_here': np.float64(0.0), 'unsafe_rate_seen': np.float64(0.0)}
+
+## Experiment 3: frozen residual against retuned SlipMPC (gain > 0: residual faster)
+     unsafe_diff  gain_pct residual_better tuned_better
+R/s0           0  0.277654           False        False
+R/s1           0  0.241012           False        False
+R/s2           0   0.26914           False        False
+verdict: no meaningful difference
+
+## val: perturbed starts, failure rate and |e_y| > 0.15 m after 3 s
+level     P1     P2     P3  far_P1  far_P2  far_P3    P12    n
+arm                                                           
+R/s0  0.0042 0.0375 0.0833  0.0042  0.0375  0.0833 0.0208  240
+R/s1  0.0042 0.0375 0.0792  0.0042  0.0375  0.0792 0.0208  240
+R/s2  0.0000 0.0292 0.0875  0.0000  0.0292  0.0875 0.0146  240
+SE    0.0125 0.0500 0.1042  0.0167  0.0583  0.1125 0.0312  240
+
+## val: perturbed failures by mu
+mu_scale    0.6  0.8  1.0
+arm  level               
+R/s0 P1       1    0    0
+     P2       4    4    1
+     P3      11    7    2
+R/s1 P1       1    0    0
+     P2       4    4    1
+     P3      10    7    2
+R/s2 P1       0    0    0
+     P2       3    4    0
+     P3      11    7    3
+SE   P1       3    0    0
+     P2       8    4    0
+     P3      15    7    3
+
+## val: perturbed, paired against SE (fixed: SE fails and the arm does not)
+            fixed  broken  diff_pts      p
+arm  level                                
+R/s0 P1         3       1   -0.8333 0.6250
+     P2         4       1   -1.2500 0.3750
+     P3         6       1   -2.0833 0.1250
+R/s1 P1         3       1   -0.8333 0.6250
+     P2         4       1   -1.2500 0.3750
+     P3         6       0   -2.5000 0.0312
+R/s2 P1         3       0   -1.2500 0.2500
+     P2         5       0   -2.0833 0.0625
+     P3         4       0   -1.6667 0.1250
+
+## val: robustness verdict
+{'as_robust': True, 'more_robust': False, 'median_seed': {'P1': 0.0042, 'P2': 0.0375, 'P3': 0.0833}, 'SE': {'P1': 0.0125, 'P2': 0.05, 'P3': 0.1042}}

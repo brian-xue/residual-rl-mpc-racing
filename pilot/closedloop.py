@@ -28,6 +28,7 @@ from .mpc import CoupledMPC, KinematicMPC, SlipMPC
 from .reference import Reference, speed_plan, wall_safe_raceline
 from .sim import (NOMINAL_PARAMS, SteeringServo, agent, make_env, plant_model, reset_to_state, set_env_params,
                   set_plant, vehicle_params)
+from .trim import trim_state
 
 
 @dataclass
@@ -146,11 +147,14 @@ class LapSim:
 
     ``env`` (optional) reuses an existing simulator instance (friction is updated in place); ``ey0``/``epsi0``
     offset the start pose from the reference; ``steady_init`` starts with the kinematic steady-state steering
-    and yaw rate of the reference curvature instead of delta = r = 0. Defaults reproduce the pilot exactly.
+    and yaw rate of the reference curvature instead of delta = r = 0. ``trim_init`` starts in the plant's steady
+    cornering state (``pilot.trim``: sideslip, steering and yaw rate at the lap's friction, course along the line)
+    with the MPC's previous commands set to match; ``dv0`` offsets the start speed from the plan.
+    Defaults reproduce the pilot exactly.
     """
 
     def __init__(self, track: Track, scn: Scenario, K: float, cfg, log=True, steer_planner=None, env=None,
-                 ey0=0.0, epsi0=0.0, steady_init=False, residual_logged=False):
+                 ey0=0.0, epsi0=0.0, steady_init=False, residual_logged=False, trim_init=False, dv0=0.0):
         ref, dt = track.ref, cfg["dt"]
         self.track, self.scn, self.K, self.cfg, self.log = track, scn, K, cfg, log
         self.ref, self.dt, self.geo = ref, dt, track.geo
@@ -191,11 +195,17 @@ class LapSim:
         x0, y0, psi0 = ref.pose_at(scn.start_s)
         v0 = float(self.vplan_at(scn.start_s))
         x0, y0, psi0 = x0 - ey0 * np.sin(psi0), y0 + ey0 * np.cos(psi0), psi0 + epsi0
-        d0 = r0 = 0.0
-        if steady_init:
+        if dv0:
+            v0 = max(v0 + dv0, 0.5)
+        d0 = r0 = b0 = a0 = 0.0
+        if trim_init:
+            tr = trim_state(v0, float(self.aplan_at(scn.start_s)), float(ref.kappa_at(scn.start_s)), scn.mu_scale)
+            d0, r0, b0, a0 = tr["delta"], tr["r"], tr["beta"], tr["a"]
+            psi0 = psi0 - b0  # the course (yaw + sideslip) points along the line
+        elif steady_init:
             k0 = float(ref.kappa_at(scn.start_s))
             d0, r0 = float(np.arctan(L * k0)), v0 * k0
-        reset_to_state(env, [x0, y0, d0, v0, psi0 % (2 * np.pi), r0, 0.0])
+        reset_to_state(env, [x0, y0, d0, v0, psi0 % (2 * np.pi), r0, b0])
         self.mpc = KinematicMPC(NOMINAL_PARAMS["lf"], NOMINAL_PARAMS["lr"], self.Ts, mc["N"], mc["q_y"], mc["q_psi"],
                                 mc["r_du"], mc["q_terminal"], self.s_max, self.sv_max * self.Ts)
         self.planner = steer_planner(cfg, scn.mu_scale) if steer_planner is not None else None
@@ -241,6 +251,9 @@ class LapSim:
         s0, _, self.i_g = ref.project(x0, y0)
         self.progress, self.s_prev = 0.0, s0
         self.delta_mpc_prev, self.delta_cmd = 0.0, 0.0
+        if trim_init:
+            self.delta_mpc_prev = self.delta_cmd = d0
+            self.a_prev = a0
         self.d_mpc = self.d_ff = self.d_res = 0.0
         self.t, self.step = 0.0, 0
         self.rows, self.solve_times = [], []
@@ -481,14 +494,16 @@ class LapSim:
         return summ
 
 
-def run_lap(track: Track, scn: Scenario, K: float, cfg, log=True, steer_planner=None, residual=None):
+def run_lap(track: Track, scn: Scenario, K: float, cfg, log=True, steer_planner=None, residual=None, init=None):
     """``steer_planner`` (optional) replaces the kinematic MPC: a factory ``f(cfg, mu_scale)`` returning an
     object with ``solve(state, e_y, e_psi, s, delta_prev, vplan_at, ref) -> (delta, ok, solve_s)``.
     ``residual`` (optional) is a factory ``f()`` returning a callable ``g(sim: LapSim) -> delta_res [rad]``,
     called at every control instant after the MPC; the residual is added before the steering clip.
+    ``init`` (optional): start-state arguments of ``LapSim`` (e.g. ``dict(trim_init=True)``).
     Everything else (servo, limits, speed controller, validity checks, metrics) is unchanged."""
     res_fn = residual() if residual is not None else None
-    sim = LapSim(track, scn, K, cfg, log=log, steer_planner=steer_planner, residual_logged=res_fn is not None)
+    sim = LapSim(track, scn, K, cfg, log=log, steer_planner=steer_planner, residual_logged=res_fn is not None,
+                 **(init or {}))
     if res_fn is not None and hasattr(res_fn, "reset"):
         res_fn.reset()
     while not sim.done:

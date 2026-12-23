@@ -1,0 +1,24 @@
+1. 1212 trim states: max residual 5.0e-13; max grip use front 0.901 rear 0.906; by mu {'use_f': {0.55: 0.901, 0.6: 0.823, 1.0: 0.489}, 'use_r': {0.55: 0.906, 0.6: 0.825, 1.0: 0.491}}
+
+allowed share of the lap 0.28; fresh starts 115
+
+nominal starts {'Austin': [0.0, 170.8, 404.6], 'Catalunya': [0.0, 134.6, 269.1], 'Silverstone': [0.7, 207.6, 328.6], 'Spielberg': [0.0, 119.1, 263.8], 'BrandsHatch': [0.0, 124.0, 280.0], 'Monza': [0.0, 147.9, 324.5], 'Oschersleben': [0.0, 151.6, 166.7], 'Sakhir': [0.0, 191.4, 339.3], 'Spa': [0.0, 215.7, 428.7], 'Zandvoort': [0.0, 249.8, 250.5]}
+
+2-3. short runs, 2 s
+                    runs  failed  start_caused  flying_fails  excess_med  excess_p95  excess_max  peak_ey
+arm  init mu_scale                                                                                       
+R/s0 trim 0.6        115       0             0             7      0.0568      0.0799      0.0916   0.1024
+          1.0        115       0             0             0      0.0582      0.0900      0.0928   0.1118
+R/s1 trim 0.6        115       0             0             7      0.0959      0.1211      0.1440   0.1862
+          1.0        115       0             0             0      0.0963      0.1213      0.1297   0.1441
+R/s2 trim 0.6        115       0             0             7      0.0153      0.0373      0.0475   0.0633
+          1.0        115       0             0             0      0.0170      0.0422      0.0493   0.0640
+SE   trim 0.6        115       0             0             7      0.0000      0.0030      0.0070   0.0564
+          1.0        115       0             0             0      0.0000      0.0023      0.0060   0.0283
+
+failed runs
+none
+
+4. earlier laps reproduced with the default start: 48 of 48
+
+decision {'1_consistent': True, '2_no_start_caused': True, '3_transient': True, '4_unchanged': True}

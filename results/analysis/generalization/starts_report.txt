@@ -1,0 +1,43 @@
+1. 1212 trim states: max residual 5.0e-13; max grip use front 0.901 rear 0.906; by mu {'use_f': {0.55: 0.901, 0.6: 0.823, 1.0: 0.489}, 'use_r': {0.55: 0.906, 0.6: 0.825, 1.0: 0.491}}
+
+2-3. short runs, 2 s
+                    runs  failed  start_caused  flying_fails  excess_med  excess_p95  excess_max  peak_ey
+arm  init mu_scale                                                                                       
+R/s0 trim 0.6        402       1             1            21      0.0300      0.0782      0.7269   0.8302
+          1.0        402       0             0             0      0.0594      0.0951      0.1215   0.1317
+R/s1 trim 0.6        402       2             2            21      0.0529      0.1150      0.6576   0.7609
+          1.0        402       0             0             0      0.0754      0.1201      0.1358   0.1539
+R/s2 trim 0.6        402       0             0            21      0.0002      0.0322      0.0821   0.1793
+          1.0        402       0             0             0      0.0253      0.0451      0.0570   0.1248
+SE   kin  0.6        402       2             2            21      0.0004      0.0647      0.3743   0.5292
+          1.0        402       0             0             0      0.0013      0.0220      0.1055   0.1734
+     trim 0.6        402       3             3            21     -0.0001      0.0178      0.1158   0.2454
+          1.0        402       0             0             0     -0.0000      0.0045      0.0733   0.1411
+     zero 0.6        402      10             9            21      0.0036      0.1455      0.5232   0.6780
+          1.0        402       1             1             0      0.0060      0.0634      0.1272   0.1951
+
+failed runs
+ arm init        track  mu_scale  start_s        outcome  t_end   max_ey  flying_ok
+  SE  kin        Monza       0.6     70.0 wall_collision   1.66 0.529178       True
+  SE  kin Oschersleben       0.6    210.0 wall_collision   0.92 0.080115       True
+R/s0 trim        Monza       0.6    210.0        running   2.00 0.830221       True
+R/s1 trim        Monza       0.6     70.0 wall_collision   1.65 0.250789       True
+R/s1 trim        Monza       0.6    210.0        running   2.00 0.760858       True
+  SE trim        Monza       0.6     70.0 wall_collision   1.64 0.245405       True
+  SE trim        Monza       0.6    210.0 wall_collision   1.99 0.080709       True
+  SE trim Oschersleben       0.6    210.0 wall_collision   0.92 0.074220       True
+  SE zero       Austin       0.6    140.0 wall_collision   1.70 0.137680       True
+  SE zero       Austin       0.6    150.0 wall_collision   0.27 0.092476       True
+  SE zero       Austin       1.0    150.0 wall_collision   0.29 0.082579       True
+  SE zero       Austin       0.6    290.0           spin   1.18 0.179720      False
+  SE zero        Monza       0.6     70.0 wall_collision   1.68 0.678026       True
+  SE zero Oschersleben       0.6    140.0 wall_collision   1.46 0.267599       True
+  SE zero Oschersleben       0.6    210.0 wall_collision   0.77 0.146467       True
+  SE zero       Sakhir       0.6    210.0           spin   1.48 0.268694       True
+  SE zero       Sakhir       0.6    320.0           spin   1.52 0.304303       True
+  SE zero    Spielberg       0.6    220.0 wall_collision   0.74 0.115738       True
+  SE zero    Spielberg       0.6    300.0 wall_collision   0.50 0.107326       True
+
+4. earlier laps reproduced with the default start: 48 of 48
+
+decision {'1_consistent': True, '2_no_start_caused': False, '3_transient': False, '4_unchanged': True}

@@ -1,0 +1,38 @@
+{
+ "frozen_at": "2026-12-23T12:30:27",
+ "tuned": "SE",
+ "secondary": [
+  "SE:c54"
+ ],
+ "retrain": false,
+ "arms": [
+  "SE",
+  "R/s0",
+  "R/s1",
+  "R/s2",
+  "SE:c54"
+ ],
+ "plan_sha256": "34ff9169b4fafd7a37413ca83071be52d74bb2f4225cf082820266a9e823739f",
+ "code_sha256": {
+  "common.py": "1eb36ccd3f9c08f8b457e1a01e06d071458a295aaae5d54b2715db7bbe3f2ca9",
+  "laps.py": "829d2181af0b2c2ee83d4da0431427ea2df6581e30ec2de2ce7a927ae670b07a",
+  "perturb.py": "ed91535388beccc934b678ea1834337c8c7ea504ab6762424399cadba2abef89",
+  "candidates.csv": "43f223090b6cca30f3d909d39f2f7ae40de7fd36dc5fa7225b7e267677bb5cdc",
+  "../../../pilot/closedloop.py": "e021b532e08d6ab02e6de726f76a7cad8ab4d28cde0e53d87dd25e63030366d8",
+  "../../../pilot/trim.py": "226d3496a41a66f0de5a53cb90e57e72980fcb392c7749819e38e569b1650331"
+ },
+ "policies": {
+  "s0": [
+   "ckpt_2250000.zip",
+   "1ea34b2a1c3a4a52481f02eafead6e64d5e118c862d3d2c9182f06b6198b9f97"
+  ],
+  "s1": [
+   "ckpt_3000000.zip",
+   "d109b7701aca57931e1a95f1494fbea6eec087875d2b2281d53978a3af0259c8"
+  ],
+  "s2": [
+   "ckpt_2500000.zip",
+   "3c24fff969057582cab815636ab0564906e550b645d83770bd0e979b0bd8d61c"
+  ]
+ }
+}
