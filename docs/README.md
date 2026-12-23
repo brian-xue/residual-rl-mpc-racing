@@ -1,0 +1,66 @@
+# Documentation
+
+New here? Read the [main README](../README.md), then the [research journey](research_journey.md).
+
+| Overview | |
+| --- | --- |
+| [research_journey.md](research_journey.md) | The ten stages: problem, hypothesis, observation, lesson |
+| [results.md](results.md) | Headline results by protocol, definitions, what may be compared with what |
+| [reproducing.md](reproducing.md) | Install, run, retrain; what a fresh clone lacks |
+
+## Experiment records by stage
+
+These are the original records. They were written at the time, so branch names, "next steps" and "best controller so far" are as of then. Most plans fixed their criteria before the runs and were not edited afterwards.
+
+**Status:** *confirmed* = repeated on fresh cells or tracks, or judged by criteria fixed beforehand; *exploratory* = seen once or chosen after looking; *superseded* = valid record, but a later stage replaced the conclusion.
+
+| Stage | Record | Question | Status |
+| --- | --- | --- | --- |
+| 1 | [history/linear_tire_study.md](history/linear_tire_study.md) | Can a steering correction help a mismatched MPC? (linear tires; STD appendix) | superseded; appendix exploratory |
+| 2–5 | [history/pacejka_stage.md](history/pacejka_stage.md) | The former main README: saturating tires, SlipMPC, first residual policies, Rust core | model-based part confirmed; RL ranking superseded |
+| 5 | [rl_analysis.md](rl_analysis.md) | What did the first policies learn, and why do they fail? | confirmed for those policies |
+| 5 | [followup/REPORT.md](../results/analysis/followup/REPORT.md) | Follow-up checks: throughput, checkpoint choice, first friction probe | exploratory |
+| 5 | [multiseed/REPORT.md](../results/analysis/multiseed/REPORT.md) | Do the results hold over seeds? | confirmed: large spread |
+| 5 | [multitrack_plan.md](multitrack_plan.md), [multitrack/REPORT.md](../results/analysis/multitrack/REPORT.md) | Does training on three tracks help on a fourth? | ambiguous |
+| 5 | [ares_sweep/REPORT.md](../results/analysis/ares_sweep/REPORT.md), [ares_validation/REPORT.md](../results/analysis/ares_validation/REPORT.md) | How much acceleration residual did the stage 5 policy need? | superseded by stage 8 |
+| 6 | [slip_rl_plan.md](slip_rl_plan.md) | RL on SlipMPC: arms R and P′ | **confirmed**; source of the current policy |
+| 7 | [history_mu_plan.md](history_mu_plan.md) | Can the policy infer friction from history? | confirmed negative |
+| 7–8 | [plant_reward_audit.md](plant_reward_audit.md) | Better plant or reward? Recoverability; the capped plan | confirmed |
+| 8 | [fixed_cap_retrain_plan.md](fixed_cap_retrain_plan.md) | Retrain on the capped plan? | stopped at the pilot (2 seeds) |
+| 8 | [accel_scale_plan.md](accel_scale_plan.md) | How much acceleration authority is needed? | confirmed: none |
+| 8–9 | [accel_limiter_plan.md](accel_limiter_plan.md) | A limiter, or the planner? 8.4 m/s | **confirmed**; source of the current plan |
+| 10 | [generalization_plan.md](generalization_plan.md) | Unseen tracks, start states, retuned SlipMPC | **confirmed**; current controller |
+
+## By topic
+
+| Topic | Read |
+| --- | --- |
+| Tires, plant, grip | [pacejka_stage.md](history/pacejka_stage.md), [plant_reward_audit.md](plant_reward_audit.md) section 1, [tires.py](../pilot/tires.py) |
+| Speed planning | [plant_reward_audit.md](plant_reward_audit.md) sections 4–5, [accel_limiter_plan.md](accel_limiter_plan.md) |
+| SlipMPC | [pacejka_stage.md](history/pacejka_stage.md), [slip_rl_plan.md](slip_rl_plan.md) Stage 0, [generalization_plan.md](generalization_plan.md) Experiment 3 |
+| Policy, observation, reward | [slip_rl_plan.md](slip_rl_plan.md), [plant_reward_audit.md](plant_reward_audit.md) section 2, [residual_env.py](../pilot/residual_env.py) |
+| Performance and Rust core | [performance_profile.md](performance_profile.md), [pilot_core/README.md](../pilot_core/README.md) |
+| Analysis scripts | [results/analysis/README.md](../results/analysis/README.md) |
+
+## Controller names
+
+The records use short names.
+
+| Name | Controller |
+| --- | --- |
+| nominal, P | kinematic MPC for steering, proportional speed control |
+| +ff, K·v²·κ | plus the understeer formula, K = 0.03 |
+| C | coupled kinematic MPC: steering and acceleration |
+| **S** | SlipMPC: steering and acceleration, with slip limits |
+| suffix **-E** | on the friction-ellipse speed plan |
+| **S-E**, SE | SlipMPC on the ellipse plan: the model-based baseline |
+| RL (δ), (δ, a), + wall | residual on the kinematic MPC: steering; steering and acceleration; with wall distances |
+| **arm R**, R/s0–s2 | dual residual on S-E, three seeds. In [generalization_plan.md](generalization_plan.md) "R/s…" means its steering output only |
+| arm P′ | learned speed scale inside SlipMPC |
+| R-H, R-H-zero | arm R with observation history; the control whose history only repeats the current frame |
+| R-MT, R-A3 | arm R trained on three tracks; Austin-trained, checkpoint chosen on three |
+| c54 (and other c…) | alternative SlipMPC weights from the tuning |
+| scale 0, k = 0 | arm R with the acceleration output off |
+| v84, v84+steer | planner top speed 8.4 m/s; the same plus the steering residual: **the current controller** |
+
+"README finding N" in the records refers to the numbered findings in [pacejka_stage.md](history/pacejka_stage.md).
