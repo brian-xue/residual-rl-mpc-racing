@@ -26,9 +26,9 @@ Gym-Khana downloads a track map the first time it is used, into `~/.gymkhana/map
 | --- | --- | --- |
 | Source, configs, result tables, reports | yes | – |
 | Checkpoints of the early policies (`results/residual`, `results/ff_residual`, `results_st_pacejka/{residual,residual_dual,residual_dual_wall}`) | yes, one each | – |
-| **Arm R checkpoints: the recommended steering residual** | **no** (git-ignored, not in a release) | [get the policy](#get-the-policy) |
+| **Arm R checkpoints: the recommended steering residual** | no | release [`v1.0.0`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0); see [get the policy](#get-the-policy) |
 | Checkpoints of the multi-seed, multi-track, history and capped-plan runs | no | retrain with the script named in each report |
-| Lap GIFs | no | release [`results-v1`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/results-v1); early controllers only |
+| Lap GIFs | no | release [`results-v1`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/results-v1); early controllers only. [`v1.0.0`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0) has the current one |
 | Track maps | no | downloaded by Gym-Khana. The unseen-track study used 16 maps from [F1TENTH_Racetracks](https://github.com/TeoIlie/F1TENTH_Racetracks) v1.4.0; hashes in [maps_sha256.txt](../results/analysis/generalization/maps_sha256.txt) |
 | Some raw traces and rollouts (for example slip_rl stage 5, the friction-probe rollouts) | no, too large | rerun the script named in the report |
 
@@ -66,15 +66,20 @@ With the default `--a-lat 8` a finished lap is reported as **not qualifying**. T
 
 ## Get the policy
 
-The three policy files (about 0.5 MB each) are listed with their SHA-256 in [checkpoints.json](../baselines/phase1/checkpoints.json). **They are not published yet.** To see which ones you have, and whether they are intact:
+The three policy files (about 0.5 MB each) are listed with their SHA-256 in [checkpoints.json](../baselines/phase1/checkpoints.json). They are files of the [v1.0.0 release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0). To download them into `checkpoints/`:
+
+```bash
+uv run python -m pilot.checkpoints --download https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/v1.0.0
+```
+
+Only files that match their checksum are kept. To see which ones you have, and whether they are intact:
 
 ```bash
 uv run python -m pilot.checkpoints
 ```
 
-- **You have the files:** put them in `checkpoints/` as `arm-r-seed0.zip`, `arm-r-seed1.zip`, `arm-r-seed2.zip`, or point to them with `--checkpoint-dir` or `--checkpoint`. Policies chosen by seed must match their checksum.
-- **They are published somewhere:** `python -m pilot.checkpoints --download URL` fetches them from that address and keeps only files that match. There is no default address, because no release has them.
-- **Neither:** [retrain](#retrain-arm-r). A retrained policy will not match the checksums; pass it with `--checkpoint`.
+- **You already have the files:** put them in `checkpoints/` as `arm-r-seed0.zip`, `arm-r-seed1.zip`, `arm-r-seed2.zip`, or point to them with `--checkpoint-dir` or `--checkpoint`. Policies chosen by seed must match their checksum.
+- **You want your own:** [retrain](#retrain-arm-r). A retrained policy will not match the checksums; pass it with `--checkpoint`.
 
 If a policy is missing or does not fit, the commands stop with an error. They never fall back to another controller. Policy files contain pickled Python objects, so load only files you trust.
 
