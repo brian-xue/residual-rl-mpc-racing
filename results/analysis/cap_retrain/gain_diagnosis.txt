@@ -1,0 +1,99 @@
+laps paired with S-E (both safe): {'R/s0 k=0': 46, 'R/s0 k=1': 46, 'R/s1 k=0': 46, 'R/s1 k=1': 46, 'R/s2 k=0': 46, 'R/s2 k=1': 46, 'SE': 46}
+
+## time saved against S-E [s per lap]
+region    corner  entry   exit    top  total
+ctrl                                        
+SE         0.000  0.000  0.000  0.000  0.000
+R/s0 k=0  -0.003  0.000 -0.007 -0.000 -0.010
+R/s0 k=1   0.193 -0.005  0.174  0.577  0.939
+R/s1 k=0  -0.002  0.001 -0.003  0.001 -0.003
+R/s1 k=1  -0.343 -0.210 -0.191 -0.399 -1.143
+R/s2 k=0  -0.001  0.001 -0.006 -0.000 -0.006
+R/s2 k=1   0.501  0.178  0.344  0.589  1.612
+
+## S-E time in the region [s]
+region    corner  entry  exit    top
+ctrl                                
+SE        11.858  7.878 7.329 28.567
+R/s0 k=0  11.858  7.878 7.329 28.567
+R/s0 k=1  11.858  7.878 7.329 28.567
+R/s1 k=0  11.858  7.878 7.329 28.567
+R/s1 k=1  11.858  7.878 7.329 28.567
+R/s2 k=0  11.858  7.878 7.329 28.567
+R/s2 k=1  11.858  7.878 7.329 28.567
+
+## capped plan's time in the region [s]
+region    corner  entry  exit    top
+ctrl                                
+SE        11.945  7.820 7.355 28.528
+R/s0 k=0  11.945  7.820 7.355 28.528
+R/s0 k=1  11.945  7.820 7.355 28.528
+R/s1 k=0  11.945  7.820 7.355 28.528
+R/s1 k=1  11.945  7.820 7.355 28.528
+R/s2 k=0  11.945  7.820 7.355 28.528
+R/s2 k=1  11.945  7.820 7.355 28.528
+
+## share of the line
+region    corner  entry  exit   top
+ctrl                               
+SE         0.167  0.127 0.120 0.586
+R/s0 k=0   0.167  0.127 0.120 0.586
+R/s0 k=1   0.167  0.127 0.120 0.586
+R/s1 k=0   0.167  0.127 0.120 0.586
+R/s1 k=1   0.167  0.127 0.120 0.586
+R/s2 k=0   0.167  0.127 0.120 0.586
+R/s2 k=1   0.167  0.127 0.120 0.586
+
+## mean speed [m/s]
+region    corner  entry  exit   top
+ctrl                               
+SE         5.852  6.450 6.553 7.989
+R/s0 k=0   5.851  6.450 6.548 7.989
+R/s0 k=1   5.891  6.402 6.685 8.166
+R/s1 k=0   5.851  6.451 6.550 7.989
+R/s1 k=1   5.684  6.290 6.376 7.882
+R/s2 k=0   5.851  6.451 6.549 7.989
+R/s2 k=1   6.076  6.568 6.844 8.171
+
+## mean capped-plan speed [m/s]
+region    corner  entry  exit   top
+ctrl                               
+SE         5.816  6.509 6.541 8.000
+R/s0 k=0   5.816  6.509 6.541 8.000
+R/s0 k=1   5.816  6.509 6.541 8.000
+R/s1 k=0   5.816  6.509 6.541 8.000
+R/s1 k=1   5.816  6.509 6.541 8.000
+R/s2 k=0   5.816  6.509 6.541 8.000
+R/s2 k=1   5.816  6.509 6.541 8.000
+
+## mean acceleration residual [m/s^2]
+region    corner  entry   exit    top
+ctrl                                 
+SE         0.000  0.000  0.000  0.000
+R/s0 k=0   0.000  0.000  0.000  0.000
+R/s0 k=1   0.171  0.033  0.328  0.420
+R/s1 k=0   0.000  0.000  0.000  0.000
+R/s1 k=1  -0.463 -0.356 -0.530 -0.279
+R/s2 k=0   0.000  0.000  0.000  0.000
+R/s2 k=1   0.655  0.376  0.759  0.453
+
+## limits used (over_vcap: share of line above 8.1 m/s; gg95: 95th pct of total acceleration / mu0 g; ellipse_over: outside the plan's own ellipse; circle_over: total acceleration above the cap)
+          over_vcap  vmax  saved_over_vcap  saved  gg95  over_ax  ellipse_over  circle_over
+ctrl                                                                                       
+SE            0.000 8.036            0.000  0.000 0.483    0.000         0.009        0.002
+R/s0 k=0      0.000 8.036            0.000 -0.010 0.483    0.000         0.008        0.002
+R/s0 k=1      0.396 8.416            0.684  0.939 0.513    0.001         0.094        0.061
+R/s1 k=0      0.000 8.037            0.001 -0.003 0.483    0.000         0.008        0.002
+R/s1 k=1      0.000 8.002            0.000 -1.143 0.459    0.001         0.004        0.002
+R/s2 k=0      0.000 8.036           -0.000 -0.006 0.483    0.000         0.008        0.002
+R/s2 k=1      0.364 8.571            0.804  1.612 0.535    0.003         0.203        0.144
+
+## non-corner saving split [s per lap]
+          carried  accel
+ctrl                    
+R/s0 k=0   -0.020  0.013
+R/s0 k=1    0.462  0.284
+R/s1 k=0   -0.012  0.010
+R/s1 k=1   -0.875  0.075
+R/s2 k=0   -0.016  0.012
+R/s2 k=1    1.253 -0.142

@@ -1,0 +1,43 @@
+== init
+seed 0: max |action difference| before loading 1.010, after 0.0e+00; std [0.054 0.097]
+seed 2: max |action difference| before loading 1.011, after 0.0e+00; std [0.058 0.121]
+== screen
+      track  start_s  a_lat  length outcome_2s  off_steps  max_ey   bad
+     Austin     25.0    4.0   406.3    running          0   0.002 False
+     Austin     25.0    8.0   406.3    running          0   0.002 False
+     Austin    125.0    4.0   406.3    running          0   0.036 False
+     Austin    125.0    8.0   406.3    running          0   0.060 False
+     Austin    225.0    4.0   406.3    running          0   0.002 False
+     Austin    225.0    8.0   406.3    running          0   0.002 False
+     Austin    325.0    4.0   406.3    running          0   0.019 False
+     Austin    325.0    8.0   406.3    running          0   0.021 False
+  Catalunya     25.0    4.0   403.7    running          0   0.000 False
+  Catalunya     25.0    8.0   403.7    running          0   0.000 False
+  Catalunya    125.0    4.0   403.7    running          0   0.017 False
+  Catalunya    125.0    8.0   403.7    running          0   0.017 False
+  Catalunya    225.0    4.0   403.7    running          0   0.017 False
+  Catalunya    225.0    8.0   403.7    running          0   0.026 False
+  Catalunya    325.0    4.0   403.7    running          0   0.042 False
+  Catalunya    325.0    8.0   403.7    running          0   0.085 False
+Silverstone     25.0    4.0   446.0    running          0   0.038 False
+Silverstone     25.0    8.0   446.0    running          0   0.038 False
+Silverstone    125.0    4.0   446.0    running          0   0.003 False
+Silverstone    125.0    8.0   446.0    running          0   0.004 False
+Silverstone    225.0    4.0   446.0    running          0   0.016 False
+Silverstone    225.0    8.0   446.0    running          0   0.016 False
+Silverstone    325.0    4.0   446.0    running          0   0.012 False
+Silverstone    325.0    8.0   446.0    running          0   0.012 False
+  Spielberg     25.0    4.0   338.1    running          0   0.011 False
+  Spielberg     25.0    8.0   338.1    running          0   0.022 False
+  Spielberg    125.0    4.0   338.1    running          0   0.006 False
+  Spielberg    125.0    8.0   338.1    running          0   0.006 False
+  Spielberg    225.0    4.0   338.1    running          0   0.026 False
+  Spielberg    225.0    8.0   338.1    running          0   0.027 False
+  Spielberg    325.0    4.0   338.1    running          0   0.006 False
+  Spielberg    325.0    8.0   338.1    running          0   0.006 False
+dropped starts: []
+== zero
+zero action, capped training distribution, 240 episodes: crash rate 0.046, return 569.0, length 573
+outcome
+running           229
+wall_collision     11

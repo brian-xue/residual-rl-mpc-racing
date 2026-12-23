@@ -1,6 +1,6 @@
 # Arm R on the fixed cautious speed plan (docs/plant_reward_audit.md, sections 4-5). Identical to
-# configs/pilot_st_pacejka_slip_res.yaml except speed_plan.a_lat_cap and residual.out. Meant for driving the existing
-# arm R checkpoints; nothing has been trained with it.
+# configs/pilot_st_pacejka_slip_res.yaml except speed_plan.a_lat_cap and residual.out. Drives the existing
+# arm R checkpoints, and trains arm R on the capped plan (docs/fixed_cap_retrain_plan.md).
 # SlipMPC + RL, arm R (docs/slip_rl_plan.md): the wall-aware dual-channel residual (delta, a) on top of the
 # slip-aware MPC on the friction-ellipse plan (S-E) instead of the kinematic MPC.
 # Identical to configs/pilot_st_pacejka_residual_dual_wall.yaml except longitudinal.mode, residual.out and

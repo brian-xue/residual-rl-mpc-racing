@@ -1,6 +1,7 @@
 """Train the residual policy with PPO (Stable-Baselines3) on ``pilot.residual_env.ResidualRacingEnv``.
 
 Usage:  uv run python -m pilot.train_residual [--config configs/pilot.yaml] [--steps N] [--holdout TRACK]
+                                              [--init-from CKPT]
 Writes checkpoints (ckpt_<steps>.zip), final.zip and train_log.csv to the config's residual.out.
 """
 
@@ -70,6 +71,9 @@ def main():
     ap.add_argument("--out", default=None, help="override residual.out")
     ap.add_argument("--holdout", default=None, choices=TRACKS,
                     help="multi-track fold: train on every benchmark track except this one (sets residual.tracks)")
+    ap.add_argument("--init-from", default=None, metavar="CKPT",
+                    help="fine-tune: start from this checkpoint's policy, value network and exploration std "
+                         "(fresh optimizer and reward normalization)")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(args.config))
     rc, pc = cfg["residual"], cfg["residual"]["ppo"]
@@ -91,6 +95,9 @@ def main():
                 clip_range=pc["clip_range"], ent_coef=pc["ent_coef"], seed=pc["seed"], device="cpu", verbose=0,
                 policy_kwargs=dict(log_std_init=pc["log_std_init"], net_arch=list(pc["net_arch"]),
                                    activation_fn=torch.nn.Tanh))
+    if args.init_from is not None:
+        model.policy.load_state_dict(PPO.load(args.init_from, device="cpu").policy.state_dict())
+        rc["init_from"] = str(args.init_from)  # recorded in train_config.yaml only
     yaml.safe_dump(cfg, open(out / "train_config.yaml", "w"), sort_keys=False)
     model.learn(steps, callback=LogAndSave(out, pc["checkpoint_every"], rc.get("tracks") or [cfg["track"]]))
     model.save(out / "final.zip")

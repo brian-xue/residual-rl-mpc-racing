@@ -1,0 +1,178 @@
+## harness check: S-E and frozen R laps with the status of the tested fixed-0.8 laps
+432 of 432
+
+## solver failures in any lap
+0
+
+## safety (distinct laps: 96 protocol, 160 held-out) and qualifying laps
+            unsafe_heldout  crash_heldout  unsafe_protocol  crash_protocol  qual_of_144
+ctrl                                                                                   
+SE                   1.000          1.000                2               2           94
+R/s0                 0.000          0.000                0               0          106
+ft/s0                4.000          0.000                2               0          140
+scratch/s0           0.000          0.000                0               0          120
+R/s2                 4.000          4.000                2               2          118
+ft/s2               12.000          8.000                6               5          132
+scratch/s2           4.000          0.000                2               0          118
+R500k/s0               NaN            NaN                0               0           96
+R500k/s2               NaN            NaN                0               0           96
+
+## unsafe laps by mu, both grids
+mu_scale    0.6  0.7  0.8  0.9  1.0
+ctrl                               
+SE            3    0    0    0    0
+R/s0          0    0    0    0    0
+ft/s0         6    0    0    0    0
+scratch/s0    0    0    0    0    0
+R/s2          6    0    0    0    0
+ft/s2        18    0    0    0    0
+scratch/s2    6    0    0    0    0
+
+## laps by mu
+mu_scale  0.6  0.7  0.8  0.9  1.0
+0          48   48   48   48   64
+
+## unsafe held-out laps by start
+track      Austin                   Catalunya                   Silverstone                   Spielberg                  
+start_s     25.0  125.0 225.0 325.0     25.0  125.0 225.0 325.0       25.0  125.0 225.0 325.0     25.0  125.0 225.0 325.0
+ctrl                                                                                                                     
+SE              0     1     0     0         0     0     0     0           0     0     0     0         0     0     0     0
+R/s0            0     0     0     0         0     0     0     0           0     0     0     0         0     0     0     0
+ft/s0           0     0     0     0         1     1     1     1           0     0     0     0         0     0     0     0
+scratch/s0      0     0     0     0         0     0     0     0           0     0     0     0         0     0     0     0
+R/s2            1     1     1     1         0     0     0     0           0     0     0     0         0     0     0     0
+ft/s2           0     0     0     0         1     1     1     1           1     1     1     1         1     1     1     1
+scratch/s2      0     0     0     0         1     1     1     1           0     0     0     0         0     0     0     0
+
+## lap time / requested plan, cells safe for every arm, protocol (88 cells)
+a_lat        4.0                           8.0                  
+mu_scale     0.6   0.7   0.8   0.9   1.0   0.7   0.8   0.9   1.0
+ctrl                                                            
+SE         1.001 1.001 1.001 1.000 1.000 1.081 1.080 1.080 1.080
+R/s0       0.972 0.970 0.970 0.969 0.969 1.062 1.060 1.059 1.059
+ft/s0      0.938 0.937 0.936 0.936 0.935 1.021 1.019 1.018 1.017
+scratch/s0 0.967 0.966 0.966 0.966 0.966 1.047 1.046 1.046 1.045
+R/s2       0.957 0.955 0.954 0.954 0.953 1.049 1.047 1.046 1.045
+ft/s2      0.932 0.929 0.928 0.928 0.927 1.019 1.016 1.015 1.014
+scratch/s2 0.968 0.967 0.967 0.967 0.967 1.047 1.046 1.046 1.046
+
+## lap time / requested plan, cells safe for every arm, heldout (144 cells)
+a_lat        4.0                           8.0                  
+mu_scale     0.6   0.7   0.8   0.9   1.0   0.7   0.8   0.9   1.0
+ctrl                                                            
+SE         1.001 1.001 1.001 1.000 1.000 1.081 1.080 1.080 1.080
+R/s0       0.972 0.970 0.970 0.970 0.969 1.062 1.060 1.059 1.059
+ft/s0      0.938 0.937 0.936 0.936 0.935 1.021 1.019 1.018 1.018
+scratch/s0 0.967 0.966 0.966 0.966 0.966 1.047 1.046 1.046 1.045
+R/s2       0.957 0.955 0.954 0.954 0.953 1.049 1.047 1.046 1.045
+ft/s2      0.932 0.929 0.928 0.928 0.927 1.019 1.016 1.015 1.014
+scratch/s2 0.968 0.967 0.967 0.967 0.967 1.047 1.047 1.046 1.046
+
+## lap time / requested plan, a_lat 8, same cells, both grids
+            mean  size
+ctrl                  
+SE         1.080   104
+R/s0       1.060   104
+ft/s0      1.019   104
+scratch/s0 1.046   104
+R/s2       1.047   104
+ft/s2      1.016   104
+scratch/s2 1.046   104
+
+## residual actions and smoothness, a_lat 8, cells safe for every arm
+            give_back  ares_mean  ares_abs  ares_mean_B  ares_abs_B  ampc_mean_B  opposes_mpc_B   sat  push_above_plan_B  dres_mean  dres_abs  rms_dcmd  rms_dres
+ctrl                                                                                                                                                             
+SE              0.007      0.000     0.000        0.000       0.000        0.049          0.000 0.000              0.000      0.000     0.000     0.010     0.000
+R/s0            0.071      0.315     0.563        0.236       0.492       -0.126          0.508 0.000              0.393     -0.009     0.027     0.012     0.005
+ft/s0           0.355      1.060     1.062        0.975       0.976       -0.891          0.597 0.000              0.950     -0.004     0.021     0.011     0.004
+scratch/s0      0.217      0.518     0.521        0.552       0.554       -0.514          0.552 0.000              0.853     -0.004     0.022     0.011     0.002
+R/s2            0.230      0.540     0.708        0.656       0.686       -0.562          0.496 0.001              0.733     -0.006     0.016     0.012     0.004
+ft/s2           0.401      1.121     1.124        1.102       1.106       -1.016          0.624 0.019              0.953     -0.016     0.022     0.011     0.003
+scratch/s2      0.221      0.516     0.535        0.549       0.583       -0.522          0.622 0.000              0.782     -0.001     0.027     0.011     0.003
+
+## the same by mu: give-back
+             0.7   0.8   0.9   1.0
+ctrl                              
+SE         0.008 0.007 0.007 0.007
+R/s0       0.064 0.071 0.074 0.075
+ft/s0      0.346 0.355 0.358 0.360
+scratch/s0 0.218 0.218 0.217 0.217
+R/s2       0.220 0.230 0.233 0.236
+ft/s2      0.378 0.400 0.408 0.414
+scratch/s2 0.221 0.222 0.221 0.221
+
+## the same by mu: mean a_res where the cap binds
+             0.7   0.8   0.9   1.0
+ctrl                              
+SE         0.000 0.000 0.000 0.000
+R/s0       0.210 0.235 0.245 0.248
+ft/s0      0.944 0.974 0.985 0.993
+scratch/s0 0.551 0.552 0.552 0.552
+R/s2       0.622 0.654 0.666 0.675
+ft/s2      1.030 1.097 1.125 1.142
+scratch/s2 0.547 0.549 0.550 0.550
+
+## residual actions and smoothness, a_lat 4 (cap inactive)
+            give_back  ares_mean  ares_abs  ares_mean_B  ares_abs_B  ampc_mean_B  opposes_mpc_B   sat  push_above_plan_B  dres_mean  dres_abs  rms_dcmd  rms_dres
+ctrl                                                                                                                                                             
+SE                NaN      0.000     0.000        0.000       0.000        0.000          0.000 0.000              0.000      0.000     0.000     0.009     0.000
+R/s0              NaN      0.484     0.627        0.000       0.000        0.000          0.000 0.000              0.000     -0.007     0.024     0.012     0.005
+ft/s0             NaN      1.130     1.130        0.000       0.000        0.000          0.000 0.000              0.000     -0.004     0.019     0.011     0.004
+scratch/s0        NaN      0.524     0.527        0.000       0.000        0.000          0.000 0.000              0.000     -0.005     0.021     0.010     0.002
+R/s2              NaN      0.752     0.897        0.000       0.000        0.000          0.000 0.002              0.000     -0.007     0.015     0.012     0.003
+ft/s2             NaN      1.260     1.264        0.000       0.000        0.000          0.000 0.021              0.000     -0.016     0.021     0.010     0.003
+scratch/s2        NaN      0.518     0.536        0.000       0.000        0.000          0.000 0.000              0.000     -0.001     0.026     0.010     0.003
+
+## mean |a_res|, same cells: frozen R without the cap vs each arm with it
+   seed  cells  uncapped_frozen     R    ft  scratch
+0     0     34            0.667 0.565 1.066    0.522
+1     2     37            0.694 0.712 1.136    0.538
+
+## necessity: acceleration residual forced to 0 (a_lat 8, both grids)
+            laps  unsafe  unsafe_noacc  lap_time_change_pct
+ctrl                                                       
+R/s0         128       0             0                1.536
+ft/s0        128       6             0                5.576
+scratch/s0   128       0             0                2.878
+R/s2         128       6             0                2.767
+ft/s2        128      18             0                5.903
+scratch/s2   128       6             0                2.843
+
+## unsafe laps of the learned arms
+            ctrl        track  a_lat  mu_scale  start_s         outcome  max_ey  fail_s
+112         R/s2       Austin  8.000     0.600    0.000  wall_collision   0.140 151.490
+139         R/s2       Austin  8.000     0.600   25.000  wall_collision   0.144 151.413
+140         R/s2       Austin  8.000     0.600  125.000  wall_collision   0.174 151.413
+113         R/s2       Austin  8.000     0.600  200.000  wall_collision   0.144 400.658
+143         R/s2       Austin  8.000     0.600  225.000  wall_collision   0.144 151.413
+142         R/s2       Austin  8.000     0.600  325.000  wall_collision   0.144 151.413
+1621       ft/s0    Catalunya  8.000     0.600    0.000       completed   0.549     NaN
+1644       ft/s0    Catalunya  8.000     0.600   25.000       completed   0.576     NaN
+1645       ft/s0    Catalunya  8.000     0.600  125.000       completed   0.576     NaN
+1618       ft/s0    Catalunya  8.000     0.600  200.000       completed   0.572     NaN
+1646       ft/s0    Catalunya  8.000     0.600  225.000       completed   0.576     NaN
+1647       ft/s0    Catalunya  8.000     0.600  325.000       completed   0.550     NaN
+1712       ft/s2    Catalunya  8.000     0.600    0.000            spin   0.310 154.335
+1740       ft/s2    Catalunya  8.000     0.600   25.000       completed   0.673     NaN
+1741       ft/s2    Catalunya  8.000     0.600  125.000       completed   0.882     NaN
+1718       ft/s2    Catalunya  8.000     0.600  200.000       completed   0.705     NaN
+1742       ft/s2    Catalunya  8.000     0.600  225.000       completed   0.713     NaN
+1744       ft/s2    Catalunya  8.000     0.600  325.000       completed   0.717     NaN
+2095       ft/s2  Silverstone  8.000     0.600    0.000            spin   0.076  69.112
+2120       ft/s2  Silverstone  8.000     0.600   25.000            spin   0.068  69.515
+2121       ft/s2  Silverstone  8.000     0.600  125.000  wall_collision   0.135 175.883
+2097       ft/s2  Silverstone  8.000     0.600  200.000  wall_collision   0.213 394.443
+2124       ft/s2  Silverstone  8.000     0.600  225.000  wall_collision   0.204 394.418
+2122       ft/s2  Silverstone  8.000     0.600  325.000  wall_collision   0.249 394.393
+2476       ft/s2    Spielberg  8.000     0.600    0.000  wall_collision   0.178  42.272
+2503       ft/s2    Spielberg  8.000     0.600   25.000  wall_collision   0.186  42.194
+2507       ft/s2    Spielberg  8.000     0.600  125.000  wall_collision   0.140 303.508
+2479       ft/s2    Spielberg  8.000     0.600  200.000  wall_collision   0.134 303.546
+2505       ft/s2    Spielberg  8.000     0.600  225.000  wall_collision   0.135 303.587
+2504       ft/s2    Spielberg  8.000     0.600  325.000  wall_collision   0.182  42.219
+1904  scratch/s2    Catalunya  8.000     0.600    0.000       completed   0.551     NaN
+1932  scratch/s2    Catalunya  8.000     0.600   25.000       completed   0.547     NaN
+1933  scratch/s2    Catalunya  8.000     0.600  125.000       completed   0.551     NaN
+1909  scratch/s2    Catalunya  8.000     0.600  200.000       completed   0.544     NaN
+1934  scratch/s2    Catalunya  8.000     0.600  225.000       completed   0.549     NaN
+1935  scratch/s2    Catalunya  8.000     0.600  325.000       completed   0.514     NaN

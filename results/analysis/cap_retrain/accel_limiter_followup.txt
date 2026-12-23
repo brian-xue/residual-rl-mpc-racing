@@ -1,0 +1,28 @@
+## S-E variants, a_lat 8, mu 0.6: laps and unsafe laps by track
+        size                                    sum                                
+track Austin Catalunya Silverstone Spielberg Austin Catalunya Silverstone Spielberg
+mode                                                                               
+acc        6         6           6         6      6         4           0         0
+ax         6         6           6         6      6         0           6         0
+base       6         6           6         6      3         0           0         0
+both       6         6           6         6      6         0           6         0
+dec        6         6           6         6      6         0           0         0
+v84        6         6           6         6      5         0           0         0
+
+## where they fail [m along the line]
+mode  track      
+acc   Austin            [55, 55, 55, 55, 55, 150]
+      Catalunya          [None, None, None, None]
+ax    Austin         [50, 50, 140, 400, 400, 400]
+      Silverstone       [78, 78, 79, 79, 79, 176]
+base  Austin                         [55, 55, 55]
+both  Austin         [50, 50, 140, 400, 400, 401]
+      Silverstone       [78, 78, 78, 78, 79, 163]
+dec   Austin            [50, 50, 50, 50, 50, 151]
+v84   Austin                 [55, 55, 55, 55, 55]
+
+## v84+steer
+ctrl  unsafe  qual_144  qual_a8  lat_share  lat_peak  cells  gain8  k1_gain8  gain8_mu06  max_ey
+R/s0       0       120       24     0.0017    1.0534    125 2.6539    1.7920      2.7418  0.1979
+R/s1       0       120       24     0.0017    1.0538    125 2.5725   -1.7809      2.6525  0.2042
+R/s2       0       120       24     0.0016    1.0543    122 2.6505    2.9538      2.8040  0.1263

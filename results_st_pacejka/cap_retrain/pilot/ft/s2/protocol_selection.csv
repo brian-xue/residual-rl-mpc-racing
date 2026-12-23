@@ -1,0 +1,4 @@
+checkpoint,qualifying,completed,crash,too_slow,ey_limit,mean_ratio_completed,steps
+ckpt_250000.zip,22,24,0,2,0,0.9829,250000
+ckpt_500000.zip,22,24,0,2,0,0.9738,500000
+final.zip,24,24,0,0,0,0.9731,1000000000000
