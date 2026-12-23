@@ -50,6 +50,7 @@ class _Car:
         self.yaw = np.unwrap(np.r_[d.yaw, end["yaw"]])
         self.delta, self.v, self.e_y = np.r_[d.delta, end["delta"]], np.r_[d.v, end["v"]], np.r_[d.e_y, end["e_y"]]
         self.res = np.r_[d.delta_res, d.delta_res.iloc[-1]] if "delta_res" in d else np.zeros(len(self.t))
+        self.learned = m.get("checkpoint") is not None
 
     def at(self, t):
         return {k: float(np.interp(t, self.t, getattr(self, k))) for k in ("x", "y", "yaw", "delta", "v", "e_y", "res")}
@@ -57,7 +58,7 @@ class _Car:
     def body(self, p):
         w = self.meta["vehicle"]
         c, s, h, b = np.cos(p["yaw"]), np.sin(p["yaw"]), w["length"] / 2, w["width"] / 2
-        q = np.array([[h, b], [h * 1.0, -b], [-h, -b], [-h, b]])
+        q = np.array([[h, b], [h, -b], [-h, -b], [-h, b]])
         return q @ np.array([[c, s], [-s, c]]) + (p["x"], p["y"])
 
 
@@ -115,6 +116,8 @@ def render(tels, path, track=None, t0=0.0, t1=None, rate=4.0, fps=15, window=9.0
     lines, cursors = [], []
     for ax, key, k, title in ((axv, "v", 1.0, "speed [m/s]"), (axr, "res", 180 / np.pi, "learned steering correction [deg]")):
         for c in cars:
+            if key == "res" and not c.learned:
+                continue
             m = (c.t >= t0) & (c.t <= t1)
             ax.plot(c.t[m], k * getattr(c, key)[m], color=c.color, lw=1, alpha=0.25)
             lines.append((ax.plot([], [], color=c.color, lw=2, label=c.name)[0], c, key, k))
@@ -143,7 +146,7 @@ def render(tels, path, track=None, t0=0.0, t1=None, rate=4.0, fps=15, window=9.0
             bb = ax.get_window_extent()
             ax.set_xlim(p["x"] - window / 2, p["x"] + window / 2)
             ax.set_ylim(p["y"] - window / 2 * bb.height / bb.width, p["y"] + window / 2 * bb.height / bb.width)
-            info.set_text(f"{p['v']:4.1f} m/s   {100 * p['e_y']:+4.0f} cm from line\nsteering {np.rad2deg(p['delta']):+5.1f} deg, learned {np.rad2deg(p['res']):+5.1f}")
+            info.set_text(f"{p['v']:4.1f} m/s   {100 * p['e_y']:+4.0f} cm from line\nsteering {np.rad2deg(p['delta']):+5.1f} deg" + (f", learned {np.rad2deg(p['res']):+5.1f}" if c.learned else ""))
             flag.set_visible(over)
             if over:
                 text, col = ENDED.get(c.outcome, (str(c.outcome).upper(), "#444444"))

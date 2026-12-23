@@ -138,4 +138,4 @@ def load(path) -> Telemetry:
     m = json.loads(meta.read_text())
     if m.get("format") != FORMAT or m.get("version") != VERSION:
         raise ValueError(f"{meta} is not a {FORMAT} version {VERSION} file")
-    return Telemetry(pd.read_csv(data, float_precision="round_trip"), m)
+    return Telemetry(pd.read_csv(data), m)

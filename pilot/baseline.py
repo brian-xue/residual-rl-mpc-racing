@@ -157,7 +157,7 @@ def compare_saved(new: pd.DataFrame, saved: pd.DataFrame):
 
 
 def historical() -> pd.DataFrame:
-    d = pd.read_csv(REFERENCE / "laps_seen.csv", float_precision="round_trip").rename(columns={v: k for k, v in METRICS.items()})
+    d = pd.read_csv(REFERENCE / "laps_seen.csv").rename(columns={v: k for k, v in METRICS.items()})
     d["controller"] = d.arm.map({"SE": "slip-mpc", **{f"R/s{s}": f"slip-rl:{s}" for s in range(3)}})
     return d[(d.init == "trim") & (d.dur == 0) & d.controller.notna()]
 
@@ -184,7 +184,7 @@ def check(full=False, workers=8, tolerance=0.0, saved=True):
     for c in diffs:
         print(f"  {c:22s} {diffs[c].max():g}")
     ok = bool((diffs.to_numpy() == 0).all())
-    for label, ref in (("laps saved by the study", historical), ("this baseline's reference laps", lambda: pd.read_csv(DIR / "reference_laps.csv", float_precision="round_trip"))):
+    for label, ref in (("laps saved by the study", historical), ("this baseline's reference laps", lambda: pd.read_csv(DIR / "reference_laps.csv"))):
         if not saved:
             break
         n, bad, d = compare_saved(new, ref())
