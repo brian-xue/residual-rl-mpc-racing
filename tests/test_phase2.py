@@ -490,6 +490,33 @@ class Phase2Room(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "more than"):
             room.on_line(old, d.assign(x=d.x + 3.0))
 
+    def test_the_rule(self):
+        """The verdict of the line test: every limit of the protocol, just met and just missed, and one bad seed is enough."""
+        with mock.patch.object(sys, "path", [str(bench.ROOT / "results/phase2"), *sys.path]):
+            import step2b0_analysis as a
+        times = {a.REF: 60.0, a.TEN: 56.0, a.NEW_REF: 60.2, a.NEW_TEN: 56.4}
+
+        def judged(who="slip-rl:1", raw=0, screened=0, laps=0, stints=0, time=56.4):
+            parts = []
+            for p in times:
+                for c in a.CTL:
+                    bad = p == a.NEW_TEN and c == who
+                    n = lambda k, total: [0] * (k if bad else 0) + [1] * (total - (k if bad else 0))  # noqa: E731
+                    p2 = rows(p, [1] * 440, starts=110).assign(raw=lambda d: d.scenario < 100, screened=lambda d: d.scenario >= 10)
+                    p2.loc[p2.index[p2.raw & ~p2.screened][: raw if bad else 0], ["safe", "failure"]] = [False, "spin"]
+                    p2.loc[p2.index[p2.screened & ~p2.raw][: screened if bad else 0], ["safe", "failure"]] = [False, "spin"]
+                    st = rows(p, n(stints, 4), starts=1).assign(**{f"lap{i}": time if bad else times[p] for i in range(1, 6)})
+                    parts.append({k: d.assign(controller=c) for k, d in dict(laps=rows(p, n(laps, 12)), p2=p2, stints=st).items()})
+            v, each = a.verdict({k: pd.concat([x[k] for x in parts], ignore_index=True) for k in parts[0]})
+            self.assertEqual(len(each), 12)
+            return {x.family: x.fails or "passes" for x in v[v.plan == a.NEW_TEN].itertuples()}
+
+        self.assertEqual(judged(), dict(SlipMPC="passes", residual="passes"))
+        self.assertEqual(judged(raw=4, screened=4, time=58.19), dict(SlipMPC="passes", residual="passes"))  # 58.19 s: 3.02%
+        for change, name in ((dict(raw=5), "P2-raw"), (dict(screened=5), "P2-screened"), (dict(laps=1), "laps"), (dict(stints=1), "flying-lap runs"), (dict(time=58.3), "gain")):
+            self.assertEqual(judged(**change), dict(SlipMPC="passes", residual=name))
+            self.assertEqual(judged("slip-mpc", **change), dict(SlipMPC=name, residual="passes"))
+
 
 class Phase2Scores(unittest.TestCase):
     def test_safety_is_judged_per_friction_level(self):
