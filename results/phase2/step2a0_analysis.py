@@ -133,6 +133,20 @@ def parts(t) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def longitudinal(t) -> pd.DataFrame:
+    """What braking and accelerating in proportion to the friction adds to a cell: the same plan with and without ``_x``."""
+    a, b = t[~t.plan.str.endswith("_x")], t[t.plan.str.endswith("_x")].assign(plan=lambda d: d.plan.str[:-2])
+    j = a.merge(b, on=["mu_scale", "plan", "family"], suffixes=("", "_x"))
+    return j[["mu_scale", "plan", "family", "lap_gain", "lap_gain_x", "unsafe", "unsafe_x", "screened", "screened_x", "raw", "raw_x", "passes", "passes_x", "passes_raw_too", "passes_raw_too_x"]].assign(more=j.lap_gain_x - j.lap_gain)
+
+
+def shares_at_84(t) -> pd.DataFrame:
+    """Family D: how lap time and failures depend on the share of the grip used in corners, at 8.4 m/s top speed."""
+    q = t[t.plan.str.fullmatch(r"c\d\.\d\d_v8\.4") | ((t.mu_scale == 0.6) & (t.plan == REF))]
+    q = q.assign(share=[0.80 if p == REF else float(p[1:5]) for p in q.plan]).drop_duplicates(["mu_scale", "share", "family"])
+    return q[["mu_scale", "share", "family", "lap_gain", "unsafe", "screened", "raw", "d_screened", "d_raw", "passes", "passes_raw_too"]].sort_values(["mu_scale", "share", "family"])
+
+
 def corner_speed(runs) -> pd.DataFrame:
     """K4: slowest speed in every corner sector, driven against planned, with the largest error to the line there."""
     d = []
@@ -250,7 +264,7 @@ def main():
     runs = oracle.load(folder)
     c = cells(runs)
     t = table(c)
-    r = dict(cells=t, best=best(c), frontier=frontier(c), level_best=level_best(t), parts=parts(t), corner_speed=corner_speed(runs))
+    r = dict(cells=t, best=best(c), frontier=frontier(c), level_best=level_best(t), parts=parts(t), longitudinal=longitudinal(t), shares=shares_at_84(t), corner_speed=corner_speed(runs))
     timed = {(x.plan, x.mu_scale) for x in t.itertuples() if np.isfinite(x.gain) and x.plan != REF}
     r["sectors"] = sector_gain(runs, sorted(timed, key=lambda z: (z[1], z[0])))
     used = {(p, mu) for mu in MUS for p in r["best"][f"plan_{mu:g}"].dropna().unique() if p != REF}

@@ -156,7 +156,7 @@ The advantage grows, but only a little. As a share of SlipMPC's failures it does
 *Mild pushes were driven at friction 0.6 and 1.0 only.*
 
 - **Side pushes and light yaw pushes:** the residual gets 1 to 7 points worse from 8.4 to 14 m/s, SlipMPC 6 to 22 points.
-- **Harder yaw pushes:** both get worse, and the residual loses part of its lead. Most of these failures are spins and wall contacts.
+- **Harder yaw pushes:** both get worse, and the residual loses part of its lead. Most of these failures are spins and wall contacts. At friction 0.6 one reason is plain: these pushes (2.2 and 2.7 N m) are stronger than the largest moment the front tires can give there (1.9 N m), so no steering can hold the car while the push lasts. That does not explain friction 1.0, where the front tires can give 3.2 N m. There the lead over the moderate push shrinks too, from 8 to 2 points.
 - **At 10 m/s the residual still takes these pushes better than SlipMPC does at 8.4 m/s:** 4.2 points fewer failures (interval 2.1 to 6.3, and 3.0 to 5.1 for the single seeds). At 14 m/s the two are about equal.
 
 ### Friction

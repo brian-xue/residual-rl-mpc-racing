@@ -90,16 +90,17 @@ def controller_gap(m) -> tuple[pd.DataFrame, pd.DataFrame]:
     return pd.DataFrame(rows), pd.DataFrame(change)
 
 
-def gap_by_kind(d) -> pd.DataFrame:
-    """The residual's advantage and its change from 8.4 to 14 m/s for each kind and size of push. Not one of the planned tests. Mild pushes
-    were driven at friction 0.6 and 1.0 only."""
-    rows, q = [], d[d.place.isin(FIXED)]
-    for k in ("side", "yaw"):
-        for lv in ("mild", "moderate", "strong"):
-            g, h = controller_gap(q[(q.kind == k) & (q.level == lv)])
-            for s in (*RL, "all seeds"):
-                x, y = g[g.seed == s].set_index("plan"), h[(h.seed == s) & (h.plan == FOURTEEN)].iloc[0]
-                rows.append(dict(kind=k, level=lv, seed=s, **{f"{c}_{SPEED[p]:g}": x[c][p] for c in ("slipmpc", "residual", "gap") for p in PLANS}, change=y.points, lo=y.lo, hi=y.hi))
+def gap_by_kind(d, friction=False) -> pd.DataFrame:
+    """The residual's advantage and its change from 8.4 to 14 m/s for each kind and size of push, and also for each ``friction``. Not one of
+    the planned tests. Mild pushes were driven at friction 0.6 and 1.0 only. ``front_tires``: the largest yaw moment they can give."""
+    rows, q, p = [], d[d.place.isin(FIXED)], NOMINAL_PARAMS
+    front = p["mu"] * p["m"] * 9.81 * p["lr"] / (p["lf"] + p["lr"]) * p["lf"]  # [N m] at friction 1.0
+    for key, m in q.groupby(["kind", "level", *(["mu_scale"] if friction else [])]):
+        g, h = controller_gap(m)
+        for s in (*RL, "all seeds"):
+            x, y = g[g.seed == s].set_index("plan"), h[(h.seed == s) & (h.plan == FOURTEEN)].iloc[0]
+            more = dict(mu_scale=key[2], front_tires=front * key[2]) if friction else {}
+            rows.append(dict(kind=key[0], level=key[1], **more, seed=s, **{f"{c}_{SPEED[v]:g}": x[c][v] for c in ("slipmpc", "residual", "gap") for v in PLANS}, change=y.points, lo=y.lo, hi=y.hi))
     return pd.DataFrame(rows)
 
 
@@ -296,7 +297,7 @@ def main():
     t = dict(speed_effect=speed_effect(d), overview=coverage(main_set(d), ()), coverage=coverage(d), by_place=shares(d, ["place", "level"]), by_friction=shares(main_set(d), ["mu_scale"]), by_size=shares(main_set(d), ["kind", "level"]),
              by_track=shares(main_set(d), ["track"]), by_corner=shares(main_set(d), ["track", "corner"]), by_speed=by_speed(d), severity=severity(main_set(d)), settling=settling(), deviation=deviation(d), reference_failures=reference_failures(d), failure_kinds=failure_kinds(d))
     t["gap"], t["gap_change"] = controller_gap(main_set(d))
-    t["gap_by_kind"], t["faster_than_slipmpc"] = gap_by_kind(d), faster_than_slipmpc(d)
+    t["gap_by_kind"], t["gap_by_kind_friction"], t["faster_than_slipmpc"] = gap_by_kind(d), gap_by_kind(d, friction=True), faster_than_slipmpc(d)
     if (runs / "p2.csv.gz").exists():
         old = bench.load(HERE / "step1_dev")["p2"]
         t["p2_in_motion"], j = p2_compare(read(runs / "p2.csv.gz"), old[old.plan.isin(PLANS)])
