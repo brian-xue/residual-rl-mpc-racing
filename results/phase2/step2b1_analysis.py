@@ -75,6 +75,9 @@ def load(where: str, new=NEW) -> dict:
     out["more"] = tag(once(d[d.plan.isin(ORDER)], KEY).assign(failure=lambda x: x.failure.fillna("")))
     d = read(PUSHES[where], "pushes").fillna(dict(failure="", twin_failure="", corner="", place=""))
     out["pushes"] = tag(once(main_set(d[d.plan.isin(ORDER)]), ["plan", "controller", *CASE]))
+    for k, key in (("sectors", ["lap", "sector"]), ("profile", ["sector"])):
+        d = pd.concat([p[k] for p in parts if k in p], ignore_index=True)
+        out[k] = d[d.plan.isin(ORDER) & d.mu_scale.isin(MUS)].drop_duplicates(["plan", "controller", "track", "direction", "mu_scale", *key])
     return out
 
 
@@ -375,12 +378,73 @@ def by_group(runs: dict, by: str) -> pd.DataFrame:
     return d.groupby(["kind", "family", by, "speed", "line"]).safe.agg(runs="size", failed=failed).unstack("line").reset_index().pipe(lambda x: x.set_axis([c[0] if not c[1] else f"{c[0]}_{c[1]}" for c in x.columns], axis=1))
 
 
+def by_corner(runs: dict, pairs=(("L0", "L1"), ("L1", "L2"))) -> pd.DataFrame:
+    """Where a line saves and where it costs, residual, 10 to 14 m/s together: disturbed starts by the sector in which they failed, pushes by their corner."""
+    d = score.p2_sets(runs["p2"])["raw"].assign(kind="disturbed starts", place_=lambda x: x.fail_sector.fillna(""))
+    q = runs["pushes"][runs["pushes"].place.isin(STRAIGHT) & (runs["pushes"].twin_failure == "")].assign(kind=lambda x: x.kind + " pushes", place_=lambda x: x.corner)
+    rows = []
+    for a, b in pairs:
+        for x, key in ((d, ["kind", "controller", "track", "mu_scale", "scenario", "speed"]), (q, ["controller", *CASE, "speed"])):
+            x = x[(x.family == "residual") & (x.speed > SPEED[REF])]
+            m = x[x.line == a].merge(x[x.line == b], on=key, suffixes=("_a", "_b"), validate="one_to_one")
+            m = m[m.safe_a != m.safe_b]
+            m = m.assign(at=np.where(m.safe_a, m.place__b, m.place__a), saved=m.safe_b.astype(int), new=m.safe_a.astype(int))
+            rows.append(m.groupby(["kind", "track", "at"])[["saved", "new"]].sum().reset_index().assign(a=a, b=b))
+    t = pd.concat(rows, ignore_index=True)
+    return t.assign(net=t.saved - t.new).sort_values(["a", "kind", "net"], ascending=[True, True, False], kind="stable")
+
+
+def spread_of(t: pd.DataFrame) -> pd.DataFrame:
+    """Is the net gain broad? Places that gain and lose, and the share of the net gain that the best three places make."""
+    g = t.groupby(["a", "b", "kind"])
+    return g.apply(lambda x: pd.Series(dict(net=x.net.sum(), places=len(x), better=(x.net > 0).sum(), worse=(x.net < 0).sum(), tracks_better=(x.groupby("track").net.sum() > 0).sum(), best_three=x.net.nlargest(3).sum())), include_groups=False).reset_index()
+
+
 def inputs(runs: dict) -> pd.DataFrame:
     """Policy inputs outside the range seen in training: the largest share of steps of any single input."""
     d = runs["inputs"]
     g = d.groupby(["plan", "controller", "input"])[["steps", "below", "above"]].sum()
     s = (100 * (g.below + g.above) / g.steps).reset_index(name="percent").sort_values("percent", ascending=False).drop_duplicates(["plan", "controller"])
     return s.assign(line=s.plan.map(lambda p: families.split(p)[0]), speed=s.plan.map(lambda p: SPEED[families.split(p)[1]])).sort_values(["controller", "line", "speed"])
+
+
+def first_broken(v: pd.DataFrame) -> pd.DataFrame:
+    """Going up in speed on one line: the first top speed that breaks a rule, and which. Until then: the least that is left of any allowance."""
+    out = []
+    for (where, line, fam), g in v.groupby(["set", "line", "family"], sort=False):
+        g = g.sort_values("speed")
+        bad, ok = g[~g.meets], g[g.meets]
+        out.append(dict(set=where, line=line, family=fam, fastest_within=float(ok.speed.max()) if len(ok) else np.nan, first_broken_at=float(bad.speed.iloc[0]) if len(bad) else np.nan, first_broken=bad.fails.iloc[0] if len(bad) else "",
+                        spare_screened=int(ok["spare_P2-screened"].iloc[-1]) if len(ok) else np.nan, spare_raw=int(ok["spare_P2-raw"].iloc[-1]) if len(ok) else np.nan))
+    return pd.DataFrame(out)
+
+
+def sector_times(runs: dict) -> pd.DataFrame:
+    """Flying laps: time won against today's Phase I in every sector [ms], mean over friction. Same gates on the map for every line and plan."""
+    key = ["controller", "track", "mu_scale", "sector"]
+    t = runs["sectors"].groupby(["plan", *key]).sector_time.mean().rename("time").reset_index()
+    m = t.merge(t[t.plan == REF].drop(columns="plan"), on=key, suffixes=("", "_ref")).assign(won=lambda x: 1e3 * (x.time_ref - x.time))
+    s = m.plan.map({p: families.split(p) for p in ORDER})
+    m = m.assign(line=s.str[0], speed=s.str[1].map(SPEED), family=m.controller.map(family), kind=np.where(m.sector.str[0] == "S", "straight", "corner"))
+    return m.groupby(["line", "speed", "family", "track", "sector", "kind"]).agg(time=("time", "mean"), time_ref=("time_ref", "mean"), won=("won", "mean")).reset_index()
+
+
+def sector_kinds(t: pd.DataFrame) -> pd.DataFrame:
+    """The same per lap: how much is won on the straights and how much in the corners, mean over tracks, in percent of today's lap."""
+    g = t.groupby(["line", "speed", "family", "track", "kind"]).won.sum().unstack().reset_index()
+    g = g.merge(t.groupby(["line", "speed", "family", "track"]).time_ref.sum().rename("lap").reset_index())
+    for k in ("straight", "corner"):
+        g[k] = 100 * g[k] / (1e3 * g.lap)
+    return g.groupby(["line", "speed", "family"])[["straight", "corner"]].mean().reset_index().assign(together=lambda x: x.straight + x.corner)
+
+
+def on_straights(runs: dict) -> pd.DataFrame:
+    """Flying laps, straights only: highest speed, where braking begins before the next corner, and speed at the corner's entry; residual and SlipMPC."""
+    d = runs["profile"][runs["profile"].sector.str[0] == "S"]
+    s = d.plan.map({p: families.split(p) for p in ORDER})
+    d = d.assign(line=s.str[0], speed=s.str[1].map(SPEED), family=d.controller.map(family))
+    d = d.assign(reaches=d.v_max >= d.speed - 0.05)
+    return d.groupby(["family", "line", "speed"]).agg(straights=("sector", "size"), v_max=("v_max", "mean"), reaches_top_percent=("reaches", lambda x: 100 * x.mean()), braking_begins_m=("drop_m", "mean"), v_corner_entry=("v_out", "mean")).reset_index()
 
 
 # ------------------------------------------------------------------------------------------------ figure
@@ -390,12 +454,14 @@ MARK = {"L0": "o", "L1": "D", "L2": "s"}
 
 def fig_frontier(each: pd.DataFrame, shares: pd.DataFrame, path):
     """Lap time won against failures, one line per line family with a point per top speed. Columns: controllers. Rows: what fails."""
-    cols = [("slip-mpc", "SlipMPC"), *((c, f"Residual s{c[-1]}") for c in RL)]
+    cols = [("slip-mpc", "SlipMPC"), *((c, f"Residual s{c[-1]}") for c in RL), ("worst", "Residual, worst seed")]
     n = {"dev": 400, "val": 600}
     d = each.assign(raw_n=each.set.map(n)).groupby(["line", "speed", "controller"]).agg(gain=("gain", "mean"), raw=("raw", "sum"), screened=("screened", "sum"), n=("raw_n", "sum")).reset_index()
     d = d.assign(raw=100 * d.raw / d.n, screened=100 * d.screened / d.n).merge(shares, on=["line", "speed", "controller"])
     rows = [("raw", "P2-raw"), ("screened", "P2-screened"), ("side", "Side pushes"), ("yaw", "Yaw pushes")]
-    fig, axes = plt.subplots(len(rows), len(cols), figsize=(11, 9.4), sharex=True, sharey="row", layout="constrained")
+    worst = d[d.controller.isin(RL)].groupby(["line", "speed"]).agg(gain=("gain", "min"), **{k: (k, "max") for k, _ in rows}).reset_index()
+    d = pd.concat([d, worst.assign(controller="worst")], ignore_index=True)
+    fig, axes = plt.subplots(len(rows), len(cols), figsize=(13, 9.4), sharex=True, sharey="row", layout="constrained")
     for i, (k, title) in enumerate(rows):
         for j, (c, who) in enumerate(cols):
             ax = axes[i, j]
@@ -436,7 +502,7 @@ def main():
     runs = {w: load(w, new) for w in o.sets}
     each = pd.concat([against_today(r, w) for w, r in runs.items()], ignore_index=True)
     v = verdict(each)
-    t = dict(controllers=each, verdict=v)
+    t = dict(controllers=each, verdict=v, first_broken=first_broken(v))
     out.mkdir(exist_ok=True)
     if "dev" in runs:
         formal = candidates(v)
@@ -449,6 +515,10 @@ def main():
         t[f"{w}_rooms"], t[f"{w}_by_room"] = near, by_room(r["p2"], near)
         tr = transitions(r, line_pairs())
         t[f"{w}_transitions"], t[f"{w}_avoided"] = tr, avoided(tr)
+        t[f"{w}_by_corner"] = (at := by_corner(r))
+        t[f"{w}_spread"] = spread_of(at)
+        t[f"{w}_sectors"] = (sec := sector_times(r))
+        t[f"{w}_sector_kinds"], t[f"{w}_straights"] = sector_kinds(sec), on_straights(r)
     if len(runs) == 2:
         al, r = both_sets(runs), pd.concat([t["dev_rooms"], t["val_rooms"]])
         t["steps_together"], t["hypotheses"] = steps_together(al), (h := hypotheses(runs, r, None))

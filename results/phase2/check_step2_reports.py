@@ -336,6 +336,46 @@ def step2b1():
             add("step2b1", "planned gain", row(f"{label}, {x}", *["–" if (x, p) == ("L0", "v8.4") else sign((100 * (1 - z[f"time_{p}"] / base.loc[z.index, "time_v8.4"])).mean(), 1) + "%" for p in ("v8.4", "v10", "v12", "v14")]))
 
 
+    if (HERE / "step2b1_tables/verdict.csv").exists():
+        step2b1_results()
+
+
+def step2b1_results():
+    rd = lambda n: pd.read_csv(HERE / f"step2b1_tables/{n}.csv")  # noqa: E731
+    e, v, sets = rd("controllers"), rd("verdict"), {"dev": "development", "val": "validation"}
+    fams, keys = {"SlipMPC": [MPC], "residual": RL}, ("unsafe", "screened", "raw", "failed_stints")
+    pct = lambda x: f"{x.points:+.1f} [{x.lo:+.1f}, {x.hi:+.1f}]"  # noqa: E731
+    for w in [w for w in sets if w in set(e.set)]:
+        z, r = e[e.set == w].set_index(["family", "line", "speed", "controller"]), v[v.set == w].set_index(["family", "line", "speed"])
+        for fam, cs in fams.items():
+            label = {"SlipMPC": "SlipMPC", "residual": "Residual"}[fam]
+            j = lambda x, y, k: "/".join(f"{z.loc[(fam, x, y, c), k]:.0f}" for c in cs)  # noqa: B023, E731
+            add("step2b1", f"the rules, {sets[w]}", row(f"{label}, today's Phase I", *[j("L0", 8.4, k) for k in keys], "–", "–", "–"))
+            for (f, x, y), q in r.iterrows():
+                if f == fam:
+                    gain = f"{abs(q.worst_gain):.1f}% {'faster' if q.worst_gain > 0 else 'slower'}"
+                    add("step2b1", f"the rules, {sets[w]}", row(f"{label}, {x}, {y:g} m/s", *[j(x, y, k) for k in keys], gain, "yes" if q.meets else f"no: {q.fails}", f"{q.more_yaw:+.1f}"))
+        c = rd(f"{w}_steps")
+        c = c[c.controller.isin(["slip-mpc", "residual"])].assign(line=lambda x: x.a.map(lambda p: "L1" if p.endswith("_r35") else "L2" if p.endswith("_g35") else "L0"), step=lambda x: x.a.str.extract(r"v([\d.]+)_")[0] + " → " + x.b.str.extract(r"v([\d.]+)_")[0])
+        for (who, x, st), g in c.groupby(["controller", "line", "step"], sort=False):
+            g = g.set_index("kind")
+            if len(g) == 4:
+                add("step2b1", f"steps in speed, {sets[w]}", row({"slip-mpc": "SlipMPC"}.get(who, "Residual") + f", {x}, {st} m/s", f"{g.gain.iloc[0]:+.1f}", *[pct(g.loc[k]) for k in ("P2-raw", "P2-screened", "side pushes", "yaw pushes")]))
+        c = rd(f"{w}_lines")
+        c = c[c.controller == "residual"].assign(pair=lambda x: x.a.map(lambda p: "L1" if p.endswith("_r35") else "L0") + " → " + x.b.map(lambda p: "L1" if p.endswith("_r35") else "L2"), speed=lambda x: x.a.str.extract(r"v([\d.]+)_")[0].astype(float))
+        for (pair, speed), g in c.groupby(["pair", "speed"], sort=False):
+            g = g.set_index("kind")
+            if len(g) == 4:
+                add("step2b1", f"lines, {sets[w]}", row(pair, f"{speed:g} m/s", *[f"{g.failed_a[k]:.0f} → {g.failed_b[k]:.0f}" for k in ("P2-raw", "P2-screened")], *[f"{g.failed_a[k]:.0f} → {g.failed_b[k]:.0f}, {pct(g.loc[k])}" for k in ("side pushes", "yaw pushes")]))
+        k = rd(f"{w}_sector_kinds").set_index(["family", "line", "speed"])
+        for x in ("L0", "L1", "L2"):
+            if ("residual", x, 14.0) in k.index:
+                add("step2b1", f"sectors, {sets[w]}", row(x, *[f"{k.straight['residual', x, y]:+.1f} / {k.corner['residual', x, y] + 0.0:+.1f}" for y in (10.0, 12.0, 14.0)]))
+    if (HERE / "step2b1_tables/hypotheses.csv").exists():
+        for x in rd("hypotheses").itertuples():
+            add("step2b1", "hypotheses", row(x.hypothesis, x.value, "yes" if x.shown else "no"))
+
+
 def summary():
     z = pd.read_csv(HERE / "step2a0_tables/room_starts.csv")
     for p, v in ((TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
