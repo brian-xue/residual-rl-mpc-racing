@@ -1,4 +1,4 @@
-"""Do the reports of steps 1.5, 2A-0, 2A-1 and 2B-0 say what the generated tables say? Rebuilds the rows of their result tables and looks each one up.
+"""Do the reports of steps 1.5, 2A-0, 2A-1, 2B-0 and 2B-1 say what the generated tables say? Rebuilds the rows of their result tables and looks each one up.
 
     uv run python results/phase2/check_step2_reports.py            # check
     uv run python results/phase2/check_step2_reports.py --print    # show the rows, ready to paste
@@ -307,6 +307,35 @@ def step2b0_val(folder=HERE / "step2b0_val_tables"):
         add("step2b0_val", "expectations", row(k, text, value, "yes" if x.shown[k] else "no"))
 
 
+def step2b1():
+    d = pd.read_csv(HERE / "step2b1_tables/geometry.csv")
+    base = d[d.line == "L0"].set_index("track")
+    sign = lambda x, n: "0" if round(x, n) == 0 else f"{x:+.{n}f}".replace("-", "−")  # noqa: E731
+
+    def cells(value, n=0, unit="", rel=False, first=True):
+        """One cell per line: lowest to highest of the ten tracks."""
+        z = []
+        for x in ("L0", "L1", "L2"):
+            v = value(d[d.line == x].set_index("track"))
+            f = (lambda q: sign(q, n)) if rel else (lambda q: "0" if q == 0 else f"{q:.{n}f}")  # noqa: E731
+            z.append("" if x == "L0" and not first else f(v.min()) + unit if f(v.min()) == f(v.max()) else f"{f(v.min())} to {f(v.max())}{unit}")
+        return z
+
+    against = lambda k: lambda x: 100 * (x[k] / base.loc[x.index, k] - 1)  # noqa: E731
+    add("step2b1", "geometry",
+        row("Least room", *cells(lambda x: 100 * x.room_min, unit=" cm")), row("Room, 5th percentile of the lap", *cells(lambda x: 100 * x.room_p5, unit=" cm")),
+        row("Share of the lap with less than 35 cm", *cells(lambda x: 100 * x.short_share, 1, "%")),
+        row("Shift from L0, mean", *cells(lambda x: 100 * x.shift_mean, unit=" cm", first=False)), row("Shift from L0, largest", *cells(lambda x: 100 * x.shift_max, unit=" cm", first=False)),
+        row("Length", *cells(against("length_m"), 2, "%", True, False)), row("Curvature, median (1/m)", *cells(lambda x: x.kappa_p50, 3)), row("Curvature, 99th percentile", *cells(against("kappa_p99"), 1, "%", True, False)),
+        row("Curvature, highest", *cells(against("kappa_max"), 1, "%", True, False)), row("Turning, whole lap", *cells(against("turning_rad"), 1, "%", True, False)),
+        row("Change of curvature along the line, rms", *cells(against("dkappa_rms"), 1, "%", True, False)), row("Change of curvature, largest", *cells(against("dkappa_max"), 1, "%", True, False)),
+        row("Curvature peaks, more or fewer", *cells(lambda x: x.bends - base.loc[x.index, "bends"], 0, "", True, False)))
+    for w, label in (("dev", "Development"), ("val", "Validation")):
+        for x in ("L0", "L1", "L2"):
+            z = d[(d.line == x) & (d.set == w)].set_index("track")
+            add("step2b1", "planned gain", row(f"{label}, {x}", *["–" if (x, p) == ("L0", "v8.4") else sign((100 * (1 - z[f"time_{p}"] / base.loc[z.index, "time_v8.4"])).mean(), 1) + "%" for p in ("v8.4", "v10", "v12", "v14")]))
+
+
 def summary():
     z = pd.read_csv(HERE / "step2a0_tables/room_starts.csv")
     for p, v in ((TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
@@ -316,7 +345,7 @@ def summary():
 
 
 REPORTS = {"summary": ("phase2_decision_summary.md", summary), "step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1), "step2b0": ("phase2_step2b0.md", step2b0),
-           "step2b0_val": ("phase2_step2b0_val.md", step2b0_val)}
+           "step2b0_val": ("phase2_step2b0_val.md", step2b0_val), "step2b1": ("phase2_step2b1.md", step2b1)}
 
 if __name__ == "__main__":
     bad = 0

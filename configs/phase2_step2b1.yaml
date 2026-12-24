@@ -1,0 +1,41 @@
+# Phase II, step 2B-1: three families of lines at four top speeds (docs/phase2_step2b1.md, pilot/families.py).
+# Controllers, starts, disturbances, timing gates and safety rules are those of configs/phase2.yaml; pushes are those of configs/phase2_step15.yaml.
+tracks:
+  dev: [Austin, Catalunya, Silverstone, Spielberg]
+  val: [BrandsHatch, Monza, Oschersleben, Sakhir, Spa, Zandvoort]
+plans: [v8.4_a4_b4, v10_a4_b4, v12_a4_b4, v14_a4_b4]   # top speed 8.4, 10, 12, 14 m/s; 4 m/s^2 along the track; the corner cap of Phase I
+reference: {line: L0, plan: v8.4_a4_b4}                # "today's Phase I": the same controller with the Phase I plan on the Phase I line
+
+lines:                             # suffix of the plan names on this line
+  L0: ""                           # the Phase I line
+  L1: r35                          # step 2B-0, from its frozen folders: 35 cm of room where the 10 m/s plan is fast and on the 10 m after that
+  L2: g35                          # new: 35 cm of room wherever there is a wall. Everything else as for L1
+line:                              # L2. The numbers are those of configs/phase2_step2b0.yaml; a test compares them
+  room_m: 0.35
+  spare_m: 0.02
+  edge_m: 0.10
+  pull: 1.0e-3
+
+pushes: [moderate, strong]         # of step 1.5, 0.1 s, both directions, four friction levels
+push_places:                       # as in step 2B-0
+  dev: [straight, approach, entry, apex, exit]
+  val: [straight, approach]
+more_starts: {per_track: 16, mu_scale: 0.6}
+
+# What is driven. Everything else in the grid exists: steps 1, 1.5 and 2B-0. "laps" include the stress level 0.55; "stress" is that level only.
+runs:
+  dev:
+    L0: {v12_a4_b4: [stints, starts, pushes], v14_a4_b4: [stints]}
+    L1: {v8.4_a4_b4: [stress], v10_a4_b4: [stress], v12_a4_b4: &all [laps, p2, stints, starts, pushes], v14_a4_b4: *all}
+    L2: {v8.4_a4_b4: *all, v10_a4_b4: *all, v12_a4_b4: *all, v14_a4_b4: *all}
+  val:
+    L0: {v8.4_a4_b4: [starts], v10_a4_b4: [starts], v12_a4_b4: *all, v14_a4_b4: *all}
+    L1: {v8.4_a4_b4: *all, v10_a4_b4: [stress], v12_a4_b4: *all, v14_a4_b4: [stress, starts, pushes]}
+    L2: {v8.4_a4_b4: *all, v10_a4_b4: *all, v12_a4_b4: *all, v14_a4_b4: *all}
+
+rules:                             # docs/phase2_step2b1.md, protocol. Against today's Phase I, every controller and seed on its own
+  min_gain_percent: {dev: 3.0, val: 5.0}     # flying laps, worst seed: step 2B-0 and the benchmark
+  same_gain_points: 1.0                      # smaller differences in lap time count as none
+  material_points: 1.0                       # smallest change of the share of failed pushes that counts, as in steps 1.5 and 2B-0
+  max_cost_points: 0.5                       # H2: lap time that L2 may cost against L1 at the same speed
+  bootstrap: 10000
