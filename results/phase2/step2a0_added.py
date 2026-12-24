@@ -1,0 +1,114 @@
+"""Cells added to step 2A-0 while it was being driven (docs/phase2_step2a0.md, "Added during the runs"), for two reasons:
+
+1. The planned shares started at 0.70, and at friction 0.8 and 1.0 that is already too fast. The Phase I cap is a share of 0.60 and 0.48.
+2. A strategy may have 4 more failed starts of 400 at whichever level it likes, but the planned stages go on only with cells that have at most
+   1 more of 100 at their own level. The step 1 plans have flying laps anyway, so the search would have favored them.
+
+    PYTHONPATH=. uv run python results/phase2/step2a0_added.py [workers]                    # all stages, after those of pilot.oracle
+    PYTHONPATH=. uv run python results/phase2/step2a0_added.py val c0.65_v8.4@0.8 ...       # named cells on the validation tracks
+
+Same plans, driving and counting as ``pilot.oracle``; results in step2a0_added/ and step2a0_val/.
+"""
+
+import json
+import pathlib
+import re
+import sys
+
+import pandas as pd
+
+from pilot import bench, oracle, score, telemetry
+from pilot.checkpoints import sha256
+
+HERE = pathlib.Path(__file__).parent
+OUT, VAL = HERE / "step2a0_added", HERE / "step2a0_val"
+SHARES = {0.8: (0.65,), 1.0: (0.50, 0.55, 0.60, 0.65)}
+STAGES = ("cap", "both", "fixed_cap", "longitudinal", "stints")
+MUS, SPEEDS = bench.spec()["mu_scale"]["main"], oracle.spec()["v_cap"]
+BUDGET = 4 * oracle.spec()["rules"]["overall_points"]  # more failed starts of 400 that a strategy may have
+
+
+def register():
+    """All plans of ``pilot.oracle`` and the added shares, in this process."""
+    oracle.register()
+    more = [(f"c{s:.2f}_v{v:g}{x}", mu) for mu, shares in SHARES.items() for s in shares for v in SPEEDS for x in ("", "_x")]
+    bench.add_plans({oracle.tag(n, mu): oracle.limits(n, mu) for n, mu in more}, start=dict(beyond_grip="nearest"))
+
+
+def load() -> dict:
+    """Step 1, the planned stages and the added ones, in one set of tables."""
+    parts = [oracle.load(HERE / "step2a0"), *(bench.load(OUT / s) for s in STAGES if (OUT / s / "laps.csv.gz").exists() or (OUT / s / "stints.csv.gz").exists())]
+    return {k: pd.concat([p[k] for p in parts if k in p], ignore_index=True) for k in ("laps", "p2", "stints", "sectors", "profile", "inputs") if any(k in p for p in parts)}
+
+
+def within(runs) -> dict:
+    """Per friction level, the cells that a strategy could use: laps no worse, at most BUDGET more failures in P2-screened, every seed.
+    One row per plan, family and controller."""
+    out = {}
+    for mu in MUS:
+        j = oracle.judge(runs, mu)
+        j = j[j.plan.isin(oracle.spec()["top_speed_only"]) | j.plan.map(lambda p: bool(oracle.NAME.fullmatch(p)))]
+        j = j.assign(more=j.screened - j.screened_ref, more_raw=j.raw - j.raw_ref)
+        ok = (j.laps_ok & (j.more <= BUDGET)).groupby([j.plan, j.family]).transform("all")
+        out[mu] = j[ok]
+    return out
+
+
+def undominated(d) -> list[str]:
+    """Plans of one level and family for which no other plan is at least as fast with no more failures in either set, for every seed."""
+    gain = d.groupby("plan").lap_gain.min()
+    fails = d.set_index(["plan", "controller"])[["more", "more_raw"]].unstack("controller")
+    names = sorted(gain.index)
+    as_good = lambda a, b: gain[a] >= gain[b] and bool((fails.loc[a] <= fails.loc[b]).all())  # noqa: E731
+    return [p for i, p in enumerate(names) if not any(as_good(q, p) and (not as_good(p, q) or k < i) for k, q in enumerate(names) if q != p)]
+
+
+def cells_of(stage: str) -> list[tuple[str, float]]:
+    if stage == "cap":
+        return [(f"c{s:.2f}_v{SPEEDS[0]:g}", mu) for mu, shares in SHARES.items() for s in shares]
+    runs = load()
+    good = within(runs)
+    kind = "stints" if stage == "stints" else "laps"
+    have = {(p, mu) for mu in MUS for p in oracle.at_level({kind: runs[kind]}, mu)[kind].plan.unique()} | {("c0.80_v8.4", oracle.LOW)}  # Phase I itself
+    of = lambda mu, fam: good[mu][good[mu].family == fam]  # noqa: E731
+    fixed = lambda p: p[0] == "f" and float(p[1:5]) < 0.80  # noqa: E731
+    if stage == "both":  # higher top speeds for every share that a strategy could use at 8.4 m/s
+        want = [(f"{p[:5]}_v{v:g}", mu) for mu in MUS for p in good[mu].plan.unique() if re.fullmatch(r"c\d\.\d\d_v8\.4", p) for v in SPEEDS[1:]]
+    elif stage == "fixed_cap":  # fixed plans that could be used at 0.6: at the other levels
+        want = [(p, mu) for p in good[oracle.LOW].plan.unique() if fixed(p) for mu in MUS[1:]]
+    elif stage == "longitudinal":  # harder braking and accelerating for the fastest cell of every level and family
+        c = lambda mu, fam: of(mu, fam)[of(mu, fam).plan.str.fullmatch(r"c\d\.\d\d_v[\d.]+")]  # noqa: E731
+        want = [(c(mu, fam).groupby("plan").lap_gain.min().idxmax() + "_x", mu) for mu in MUS[1:] for fam in score.FAMILIES if len(c(mu, fam))]
+    else:  # flying laps: cells chosen per level unless another one is as good or better, and fixed plans that could pass as a whole
+        want = [(p, mu) for mu in MUS for fam in score.FAMILIES for p in undominated(of(mu, fam)[~of(mu, fam).plan.str.startswith("f")])]
+        for fam in score.FAMILIES:
+            for p in filter(fixed, of(oracle.LOW, fam).plan.unique()):
+                d = [of(mu, fam)[of(mu, fam).plan == p].set_index("controller").more for mu in MUS]
+                want += [(p, mu) for mu in MUS] if all(len(x) for x in d) and (sum(d) <= BUDGET).all() else []
+    return [c for c in dict.fromkeys(want) if c not in have]
+
+
+def drive(cells, kinds, tracks: str, out: pathlib.Path, workers=8):
+    if out.exists():
+        sys.exit(f"error: {out} exists")
+    print(f"{out.parent.name}/{out.name}: {len(cells)} cells: " + " ".join(oracle.tag(*c) for c in cells), flush=True)
+    info = dict(git=telemetry._git(), settings=oracle.spec(), added_shares={str(k): v for k, v in SHARES.items()}, scenarios=sha256(bench.DIR / "manifest.json"), tracks=tracks, cells=cells,
+                code={f: sha256(oracle.ROOT / f) for f in ("results/phase2/step2a0_added.py", "pilot/oracle.py", *bench.FROZEN)})
+    want = {oracle.tag(n, mu): mu for n, mu in cells}
+    jobs = [j for j in bench.make_jobs(kinds, list(want), bench.available(bench.spec()["controllers"]), bench.spec()["tracks"][tracks]) if j["mu_scale"] == want[j["plan"]]]
+    res = bench.drive(jobs, workers, setup=register) if jobs else {}
+    out.mkdir(parents=True)
+    bench.save({k: d.assign(plan=d.plan.str.split("@").str[0]) for k, d in res.items()}, out)
+    (out / "run.json").write_text(json.dumps(info, indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a and a[0] == "val":
+        drive([(p, float(mu)) for p, _, mu in (c.partition("@") for c in a[1:])], ["laps", "p2", "stints"], "val", VAL)
+    else:
+        for s in STAGES:
+            if (OUT / s).exists():
+                print(s, "has been driven")
+            else:
+                drive(cells_of(s), ["stints"] if s == "stints" else ["laps", "p2"], "dev", OUT / s, int(a[0]) if a else 8)
