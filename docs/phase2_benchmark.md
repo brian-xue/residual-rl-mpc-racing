@@ -1,14 +1,14 @@
-# Phase II benchmark (step 0)
+# Phase II benchmark
 
-The measuring tools for the [Phase II plan](phase2_plan.md): what is driven, how it is timed, and what was checked before any plan is ranked. Settings are in [configs/phase2.yaml](../configs/phase2.yaml). The scenarios made from them are in [benchmarks/phase2/](../benchmarks/phase2/manifest.json) and do not change; a new version needs its own folder.
+The measuring tools for the [Phase II plan](phase2_plan.md): what is driven, how it is timed, and what was checked before any plan is ranked. Settings are in [configs/phase2.yaml](../configs/phase2.yaml). The scenarios made from them are in [benchmarks/phase2_v2/](../benchmarks/phase2_v2/manifest.json) and do not change; a new version needs its own folder. Version 1, [benchmarks/phase2/](../benchmarks/phase2/manifest.json), was used for the step 0 reference below; its disturbed starts are the raw set of version 2.
 
 ## What is driven
 
 | Kind | One run | Per track and controller | Used for |
 | --- | --- | --- | --- |
 | `laps` | one lap from a steady state | 4 friction levels × 3 starts | safety; regression against Phase I |
-| `p2` | 3 s after a disturbed start | 100 draws, 25 per friction level | disturbance rejection |
-| `recovery` | a whole lap after a disturbed start, and the same lap undisturbed | the first 20 of those draws | time lost, time to recover |
+| `p2` | 3 s after a disturbed start | two sets of 100 draws, 25 per friction level | disturbance rejection |
+| `recovery` | a whole lap after a disturbed start, and the same lap undisturbed | the first 20 of each set | time lost, time to recover |
 | `stints` | a warm-up lap and five timed laps, without a reset | 4 friction levels × 1 start | pace and consistency |
 
 Controllers: SlipMPC, and the frozen Phase I residual with seeds 0, 1 and 2. Friction μ/μ₀: 0.6, 0.65, 0.8, 1.0. The stress level 0.55 can be added to `laps` and is only reported.
@@ -40,7 +40,7 @@ These two are only needed for the final test, and are separate from the forward 
 - `reference.direction: reverse` drives the same line the other way. Starts, gates and draws are made for the reversed track by the same rules.
 - [`pilot.line`](../pilot/line.py) makes a line from the centerline, the track width and the walls, for tracks that have none (Montreal, Shanghai). It picks the fastest of five minimum-curvature candidates that pass the footprint check.
 
-The manifest lists the commit and file hashes it was made from. It is written again, with the final scoring code, right before step 1.
+The manifest lists the commit and file hashes it was made from. Every run records which of these files have changed since.
 
 The final tracks have not been touched. Their starts, gates and draws will be made by this code in step 5.
 
@@ -77,18 +77,54 @@ The reference for step 1: four development tracks, Phase I plan ([tables](../res
 - **Lap-to-lap spread is almost nothing**, because the simulator has no noise. The measure can show that a plan makes the car *less* repeatable. It leaves no room to show a meaningful improvement.
 - **Recovery is fast and cheap** when the car stays off the walls. What P2 mostly tests is whether it does.
 
-## Open: disturbed starts that nothing can save
+## Two sets of disturbed starts
 
-Some P2 draws put the car a few centimeters from a wall and pointing at it. 15 of 400 fail for all four controllers on the Phase I plan, most within 0.3 s. A faster plan starts faster at the same place, so their number grows with the plan and not with the controller. [Six fixed commands](../results/phase2/unavoidable_starts.py) (straight or full lock, with and without braking) give this count of starts where all six hit a wall within 0.6 s:
+Some P2 draws put the car a few centimeters from a wall and pointing at it. A faster plan starts faster at the same place, so these starts get harder with the plan, whatever the controller does. Both effects matter, so there are two sets with 100 draws per track each:
 
-| Plan | Development, of 400 | Validation, of 600 |
+| Set | Draws | Question |
 | --- | --- | --- |
-| Phase I | 20 | 16 |
-| 10 m/s, 4 or 4.94 m/s² | 26 | 21 |
-| 12 m/s, 4.94 m/s² | 30 | 28 |
-| 14 m/s, 4.94 m/s² | 33 | 32 |
+| **P2-raw** | all original draws, unchanged, with their original numbers 0–99 | How robust is the whole system, including the cost of higher speed? |
+| **P2-screened** | the same, but draws that fail the fixed-action screen are replaced | How well does the controller recover? |
 
-The accepted rise is 4 failures on development and 6 on validation. As it stands, the P2 rule could therefore reject a plan because of the starts alone. This has to be settled before the first ranked lap. The draws are unchanged so far, and `pilot.bench report` lists the starts that fail for every controller.
+**Fixed-action screen.** A draw is driven for 0.6 s with each of six constant commands: straight, full left and full right, each with and without 5 m/s² of braking. It fails if all six end at a wall on *any* of the 16 plans. The replacement for draw *k* has the number 100 + *k*, the same friction, and comes from a separate fixed random stream. Every controller and plan gets the same screened set. [`p2_draws.csv`](../benchmarks/phase2_v2/p2_draws.csv) holds both sets, the plans each draw failed on (`failed_screen`) and which draw a new one replaces (`replaces`).
+
+| Raw draws that fail the screen at top speed | Development, of 400 | Validation, of 600 |
+| --- | --- | --- |
+| 8.4 m/s | 20 | 16 |
+| 10 m/s | 26 | 21 |
+| 12 m/s | 30 | 28 |
+| 14 m/s = replaced in P2-screened | 33 | 32 |
+
+Only the top speed matters here, not the acceleration or braking limit. The replaced draws start closer to a wall: median 0.14 m, against 1.36 m for the others.
+
+**Failing the screen does not mean unrecoverable.** The screen tries six constant commands; a controller can change its command every 50 ms. On the Phase I plan, 20 development draws fail the screen, and at least one controller saves 7 of them:
+
+| Phase I plan, development | SlipMPC | s0 | s1 | s2 |
+| --- | --- | --- | --- | --- |
+| Failed P2-raw draws, of 400 | 24 | 16 | 19 | 16 |
+| Draws that fail the screen on this plan (20): saved | 4 | 6 | 5 | 7 |
+| All replaced draws (33): saved | 17 | 19 | 18 | 20 |
+| Failures among the 367 draws that both sets share | 8 | 2 | 4 | 3 |
+
+An earlier version of this page called these starts impossible to save. That was wrong.
+
+## Step 1 protocol
+
+Fixed before any plan was ranked. Rules and numbers are in `selection` in [configs/phase2.yaml](../configs/phase2.yaml), the code in [`pilot.score`](../pilot/score.py).
+
+1. **Development, all 16 plans:** single laps and both P2 sets. Then stints for every plan that passes laps and P2-screened for at least one controller family, always with all four controllers.
+2. **Verdict** per plan and family, always against the same controller on the Phase I plan. The residual family passes only if all three seeds do.
+   - *Qualified:* no more unsafe laps at any friction level, at most 1 percentage point more failures on P2-screened **and** on P2-raw, no more failed stints.
+   - *Trade-off candidate:* the same, but P2-raw fails. It is faster and does not keep Phase I robustness, so it can never replace the baseline.
+3. **Validation:** up to three plans per family, qualified ones first, by the flying-lap gain of the worst seed. The fastest passing 10 m/s plan is always included.
+4. **Selection on validation:** qualified again, and at least 5% faster on flying laps for every seed. Otherwise Phase I stays.
+5. **Common budget:** SlipMPC is also judged against each residual seed's Phase I failures, so that both families can be compared at the same level of safety.
+
+The limits are selection criteria on a finite sample. Passing them does not prove equal safety.
+
+**Diagnostics**, which no rule uses: the share of control steps with a policy input outside its training range, and one profile per sector (speeds, braking and acceleration points, wall clearance, tire use, what limited the car). The training runs did not save their inputs. The ranges in [`policy_inputs.csv`](../benchmarks/phase2_v2/policy_inputs.csv) come from replaying the training environment with the finished policies, 64,000 steps per seed, so the true ranges are somewhat wider.
+
+Before the freeze, the code was tried once with the fastest plan on Austin. No rule or limit was changed afterwards.
 
 ## Commands
 
