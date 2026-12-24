@@ -109,7 +109,7 @@ def project(runs, plans: dict, two_plans: dict, controllers, which="dev") -> pd.
             for two in (False, True) if name == "lap, tires" else (False,):
                 G = gains[fam, two].loc[x["track"]].reindex(names)
                 table, T = G[list(MAIN)].to_numpy(), float(G[f"ref {mu:g}"].sum())
-                use = (lambda w: np.where(np.asarray(w) >= 0.75, max(mu, 0.8), 0.6)) if two else np.asarray
+                use = (lambda w: np.where(np.asarray(w) >= 0.75, max(mu, 0.8), min(mu, 0.65))) if two else np.asarray  # noqa: B023
                 save = lambda w: 100 * sum(np.interp(a, levels, r) for a, r in zip(w, table)) / T  # noqa: B023, E731
                 now, last = use(u), use(np.full(len(names), v[-1, 1]))
                 rows.append(dict(case=case, estimator=name + ", two levels" * two, family=fam, controller=x["controller"], track=x["track"], start=x["start"], mu=mu, oracle_percent=save(np.full(len(names), mu)),
@@ -172,6 +172,7 @@ def main():
         out["criteria_val"] = criteria(out["scores_val"][out["scores_val"].index.get_level_values("mu").isin(MAIN)])
     if a.project:
         from step2a0_analysis import SETS, cells, strategies
+        from step2a0_validation import SIMPLE
 
         runs = step2a0_added.load()
         c, fams = cells(runs), {"SlipMPC": ["slip-mpc"], "residual": [x for x in bench.spec()["controllers"] if x != "slip-mpc"]}
@@ -179,7 +180,10 @@ def main():
         for raw in (True, False):
             best = lambda name: {f: {mu: strategies(c, f, budget=4, raw=raw, **SETS[name])[f"plan_{mu:g}"] for mu in MAIN} for f in fams}  # noqa: B023, E731
             parts.append(project(runs, best("never lower on a better road"), best("two plans: up to 0.65, from 0.8"), fams).assign(rules="all" if raw else "without P2-raw"))
-        out["projection"] = pd.concat(parts)
+        # Not a best strategy: 10 m/s if the bound is at least 0.75, else Phase I. The one that also holds on the validation tracks, for both families
+        simple = {f: dict(zip(MAIN, SIMPLE)) for f in fams}
+        p = project(runs, simple, simple, fams).assign(rules="10 m/s on good roads")
+        out["projection"] = pd.concat([*parts, p[p.estimator == "lap, tires, two levels"]])
     for k, t in out.items():
         t.to_csv(TAB / f"{k}.csv", index="mu" in t.index.names, float_format="%.4g")
     if not a.no_figures:

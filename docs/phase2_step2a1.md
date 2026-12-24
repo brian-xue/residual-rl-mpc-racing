@@ -2,6 +2,16 @@
 
 [Step 2A-0](phase2_step2a0.md) gives the planner the true friction. This step asks whether the car could find it out by itself, early and safely enough to use it. Everything is computed on recorded laps. No estimator drives a car here, so nothing below shows how a planner that uses one would behave.
 
+## Result
+
+**The car can find out the friction by itself, and safely, but not always in time.** All numbers are for the best estimator, *lap, tires*. It compares the car's motion with what each friction would explain and adds up the evidence of the whole lap.
+
+- **Safe.** On slippery roads the planner would have assumed too much grip in one step of 410,000, over exact signals, small measurement noise and tires 5% off.
+- **Quick on a very good road, slow on a good one.** Friction 1.0 is recognized after 4 to 6 s in the median. Friction 0.8 takes 8 s with exact signals and 16 to 22 s with small noise. The limit was 10 s, so no estimator meets all criteria.
+- **Friction only shows when the tires work hard.** Braking and accelerating in corners take 36% of the time and give 86% of the information. An estimate from the last second hardly ever recognizes friction 0.8.
+- **Learning adds nothing here.** A regression, a classifier and a small network on the last second all do worse.
+- **Most of the step 2A-0 gain would survive.** By calculation, about two thirds of it in the first lap and more than 90% in later laps. That is roughly 2 and 3% lap time. A yes/no answer, "at least 0.75", does almost as well as the number, if it uses the whole lap too.
+
 ## Protocol
 
 Written after a trial of the code on 30 laps and before the full data were collected.
@@ -19,7 +29,7 @@ Written after a trial of the code on 30 laps and before the full data were colle
 | A plan that depends on the friction | fixed plans only |
 | Later measurements | windows look back only; checked by replacing everything after a step with garbage |
 | Start of a lap | the simulator computes the starting state with the true friction, so the first second is never used, not even inside a window; checked the same way |
-| Neighbouring samples of one lap in training and test | split by whole tracks, never by rows |
+| Neighboring samples of one lap in training and test | split by whole tracks, never by rows |
 
 **Splits.** Leave one development track out. Thresholds and safety margins come from training tracks that the fitted model has not seen. The estimators that come out of this are then fitted on all four tracks and scored once on 240 laps from the six validation tracks. Those tracks were used in step 1, but not for anything about friction.
 
@@ -176,7 +186,7 @@ There were no dangerous steps at 0.60 and 0.65 in any of these cases, except for
 ### Does it carry over?
 
 - **Tracks and controllers:** with exact signals and friction 0.8, 6.3–8.1 s on the four tracks and 6.9–7.8 s for the four controllers. No dangerous step on any of them.
-- **Faster plans:** at 14 m/s it takes 5.0 s instead of 7.6 s at friction 0.8 and 3.2 s instead of 4.3 s at 1.0. In metres the difference is small, 48 against 57 m and 35 against 33 m. The car gets to the same corners sooner. With small noise it still takes 12–17 s.
+- **Faster plans:** at 14 m/s it takes 5.0 s instead of 7.6 s at friction 0.8 and 3.2 s instead of 4.3 s at 1.0. In meters the difference is small, 48 against 57 m and 35 against 33 m. The car gets to the same corners sooner. With small noise it still takes 12–17 s.
 - **The tires work harder on average, but not at the peak.** At 14 m/s the harder working axle is above half of its peak force for 87 / 85 / 64 / 25% of the time (friction 0.6 / 0.65 / 0.8 / 1.0), on the Phase I plan for 51 / 52 / 45 / 17%. The hardest moments tell the most, and they are the same: at friction 0.8 the rear tires reach 74% on both plans, because the corner speeds are the same.
 - **One exception to the safe picture, at 14 m/s:** residual seed 0 starts one lap by weaving down the straight, its yaw rate swinging by ±1.3 rad/s about four times per second. The steering then moves faster than samples at 20 Hz can show, and the bound is too high for up to 3 s at friction 0.60 and 0.65. No friction explains the motion in these steps, so an estimator could notice and abstain. The ones tested here do not check.
 
@@ -198,7 +208,30 @@ These tracks were used in step 1, so this is a check on tracks that are new to t
 
 ### What could be left of the step 2A-0 gain?
 
-*To follow. It needs the results of step 2A-0, which is being driven.*
+This is arithmetic on recorded laps, not driving. The planner gets the lower bound of *lap, tires* instead of the true friction and uses the strategies of step 2A-0 that such a planner could use: the one that is never slower on a better road, or the one with two plans. The last two rows of each controller are the simplest change, 10 m/s on good roads and Phase I otherwise. It changes the plan only from one sector to the next, and always with the lowest bound since the start of the previous sector. Until there is a value it assumes 0.6. A plan made for some friction is taken to save as much on a better road.
+
+| | The planner uses | Signals | Perfect knowledge | First lap | Later laps |
+| --- | --- | --- | --- | --- | --- |
+| SlipMPC | the lower bound as a number | exact | 3.4% | 2.9% (85%) | 3.3% (96%) |
+| SlipMPC | the lower bound as a number | small noise | 3.4% | 2.5% (71%) | 3.3% (94%) |
+| SlipMPC | only whether it is at least 0.75 | exact | 3.5% | 2.6% (75%) | 3.5% (100%) |
+| SlipMPC | only whether it is at least 0.75 | small noise | 3.5% | 1.8% (53%) | 3.5% (100%) |
+| SlipMPC | the same, and then only the top speed: 10 m/s | exact | 3.2% | 2.5% (80%) | 3.2% (100%) |
+| SlipMPC | the same, and then only the top speed: 10 m/s | small noise | 3.2% | 2.0% (64%) | 3.2% (100%) |
+| Residual | the lower bound as a number | exact | 2.8% | 2.3% (80%) | 2.7% (95%) |
+| Residual | the lower bound as a number | small noise | 2.8% | 2.0% (70%) | 2.6% (93%) |
+| Residual | only whether it is at least 0.75 | exact | 2.1% | 1.8% (87%) | 2.1% (100%) |
+| Residual | only whether it is at least 0.75 | small noise | 2.1% | 1.5% (71%) | 2.1% (100%) |
+| Residual | the same, and then only the top speed: 10 m/s | exact | 3.2% | 2.6% (80%) | 3.2% (100%) |
+| Residual | the same, and then only the top speed: 10 m/s | small noise | 3.2% | 2.1% (66%) | 3.2% (100%) |
+
+*Strategies for all step 1 rules on the development tracks. Mean lap time saved over the four friction levels and, for the residual, over the seeds (step 2A-0 gives the worst seed). In brackets: share of what perfect knowledge brings. With tires 5% softer or stiffer the small-noise values change by at most 0.3 points.*
+
+- **Most of the gain survives.** With small noise, 1.5 to 2.5% are left in the first lap and 2.1 to 3.5% in later laps, when the car already knows the road. No lap would have been planned too fast in any of these cases.
+- **A yes/no answer is nearly enough.** With SlipMPC it gives up half a point in the first lap and nothing later. With the residual, 10 m/s on good roads does as well as the number. But it has to rest on the whole lap: with the two that only look at the last second, *window* and *classifier*, at most 0.2% are left.
+- **Not all of this gain is safe to take.** The residual's faster corners, on which its first four rows rest, fail on the validation tracks with one seed ([step 2A-0](phase2_step2a0.md#a-second-look-validation-tracks-and-pushes)). 10 m/s on good roads passes there with both controllers, but with the residual it has more P2-raw failures than allowed on the development tracks.
+- **Without P2-raw, an estimate is hardly worth it for the residual.** With small noise it would bring 7.1% in the first lap and 8.8% later. One fixed plan brings 7.8% without any estimate.
+- **What the calculation leaves out.** A car that uses the estimate drives other speeds, sees other data and changes its plan while driving. None of that has been tested. Later laps also rely on a friction that stays the same.
 
 ### Would deliberate probing help?
 
@@ -223,7 +256,7 @@ Nothing of this kind was implemented.
 | I1: ordinary laps are enough to tell high from low grip | **Shown on exact signals.** *Lap* and *lap, tires* meet criteria 1 to 4 |
 | I2: reliability depends on how well the tires are known | **Not shown.** Both physics-based lap estimators stay safe with tires 5% off, and both are too late. Allowing for unknown tires still helps: with softer tires the planner can use 61% of the steps at friction 0.8 instead of 38% |
 | I3: one second is not enough | **Shown.** *Window* fails criteria 3 and 4 where *lap* passes |
-| I4: a higher top speed does not help | **Not shown.** At 14 m/s it takes a third less time at friction 0.8 and a quarter less at 1.0. In metres it is 15% less and 4% more |
+| I4: a higher top speed does not help | **Not shown.** At 14 m/s it takes a third less time at friction 0.8 and a quarter less at 1.0. In meters it is 15% less and 4% more |
 
 ### Limits
 
