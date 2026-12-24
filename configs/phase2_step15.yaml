@@ -1,0 +1,41 @@
+# Phase II, step 1.5: disturbances of a car that is already driving (docs/phase2_step15.md, pilot/disturb.py).
+# An additional diagnostic. P2-raw and P2-screened stay as they are, and the step 1 selection does not depend on this.
+plans: [v8.4_a4_b4, v10_a4_b4, v14_a4_b4]      # Phase I, performance, aggressive: only the top speed differs
+tracks:
+  calibration: [BrandsHatch, Monza, Oschersleben, Sakhir, Spa, Zandvoort]   # sizes of the pushes only, Phase I plan only
+  main: [Austin, Catalunya, Silverstone, Spielberg]
+# controllers, friction levels, requested level and the recovery band are those of configs/phase2.yaml
+
+run_in_s: 2.0                  # driven before the disturbance. After 2 s the car is in the same state as on a flying lap
+window_s: 4.0                  # watched afterwards; a run ends earlier once it has been back to normal for hold_s
+
+places:                        # fixed points on the map, the same for every plan and controller, at every corner with a long
+  min_straight_m: 20.0         # enough straight before it: only there do the three plans differ in speed
+  approach_m: 10.0
+  # straight: middle of the straight | approach: 10 m before the corner | entry, exit: ends of the corner | apex: tightest point
+  fixed: [straight, approach, entry, apex, exit]
+  # braking: where THIS plan starts to brake for the corner. Not one place but one event, so it is reported separately
+  event: [braking]
+
+push:                          # constant for two control intervals (0.1 s), in both directions
+  intervals: 2
+  kinds: {side: "force at the centre of gravity [N]", yaw: "moment around it [N m]"}
+  # Size: the push whose median peak deviation from the undisturbed run is 5 / 10 / 20 cm. Calibration tracks, Phase I plan,
+  # all controllers, friction levels, directions and fixed places pooled; a failed run counts as larger than any deviation.
+  # Interpolated between the steps below and rounded to two digits. No result is shown per controller at this stage.
+  levels_m: {mild: 0.05, moderate: 0.10, strong: 0.20}
+  steps: {side: [10, 20, 30, 45, 60], yaw: [0.5, 1.0, 1.5, 2.25, 3.0]}
+  calibration_corners: 1       # per track: the first corner that qualifies
+
+  # friction levels per size. Mild pushes rarely cause a failure; they are for recovery time and time lost
+  mu_scale: {mild: [0.6, 1.0], moderate: [0.6, 0.65, 0.8, 1.0], strong: [0.6, 0.65, 0.8, 1.0]}
+whole_laps: 240                # moderate and strong pushes, driven to the end of the lap: does a recovered car stay recovered?
+
+p2_in_motion:                  # the P2 draws again, but the driving car is moved to the disturbed position
+  window_s: 3.0                # as in P2
+
+criteria:                      # written before the comparison was driven; see the protocol in docs/phase2_step15.md
+  material_points: 1.0         # smallest change of the failure share, in percentage points, that counts as material
+  interval_percent: 95         # and the bootstrap interval over corners has to exclude 0
+  bootstrap: 10000
+  agreement_percent: 95.0      # share of P2 draws with the same outcome in motion that counts as representative

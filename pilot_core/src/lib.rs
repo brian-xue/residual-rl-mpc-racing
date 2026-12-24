@@ -426,6 +426,23 @@ type Sync<'py> = (
     (bool, bool, bool, bool),
 );
 
+impl PyLapKernel {
+    /// Everything the 20 Hz Python code reads after an interval.
+    fn sync<'py>(&self, py: Python<'py>) -> Sync<'py> {
+        let l = &self.lap;
+        let t = l.tires_in;
+        (
+            l.done,
+            l.outcome.map(|o| o.as_str()),
+            PyArray1::from_slice(py, &l.st),
+            PyArray1::from_slice(py, &l.plant.x),
+            (l.t, l.s, l.e_y, l.e_psi, l.v, l.vp, l.progress),
+            (l.step, l.i_g, l.off_in_interval, l.env_step),
+            (t[0], t[1], t[2], t[3]),
+        )
+    }
+}
+
 /// ``LapKernel(geometry, refline, params, init)``: see ``pilot.kernel.make_kernel`` for ``init``.
 #[pyclass(name = "LapKernel", module = "pilot_core")]
 struct PyLapKernel {
@@ -515,6 +532,7 @@ impl PyLapKernel {
             delta_cmd: 0.0,
             a_mpc: None,
             a_res: 0.0,
+            push: None,
             cfg,
         };
         Ok(Self { lap })
@@ -523,20 +541,24 @@ impl PyLapKernel {
     /// Run physics steps up to the next control instant or the end of the lap.
     /// Returns (done, outcome, st, plant_state, (t, s, e_y, e_psi, v, vp, progress),
     /// (step, i_g, off_in_interval, env_step), tires_in).
-    #[pyo3(signature = (delta_cmd, a_mpc=None, a_res=0.0))]
-    fn advance<'py>(&mut self, py: Python<'py>, delta_cmd: f64, a_mpc: Option<f64>, a_res: f64) -> Sync<'py> {
-        let l = &mut self.lap;
-        l.advance(delta_cmd, a_mpc, a_res);
-        let t = l.tires_in;
-        (
-            l.done,
-            l.outcome.map(|o| o.as_str()),
-            PyArray1::from_slice(py, &l.st),
-            PyArray1::from_slice(py, &l.plant.x),
-            (l.t, l.s, l.e_y, l.e_psi, l.v, l.vp, l.progress),
-            (l.step, l.i_g, l.off_in_interval, l.env_step),
-            (t[0], t[1], t[2], t[3]),
-        )
+    /// ``push``: see ``LapSim.advance_interval``.
+    #[pyo3(signature = (delta_cmd, a_mpc=None, a_res=0.0, push=None))]
+    fn advance<'py>(
+        &mut self,
+        py: Python<'py>,
+        delta_cmd: f64,
+        a_mpc: Option<f64>,
+        a_res: f64,
+        push: Option<(f64, f64)>,
+    ) -> Sync<'py> {
+        self.lap.advance(delta_cmd, a_mpc, a_res, push);
+        self.sync(py)
+    }
+
+    /// ``LapSim.displace``: same return value as ``advance``.
+    fn displace<'py>(&mut self, py: Python<'py>, state: PyReadonlyArray1<'_, f64>) -> PyResult<Sync<'py>> {
+        self.lap.displace(state_from(&state)?);
+        Ok(self.sync(py))
     }
 
     /// Kinematic-MPC step of ``LapSim.plan`` (delay compensation, previews, MPC, feedforward) on the kernel's

@@ -83,15 +83,28 @@ def _shape(p, v):
     return dict(v_in=float(v[0]), v_max=float(v[i]), v_min=float(v[j]), v_out=float(v[-1]), drop_m=last(v >= v[i] - 0.1), rise_m=last(v <= v[j] + 0.1))
 
 
+def tire_use(log: pd.DataFrame, cfg: dict, mu_scale: float) -> np.ndarray:
+    """Share of the true grip used by the (front, rear) tires at every row of a log. Privileged: it needs the friction."""
+    from gymkhana.envs.dynamic_models.utils import accl_constraints
+
+    from .sim import set_plant, vehicle_params
+    from .tires import axle_forces
+
+    set_plant(cfg["model"], cfg["tire"])
+    veh, use = vehicle_params(mu_scale), []
+    for r in log.itertuples():
+        a = accl_constraints(r.v, float(np.clip(r.accel_cmd, -veh["a_max"], veh["a_max"])), veh["v_switch"], veh["a_max"], veh["v_min"], veh["v_max"])
+        f = axle_forces(np.array([r.x, r.y, r.delta, max(r.v, 0.5), r.yaw, r.yaw_rate, r.slip]), a, veh, veh["tire_model"])
+        use.append([np.hypot(f["fx" + k], f["fy" + k]) / (veh["mu"] * f["fz" + k]) for k in "fr"])
+    return np.array(use).reshape(-1, 2)
+
+
 def sector_profile(log: pd.DataFrame, track, gates: pd.DataFrame, start_s: float, lap: int, mu_scale: float) -> list[dict]:
     """One row per sector for one lap of a stint: the car, the plan (``plan_*``), and what limited it.
 
     drop_m: the car leaves its highest speed this far before the end of the sector (on a straight: where it brakes for the corner).
     rise_m: the same for its lowest speed (in a corner: where it accelerates out of it). Both also for the plan."""
-    from gymkhana.envs.dynamic_models.utils import accl_constraints
-
     from .sim import set_plant, vehicle_params
-    from .tires import axle_forces
 
     ref, cfg = track.ref, track.cfg
     L = ref.length
@@ -108,12 +121,7 @@ def sector_profile(log: pd.DataFrame, track, gates: pd.DataFrame, start_s: float
     lim = veh["a_max"] * np.minimum(1.0, veh["v_switch"] / np.maximum(d.v, 1e-3))  # what the motor can give
     d["motor"] = (d.accel_cmd >= lim - 0.05) & (d.v > veh["v_switch"])
     d["steer_rate"], d["accel_step"] = d.delta_mpc.diff().abs() >= d_max - 1e-4, d.accel_cmd.diff().abs() >= a_step - 1e-3
-    use = []
-    for r in d.itertuples():
-        a = accl_constraints(r.v, float(np.clip(r.accel_cmd, -veh["a_max"], veh["a_max"])), veh["v_switch"], veh["a_max"], veh["v_min"], veh["v_max"])
-        f = axle_forces(np.array([r.x, r.y, r.delta, max(r.v, 0.5), r.yaw, r.yaw_rate, r.slip]), a, veh, veh["tire_model"])
-        use.append([np.hypot(f["fx" + k], f["fy" + k]) / (veh["mu"] * f["fz" + k]) for k in "fr"])
-    d["use_f"], d["use_r"] = np.array(use).T
+    d["use_f"], d["use_r"] = tire_use(d, cfg, mu_scale).T
     d["wall"] = [track.geo.wall_clearance(r.x, r.y, r.yaw) for r in d.itertuples()]
     d["a_real"] = np.gradient(d.v, d.t)
     rows = []

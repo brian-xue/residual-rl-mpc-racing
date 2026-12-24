@@ -12,11 +12,12 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
-from pilot import bench, line, score
+from pilot import bench, disturb, line, score
 from pilot.closedloop import LapSim, Scenario, Track
 from pilot.control import make_controller
+from pilot.disturb import Disturbance
 from pilot.runner import load_config, run
-from pilot.sim import agent
+from pilot.sim import NOMINAL_PARAMS, agent
 
 
 def rows(plan, safe, times=None, mus=(0.6, 1.0), tracks=("A", "B"), starts=3):
@@ -221,6 +222,74 @@ class Phase2Driving(unittest.TestCase):
             g = line.inspect(Track({**cfg, "reference": {**cfg["reference"], "line_file": str(f)}}))
         self.assertTrue(line.valid(g), g)
         self.assertLess(g["plan_time_s"], 1.015 * self.lap.metrics["plan_lap_time"])
+
+
+class Phase2Disturbances(unittest.TestCase):
+    """pilot.disturb: pushes and displacements of a driving car."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tk = bench.bench_track("Austin")
+        cls.ctrl = make_controller("slip-mpc", cls.tk.cfg)
+
+    def drive(self, d=None, track=None, **kw):
+        return run(track or self.tk, self.ctrl, 8.0, **{**dict(mu_scale=0.8, start_s=30.0, duration=2.5), **kw}, disturb=d)
+
+    def test_both_kernels_agree_and_nothing_changes_before(self):
+        slow, plain = Track({**self.tk.cfg, "kernel": "python"}), self.drive()
+        for kw in (dict(force=30.0, moment=-1.0), dict(offset=dict(ey0=0.1, epsi0=-0.05, dv0=0.3))):
+            a, b = Disturbance(6.0, **kw), Disturbance(6.0, **kw)
+            x, y = self.drive(a), self.drive(b, slow)
+            self.assertEqual((a.t, a.m), (b.t, b.m))
+            for c in ("x", "y", "v", "yaw", "yaw_rate", "slip", "delta", "delta_cmd", "accel_cmd", "e_y"):
+                np.testing.assert_array_equal(x.log[c], y.log[c], c)
+            n = int(round(a.t / 0.05))
+            np.testing.assert_array_equal(x.log[["x", "y", "v", "slip"]][:n], plain.log[["x", "y", "v", "slip"]][:n])
+            self.assertGreater(np.abs(x.log.e_y[n:] - plain.log.e_y[n:]).max(), 0.02)
+        never = Disturbance(1e6, force=50.0)
+        np.testing.assert_array_equal(self.drive(never).log.drop(columns=["solve_ms", "act_ms"]), plain.log.drop(columns=["solve_ms", "act_ms"]))
+        self.assertIsNone(never.t)
+
+    def test_a_push_adds_its_impulse(self):
+        """With almost no friction the tires do not push back: the course and the yaw rate change by impulse / inertia."""
+        x, y = self.drive(Disturbance(0.0, force=20.0, moment=0.2), mu_scale=1e-3, duration=0.2), self.drive(mu_scale=1e-3, duration=0.2)
+        diff = lambda c: x.log[c].iloc[-1] - y.log[c].iloc[-1]  # noqa: E731
+        self.assertAlmostEqual((diff("yaw") + diff("slip")) * x.log.v.iloc[-1], 20.0 * 0.1 / NOMINAL_PARAMS["m"], delta=0.01)
+        self.assertAlmostEqual(diff("yaw_rate"), 0.2 * 0.1 / NOMINAL_PARAMS["I"], delta=0.01)
+
+    def test_a_moved_car_is_where_a_p2_start_would_be_and_keeps_its_history(self):
+        o, d, resets = dict(ey0=0.15, epsi0=-0.06, dv0=0.4), Disturbance(6.0, offset=dict(ey0=0.15, epsi0=-0.06, dv0=0.4)), []
+        reset = self.ctrl.reset
+        with mock.patch.object(self.ctrl, "reset", lambda *a: (resets.append(1), reset(*a))):
+            x = self.drive(d)
+        self.assertEqual(len(resets), 1)
+        k = int(round(d.t / 0.05))
+        a, b = x.log.iloc[k], self.drive(start_s=d.s, duration=0.05, **o).log.iloc[0]
+        for c in ("x", "y", "v"):
+            self.assertAlmostEqual(a[c], b[c], places=6)
+        self.assertAlmostEqual(a.yaw + a.slip, b.yaw + b.slip, places=6)  # the same course
+        self.assertEqual((a.yaw_rate, a.slip, a.delta), (d.before["yaw_rate"], d.before["beta"], d.before["delta"]))
+
+    def test_one_case(self):
+        ev = [dict(kind="side", level="mild", value=15.0, side=1), dict(kind="yaw", level="strong", value=9.0, side=-1)]
+        p = disturb.places("Austin").iloc[0]
+        r = disturb.simulate(dict(track="Austin", corner=p.corner, place=p.place, turn=p.turn, s=p.s, plan=bench.reference_plan(), controller="slip-mpc", mu_scale=0.8, events=ev))
+        self.assertLess(max(abs(x["place_error"]) for x in r), disturb.NEAR + 1e-9)
+        self.assertEqual((r[0]["safe"], r[0]["recovered"], r[1]["safe"], r[0]["twin_failure"]), (True, True, False, ""))
+        self.assertGreater(r[0]["peak_dey"], 0.01)
+        self.assertLess(abs(r[0]["time_lost"]), 0.05)
+        self.assertGreater(r[1]["fail_t"], 0.0)
+
+    def test_places(self):
+        d, g = disturb.places("Catalunya"), bench.scenarios_of("Catalunya")["gates"].set_index("sector")
+        fixed = d[d.plan == ""].set_index(["corner", "place"]).s
+        for c in d.corner.unique():
+            self.assertAlmostEqual(fixed[c, "entry"], g.s[c], places=5)
+            self.assertAlmostEqual((fixed[c, "entry"] - fixed[c, "approach"]) % self.tk.ref.length, 10.0, places=5)
+        self.assertGreaterEqual(d.straight_m.min(), disturb.spec()["places"]["min_straight_m"])
+        own = d[d.place == "braking"].pivot(index="corner", columns="plan", values="s")
+        gap = np.array([(fixed[c, "entry"] - own.loc[c]) % bench.bench_track("Catalunya").ref.length for c in own.index])
+        self.assertTrue((np.diff(gap[:, [list(own).index(p) for p in disturb.spec()["plans"]]], axis=1) >= 0).all())  # faster plans brake earlier
 
 
 class Phase2Scores(unittest.TestCase):

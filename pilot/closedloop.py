@@ -278,6 +278,7 @@ class LapSim:
             self.a_prev = a0
         self.d_mpc = self.d_ff = self.d_res = 0.0
         self.t, self.step = 0.0, 0
+        self.push = None  # external push during the current control interval, see advance_interval
         self.rows, self.solve_times = [], []
         self.n_fail = self.n_sat_mag = self.n_ctrl = self.n_sat_rate = 0
         self.max_ey, self.sum_ey2, self.n_ey, self.sum_dv, self.sum_abs_res = 0.0, 0.0, 0, 0.0, 0.0
@@ -349,6 +350,10 @@ class LapSim:
         # render and done bookkeeping are not used here and cost ~4x the physics. Only its step counter is kept,
         # for the same max_episode_steps truncation.
         self._sim.step(np.array([[u_steer, a_cmd]]))
+        if self.push is not None:  # external push, see advance_interval; mirrored in pilot_core
+            x = agent(self.env).state
+            x[6] = x[6] + self.push[0] * self.dt / max(x[3], 0.5)
+            x[5] = x[5] + self.push[1] * self.dt
         env = self.env
         env.current_time, env.current_step = env.current_time + env.timestep, env.current_step + 1
         trunc = env.current_step > env.max_episode_steps
@@ -475,8 +480,13 @@ class LapSim:
                 row.update(accel_cmd=self.a_mpc, act_ms=self.act_times[-1] * 1e3, **self.command.info)
             self.rows.append(row)
 
-    def advance_interval(self):
-        """Run physics steps up to the next control instant or the end of the lap. Returns ``self.done``."""
+    def advance_interval(self, push=None):
+        """Run physics steps up to the next control instant or the end of the lap. Returns ``self.done``.
+
+        ``push`` (optional, ``pilot.disturb``): (side force / mass [m/s^2], yaw moment / inertia [rad/s^2]) acting on the car during
+        this interval, positive to the left and counter-clockwise. It enters the plant as the tires' side forces do: beta' += F / (m V),
+        r' += M / I. The controller is not told."""
+        self.push = push
         if self.kernel is not None:
             return self._advance_kernel()
         while not self.done:
@@ -490,8 +500,11 @@ class LapSim:
         """``advance_interval`` in Rust; copies back every attribute the 20 Hz code and the summary read."""
         if self.done:
             return True
-        (done, outcome, st, x, (t, s, e_y, e_psi, v, vp, progress), (step, i_g, off, env_step),
-         tires_in) = self.kernel.advance(self.delta_cmd, self.a_mpc, self.a_res)
+        push = () if self.push is None else (self.push,)
+        return self._take(self.kernel.advance(self.delta_cmd, self.a_mpc, self.a_res, *push))
+
+    def _take(self, state):
+        (done, outcome, st, x, (t, s, e_y, e_psi, v, vp, progress), (step, i_g, off, env_step), tires_in) = state
         self.st, self.t, self.s, self.e_y, self.e_psi, self.v, self.vp = st, t, s, e_y, e_psi, v, vp
         self.progress, self.step, self.i_g, self.off_in_interval = progress, step, i_g, off
         self.tires_in, self.outcome, self.done = np.array(tires_in), outcome, done
@@ -500,6 +513,19 @@ class LapSim:
         if done:
             self._sync_kernel_metrics()
         return done
+
+    def displace(self, ey0=0.0, epsi0=0.0, dv0=0.0):
+        """Diagnostic (``pilot.disturb``): put the driving car where a start with these offsets would put it (``ey0`` beside the line,
+        course ``epsi0`` off the line, speed ``dv0`` off the plan). Everything else carries on: steering, yaw rate, sideslip, actuator
+        queues, controller, progress. Call it at a control instant, before ``plan()``. Returns ``self.done``."""
+        x0, y0, psi = self.ref.pose_at(self.s)
+        delta, r, beta = self.st[2], self.st[5], self.st[6]
+        new = np.array([x0 - ey0 * np.sin(psi), y0 + ey0 * np.cos(psi), delta, max(self.vp + dv0, 0.5), (psi + epsi0 - beta) % (2 * np.pi), r, beta], float)
+        if self.kernel is not None:
+            return self._take(self.kernel.displace(new))
+        agent(self.env).state = new
+        self.done = self._pre()
+        return self.done
 
     def _sync_kernel_metrics(self):
         for k, val in self.kernel.metrics().items():

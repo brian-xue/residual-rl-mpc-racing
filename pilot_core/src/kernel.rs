@@ -99,6 +99,9 @@ pub struct Lap {
     /// Longitudinal residual [m/s^2] added to the speed command before the clip (dual-channel residual RL);
     /// only applied when nonzero, so laps without it are bit-identical to before.
     pub a_res: f64,
+    /// External push during the current interval (``LapSim.push``): side force / mass [m/s^2] and yaw moment /
+    /// inertia [rad/s^2]. ``None`` (always, outside ``pilot.disturb``) leaves every step as it was.
+    pub push: Option<(f64, f64)>,
 }
 
 impl Lap {
@@ -135,6 +138,11 @@ impl Lap {
         }
         let a_cmd = np_clip(a_req, -c.a_max, c.a_max);
         self.plant.step(u_steer, a_cmd);
+        if let Some((a_side, a_yaw)) = self.push {
+            let x = &mut self.plant.x;
+            x[6] += a_side * c.dt / py_max(x[3], 0.5);
+            x[5] += a_yaw * c.dt;
+        }
         self.env_step += 1;
         let trunc = self.env_step > c.max_episode_steps;
         self.t += c.dt;
@@ -177,6 +185,13 @@ impl Lap {
             return true;
         }
         false
+    }
+
+    /// ``LapSim.displace``: the car is moved to state ``x`` at a control instant and everything else carries on.
+    pub fn displace(&mut self, x: State) -> bool {
+        self.plant.x = x;
+        self.done = self.pre();
+        self.done
     }
 
     /// ``LapSim._pre``. Returns true when the lap ended.
@@ -252,7 +267,14 @@ impl Lap {
     }
 
     /// ``LapSim.apply``'s interval reset + ``LapSim.advance_interval``. Returns ``done``.
-    pub fn advance(&mut self, delta_cmd: f64, a_mpc: Option<f64>, a_res: f64) -> bool {
+    pub fn advance(
+        &mut self,
+        delta_cmd: f64,
+        a_mpc: Option<f64>,
+        a_res: f64,
+        push: Option<(f64, f64)>,
+    ) -> bool {
+        self.push = push;
         self.delta_cmd = delta_cmd;
         self.a_mpc = a_mpc;
         self.a_res = a_res;
