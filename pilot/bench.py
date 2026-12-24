@@ -1,9 +1,10 @@
 """Phase II benchmark: fixed scenarios, timed flying laps and disturbed starts (docs/phase2_benchmark.md).
 
-    uv run python -m pilot.bench scenarios                          # write benchmarks/phase2/ (once; refuses to change it)
+    uv run python -m pilot.bench scenarios                          # write benchmarks/phase2_v2/ (once; refuses to change it)
     uv run python -m pilot.bench run --kinds laps stints --plans v8.4_a4_b4 v10_a4_b4 --out runs/bench
     uv run python -m pilot.bench report runs/bench --ref v8.4_a4_b4
     uv run python -m pilot.bench check                              # exit checks of step 0 (Phase I settings)
+    uv run python -m pilot.bench select runs/bench --stage dev       # selection rules of step 1B
 
 Four kinds of run, all with ``pilot.runner.run`` and the controllers of ``pilot.control``:
 
@@ -36,14 +37,19 @@ from scipy.optimize import brentq  # noqa: E402
 from . import telemetry  # noqa: E402
 from .checkpoints import CheckpointError, find, identify, manifest, sha256  # noqa: E402
 from .closedloop import ROOT, Track  # noqa: E402
-from .control import make_controller  # noqa: E402
+from .control import Command, Observation, ReferenceData, make_controller  # noqa: E402
+from .diagnostics import INPUTS, InputRecorder, input_ranges, sector_profile, training_inputs  # noqa: E402
 from .runner import load_config, run, standard_starts  # noqa: E402
 from .sim import NOMINAL_PARAMS  # noqa: E402
 from .trim import trim_state  # noqa: E402
 
 CONFIG = ROOT / "configs/phase2.yaml"
-DIR = ROOT / "benchmarks/phase2"
+DIR = ROOT / "benchmarks/phase2_v2"
+V1 = ROOT / "benchmarks/phase2"  # the raw draws come from here
 KINDS = ("laps", "p2", "recovery", "stints")
+TABLES = (*KINDS, "sectors", "profile", "inputs")
+FROZEN = ("pilot/bench.py", "pilot/score.py", "pilot/diagnostics.py", "pilot/line.py", "pilot/closedloop.py", "pilot/control.py", "pilot/runner.py", "pilot/mpc.py", "pilot/reference.py",
+          "pilot/residual_env.py", "pilot/tires.py", "pilot/trim.py", "pilot_core/src/kernel.rs", "uv.lock")
 _C: dict = {}
 
 
@@ -81,6 +87,13 @@ def with_plan(track: Track, limits: dict) -> Track:
     t.cfg = {**track.cfg, "speed_plan": {**track.cfg["speed_plan"], **limits}}
     t._plans = {}
     return t
+
+
+def all_plans(track: Track) -> dict:
+    """{plan name: the track with that plan}, made once per track: computing a speed profile takes longer than a short run."""
+    if not hasattr(track, "_all_plans"):
+        track._all_plans = {name: with_plan(track, p) for name, p in plans().items()}
+    return track._all_plans
 
 
 def speeds(track: Track):
@@ -121,17 +134,17 @@ def make_gates(track: Track, start_s: float) -> pd.DataFrame:
     return pd.DataFrame(dict(gate=range(len(pts)), sector=[p[1] for p in pts], s=ref.s[i], x=ref.x[i], y=ref.y[i], psi=ref.psi[i]))
 
 
-def make_draws(track: Track, seed: str) -> tuple[pd.DataFrame, dict]:
-    """P2 disturbances. A draw is replaced if the start is off track, near a wall, needs too much grip on the fastest plan,
+def draw_starts(track: Track, seed: str, mus, accept=None) -> tuple[pd.DataFrame, dict]:
+    """P2 disturbances, one per entry of ``mus``. A draw is replaced if the start is off track, near a wall, needs too much grip on the fastest plan,
     or has no steady cornering state on ANY plan of the grid. No controller is involved, and none is dropped later."""
-    c, ref, mus = spec()["p2"], track.ref, spec()["mu_scale"]["main"]
-    grid = [speeds(with_plan(track, p)) for p in plans().values()]
+    c, ref = spec()["p2"], track.ref
+    grid = [speeds(tk) for tk in all_plans(track).values()]
     v_max = np.max([v for v, _ in grid], axis=0)
     rng = np.random.default_rng(zlib.crc32(seed.encode()))
-    o, rows, rejected = c["offsets"], [], dict(off_track=0, near_wall=0, grip=0, no_steady_state=0)
+    o, rows, rejected = c["offsets"], [], dict(off_track=0, near_wall=0, grip=0, no_steady_state=0, failed_screen=0)
     at = lambda z, s: float(np.interp(s, np.r_[ref.s, ref.length], np.r_[z, z[0]]))  # noqa: E731
-    while len(rows) < c["draws_per_track"]:
-        mu, s = mus[len(rows) % len(mus)], round(float(rng.uniform(0, ref.length)), 3)
+    while len(rows) < len(mus):
+        mu, s = mus[len(rows)], round(float(rng.uniform(0, ref.length)), 3)
         ey, ep, dv = (float(np.round(rng.uniform(-1, 1) * m, 5)) for m in (o["e_y"], o["heading"], o["speed"]))
         i = int(ref.idx(s))
         x, y, p = ref.x[i] - ey * np.sin(ref.psi[i]), ref.y[i] + ey * np.cos(ref.psi[i]), ref.psi[i] + ep
@@ -148,11 +161,62 @@ def make_draws(track: Track, seed: str) -> tuple[pd.DataFrame, dict]:
             except ValueError:
                 rejected["no_steady_state"] += 1
                 continue
-            rows.append(dict(draw=len(rows), mu_scale=mu, s=s, x=ref.x[i], y=ref.y[i], ey0=ey, epsi0=ep, dv0=dv))
-    return pd.DataFrame(rows), rejected
+            row = dict(draw=len(rows), mu_scale=mu, s=s, x=ref.x[i], y=ref.y[i], ey0=ey, epsi0=ep, dv0=dv)
+            if accept is not None and not accept(row):
+                rejected["failed_screen"] += 1
+                continue
+            rows.append(row)
+    return pd.DataFrame(rows, columns=["draw", "mu_scale", "s", "x", "y", "ey0", "epsi0", "dv0"]), rejected
 
 
-def _scenarios_of(name):
+class _Constant:
+    """Holds one command. Used by the fixed-action screen only."""
+
+    name = "constant"
+
+    def __init__(self, steer, accel):
+        self.command = Command(float(steer), float(accel))
+
+    def reset(self, *_):
+        pass
+
+    def act(self, _):
+        return self.command
+
+
+def failed_screen(track: Track, d, first_only=False) -> list[str]:
+    """Plans on which every constant command of the screen ends at a wall. A finite set of actions: a draw that fails is
+    hard, not proven unrecoverable, since a controller may change its command over time."""
+    c, out = spec()["p2"]["screen"], []
+    for name, tk in all_plans(track).items():
+        hits = (run(tk, _Constant(st, a), spec()["a_lat"], d["mu_scale"], d["s"], ey0=d["ey0"], epsi0=d["epsi0"], dv0=d["dv0"], duration=c["duration_s"]).metrics["outcome"]
+                == "wall_collision" for a in c["accel"] for st in c["steer"])
+        if all(hits):
+            out.append(name)
+            if first_only:
+                break
+    return out
+
+
+def make_draws(track: Track, name: str) -> tuple[pd.DataFrame, dict]:
+    """Both P2 sets in one table. ``draw``: 0-99 are the raw draws, 100 + slot is the replacement of raw draw ``slot``."""
+    n, mus = spec()["p2"]["draws_per_track"], spec()["mu_scale"]["main"]
+    raw, r1 = draw_starts(track, f"phase2-p2-{name}", [mus[k % len(mus)] for k in range(n)])
+    failed = [failed_screen(track, d) for d in raw.to_dict("records")]
+    raw = raw.assign(slot=raw.draw, raw=True, screened=[not f for f in failed], replaces=-1, failed_screen=[" ".join(f) for f in failed])
+    out = raw[~raw.screened]
+    new, r2 = draw_starts(track, f"phase2-p2-screened-{name}", list(out.mu_scale), accept=lambda d: not failed_screen(track, d, first_only=True))
+    slots = out.slot.to_numpy()
+    new = new.assign(draw=n + slots, slot=slots, raw=False, screened=True, replaces=slots, failed_screen="")
+    both = pd.concat([raw, new], ignore_index=True) if len(new) else raw
+    ref = track.ref
+    i = ref.idx(both.s.to_numpy())
+    pose = zip(ref.x[i] - both.ey0 * np.sin(ref.psi[i]), ref.y[i] + both.ey0 * np.cos(ref.psi[i]), ref.psi[i] + both.epsi0)
+    both["wall_m"] = [round(track.geo.wall_clearance(*p), 6) for p in pose]
+    return both, dict(raw=r1, replacements=r2)
+
+
+def _starts_of(name):
     tk = bench_track(name)
     starts = make_starts(tk)
     for p in plans().values():  # the standard starts must be drivable states on every plan too
@@ -161,8 +225,12 @@ def _scenarios_of(name):
             i = int(tk.ref.idx(s))
             for mu in spec()["mu_scale"]["main"] + spec()["mu_scale"]["stress"]:
                 trim_state(float(v[i]), float(a[i]), float(tk.ref.kappa[i]), mu)
-    draws, rejected = make_draws(tk, f"phase2-p2-{name}")
-    return [d.assign(track=name) for d in (starts, make_gates(tk, float(starts.s[0])), draws)], rejected
+    return [d.assign(track=name) for d in (starts, make_gates(tk, float(starts.s[0])))]
+
+
+def _draws_of(name):
+    d, rejected = make_draws(bench_track(name), name)
+    return d.assign(track=name), rejected
 
 
 def write_scenarios(out=DIR, force=False):
@@ -172,39 +240,52 @@ def write_scenarios(out=DIR, force=False):
     if (out / "manifest.json").exists() and not force:
         sys.exit(f"error: {out} exists. The scenarios are fixed; a new version needs its own folder (--out)")
     names = spec()["tracks"]["dev"] + spec()["tracks"]["val"]
-    with ProcessPoolExecutor(5) as ex:
-        res = list(ex.map(_scenarios_of, names))
+    with ProcessPoolExecutor(8) as ex:
+        draws = [ex.submit(_draws_of, n) for n in names]
+        base = [ex.submit(_starts_of, n) for n in names]
+        seeds = sorted(int(c.split(":")[1]) for c in spec()["controllers"] if ":" in c)
+        roll = {s: [ex.submit(training_inputs, s, k) for k in range(8)] for s in seeds}
+        res, base, inputs = [f.result() for f in draws], [f.result() for f in base], input_ranges({s: [f.result() for f in fs] for s, fs in roll.items()})
     out.mkdir(parents=True, exist_ok=True)
-    files = {}
-    for k, f in enumerate(("starts.csv", "gates.csv", "p2_draws.csv")):
-        d = pd.concat([r[0][k] for r in res])
-        d[["track", *[c for c in d if c != "track"]]].to_csv(out / f, index=False, float_format="%.6f")
-        files[f] = sha256(out / f)
+    tables = dict(starts=pd.concat([b[0] for b in base]), gates=pd.concat([b[1] for b in base]), p2_draws=pd.concat([r[0] for r in res]))
+    for f, d in tables.items():
+        d[["track", *[c for c in d if c != "track"]]].to_csv(out / f"{f}.csv", index=False, float_format="%.6f")
+    inputs.to_csv(out / "policy_inputs.csv", index=False, float_format="%.6g")
+    old = pd.read_csv(V1 / "p2_draws.csv")
+    new = pd.read_csv(out / "p2_draws.csv")
+    if not new[new.raw][list(old)].reset_index(drop=True).equals(old):
+        sys.exit("error: the raw draws are not those of version 1")
+    files = {f"{f}.csv": sha256(out / f"{f}.csv") for f in (*tables, "policy_inputs")}
     maps = pathlib.Path.home() / ".gymkhana/maps"
-    m = dict(name="phase2", version=1, created=datetime.date.today().isoformat(), git=telemetry._git(), config="configs/phase2.yaml", settings=spec(),
+    m = dict(name="phase2", version=2, created=datetime.date.today().isoformat(), git=telemetry._git(), config="configs/phase2.yaml", settings=spec(),
              base_config=load_config(ROOT / spec()["base"]), plans=plans(),
              sha256={**files, "configs/phase2.yaml": sha256(CONFIG), spec()["base"]: sha256(ROOT / spec()["base"]),
-                     **{f: sha256(ROOT / f) for f in ("pilot/bench.py", "pilot/score.py", "pilot/line.py", "pilot/closedloop.py", "pilot/control.py", "pilot/runner.py",
-                                                      "pilot/mpc.py", "pilot/reference.py", "pilot/tires.py", "pilot_core/src/kernel.rs", "uv.lock")}},
+                     **{f: sha256(ROOT / f) for f in FROZEN}},
              checkpoints=[{k: e[k] for k in ("seed", "asset", "sha256")} for e in manifest()["checkpoints"]],
              maps={t: {f.name: sha256(f) for f in sorted((maps / t).iterdir()) if f.is_file()} for t in names},
              versions=telemetry.versions(), p2_rejected={n: r[1] for n, r in zip(names, res)},
              final_tracks="not generated: starts, gates and draws of the final tracks come from the same code in step 5")
     (out / "manifest.json").write_text(json.dumps(m, indent=1) + "\n")
     print(f"wrote {out}: " + ", ".join(files))
-    print(pd.DataFrame(m["p2_rejected"]).T.to_string())
+    print(new.assign(replaced=new.replaces >= 0).groupby("track")[["raw", "screened", "replaced"]].sum().to_string())
+
+
+def changed_code(folder=DIR) -> list[str]:
+    """Frozen files that differ from the manifest. Written into every run.json."""
+    m = json.loads((pathlib.Path(folder) / "manifest.json").read_text())
+    return [f for f in (*FROZEN, "configs/phase2.yaml", spec()["base"]) if sha256(ROOT / f) != m["sha256"][f]]
 
 
 def load_scenarios(folder=DIR) -> dict:
     """The saved scenarios. Refuses files that are not the ones in the manifest."""
     folder = pathlib.Path(folder)
     m = json.loads((folder / "manifest.json").read_text())
-    for f in ("starts.csv", "gates.csv", "p2_draws.csv"):
+    for f in ("starts.csv", "gates.csv", "p2_draws.csv", "policy_inputs.csv"):
         if sha256(folder / f) != m["sha256"][f]:
             raise ValueError(f"{folder / f} does not match the manifest")
     if m["settings"] != spec():
         raise ValueError(f"{CONFIG.name} has changed since the scenarios were written")
-    return {f: pd.read_csv(folder / f"{f}.csv") for f in ("starts", "gates", "p2_draws")}
+    return {f: pd.read_csv(folder / f"{f}.csv") for f in ("starts", "gates", "p2_draws", "policy_inputs")}
 
 
 def scenarios_of(track: str, direction="forward") -> dict:
@@ -212,12 +293,12 @@ def scenarios_of(track: str, direction="forward") -> dict:
     if direction == "forward":
         sc = _C.setdefault("scenarios", None) or load_scenarios()
         _C["scenarios"] = sc
-        return {k: d[d.track == track] for k, d in sc.items()}
+        return {k: d[d.track == track] for k, d in sc.items() if "track" in d}
     key = ("scenarios", track, direction)
     if key not in _C:
         tk = bench_track(track, direction)
         starts = make_starts(tk)
-        _C[key] = dict(starts=starts, gates=make_gates(tk, float(starts.s[0])), p2_draws=make_draws(tk, f"phase2-p2-{track}-{direction}")[0])
+        _C[key] = dict(starts=starts, gates=make_gates(tk, float(starts.s[0])), p2_draws=make_draws(tk, f"{track}-{direction}")[0])
     return _C[key]
 
 
@@ -331,7 +412,8 @@ def recovery(res, twin, length: float) -> dict:
 
 
 def simulate(job, traces=None):
-    """One run. Returns (run row, sector rows). ``job``: kind, plan, controller, track, direction, mu_scale, scenario.
+    """One run. Returns (run row, tables). ``job``: kind, plan, controller, track, direction, mu_scale, scenario.
+    ``tables``: sectors and profile (stints), inputs (learned controllers).
     ``traces``: folder for the full telemetry of the run (docs/telemetry.md); pilot.replay can draw it."""
     base = bench_track(job["track"], job["direction"])
     key = ("plan", job["track"], job["direction"], job["plan"])
@@ -342,21 +424,33 @@ def simulate(job, traces=None):
     kc = ("controller", job["controller"])
     if kc not in _C:
         _C[kc] = make_controller(name, base.cfg, find(int(seed)) if seed else None)
+        if seed:
+            t = (_C.get("scenarios") or load_scenarios())["policy_inputs"]
+            _C[kc].policy.model = InputRecorder(_C[kc].policy.model, t[t.seed == int(seed)])
     ctrl, a_lat, L = _C[kc], spec()["a_lat"], tk.ref.length
     gates, starts, draws = (scenarios_of(job["track"], job["direction"])[k] for k in ("gates", "starts", "p2_draws"))
-    kind, k, sectors = job["kind"], job["scenario"], []
+    kind, k, extra = job["kind"], job["scenario"], {}
 
     def drive_one(s, twin=False, **kw):
         r = run(tk, ctrl, a_lat, job["mu_scale"], s, **kw)
         if traces:
             stem = "_".join([job["plan"], job["track"], job["direction"], f"mu{job['mu_scale']:g}", f"n{k}", job["controller"].replace(":", "")] + ["undisturbed"] * twin)
             telemetry.save(telemetry.from_result(r, tk, identify(find(int(seed))) if seed else None), pathlib.Path(traces) / kind / stem)
+        if seed:
+            seen = ctrl.policy.model.take()
+            if not twin:
+                extra["inputs"] = seen
         return r
+
+    def finish(row):
+        if seed:
+            row["outside_share"] = extra["inputs"]["any"] / extra["inputs"]["steps"]
+        return row, extra
 
     if kind in ("laps", "stints"):
         s = float(starts.s.iloc[k])
         if kind == "laps":
-            return _row({**job, "start_s": s}, drive_one(s), tk, gates), sectors
+            return finish(_row({**job, "start_s": s}, drive_one(s), tk, gates))
         st = spec()["stints"]
         n = st["warmup_laps"] + st["timed_laps"]
         r = drive_one(s, goal_m=n * L + st["overrun_m"])
@@ -367,14 +461,17 @@ def simulate(job, traces=None):
         if row["safe"] and np.isnan(laps).any():
             raise RuntimeError(f"a gate crossing is missing in a safe stint: {job}")
         ids = {c: job[c] for c in ("plan", "controller", "track", "direction", "mu_scale")}
-        return row, [dict(**ids, lap=i + 1, sector=g, sector_time=float(x)) for i, d in enumerate(np.diff(t, axis=1)) for g, x in zip(gates.sector, d) if np.isfinite(x)]
-    d = draws.iloc[k]
+        extra["sectors"] = [dict(**ids, lap=i + 1, sector=g, sector_time=float(x)) for i, d in enumerate(np.diff(t, axis=1)) for g, x in zip(gates.sector, d) if np.isfinite(x)]
+        extra["profile"] = [dict(**ids, **x) for x in sector_profile(r.log, tk, gates, s, st["profile_lap"], job["mu_scale"])]
+        return finish(row)
+    d = draws[draws.draw == k].iloc[0]
+    job = {**job, "slot": int(d.slot), "raw": bool(d.raw), "screened": bool(d.screened)}
     pert = {c: float(d[c]) for c in ("ey0", "epsi0", "dv0")}
     if kind == "p2":
         r = drive_one(float(d.s), **pert, duration=spec()["p2"]["duration_s"])
-        return _row({**job, "start_s": float(d.s), **pert}, r, tk, gates), sectors
+        return finish(_row({**job, "start_s": float(d.s), **pert}, r, tk, gates))
     r, twin = drive_one(float(d.s), **pert), drive_one(float(d.s), twin=True)
-    return {**_row({**job, "start_s": float(d.s), **pert}, r, tk, gates), **recovery(r, twin, L)}, sectors
+    return finish({**_row({**job, "start_s": float(d.s), **pert}, r, tk, gates), **recovery(r, twin, L)})
 
 
 def make_jobs(kinds, plan_names, controllers, tracks, direction="forward", stress=False) -> list[dict]:
@@ -388,7 +485,8 @@ def make_jobs(kinds, plan_names, controllers, tracks, direction="forward", stres
                 cells = [(m, 0) for m in mus]
             else:
                 d = scenarios_of(t, direction)["p2_draws"]
-                cells = list(zip(d.mu_scale, d.draw))[: c["recovery"]["draws_per_track"] if kind == "recovery" else None]
+                d = d[d.slot < c["recovery"]["draws_per_track"]] if kind == "recovery" else d
+                cells = list(zip(d.mu_scale, d.draw))
             out += [dict(kind=kind, plan=p, controller=a, track=t, direction=direction, mu_scale=float(m), scenario=int(k)) for p in plan_names for a in controllers for m, k in cells]
     return out
 
@@ -398,7 +496,7 @@ def _many(js, traces=None):
 
 
 def drive(jobs, workers=8, traces=None):
-    """All jobs in parallel, same-track batches. Returns {kind: runs, "sectors": sector times}; row order does not depend on timing."""
+    """All jobs in parallel, same-track batches. Returns {name: table} for the kinds driven and TABLES; row order does not depend on timing."""
     cost = dict(laps=1.0, p2=0.06, recovery=2.0, stints=6.0)
     batches = []
     for t in sorted({j["track"] for j in jobs}):
@@ -413,15 +511,49 @@ def drive(jobs, workers=8, traces=None):
             size += cost[j["kind"]]
     batches.sort(key=lambda b: -sum(cost[j["kind"]] for _, j in b))
     got, t0 = {}, time.time()
+    n = 0
     with ProcessPoolExecutor(min(workers, len(batches))) as ex:
         fs = {ex.submit(_many, [j for _, j in b], traces): b for b in batches}
         for f in as_completed(fs):
             got.update(zip([i for i, _ in fs[f]], f.result()))
+            if len(got) * 10 // len(jobs) > n:
+                n = len(got) * 10 // len(jobs)
+                print(f"  {len(got)} of {len(jobs)} runs, {time.time() - t0:.0f} s", flush=True)
     print(f"{len(jobs)} runs, {time.time() - t0:.0f} s", flush=True)
     res = [got[i] for i in range(len(jobs))]
     out = {k: pd.DataFrame([r for r, _ in res if r["kind"] == k]) for k in KINDS if any(j["kind"] == k for j in jobs)}
-    if "stints" in out:
-        out["sectors"] = pd.DataFrame([s for _, ss in res for s in ss])
+    for name in ("sectors", "profile"):
+        if "stints" in out:
+            out[name] = pd.DataFrame([x for _, extra in res for x in extra.get(name, [])])
+    total = {}
+    for r, extra in res:
+        if (e := extra.get("inputs")) is not None:
+            key = tuple(r[c] for c in ("kind", "plan", "controller", "track", "direction", "mu_scale"))
+            t = total.get(key)
+            total[key] = dict(e) if t is None else dict(steps=t["steps"] + e["steps"], below=t["below"] + e["below"], above=t["above"] + e["above"],
+                                                        lo=np.minimum(t["lo"], e["lo"]), hi=np.maximum(t["hi"], e["hi"]))
+    if total:
+        out["inputs"] = pd.DataFrame([dict(zip(("kind", "plan", "controller", "track", "direction", "mu_scale"), key), input=n, steps=t["steps"],
+                                           **{c: t[c][i] for c in ("below", "above", "lo", "hi")}) for key, t in total.items() for i, n in enumerate(INPUTS)])
+    return out
+
+
+def save(tables: dict, out: pathlib.Path):
+    for k, d in tables.items():
+        d.to_csv(out / f"{k}.csv.gz", index=False, compression=dict(method="gzip", mtime=0))  # same tables, same bytes
+
+
+def load(folder) -> dict:
+    """The tables of a results folder. ``failure`` is '' for a safe run."""
+    out = {}
+    for k in TABLES:
+        f = next((f for x in (".csv.gz", ".csv") if (f := pathlib.Path(folder) / f"{k}{x}").exists()), None)
+        if f is not None:
+            out[k] = pd.read_csv(f)
+            if "failure" in out[k]:
+                out[k]["failure"] = out[k].failure.fillna("")
+    if not out:
+        raise ValueError(f"no results in {folder}")
     return out
 
 
@@ -432,7 +564,34 @@ def available(controllers):
     return list(controllers)
 
 
-# ------------------------------------------------------------------------------------------------ exit checks of step 0
+# ------------------------------------------------------------------------------------------------ checks
+def limits_check(track="Austin", steps=40) -> pd.DataFrame:
+    """Do the planner limits act alone? Per plan: the largest planned acceleration and braking, and whether SlipMPC has the same
+    constraints and gives the same commands as with the Phase I plan when both are shown the same reference."""
+    base = bench_track(track)
+    log = run(base, make_controller("slip-mpc", base.cfg), spec()["a_lat"], 0.8, 0.0, duration=steps * 0.05).log
+    v0, a0 = speeds(base)
+    at = lambda z: lambda s: np.interp(np.mod(s, base.ref.length), np.r_[base.ref.s, base.ref.length], np.r_[z, z[0]])  # noqa: E731
+    shown = ReferenceData(base.ref, at(v0), at(a0), base.wall_side_clearance)
+
+    def replay(cfg):
+        c = make_controller("slip-mpc", cfg)
+        c.reset(shown)
+        cmd = [c.act(Observation(r.t, r.s, r.e_y, r.e_psi, r.v_plan, r.x, r.y, r.delta, r.v, r.yaw, r.yaw_rate, r.slip)) for r in log.itertuples()]
+        m = c.mpc
+        return dict(a_max=m.a_max, v_switch=m.v_switch, s_max=m.s_max, du_max=m.du_max, ellipse=m.ell, **m.w), np.array([(x.steer, x.accel) for x in cmd])
+
+    want, rows = replay(base.cfg), []
+    for name, p in plans().items():
+        tk = with_plan(base, p)
+        v, _ = speeds(tk)
+        a = np.diff(np.r_[v, v[0]] ** 2) / (2 * tk.ref.ds)
+        limits, cmd = replay(tk.cfg)
+        rows.append(dict(plan=name, v_max=v.max(), planned_accel=a.max(), planned_brake=-a.min(), motor_at_top=want[0]["a_max"] * min(1.0, want[0]["v_switch"] / v.max()),
+                         plan_time=float(np.sum(tk.ref.ds / v)), same_mpc_limits=limits == want[0], same_commands=bool(np.array_equal(cmd, want[1]))))
+    return pd.DataFrame(rows)
+
+
 def check(workers=8) -> bool:
     """Phase I settings through this harness against the frozen Phase I laps, and the timing of a stint."""
     from .baseline import DIR as P1
@@ -457,7 +616,12 @@ def check(workers=8) -> bool:
     ok3 = not (st.failure == "timeout").any()
     print(f"{'PASS' if ok3 else 'FAIL'}  six laps in one run fit the time limit: {len(good)} of {len(st)} stints safe, no timeout" + ("" if lost.empty else "; failed: "
           + ", ".join(f"{x.controller} {x.track} {x.mu_scale:g} ({x.failure}, lap {x.failed_lap:.0f}, {x.fail_sector})" for x in lost.itertuples())))
-    return ok1 and ok2 and ok3
+    d = limits_check()
+    p = pd.DataFrame(plans()).T
+    ok4 = bool(d.same_mpc_limits.all() and d.same_commands.all() and (d.planned_accel <= p.a_acc.to_numpy() + 1e-6).all() and (d.planned_brake <= p.a_dec.to_numpy() + 1e-6).all())
+    print(f"{'PASS' if ok4 else 'FAIL'}  planner limits act alone: each bounds its own pass, SlipMPC keeps the same constraints and commands")
+    print(d.round(3).to_string(index=False))
+    return ok1 and ok2 and ok3 and ok4
 
 
 def main():
@@ -480,6 +644,9 @@ def main():
     p = sub.add_parser("report", help="score saved runs against a reference plan")
     p.add_argument("folder")
     p.add_argument("--ref", default=reference_plan())
+    q = sub.add_parser("select", help="apply the selection rules of step 1B to saved runs")
+    q.add_argument("folder")
+    q.add_argument("--stage", choices=("dev", "val"), required=True)
     c = sub.add_parser("check", help="exit checks: Phase I laps through this harness, timing")
     for q in (r, c):
         q.add_argument("--workers", type=int, default=8)
@@ -491,6 +658,8 @@ def main():
             sys.exit(not check(a.workers))
         if a.cmd == "report":
             return print(score.report(a.folder, a.ref))
+        if a.cmd == "select":
+            return print(score.select_text(load(a.folder), reference_plan(), a.stage))
         names = list(plans()) if a.plans == ["all"] else a.plans
         if set(names) - set(plans()):
             sys.exit(f"error: unknown plan {sorted(set(names) - set(plans()))}; choose from {', '.join(plans())}")
@@ -498,12 +667,13 @@ def main():
         out = pathlib.Path(a.out)
         if out.exists() and any(out.iterdir()):
             sys.exit(f"error: {out} is not empty")
-        git = telemetry._git()
+        git, changed = telemetry._git(), changed_code()
+        if changed:
+            print("warning: changed since the scenarios were frozen: " + ", ".join(changed))
         res = drive(make_jobs(a.kinds, names, available(a.controllers), tracks, "reverse" if a.reverse else "forward", a.stress), a.workers, out / "traces" if a.traces else None)
         out.mkdir(parents=True, exist_ok=True)
-        for k, d in res.items():
-            d.to_csv(out / f"{k}.csv", index=False)
-        (out / "run.json").write_text(json.dumps(dict(git=git, scenarios=sha256(DIR / "manifest.json"), kinds=a.kinds, plans=names, controllers=a.controllers, tracks=tracks, reverse=a.reverse, stress=a.stress), indent=1) + "\n")
+        save(res, out)
+        (out / "run.json").write_text(json.dumps(dict(git=git, changed_since_freeze=changed, scenarios=sha256(DIR / "manifest.json"), kinds=a.kinds, plans=names, controllers=a.controllers, tracks=tracks, reverse=a.reverse, stress=a.stress), indent=1) + "\n")
         print(f"saved in {out}")
     except (CheckpointError, ValueError) as e:
         sys.exit(f"error: {e}")

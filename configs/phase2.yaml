@@ -1,6 +1,7 @@
 # Phase II benchmark (docs/phase2_plan.md, docs/phase2_benchmark.md). Vehicle, tires, MPC, line and policy settings are
 # those of the frozen base config; only the speed-plan limits listed in "plans" change.
-# Fixed before the first ranked lap. "python -m pilot.bench scenarios" turns this into benchmarks/phase2/.
+# Fixed before the first ranked lap. "python -m pilot.bench scenarios" turns this into benchmarks/phase2_v2/.
+# Version 2: two sets of disturbed starts. Version 1 (benchmarks/phase2/) was only used for the step 0 reference.
 base: configs/phase1.yaml
 a_lat: 8.0                     # requested level; the base config's cap (4.93906) is what is driven, as in Phase I
 
@@ -31,8 +32,15 @@ p2:                            # disturbed starts, 3 s each
   max_increase_points: 1.0           # accepted rise of the failure rate over Phase I, per seed, over the split
   min_wall_clearance_m: 0.05
   max_grip_use: 0.9                  # v^2 |kappa| / (mu g) at the start, on the fastest plan of the grid
+  # Two sets. "raw": the draws of version 1, unchanged. "screened": the same, but a draw that fails the fixed-action
+  # screen on ANY of the 16 plans is replaced by the next new draw at the same friction that passes on all of them.
+  # Failing the screen means that each of these constant commands ends at a wall. A feedback controller may still save it.
+  screen:
+    steer: [0.0, 0.4189, -0.4189]    # [rad] straight, full left, full right
+    accel: [0.0, -5.0]               # [m/s^2]
+    duration_s: 0.6
 
-recovery:                      # the first draws of the P2 list, driven for a whole lap, against the same lap undisturbed
+recovery:                      # slots 0-19 of both P2 sets, driven for a whole lap, against the same lap undisturbed
   draws_per_track: 20                # 5 per main friction level
   band: {e_y: 0.05, speed: 0.20}     # recovered: this close to the undisturbed lap at the same place [m, m/s] ...
   hold_s: 1.0                        # ... for this long without leaving the band
@@ -40,10 +48,20 @@ recovery:                      # the first draws of the P2 list, driven for a wh
 stints:                        # one start per track (start 0), which is also the start/finish gate
   warmup_laps: 1
   timed_laps: 5
+  profile_lap: 3                     # the timed lap described sector by sector (diagnostics only)
   overrun_m: 3.0                     # driven past the last crossing, so that it can be interpolated
 
 sectors:                       # corner = curvature that forces the Phase I plan below its top speed (cap / v_cap^2)
   merge_gap_m: 5.0                   # corners closer than this are one
   min_length_m: 1.0
+
+selection:                     # docs/phase2_plan.md, step 1B; applied by pilot.score
+  # Order on the development tracks: laps and P2 for all 16 plans, then stints for plans that pass laps and P2-screened for at
+  # least one controller family, then recovery for the reference and the shortlist. Qualified = laps, P2-screened, P2-raw and
+  # stints pass. Trade-off = all but P2-raw: goes to validation if places are left, never replaces the baseline.
+  shortlist: 3                       # plans per controller family that go to validation
+  always_v_cap: 10.0                 # the fastest passing plan at this top speed is always among them
+  min_validation_gain_percent: 5.0   # flying laps, every seed, against its own Phase I reference
+  max_sd_rise_ms: 10.0               # flag, not a gate: rise of the mean spread of five laps
 
 min_gain_percent: 1.0          # smaller gains do not count as progress

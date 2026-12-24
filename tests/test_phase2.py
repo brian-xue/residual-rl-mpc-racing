@@ -30,16 +30,32 @@ class Phase2Scenarios(unittest.TestCase):
     def test_saved_scenarios_come_from_the_code(self):
         sc, tk = bench.load_scenarios(), bench.bench_track("Austin")
         starts = bench.make_starts(tk)
-        for name, new in (("starts", starts), ("gates", bench.make_gates(tk, float(starts.s[0]))), ("p2_draws", bench.make_draws(tk, "phase2-p2-Austin")[0])):
+        for name, new in (("starts", starts), ("gates", bench.make_gates(tk, float(starts.s[0]))), ("p2_draws", bench.make_draws(tk, "Austin")[0])):
             old = sc[name][sc[name].track == "Austin"].reset_index(drop=True)[list(new)]
-            pd.testing.assert_frame_equal(old, new.reset_index(drop=True), check_exact=False, atol=1e-5, rtol=0)
+            new = new.reset_index(drop=True)
+            if name == "p2_draws":
+                old["failed_screen"] = old.failed_screen.fillna("")
+            pd.testing.assert_frame_equal(old, new, check_exact=False, atol=1e-5, rtol=0, check_dtype=False)
 
     def test_scenarios_are_balanced_and_leave_the_final_tracks_alone(self):
         sc, c = bench.load_scenarios(), bench.spec()
-        n = sc["p2_draws"].groupby(["track", "mu_scale"]).size()
-        self.assertEqual(set(n), {c["p2"]["draws_per_track"] // len(c["mu_scale"]["main"])})
+        d = sc["p2_draws"]
+        for flag in ("raw", "screened"):  # both sets have every slot once, at the friction of the raw draw
+            x = d[d[flag]]
+            self.assertEqual(set(x.groupby(["track", "mu_scale"]).size()), {c["p2"]["draws_per_track"] // len(c["mu_scale"]["main"])})
+            self.assertTrue((x.groupby("track").slot.apply(lambda s: sorted(s) == list(range(100)))).all())
+        self.assertTrue((d.raw | d.screened).all())
+        new = d[d.replaces >= 0]
+        self.assertTrue(((new.draw == 100 + new.replaces) & ~new.raw & new.screened).all())
+        self.assertEqual(sorted(zip(new.track, new.replaces)), sorted(zip(*d[~d.screened][["track", "draw"]].to_numpy().T)))
+        self.assertTrue((d.failed_screen.notna() == ~d.screened).all())
         self.assertEqual(set(sc["starts"].track), set(c["tracks"]["dev"] + c["tracks"]["val"]))
         self.assertFalse(set(sc["starts"].track) & set(c["tracks"]["final_new"] + c["tracks"]["final_reverse"]))
+
+    def test_raw_draws_are_those_of_version_1(self):
+        old = pd.read_csv(bench.V1 / "p2_draws.csv")
+        new = bench.load_scenarios()["p2_draws"]
+        pd.testing.assert_frame_equal(new[new.raw][list(old)].reset_index(drop=True), old)
 
     def test_changed_settings_or_files_are_refused(self):
         with mock.patch.dict(bench._C, {"spec": {**bench.spec(), "a_lat": 7.0}}), self.assertRaisesRegex(ValueError, "has changed"):
@@ -58,6 +74,9 @@ class Phase2Scenarios(unittest.TestCase):
             self.assertTrue((v >= v0 - 1e-9).all())
             self.assertEqual({k: x for k, x in new.cfg.items() if k != "speed_plan"}, {k: x for k, x in tk.cfg.items() if k != "speed_plan"})
         self.assertEqual(tk.cfg["speed_plan"]["a_acc"], 4.0)
+        d = bench.limits_check(steps=10)  # no plan changes a constraint or a command of SlipMPC that sees the same reference
+        self.assertEqual(len(d), 16)
+        self.assertTrue(d.same_mpc_limits.all() and d.same_commands.all())
 
 
 class Phase2Driving(unittest.TestCase):
@@ -122,7 +141,7 @@ class Phase2Driving(unittest.TestCase):
     def test_recovery_and_time_lost(self):
         same = bench.recovery(self.lap, self.lap, self.tk.ref.length)
         self.assertEqual((same["recovered"], same["recovery_s"], same["time_lost"]), (True, 0.0, 0.0))
-        d = bench.scenarios_of("Austin")["p2_draws"].iloc[3]
+        d = bench.scenarios_of("Austin")["p2_draws"].set_index("draw").loc[3]
         row, _ = bench.simulate(dict(kind="recovery", plan=bench.reference_plan(), controller="slip-mpc", track="Austin", direction="forward", mu_scale=float(d.mu_scale), scenario=3))
         self.assertTrue(row["safe"] and row["recovered"])
         self.assertGreater(row["recovery_s"], 0.0)
@@ -141,6 +160,36 @@ class Phase2Driving(unittest.TestCase):
         log.loc[100:104, "e_y"] = 0.6
         with mock.patch.object(self.lap, "log", log):
             self.assertEqual(bench.failure_place("tracking", self.lap), (log.s[100], log.progress[100]))
+
+    def test_sector_profile(self):
+        d = pd.DataFrame(bench.sector_profile(self.stint.log, self.tk, self.gates, 0.0, 1, 0.8))
+        t = np.diff(bench.gate_times(self.stint, self.tk, self.gates, 0.0, 1)[0])
+        self.assertEqual(list(d.sector), list(self.gates.sector))
+        self.assertAlmostEqual(d.length.sum(), self.tk.ref.length, places=6)
+        self.assertAlmostEqual(d.plan_time.sum(), self.lap.metrics["plan_lap_time"], delta=0.02)
+        np.testing.assert_allclose(d.v_out.to_numpy()[:-1], d.v_in.to_numpy()[1:], atol=1e-9)
+        self.assertTrue(((d.v_min <= d.v_apex + 1e-9) & (d.v_apex <= d.v_max + 1e-9) & (d.wall_min > 0)).all())
+        self.assertTrue((d.length / d.v_max <= t + 0.02).all() and (d.length / d.v_min >= t - 0.02).all())
+
+    def test_replacement_draws_are_found_by_their_number(self):
+        d = bench.scenarios_of("Austin")["p2_draws"]
+        d = d[d.replaces >= 0].iloc[0]
+        row, _ = bench.simulate(dict(kind="p2", plan=bench.reference_plan(), controller="slip-mpc", track="Austin", direction="forward", mu_scale=float(d.mu_scale), scenario=int(d.draw)))
+        self.assertEqual((row["start_s"], row["ey0"], row["raw"], row["screened"], row["slot"]), (d.s, d.ey0, False, True, d.replaces))
+
+    def test_input_recorder(self):
+        from pilot.diagnostics import InputRecorder
+
+        class Net:
+            def predict(self, obs, deterministic):
+                return obs * 2, None
+
+        r = InputRecorder(Net(), pd.DataFrame(dict(lo=[0.0, -1.0], hi=[1.0, 1.0])))
+        for x in ([0.5, 0.0], [1.005, 0.0], [1.2, -3.0], [-0.5, 0.0]):  # 1.005 is within the margin
+            np.testing.assert_array_equal(r.predict(np.array(x), deterministic=True)[0], 2 * np.array(x))
+        t = r.take()
+        self.assertEqual((t["steps"], t["any"], list(t["below"]), list(t["above"]), list(t["lo"])), (4, 2, [1, 1], [1, 0], [-0.5, -3.0]))
+        self.assertEqual(r.seen, [])
 
     def test_reverse(self):
         fwd, rev = self.tk, bench.bench_track("Austin", "reverse")
@@ -204,6 +253,47 @@ class Phase2Scores(unittest.TestCase):
         a = rows("p", [0, 0, 1, 1], starts=1)
         b = rows("p", [0, 1, 0, 1], starts=1).assign(controller="d")
         self.assertEqual(score.fail_for_all(pd.concat([a, b])).to_dict(), {"p": 1})
+
+    def test_the_two_p2_sets(self):
+        d = rows("p", [0, 1, 1, 0, 1, 1], mus=(1.0,), tracks=("A",), starts=6).assign(raw=[True] * 4 + [False] * 2, screened=[False, False, True, True, True, True])
+        s = score.p2_sets(d)
+        self.assertEqual({k: list(x.scenario) for k, x in s.items()}, {"raw": [0, 1, 2, 3], "screened": [2, 3, 4, 5]})
+        x = score.screened_out(d).iloc[0]
+        self.assertEqual((x.draws, x.survived, x.failed), (2, 1, 1))
+        q = score.disturbances(s["screened"], s["screened"].assign(safe=[False, True, True, True], failure=["spin", "", "", ""]))
+        self.assertEqual((q["failed_ref"], q["failed"], q["lost"], q["rescued"]), (1, 1, ["A 1 #2: spin"], ["A 1 #3: spin"]))
+
+    def test_selection(self):
+        """Plans that differ in one rule each; residual seeds 0 and 1 share one plan."""
+        names = list(bench.plans())
+        ref, good, fast_raw, unsafe, ten = names[0], names[12], names[15], names[14], names[4]
+        lap = {ref: 60.0, good: 54.0, fast_raw: 52.0, unsafe: 50.0, ten: 57.0}
+
+        def runs_of(ctl, plan, seed_shift):
+            laps = rows(plan, [plan != unsafe] + [1] * 11)
+            st = rows(plan, [1] * 4, starts=1).assign(**{f"lap{i}": lap[plan] + seed_shift * (plan != ref) for i in range(1, 6)})
+            n = 100  # per cell; raw fails more often on the fastest plan only
+            p2 = rows(plan, [1] * 400, starts=n).assign(raw=lambda d: d.scenario < 90, screened=lambda d: d.scenario >= 10)
+            if plan == fast_raw:
+                p2.loc[p2.scenario < 5, ["safe", "failure"]] = [False, "wall_collision"]
+            return {k: d.assign(controller=ctl) for k, d in dict(laps=laps, stints=st, p2=p2).items()}
+
+        parts = [runs_of(c, p, s) for p in lap for c, s in (("slip-mpc", 0.0), ("slip-rl:0", 0.0), ("slip-rl:1", 0.6))]
+        runs = {k: pd.concat([x[k] for x in parts], ignore_index=True) for k in parts[0]}
+        j, single = score.judge(runs, ref, 1.0)
+        r = j[j.family == "residual"].set_index("plan")
+        self.assertEqual(r.status.to_dict(), {ref: "reference", good: "qualified", fast_raw: "trade-off", unsafe: "fails laps", ten: "qualified"})
+        self.assertAlmostEqual(r.worst_gain[good], 9.0)  # the slower seed counts
+        self.assertEqual(score.shortlist(j, "residual"), [good, ten, fast_raw])
+        self.assertEqual((score.winner(j, "residual"), score.winner(j, "residual", ("trade-off",))), (good, fast_raw))
+        self.assertEqual(set(single.budget), {"own", "common"})
+        self.assertIn("shortlist", score.select_text(runs, ref, "dev"))
+        self.assertEqual(set(score.next_stints(runs, ref)), {ref, good, fast_raw, ten})
+        partial = {**runs, "stints": runs["stints"][runs["stints"].plan != ten]}
+        r = score.judge(partial, ref, 1.0)[0].query("family == 'residual'").set_index("plan")
+        self.assertEqual((r.status[good], r.status[ten], r.status[unsafe]), ("qualified", "fails stints", "fails laps"))
+        self.assertIn(f"selected: {good}", score.select_text(runs, ref, "val"))
+        self.assertIsNone(score.winner(score.judge(runs, ref, 20.0)[0], "residual"))
 
     def test_consistency(self):
         d = rows("p", [1, 1, 1, 0], starts=1).assign(**{f"lap{i}": 60 + 0.01 * i for i in range(1, 6)})
