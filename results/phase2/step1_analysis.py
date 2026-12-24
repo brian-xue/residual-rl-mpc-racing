@@ -1,12 +1,14 @@
 """Tables and figures of docs/phase2_step1.md from the saved step 1 runs. Drives nothing.
 
-    PYTHONPATH=. uv run python results/phase2/step1_analysis.py [--dev FOLDER ...] [--val FOLDER ...] [--out FOLDER]
+    PYTHONPATH=. uv run python results/phase2/step1_analysis.py
 
-Verdicts come from the frozen pilot.score. Everything else here only describes the runs and was written before they were looked at.
+Verdicts come from the frozen pilot.score. Everything else only describes the runs, and part of it was added after the development
+results were known (the comparison with SlipMPC's Phase I level, the per-friction optimum, the wall distances, the undisturbed laps).
 """
 
 import argparse
 import pathlib
+from concurrent.futures import ProcessPoolExecutor
 
 import matplotlib
 
@@ -21,6 +23,7 @@ from pilot.sim import NOMINAL_PARAMS
 HERE = pathlib.Path(__file__).parent
 REF = bench.reference_plan()
 ORANGE, BLUE, INK, MUTED, GRID = "#eb6834", "#2a78d6", "#222222", "#6b6b6b", "#e4e4e1"  # controllers as in pilot.replay
+STACK = ("#4a34b0", "#a08cf0", "#00806a", "#3fc4a6")  # sector figure: one hue per limit, darker = the first step
 NAMES = {"slip-mpc": "SlipMPC", "slip-rl:0": "residual s0", "slip-rl:1": "residual s1", "slip-rl:2": "residual s2"}
 MARK = {"slip-mpc": "o", "slip-rl:0": "^", "slip-rl:1": "s", "slip-rl:2": "D"}
 color = lambda c: ORANGE if c == "slip-mpc" else BLUE  # noqa: E731
@@ -185,6 +188,15 @@ def recoveries(runs) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def undisturbed(runs) -> pd.DataFrame:
+    """The undisturbed laps driven beside the recovery laps: up to 27 more start positions per track. Unsafe ones, per friction level."""
+    d = main(runs["recovery"]).drop_duplicates(["plan", "controller", "track", "scenario"]).assign(twin=lambda x: x.twin_safe.astype(bool))
+    n = d.groupby(["plan", "controller"], sort=False).twin.agg(laps="size", unsafe=lambda x: int((~x).sum()))
+    k = d[~d.twin].groupby(["plan", "controller", "mu_scale"]).size().unstack(fill_value=0).add_prefix("unsafe_")
+    where = d[~d.twin].assign(w=lambda x: x.track + " from " + x.start_s.round().astype(int).astype(str) + " m").groupby(["plan", "controller"]).w.agg(", ".join).rename("where")
+    return n.join(k).join(where).fillna({c: 0 for c in k}).reset_index()
+
+
 # ------------------------------------------------------------------------------------------------ 4. policy inputs
 def outside(runs) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Share of control steps with an input outside the training range: any input (per run kind), and per group of inputs on laps."""
@@ -247,7 +259,8 @@ def sectors(runs, plans, ref=REF) -> pd.DataFrame:
     num = [c for c in d.select_dtypes("number").columns if c != "mu_scale"]
     order = {(x.track, x.sector): i for i, x in enumerate(bench.load_scenarios()["gates"].itertuples())}
     out = d.groupby(["plan", *key])[num].mean().reset_index()
-    return out.assign(order=[order[k] for k in zip(out.track, out.sector)]).sort_values(["plan", "order"]).drop(columns="order")
+    out = out.assign(order=[order[k] for k in zip(out.track, out.sector)]).sort_values(["plan", "order"]).drop(columns="order")
+    return out.assign(cum_gain=out.groupby(["plan", "track"]).gain.cumsum())
 
 
 # ------------------------------------------------------------------------------------------------ figures
@@ -321,63 +334,80 @@ def failure_map(runs, plans, path, title):
     plt.close(fig)
 
 
-def sector_figure(s, path, title):
-    """Time saved per sector on one plan: planned (outline) and driven (bar)."""
-    tr = list(s.track.unique())
-    fig, axes = plt.subplots(len(tr), 1, figsize=(11, 2.1 * len(tr)), squeeze=False)
+def sector_figure(near, far, path, title):
+    """Per sector of the Phase I lap: time that a higher top speed saves (driven) and that a higher corner limit would save (planner only).
+    ``near`` and ``far``: ``remaining`` with the 10 m/s plan and with the fastest one."""
+    tr = list(far.track.unique())
+    fig, axes = plt.subplots(len(tr), 1, figsize=(11, 2.25 * len(tr)), squeeze=False)
+    top = 1.08 * (far.straight_line + far.corner_cap_1).max() / 1e3
     for ax, t in zip(axes[:, 0], tr):
-        d = s[s.track == t]
-        x = np.arange(len(d))
-        ax.bar(x, 1e3 * d.gain, width=0.62, color=[BLUE if n[0] == "S" else "#9ec5f4" for n in d.sector], zorder=3)
-        ax.plot(x, 1e3 * d.planned_gain, "_", ms=13, mew=2, color=INK, zorder=4)
-        ax.set_xticks(x, d.sector, fontsize=7.5)
-        ax.set_title(f"{t}: {d.gain.sum():.2f} s saved of {d.planned_gain.sum():.2f} s planned", fontsize=10, color=INK, loc="left")
-        ax.set_ylabel("ms", fontsize=8.5, color=MUTED)
+        a, b = near[near.track == t], far[far.track == t]
+        x, base = np.arange(len(b)), np.zeros(len(b))
+        for y, col in zip((a.straight_line, b.straight_line.to_numpy() - a.straight_line.to_numpy(), b["corner_cap_0.8"], b.corner_cap_1 - b["corner_cap_0.8"]), STACK):
+            y = np.maximum(np.asarray(y), 0) / 1e3
+            ax.bar(x, y, bottom=base, width=0.66, color=col, ec="white", lw=0.8, zorder=3)
+            base += y
+        ax.set_xticks(x, b.sector, fontsize=7.5)
+        ax.set_ylim(0, top)
+        sums = [z / 1e3 for z in (a.straight_line.sum(), b.straight_line.sum(), b["corner_cap_0.8"].sum(), b.corner_cap_1.sum())]
+        ax.set_title(f"{t}, {b.time.sum():.1f} s:  top speed {sums[0]:.1f} to {sums[1]:.1f} s,  corner limit {sums[2]:.1f} to {sums[3]:.1f} s,  tracking {b.tracking.sum() / 1e3:+.2f} s", fontsize=9.5, color=INK, loc="left")
+        ax.set_ylabel("s per lap", fontsize=8.5, color=MUTED)
         ax.margins(x=0.01)
         _style(ax)
-    h = [plt.Rectangle((0, 0), 1, 1, color=BLUE), plt.Rectangle((0, 0), 1, 1, color="#9ec5f4"), plt.Line2D([], [], ls="", marker="_", ms=13, mew=2, color=INK)]
-    fig.legend(h, ["straight, driven", "corner, driven", "planned"], ncol=3, frameon=False, fontsize=9, labelcolor=INK, loc="upper right")
+    h = [plt.Rectangle((0, 0), 1, 1, color=c) for c in STACK]
+    fig.legend(h, ["10 m/s (driven)", "up to 14 m/s and 4.94 m/s² (driven)", "corner limit for friction 0.8 (planner only)", "for friction 1.0 (planner only)"], ncol=4, frameon=False, fontsize=9, labelcolor=INK, loc="lower center")
     fig.suptitle(title, fontsize=12, color=INK, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    fig.tight_layout(rect=(0, 0.035, 1, 0.985))
     fig.savefig(path, dpi=120)
     plt.close(fig)
 
 
-def main_(dev, val, out):
-    out.mkdir(parents=True, exist_ok=True)
-    show = lambda name, d, **k: (d.to_csv(out / f"{name}.csv", index=k.pop("index", False), float_format="%.4g"), print(f"\n== {name}\n{d.round(2).to_string()}"))  # noqa: E731
+def named(names, f, *args) -> dict:
+    r = f(*args)
+    return dict(zip(names, r if isinstance(r, tuple) else (r,)))
+
+
+def tables(runs, split) -> list[tuple]:
+    """(names, function, arguments) of every table. They do not depend on each other."""
+    plans, tracks, sel = list(runs["laps"].plan.unique()), list(runs["laps"].track.unique()), bench.spec()["selection"]
+    out = [(("text",), score.select_text, runs, REF, split), (("same_plan",), matched, runs), (("changes",), changes, runs), (("against_slipmpc",), budget, runs), (("rates_friction",), rates, runs, "mu_scale"),
+           (("rates_track",), rates, runs, "track"), (("per_grip",), per_grip, runs), (("screened_out",), score.screened_out, runs["p2"]), (("screened_draws",), screened_draws, runs),
+           (("near_walls", "line_clearance"), near_walls, runs, [p for p in plans if p != REF]), (("inputs_outside", "inputs_outside_groups"), outside, runs), (("failure_places",), places, runs, plans)]
+    if split == "dev":
+        out.append((("plans", "contributions"), contributions, runs))
+    if "recovery" in runs:
+        out += [(("recovery",), recoveries, runs), (("undisturbed",), undisturbed, runs)]
+    if "stints" in runs:
+        driven = list(runs["stints"].plan.unique())
+        out += [(("verdicts", "comparisons"), score.judge, runs, REF, bench.spec()["min_gain_percent"] if split == "dev" else sel["min_validation_gain_percent"]), (("sectors",), sectors, runs, driven),
+                (("plan_limits",), limits_share, driven, tracks), *[((f"remaining_{p}",), remaining, runs, REF, p) for p in ("v10_a4_b4", "v14_a4.94_b4.94") if p in driven]]
+    return out
+
+
+def main_(dev, val, out, figures):
+    out.mkdir(parents=True, exist_ok=True), figures.mkdir(parents=True, exist_ok=True)
     for split, folders in (("dev", dev), ("val", val)):
         if not folders:
             continue
         runs = gather(folders)
-        print(f"\n######## {split}\n" + score.select_text(runs, REF, split))
-        if "stints" in runs:
-            j, single = score.judge(runs, REF, bench.spec()["min_gain_percent"] if split == "dev" else bench.spec()["selection"]["min_validation_gain_percent"])
-            show(f"{split}_verdicts", j), show(f"{split}_comparisons", single)
-        if split == "dev":
-            every, effect = contributions(runs)
-            show("dev_plans", every), show("dev_contributions", effect)
-        show(f"{split}_same_plan", matched(runs)), show(f"{split}_changes", changes(runs)[lambda d: d.mu_scale == "all"])
-        changes(runs).to_csv(out / f"{split}_changes.csv", index=False)
-        show(f"{split}_against_slipmpc", budget(runs)), show(f"{split}_rates_friction", rates(runs, "mu_scale"), index=True), show(f"{split}_rates_track", rates(runs, "track"), index=True)
-        show(f"{split}_per_grip", per_grip(runs)), show(f"{split}_screened_out", score.screened_out(runs["p2"])), show(f"{split}_screened_draws", screened_draws(runs))
-        n, w = near_walls(runs, [p for p in runs["laps"].plan.unique() if p != REF])
-        show(f"{split}_near_walls", n), show(f"{split}_line_clearance", w)
-        a, b = outside(runs)
-        show(f"{split}_inputs_outside", (100 * a).join(100 * b), index=True)
-        show(f"{split}_failure_places", places(runs, runs["laps"].plan.unique()))
-        if "recovery" in runs:
-            show(f"{split}_recovery", recoveries(runs))
-        if "stints" in runs:
-            show(f"{split}_sectors", sectors(runs, runs["stints"].plan.unique()))
-            show(f"{split}_plan_limits", limits_share(runs["stints"].plan.unique(), runs["laps"].track.unique()))
-        frontier(runs, out / f"{split}_frontier.png", f"Faster plans and disturbed starts, {'development' if split == 'dev' else 'validation'} tracks")
+        with ProcessPoolExecutor(6) as ex:
+            got = {k: v for f in [ex.submit(named, *t) for t in tables(runs, split)] for k, v in f.result().items()}
+        print(f"\n######## {split}\n{got.pop('text')}")
+        for name, d in got.items():
+            d.to_csv(out / f"{split}_{name}.csv", index=not isinstance(d.index, pd.RangeIndex), float_format="%.4g")
+            print(f"\n== {split}_{name}\n{(d[d.mu_scale == 'all'] if name == 'changes' else d).round(2).to_string()}")
+        tracks, some = {"dev": "development", "val": "validation"}[split], [p for p in (REF, "v10_a4_b4", "v14_a4_b4") if p in set(runs["laps"].plan)]
+        frontier(runs, figures / f"step1_{split}_frontier.png", f"Faster plans and disturbed starts, {tracks} tracks")
+        failure_map(runs, some, figures / f"step1_{split}_failures.png", f"Where runs fail as the top speed rises, {tracks} tracks (failed runs: SlipMPC / residual)")
+        if "remaining_v14_a4.94_b4.94" in got:
+            sector_figure(got["remaining_v10_a4_b4"], got["remaining_v14_a4.94_b4.94"], figures / f"step1_{split}_sectors.png", "Where the Phase I lap could be faster, per sector (S straight, C corner)")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--dev", nargs="*", default=[])
-    ap.add_argument("--val", nargs="*", default=[])
+    ap.add_argument("--dev", nargs="*", default=[HERE / d for d in ("step1_dev", "step1_dev_stints", "step1_dev_stints_v10", "step1_dev_stints_v14", "step1_dev_recovery")])
+    ap.add_argument("--val", nargs="*", default=[HERE / d for d in ("step1_val", "step1_val_recovery")])
     ap.add_argument("--out", type=pathlib.Path, default=HERE / "step1_tables")
+    ap.add_argument("--figures", type=pathlib.Path, default=pathlib.Path("docs/assets/phase2"))
     a = ap.parse_args()
-    main_(a.dev, a.val, a.out)
+    main_(a.dev, a.val, a.out, a.figures)

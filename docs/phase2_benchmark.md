@@ -134,6 +134,10 @@ On the development tracks, no plan above 8.4 m/s passed the rules for either fam
 - **Recovery laps, development tracks.** For the Phase I plan and `v10_a4_b4`.
 - **Validation.** The plan asks for a 10 m/s comparison in any case. `v10_a4_b4` is driven beside the Phase I plan, because it is the 10 m/s plan with no unsafe residual laps and the fewest failed disturbed starts. This only describes it. It failed on the development tracks, so it cannot be selected, whatever happens on validation.
 
+Added later, after the recovery laps and before it was driven:
+
+- **More start positions, development tracks.** In the recovery runs, one undisturbed lap at 10 m/s failed (residual seed 0, Silverstone, friction 0.6). It had not begun at one of the three standard starts. So the Phase I plan, `v10_a4_b4` and `v14_a4_b4` are driven at friction 0.6 from 16 more evenly spaced starts per track ([script](../results/phase2/step1_more_starts.py)). No rule uses these laps.
+
 ## Commands
 
 ```bash
