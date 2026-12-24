@@ -1,0 +1,1012 @@
+kind,family,how_a,how_b,runs,a,b
+disturbed starts,SlipMPC,far from the line,far from the line,1,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,SlipMPC,far from the line,safe,1,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,SlipMPC,off track,off track,1,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,SlipMPC,safe,safe,568,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,SlipMPC,spin,spin,4,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,SlipMPC,wall,safe,22,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,SlipMPC,wall,wall,3,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,residual,far from the line,far from the line,4,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,residual,far from the line,safe,1,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,residual,safe,far from the line,1,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,residual,safe,safe,1738,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,residual,spin,spin,5,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,residual,wall,safe,49,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,residual,wall,wall,2,v8.4_a4_b4,v8.4_a4_b4_r35
+disturbed starts,SlipMPC,off track,off track,1,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,SlipMPC,off track,spin,1,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,SlipMPC,safe,safe,557,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,SlipMPC,spin,safe,2,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,SlipMPC,spin,spin,5,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,SlipMPC,wall,safe,26,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,SlipMPC,wall,wall,8,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,residual,far from the line,far from the line,4,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,residual,far from the line,safe,2,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,residual,off track,spin,1,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,residual,safe,far from the line,2,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,residual,safe,safe,1720,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,residual,spin,spin,5,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,residual,wall,safe,62,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,residual,wall,wall,4,v10_a4_b4,v10_a4_b4_r35
+disturbed starts,SlipMPC,far from the line,far from the line,1,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,SlipMPC,off track,off track,2,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,SlipMPC,safe,off track,1,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,SlipMPC,safe,safe,531,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,SlipMPC,spin,spin,6,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,SlipMPC,wall,safe,38,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,SlipMPC,wall,spin,4,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,SlipMPC,wall,wall,17,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,residual,far from the line,far from the line,9,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,residual,far from the line,safe,2,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,residual,off track,off track,1,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,residual,off track,spin,1,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,residual,safe,safe,1683,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,residual,spin,spin,5,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,residual,wall,off track,2,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,residual,wall,safe,85,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,residual,wall,spin,1,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,residual,wall,wall,11,v12_a4_b4,v12_a4_b4_r35
+disturbed starts,SlipMPC,far from the line,far from the line,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,far from the line,wall,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,off track,off track,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,safe,far from the line,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,safe,off track,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,safe,safe,506,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,safe,spin,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,safe,wall,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,spin,off track,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,spin,spin,10,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,wall,far from the line,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,wall,safe,40,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,wall,spin,12,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,wall,wall,23,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,far from the line,far from the line,12,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,far from the line,safe,2,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,off track,off track,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,off track,spin,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,safe,far from the line,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,safe,off track,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,safe,safe,1661,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,spin,spin,6,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,spin,wall,1,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,wall,off track,2,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,wall,safe,91,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,wall,spin,5,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,residual,wall,wall,16,v14_a4_b4,v14_a4_b4_r35
+disturbed starts,SlipMPC,far from the line,far from the line,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,off track,off track,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,safe,far from the line,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,safe,safe,588,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,safe,wall,2,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,spin,spin,4,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,wall,safe,3,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+disturbed starts,residual,far from the line,far from the line,5,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+disturbed starts,residual,safe,safe,1788,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+disturbed starts,residual,spin,spin,5,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+disturbed starts,residual,wall,safe,2,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,off track,off track,1,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,SlipMPC,safe,off track,1,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,SlipMPC,safe,safe,583,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,SlipMPC,safe,wall,1,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,SlipMPC,spin,spin,6,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,SlipMPC,wall,safe,3,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,SlipMPC,wall,wall,5,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,residual,far from the line,far from the line,6,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,residual,safe,safe,1784,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,residual,spin,spin,6,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,residual,wall,safe,3,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,residual,wall,wall,1,v10_a4_b4_r35,v10_a4_b4_g35
+disturbed starts,SlipMPC,far from the line,far from the line,1,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,SlipMPC,off track,off track,2,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,SlipMPC,off track,spin,1,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,SlipMPC,safe,safe,568,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,SlipMPC,safe,wall,1,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,SlipMPC,spin,spin,10,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,SlipMPC,wall,safe,3,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,SlipMPC,wall,wall,14,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,residual,far from the line,far from the line,8,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,residual,far from the line,safe,1,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,residual,off track,far from the line,1,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,residual,off track,off track,2,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,residual,safe,far from the line,1,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,residual,safe,safe,1769,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,residual,spin,spin,7,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,residual,wall,safe,3,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,residual,wall,wall,8,v12_a4_b4_r35,v12_a4_b4_g35
+disturbed starts,SlipMPC,far from the line,far from the line,3,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,SlipMPC,off track,off track,2,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,SlipMPC,off track,spin,1,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,SlipMPC,safe,safe,544,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,SlipMPC,safe,wall,2,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,SlipMPC,spin,spin,22,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,SlipMPC,spin,wall,1,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,SlipMPC,wall,safe,3,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,SlipMPC,wall,wall,22,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,residual,far from the line,far from the line,12,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,residual,far from the line,safe,1,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,residual,off track,far from the line,1,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,residual,off track,off track,3,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,residual,safe,far from the line,1,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,residual,safe,safe,1753,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,residual,spin,spin,11,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,residual,spin,wall,1,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,residual,wall,safe,4,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,residual,wall,wall,13,v14_a4_b4_r35,v14_a4_b4_g35
+disturbed starts,SlipMPC,far from the line,far from the line,2,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,off track,off track,1,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,safe,safe,568,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,spin,spin,4,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,wall,safe,23,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,wall,wall,2,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,residual,far from the line,far from the line,4,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,residual,far from the line,safe,1,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,residual,safe,far from the line,1,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,residual,safe,safe,1738,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,residual,spin,spin,5,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,residual,wall,safe,51,v8.4_a4_b4,v8.4_a4_b4_g35
+disturbed starts,SlipMPC,off track,off track,1,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,SlipMPC,off track,spin,1,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,SlipMPC,safe,off track,1,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,SlipMPC,safe,safe,555,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,SlipMPC,safe,wall,1,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,SlipMPC,spin,safe,2,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,SlipMPC,spin,spin,5,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,SlipMPC,wall,safe,29,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,SlipMPC,wall,wall,5,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,residual,far from the line,far from the line,4,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,residual,far from the line,safe,2,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,residual,off track,spin,1,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,residual,safe,far from the line,2,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,residual,safe,safe,1720,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,residual,spin,spin,5,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,residual,wall,safe,65,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,residual,wall,wall,1,v10_a4_b4,v10_a4_b4_g35
+disturbed starts,SlipMPC,far from the line,far from the line,1,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,SlipMPC,off track,off track,2,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,SlipMPC,safe,safe,530,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,SlipMPC,safe,spin,1,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,SlipMPC,safe,wall,1,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,SlipMPC,spin,spin,6,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,SlipMPC,wall,safe,41,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,SlipMPC,wall,spin,4,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,SlipMPC,wall,wall,14,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,residual,far from the line,far from the line,8,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,residual,far from the line,safe,3,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,residual,off track,off track,1,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,residual,off track,spin,1,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,residual,safe,safe,1683,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,residual,spin,spin,5,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,residual,wall,far from the line,2,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,residual,wall,off track,1,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,residual,wall,safe,87,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,residual,wall,spin,1,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,residual,wall,wall,8,v12_a4_b4,v12_a4_b4_g35
+disturbed starts,SlipMPC,far from the line,far from the line,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,far from the line,wall,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,off track,off track,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,safe,far from the line,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,safe,safe,504,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,safe,spin,2,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,safe,wall,3,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,spin,off track,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,spin,spin,9,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,spin,wall,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,wall,far from the line,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,wall,safe,43,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,wall,spin,12,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,SlipMPC,wall,wall,20,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,far from the line,far from the line,12,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,far from the line,safe,2,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,off track,off track,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,off track,spin,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,safe,off track,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,safe,safe,1662,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,spin,spin,6,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,spin,wall,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,wall,far from the line,2,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,wall,off track,1,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,wall,safe,94,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,wall,spin,4,v14_a4_b4,v14_a4_b4_g35
+disturbed starts,residual,wall,wall,13,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,safe,safe,708,v8.4_a4_b4,v8.4_a4_b4_r35
+side pushes,SlipMPC,spin,spin,1,v8.4_a4_b4,v8.4_a4_b4_r35
+side pushes,SlipMPC,wall,far from the line,1,v8.4_a4_b4,v8.4_a4_b4_r35
+side pushes,SlipMPC,wall,safe,146,v8.4_a4_b4,v8.4_a4_b4_r35
+side pushes,SlipMPC,wall,spin,3,v8.4_a4_b4,v8.4_a4_b4_r35
+side pushes,SlipMPC,wall,wall,1,v8.4_a4_b4,v8.4_a4_b4_r35
+side pushes,residual,far from the line,safe,1,v8.4_a4_b4,v8.4_a4_b4_r35
+side pushes,residual,safe,safe,2278,v8.4_a4_b4,v8.4_a4_b4_r35
+side pushes,residual,wall,safe,313,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,far from the line,15,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,off track,1,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,safe,4,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,spin,2,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,wall,1,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,off track,far from the line,2,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,off track,off track,4,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,off track,spin,1,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,safe,safe,521,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,spin,far from the line,1,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,spin,spin,38,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,spin,wall,1,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,wall,far from the line,7,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,wall,off track,5,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,wall,safe,163,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,wall,spin,17,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,SlipMPC,wall,wall,77,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,far from the line,far from the line,29,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,far from the line,safe,6,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,off track,far from the line,2,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,off track,off track,9,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,off track,safe,3,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,off track,spin,5,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,safe,far from the line,3,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,safe,off track,5,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,safe,safe,2065,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,safe,spin,5,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,spin,far from the line,1,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,spin,off track,1,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,spin,spin,43,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,spin,wall,3,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,wall,far from the line,3,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,wall,off track,4,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,wall,safe,327,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,wall,spin,15,v8.4_a4_b4,v8.4_a4_b4_r35
+yaw pushes,residual,wall,wall,63,v8.4_a4_b4,v8.4_a4_b4_r35
+side pushes,SlipMPC,far from the line,far from the line,7,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,far from the line,safe,1,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,off track,far from the line,1,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,off track,off track,2,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,off track,safe,1,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,off track,wall,1,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,safe,off track,1,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,safe,safe,589,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,safe,wall,2,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,spin,far from the line,1,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,spin,spin,17,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,wall,far from the line,8,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,wall,off track,3,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,wall,other,1,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,wall,safe,175,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,wall,spin,29,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,wall,wall,21,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,far from the line,far from the line,10,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,far from the line,safe,5,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,off track,far from the line,1,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,off track,off track,6,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,safe,far from the line,2,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,safe,off track,1,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,safe,safe,2129,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,safe,wall,1,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,spin,off track,2,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,spin,safe,2,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,spin,spin,8,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,spin,wall,4,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,wall,far from the line,2,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,wall,off track,6,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,wall,safe,376,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,wall,spin,7,v10_a4_b4,v10_a4_b4_r35
+side pushes,residual,wall,wall,30,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,far from the line,12,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,spin,1,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,off track,far from the line,2,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,off track,off track,4,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,off track,safe,2,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,off track,spin,2,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,off track,wall,1,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,safe,far from the line,1,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,safe,off track,1,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,safe,safe,359,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,safe,spin,1,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,safe,wall,1,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,spin,far from the line,1,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,spin,off track,5,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,spin,safe,2,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,spin,spin,95,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,spin,wall,4,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,wall,far from the line,10,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,wall,off track,6,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,wall,safe,135,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,wall,spin,28,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,SlipMPC,wall,wall,187,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,far from the line,far from the line,62,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,far from the line,off track,5,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,far from the line,safe,33,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,far from the line,spin,7,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,far from the line,wall,4,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,off track,far from the line,5,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,off track,off track,29,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,off track,safe,3,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,off track,spin,6,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,off track,wall,3,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,safe,far from the line,20,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,safe,off track,5,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,safe,safe,1403,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,safe,spin,9,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,safe,wall,4,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,spin,far from the line,10,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,spin,off track,4,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,spin,safe,12,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,spin,spin,265,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,spin,wall,25,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,wall,far from the line,31,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,wall,off track,11,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,wall,safe,292,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,wall,spin,113,v10_a4_b4,v10_a4_b4_r35
+yaw pushes,residual,wall,wall,231,v10_a4_b4,v10_a4_b4_r35
+side pushes,SlipMPC,far from the line,far from the line,3,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,far from the line,off track,1,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,far from the line,safe,2,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,off track,far from the line,1,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,off track,off track,7,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,off track,wall,1,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,safe,far from the line,2,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,safe,safe,490,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,safe,wall,2,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,spin,far from the line,1,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,spin,off track,1,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,spin,spin,27,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,spin,wall,1,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,wall,far from the line,15,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,wall,off track,2,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,wall,safe,170,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,wall,spin,71,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,wall,wall,63,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,far from the line,far from the line,9,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,far from the line,safe,6,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,off track,off track,17,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,off track,safe,1,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,safe,far from the line,2,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,safe,safe,2037,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,safe,spin,2,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,spin,far from the line,1,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,spin,safe,1,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,spin,spin,42,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,spin,wall,6,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,wall,far from the line,5,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,wall,off track,7,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,wall,safe,379,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,wall,spin,31,v12_a4_b4,v12_a4_b4_r35
+side pushes,residual,wall,wall,46,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,far from the line,34,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,safe,2,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,spin,1,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,wall,2,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,off track,far from the line,1,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,off track,off track,4,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,off track,safe,1,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,off track,spin,2,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,off track,wall,2,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,safe,far from the line,3,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,safe,safe,213,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,safe,wall,1,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,spin,safe,1,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,spin,spin,189,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,spin,wall,6,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,wall,far from the line,15,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,wall,off track,5,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,wall,safe,87,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,wall,spin,47,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,SlipMPC,wall,wall,244,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,far from the line,far from the line,86,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,far from the line,off track,2,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,far from the line,safe,29,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,far from the line,spin,3,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,far from the line,wall,12,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,off track,far from the line,4,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,off track,off track,21,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,off track,safe,5,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,off track,spin,6,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,off track,wall,5,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,safe,far from the line,19,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,safe,off track,11,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,safe,safe,900,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,safe,spin,26,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,safe,wall,14,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,spin,far from the line,10,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,spin,off track,6,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,spin,safe,4,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,spin,spin,520,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,spin,wall,31,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,wall,far from the line,24,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,wall,off track,12,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,wall,safe,222,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,wall,spin,197,v12_a4_b4,v12_a4_b4_r35
+yaw pushes,residual,wall,wall,423,v12_a4_b4,v12_a4_b4_r35
+side pushes,SlipMPC,far from the line,far from the line,7,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,far from the line,safe,1,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,far from the line,spin,1,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,off track,far from the line,1,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,off track,off track,7,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,off track,wall,2,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,safe,far from the line,3,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,safe,off track,1,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,safe,safe,444,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,spin,far from the line,2,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,spin,off track,1,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,spin,spin,27,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,spin,wall,2,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,wall,far from the line,11,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,wall,off track,11,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,wall,safe,165,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,wall,spin,92,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,wall,wall,82,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,far from the line,far from the line,11,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,far from the line,safe,9,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,off track,off track,14,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,off track,safe,1,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,off track,wall,2,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,safe,far from the line,3,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,safe,off track,4,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,safe,safe,1984,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,safe,spin,3,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,safe,wall,1,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,spin,far from the line,1,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,spin,off track,1,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,spin,safe,4,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,spin,spin,46,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,spin,wall,6,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,wall,far from the line,9,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,wall,off track,7,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,wall,safe,401,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,wall,spin,33,v14_a4_b4,v14_a4_b4_r35
+side pushes,residual,wall,wall,48,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,far from the line,32,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,safe,5,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,far from the line,wall,3,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,off track,far from the line,2,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,off track,off track,3,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,off track,safe,1,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,off track,spin,2,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,off track,wall,3,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,safe,far from the line,4,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,safe,safe,174,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,safe,wall,1,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,spin,spin,221,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,spin,wall,4,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,wall,far from the line,12,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,wall,off track,4,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,wall,safe,71,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,wall,spin,56,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,SlipMPC,wall,wall,262,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,far from the line,far from the line,82,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,far from the line,off track,7,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,far from the line,safe,25,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,far from the line,spin,7,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,far from the line,wall,4,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,off track,far from the line,3,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,off track,off track,21,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,off track,safe,2,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,off track,spin,8,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,off track,wall,6,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,safe,far from the line,17,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,safe,off track,11,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,safe,safe,739,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,safe,spin,28,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,safe,wall,9,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,spin,far from the line,10,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,spin,off track,8,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,spin,safe,9,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,spin,spin,585,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,spin,wall,35,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,wall,far from the line,22,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,wall,off track,9,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,wall,safe,219,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,wall,spin,230,v14_a4_b4,v14_a4_b4_r35
+yaw pushes,residual,wall,wall,492,v14_a4_b4,v14_a4_b4_r35
+side pushes,SlipMPC,far from the line,far from the line,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+side pushes,SlipMPC,safe,far from the line,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+side pushes,SlipMPC,safe,safe,853,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+side pushes,SlipMPC,spin,spin,4,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+side pushes,SlipMPC,wall,wall,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+side pushes,residual,safe,safe,2592,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,far from the line,23,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,safe,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,wall,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,off track,far from the line,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,off track,off track,9,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,safe,safe,685,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,safe,spin,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,safe,wall,2,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,spin,far from the line,2,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,spin,spin,55,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,spin,wall,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,wall,safe,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,wall,wall,78,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,far from the line,far from the line,35,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,far from the line,safe,3,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,off track,far from the line,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,off track,off track,14,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,off track,safe,2,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,off track,spin,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,off track,wall,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,safe,far from the line,3,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,safe,off track,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,safe,safe,2394,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,safe,spin,2,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,safe,wall,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,spin,far from the line,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,spin,safe,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,spin,spin,66,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,wall,far from the line,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,wall,safe,1,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,wall,spin,2,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+yaw pushes,residual,wall,wall,62,v8.4_a4_b4_r35,v8.4_a4_b4_g35
+side pushes,SlipMPC,far from the line,far from the line,15,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,far from the line,safe,2,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,off track,far from the line,2,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,off track,off track,4,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,other,off track,1,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,safe,far from the line,2,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,safe,safe,767,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,spin,off track,1,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,spin,safe,1,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,spin,spin,44,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,wall,safe,1,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,wall,wall,24,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,residual,far from the line,far from the line,15,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,residual,off track,off track,15,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,residual,safe,far from the line,2,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,residual,safe,safe,2510,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,residual,spin,spin,12,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,residual,spin,wall,3,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,residual,wall,wall,35,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,far from the line,24,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,off track,1,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,safe,1,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,off track,off track,16,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,safe,far from the line,1,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,safe,safe,497,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,safe,spin,1,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,spin,safe,1,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,spin,spin,126,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,spin,wall,2,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,wall,far from the line,1,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,wall,off track,1,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,wall,safe,1,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,wall,spin,2,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,SlipMPC,wall,wall,189,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,far from the line,far from the line,110,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,far from the line,off track,2,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,far from the line,safe,8,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,far from the line,spin,5,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,far from the line,wall,3,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,off track,far from the line,4,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,off track,off track,43,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,off track,safe,4,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,off track,spin,2,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,off track,wall,1,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,safe,far from the line,8,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,safe,off track,3,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,safe,safe,1716,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,safe,spin,8,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,safe,wall,8,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,spin,far from the line,3,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,spin,off track,3,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,spin,safe,3,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,spin,spin,390,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,spin,wall,1,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,wall,off track,2,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,wall,safe,4,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,wall,spin,3,v10_a4_b4_r35,v10_a4_b4_g35
+yaw pushes,residual,wall,wall,258,v10_a4_b4_r35,v10_a4_b4_g35
+side pushes,SlipMPC,far from the line,far from the line,19,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,far from the line,safe,2,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,far from the line,spin,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,off track,off track,11,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,safe,far from the line,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,safe,safe,660,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,safe,spin,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,safe,wall,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,spin,far from the line,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,spin,off track,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,spin,spin,96,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,spin,wall,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,wall,safe,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,wall,wall,68,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,far from the line,far from the line,16,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,far from the line,safe,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,off track,far from the line,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,off track,off track,21,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,off track,spin,2,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,safe,safe,2423,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,safe,wall,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,spin,far from the line,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,spin,spin,74,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,wall,off track,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,wall,spin,1,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,residual,wall,wall,50,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,far from the line,48,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,off track,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,safe,3,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,spin,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,off track,off track,8,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,off track,spin,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,safe,far from the line,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,safe,safe,301,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,safe,wall,2,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,spin,off track,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,spin,spin,239,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,spin,wall,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,wall,far from the line,2,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,wall,safe,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,wall,spin,3,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,SlipMPC,wall,wall,251,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,far from the line,far from the line,133,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,far from the line,safe,5,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,far from the line,spin,5,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,off track,far from the line,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,off track,off track,44,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,off track,safe,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,off track,spin,5,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,off track,wall,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,safe,far from the line,6,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,safe,off track,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,safe,safe,1143,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,safe,spin,5,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,safe,wall,5,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,spin,far from the line,3,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,spin,off track,2,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,spin,safe,10,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,spin,spin,726,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,spin,wall,11,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,wall,far from the line,3,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,wall,off track,2,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,wall,safe,1,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,wall,spin,19,v12_a4_b4_r35,v12_a4_b4_g35
+yaw pushes,residual,wall,wall,460,v12_a4_b4_r35,v12_a4_b4_g35
+side pushes,SlipMPC,far from the line,far from the line,18,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,far from the line,off track,3,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,far from the line,safe,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,far from the line,spin,2,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,off track,far from the line,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,off track,off track,17,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,off track,spin,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,off track,wall,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,safe,far from the line,2,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,safe,safe,606,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,safe,spin,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,safe,wall,2,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,spin,off track,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,spin,spin,118,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,spin,wall,2,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,wall,safe,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,wall,spin,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,wall,wall,86,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,far from the line,far from the line,22,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,far from the line,safe,2,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,off track,off track,24,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,off track,spin,2,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,safe,safe,2398,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,safe,wall,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,spin,off track,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,spin,safe,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,spin,spin,80,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,wall,off track,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,wall,safe,1,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,wall,spin,2,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,residual,wall,wall,53,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,far from the line,45,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,off track,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,safe,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,wall,3,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,off track,off track,6,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,off track,safe,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,safe,far from the line,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,safe,safe,249,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,safe,wall,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,spin,spin,281,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,wall,far from the line,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,wall,off track,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,wall,safe,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,wall,spin,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,SlipMPC,wall,wall,271,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,far from the line,far from the line,120,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,far from the line,safe,8,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,far from the line,spin,4,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,far from the line,wall,2,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,off track,far from the line,2,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,off track,off track,48,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,off track,safe,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,off track,spin,2,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,off track,wall,3,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,safe,far from the line,10,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,safe,off track,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,safe,safe,969,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,safe,spin,8,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,safe,wall,7,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,spin,far from the line,1,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,spin,off track,2,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,spin,safe,11,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,spin,spin,831,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,spin,wall,13,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,wall,far from the line,3,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,wall,off track,3,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,wall,safe,4,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,wall,spin,19,v14_a4_b4_r35,v14_a4_b4_g35
+yaw pushes,residual,wall,wall,516,v14_a4_b4_r35,v14_a4_b4_g35
+side pushes,SlipMPC,safe,far from the line,1,v8.4_a4_b4,v8.4_a4_b4_g35
+side pushes,SlipMPC,safe,safe,707,v8.4_a4_b4,v8.4_a4_b4_g35
+side pushes,SlipMPC,spin,spin,1,v8.4_a4_b4,v8.4_a4_b4_g35
+side pushes,SlipMPC,wall,far from the line,1,v8.4_a4_b4,v8.4_a4_b4_g35
+side pushes,SlipMPC,wall,safe,146,v8.4_a4_b4,v8.4_a4_b4_g35
+side pushes,SlipMPC,wall,spin,3,v8.4_a4_b4,v8.4_a4_b4_g35
+side pushes,SlipMPC,wall,wall,1,v8.4_a4_b4,v8.4_a4_b4_g35
+side pushes,residual,far from the line,safe,1,v8.4_a4_b4,v8.4_a4_b4_g35
+side pushes,residual,safe,safe,2278,v8.4_a4_b4,v8.4_a4_b4_g35
+side pushes,residual,wall,safe,313,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,far from the line,17,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,safe,4,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,spin,1,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,wall,1,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,off track,far from the line,2,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,off track,off track,4,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,off track,spin,1,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,safe,safe,520,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,safe,spin,1,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,spin,far from the line,1,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,spin,spin,37,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,spin,wall,2,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,wall,far from the line,6,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,wall,off track,5,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,wall,safe,163,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,wall,spin,16,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,SlipMPC,wall,wall,79,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,far from the line,far from the line,26,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,far from the line,safe,9,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,off track,far from the line,3,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,off track,off track,9,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,off track,safe,2,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,off track,spin,5,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,safe,far from the line,6,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,safe,off track,3,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,safe,safe,2064,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,safe,spin,4,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,safe,wall,1,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,spin,far from the line,1,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,spin,spin,45,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,spin,wall,2,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,wall,far from the line,5,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,wall,off track,3,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,wall,safe,326,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,wall,spin,17,v8.4_a4_b4,v8.4_a4_b4_g35
+yaw pushes,residual,wall,wall,61,v8.4_a4_b4,v8.4_a4_b4_g35
+side pushes,SlipMPC,far from the line,far from the line,7,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,far from the line,safe,1,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,off track,far from the line,2,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,off track,off track,2,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,off track,wall,1,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,safe,far from the line,1,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,safe,safe,589,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,safe,wall,2,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,spin,safe,2,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,spin,spin,16,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,wall,far from the line,9,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,wall,off track,4,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,wall,safe,176,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,wall,spin,28,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,wall,wall,20,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,far from the line,far from the line,11,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,far from the line,safe,4,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,off track,far from the line,1,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,off track,off track,6,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,safe,far from the line,3,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,safe,off track,1,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,safe,safe,2128,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,safe,wall,1,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,spin,off track,2,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,spin,safe,2,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,spin,spin,6,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,spin,wall,6,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,wall,far from the line,2,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,wall,off track,6,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,wall,safe,376,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,wall,spin,6,v10_a4_b4,v10_a4_b4_g35
+side pushes,residual,wall,wall,31,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,far from the line,11,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,safe,2,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,off track,far from the line,2,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,off track,off track,5,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,off track,safe,2,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,off track,spin,2,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,safe,far from the line,2,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,safe,off track,1,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,safe,safe,359,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,safe,spin,1,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,spin,far from the line,2,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,spin,off track,5,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,spin,spin,97,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,spin,wall,3,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,wall,far from the line,9,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,wall,off track,7,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,wall,safe,136,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,wall,spin,28,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,SlipMPC,wall,wall,186,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,far from the line,far from the line,58,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,far from the line,off track,6,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,far from the line,safe,37,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,far from the line,spin,6,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,far from the line,wall,4,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,off track,far from the line,5,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,off track,off track,31,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,off track,safe,4,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,off track,spin,3,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,off track,wall,3,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,safe,far from the line,21,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,safe,off track,5,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,safe,safe,1395,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,safe,spin,16,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,safe,wall,4,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,spin,far from the line,9,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,spin,off track,4,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,spin,safe,13,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,spin,spin,267,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,spin,wall,23,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,wall,far from the line,32,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,wall,off track,7,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,wall,safe,286,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,wall,spin,116,v10_a4_b4,v10_a4_b4_g35
+yaw pushes,residual,wall,wall,237,v10_a4_b4,v10_a4_b4_g35
+side pushes,SlipMPC,far from the line,far from the line,3,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,far from the line,off track,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,far from the line,safe,2,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,off track,far from the line,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,off track,off track,7,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,off track,wall,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,safe,far from the line,3,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,safe,safe,488,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,safe,spin,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,safe,wall,2,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,spin,far from the line,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,spin,off track,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,spin,spin,27,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,spin,wall,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,wall,far from the line,13,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,wall,off track,3,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,wall,safe,173,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,wall,spin,69,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,wall,wall,63,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,far from the line,far from the line,9,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,far from the line,safe,6,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,off track,off track,16,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,off track,safe,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,off track,spin,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,safe,far from the line,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,safe,safe,2038,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,safe,spin,2,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,spin,far from the line,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,spin,off track,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,spin,safe,1,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,spin,spin,43,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,spin,wall,4,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,wall,far from the line,7,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,wall,off track,5,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,wall,safe,378,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,wall,spin,31,v12_a4_b4,v12_a4_b4_g35
+side pushes,residual,wall,wall,47,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,far from the line,33,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,safe,3,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,spin,1,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,wall,2,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,off track,off track,5,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,off track,safe,1,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,off track,spin,2,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,off track,wall,2,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,safe,far from the line,4,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,safe,safe,213,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,spin,off track,1,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,spin,safe,1,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,spin,spin,187,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,spin,wall,7,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,wall,far from the line,14,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,wall,off track,4,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,wall,safe,87,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,wall,spin,52,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,SlipMPC,wall,wall,241,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,far from the line,far from the line,88,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,far from the line,off track,1,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,far from the line,safe,26,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,far from the line,spin,4,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,far from the line,wall,13,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,off track,far from the line,4,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,off track,off track,20,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,off track,safe,5,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,off track,spin,8,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,off track,wall,4,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,safe,far from the line,17,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,safe,off track,11,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,safe,safe,904,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,safe,spin,25,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,safe,wall,13,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,spin,far from the line,10,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,spin,off track,7,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,spin,safe,4,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,spin,spin,520,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,spin,wall,30,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,wall,far from the line,27,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,wall,off track,10,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,wall,safe,221,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,wall,spin,203,v12_a4_b4,v12_a4_b4_g35
+yaw pushes,residual,wall,wall,417,v12_a4_b4,v12_a4_b4_g35
+side pushes,SlipMPC,far from the line,far from the line,4,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,far from the line,off track,3,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,far from the line,safe,2,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,off track,far from the line,1,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,off track,off track,7,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,off track,wall,2,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,safe,far from the line,5,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,safe,off track,1,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,safe,safe,441,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,safe,spin,1,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,spin,far from the line,1,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,spin,off track,1,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,spin,spin,28,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,spin,wall,2,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,wall,far from the line,10,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,wall,off track,9,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,wall,safe,165,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,wall,spin,93,v14_a4_b4,v14_a4_b4_g35
+side pushes,SlipMPC,wall,wall,84,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,far from the line,far from the line,11,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,far from the line,safe,9,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,off track,off track,14,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,off track,safe,1,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,off track,wall,2,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,safe,far from the line,2,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,safe,off track,3,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,safe,safe,1984,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,safe,spin,4,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,safe,wall,1,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,spin,far from the line,1,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,spin,off track,2,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,spin,safe,5,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,spin,spin,46,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,spin,wall,4,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,wall,far from the line,8,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,wall,off track,7,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,wall,safe,399,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,wall,spin,34,v14_a4_b4,v14_a4_b4_g35
+side pushes,residual,wall,wall,47,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,far from the line,32,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,safe,5,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,far from the line,wall,3,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,off track,far from the line,1,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,off track,off track,5,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,off track,safe,1,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,off track,spin,2,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,off track,wall,2,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,safe,far from the line,3,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,safe,safe,175,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,safe,wall,1,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,spin,spin,221,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,spin,wall,4,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,wall,far from the line,11,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,wall,off track,3,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,wall,safe,71,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,wall,spin,57,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,SlipMPC,wall,wall,263,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,far from the line,far from the line,85,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,far from the line,off track,6,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,far from the line,safe,23,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,far from the line,spin,7,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,far from the line,wall,4,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,off track,far from the line,4,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,off track,off track,21,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,off track,safe,2,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,off track,spin,7,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,off track,wall,6,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,safe,far from the line,16,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,safe,off track,10,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,safe,safe,739,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,safe,spin,26,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,safe,wall,11,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,spin,far from the line,10,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,spin,off track,7,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,spin,safe,10,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,spin,spin,588,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,spin,wall,32,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,wall,far from the line,20,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,wall,off track,10,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,wall,safe,218,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,wall,spin,236,v14_a4_b4,v14_a4_b4_g35
+yaw pushes,residual,wall,wall,486,v14_a4_b4,v14_a4_b4_g35

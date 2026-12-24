@@ -1,0 +1,11 @@
+set,category,L1,L2,worse,points,lo,hi,L2_is_better
+dev,unsafe laps,0,0,False,,,,False
+dev,failed flying-lap runs,0,0,False,,,,False
+dev,P2-screened,31,23,False,-0.22222,-0.75,0.083333,False
+dev,side pushes,286,289,False,0.052083,-0.15625,0.24306,False
+dev,yaw pushes,2774,2766,False,-0.13889,-0.48611,0.19097,False
+val,unsafe laps,0,0,False,,,,False
+val,failed flying-lap runs,0,0,False,,,,False
+val,P2-screened,77,68,False,-0.16667,-0.38889,0.018519,False
+val,side pushes,437,436,False,-0.012867,-0.07724,0.0643,False
+val,yaw pushes,3874,3884,False,0.12867,-0.193,0.47582,False

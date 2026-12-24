@@ -1,0 +1,241 @@
+kind,family,where,line,speed,runs,failed,wall,percent
+P2-raw,SlipMPC,35 cm on L1 and L2,L0,8.4,320,17,16,5.3125
+P2-raw,SlipMPC,35 cm on L1 and L2,L0,10,320,29,24,9.0625
+P2-raw,SlipMPC,35 cm on L1 and L2,L0,12,320,51,47,15.938
+P2-raw,SlipMPC,35 cm on L1 and L2,L0,14,320,70,61,21.875
+P2-raw,SlipMPC,35 cm on L1 and L2,L1,8.4,320,1,0,0.3125
+P2-raw,SlipMPC,35 cm on L1 and L2,L1,10,320,5,2,1.5625
+P2-raw,SlipMPC,35 cm on L1 and L2,L1,12,320,19,10,5.9375
+P2-raw,SlipMPC,35 cm on L1 and L2,L1,14,320,38,15,11.875
+P2-raw,SlipMPC,35 cm on L1 and L2,L2,8.4,320,1,0,0.3125
+P2-raw,SlipMPC,35 cm on L1 and L2,L2,10,320,6,2,1.875
+P2-raw,SlipMPC,35 cm on L1 and L2,L2,12,320,19,10,5.9375
+P2-raw,SlipMPC,35 cm on L1 and L2,L2,14,320,38,16,11.875
+P2-raw,SlipMPC,35 cm on L2 only,L0,8.4,70,9,8,12.857
+P2-raw,SlipMPC,35 cm on L2 only,L0,10,70,8,7,11.429
+P2-raw,SlipMPC,35 cm on L2 only,L0,12,70,8,7,11.429
+P2-raw,SlipMPC,35 cm on L2 only,L0,14,70,8,7,11.429
+P2-raw,SlipMPC,35 cm on L2 only,L1,8.4,70,4,3,5.7143
+P2-raw,SlipMPC,35 cm on L2 only,L1,10,70,4,3,5.7143
+P2-raw,SlipMPC,35 cm on L2 only,L1,12,70,4,3,5.7143
+P2-raw,SlipMPC,35 cm on L2 only,L1,14,70,4,3,5.7143
+P2-raw,SlipMPC,35 cm on L2 only,L2,8.4,70,2,1,2.8571
+P2-raw,SlipMPC,35 cm on L2 only,L2,10,70,2,1,2.8571
+P2-raw,SlipMPC,35 cm on L2 only,L2,12,70,2,1,2.8571
+P2-raw,SlipMPC,35 cm on L2 only,L2,14,70,2,1,2.8571
+P2-raw,SlipMPC,35 cm on every line,L0,8.4,58,1,0,1.7241
+P2-raw,SlipMPC,35 cm on every line,L0,10,58,1,1,1.7241
+P2-raw,SlipMPC,35 cm on every line,L0,12,58,3,2,5.1724
+P2-raw,SlipMPC,35 cm on every line,L0,14,58,6,5,10.345
+P2-raw,SlipMPC,35 cm on every line,L1,8.4,58,0,0,0
+P2-raw,SlipMPC,35 cm on every line,L1,10,58,1,1,1.7241
+P2-raw,SlipMPC,35 cm on every line,L1,12,58,2,1,3.4483
+P2-raw,SlipMPC,35 cm on every line,L1,14,58,6,4,10.345
+P2-raw,SlipMPC,35 cm on every line,L2,8.4,58,1,0,1.7241
+P2-raw,SlipMPC,35 cm on every line,L2,10,58,1,1,1.7241
+P2-raw,SlipMPC,35 cm on every line,L2,12,58,2,1,3.4483
+P2-raw,SlipMPC,35 cm on every line,L2,14,58,7,5,12.069
+P2-raw,SlipMPC,no wall within reach,L0,8.4,152,5,1,3.2895
+P2-raw,SlipMPC,no wall within reach,L0,10,152,5,2,3.2895
+P2-raw,SlipMPC,no wall within reach,L0,12,152,6,3,3.9474
+P2-raw,SlipMPC,no wall within reach,L0,14,152,6,3,3.9474
+P2-raw,SlipMPC,no wall within reach,L1,8.4,152,4,0,2.6316
+P2-raw,SlipMPC,no wall within reach,L1,10,152,5,2,3.2895
+P2-raw,SlipMPC,no wall within reach,L1,12,152,6,3,3.9474
+P2-raw,SlipMPC,no wall within reach,L1,14,152,6,3,3.9474
+P2-raw,SlipMPC,no wall within reach,L2,8.4,152,5,1,3.2895
+P2-raw,SlipMPC,no wall within reach,L2,10,152,5,2,3.2895
+P2-raw,SlipMPC,no wall within reach,L2,12,152,6,3,3.9474
+P2-raw,SlipMPC,no wall within reach,L2,14,152,6,3,3.9474
+P2-raw,residual,35 cm on L1 and L2,L0,8.4,960,41,40,4.2708
+P2-raw,residual,35 cm on L1 and L2,L0,10,960,55,53,5.7292
+P2-raw,residual,35 cm on L1 and L2,L0,12,960,90,85,9.375
+P2-raw,residual,35 cm on L1 and L2,L0,14,960,108,97,11.25
+P2-raw,residual,35 cm on L1 and L2,L1,8.4,960,2,0,0.20833
+P2-raw,residual,35 cm on L1 and L2,L1,10,960,4,0,0.41667
+P2-raw,residual,35 cm on L1 and L2,L1,12,960,14,7,1.4583
+P2-raw,residual,35 cm on L1 and L2,L1,14,960,29,11,3.0208
+P2-raw,residual,35 cm on L1 and L2,L2,8.4,960,2,0,0.20833
+P2-raw,residual,35 cm on L1 and L2,L2,10,960,4,0,0.41667
+P2-raw,residual,35 cm on L1 and L2,L2,12,960,15,7,1.5625
+P2-raw,residual,35 cm on L1 and L2,L2,14,960,28,11,2.9167
+P2-raw,residual,35 cm on L2 only,L0,8.4,210,13,11,6.1905
+P2-raw,residual,35 cm on L2 only,L0,10,210,13,11,6.1905
+P2-raw,residual,35 cm on L2 only,L0,12,210,13,11,6.1905
+P2-raw,residual,35 cm on L2 only,L0,14,210,13,11,6.1905
+P2-raw,residual,35 cm on L2 only,L1,8.4,210,4,2,1.9048
+P2-raw,residual,35 cm on L2 only,L1,10,210,4,2,1.9048
+P2-raw,residual,35 cm on L2 only,L1,12,210,4,2,1.9048
+P2-raw,residual,35 cm on L2 only,L1,14,210,4,2,1.9048
+P2-raw,residual,35 cm on L2 only,L2,8.4,210,2,0,0.95238
+P2-raw,residual,35 cm on L2 only,L2,10,210,2,0,0.95238
+P2-raw,residual,35 cm on L2 only,L2,12,210,2,0,0.95238
+P2-raw,residual,35 cm on L2 only,L2,14,210,2,0,0.95238
+P2-raw,residual,35 cm on every line,L0,8.4,174,1,0,0.57471
+P2-raw,residual,35 cm on every line,L0,10,174,3,1,1.7241
+P2-raw,residual,35 cm on every line,L0,12,174,5,1,2.8736
+P2-raw,residual,35 cm on every line,L0,14,174,7,4,4.023
+P2-raw,residual,35 cm on every line,L1,8.4,174,1,0,0.57471
+P2-raw,residual,35 cm on every line,L1,10,174,2,1,1.1494
+P2-raw,residual,35 cm on every line,L1,12,174,4,1,2.2989
+P2-raw,residual,35 cm on every line,L1,14,174,5,3,2.8736
+P2-raw,residual,35 cm on every line,L2,8.4,174,1,0,0.57471
+P2-raw,residual,35 cm on every line,L2,10,174,1,0,0.57471
+P2-raw,residual,35 cm on every line,L2,12,174,2,0,1.1494
+P2-raw,residual,35 cm on every line,L2,14,174,4,2,2.2989
+P2-raw,residual,no wall within reach,L0,8.4,456,6,0,1.3158
+P2-raw,residual,no wall within reach,L0,10,456,7,1,1.5351
+P2-raw,residual,no wall within reach,L0,12,456,9,2,1.9737
+P2-raw,residual,no wall within reach,L0,14,456,9,2,1.9737
+P2-raw,residual,no wall within reach,L1,8.4,456,5,0,1.0965
+P2-raw,residual,no wall within reach,L1,10,456,6,1,1.3158
+P2-raw,residual,no wall within reach,L1,12,456,8,1,1.7544
+P2-raw,residual,no wall within reach,L1,14,456,8,1,1.7544
+P2-raw,residual,no wall within reach,L2,8.4,456,5,0,1.0965
+P2-raw,residual,no wall within reach,L2,10,456,6,1,1.3158
+P2-raw,residual,no wall within reach,L2,12,456,8,1,1.7544
+P2-raw,residual,no wall within reach,L2,14,456,8,1,1.7544
+side pushes,SlipMPC,35 cm on L1 and L2,L0,8.4,752,155,153,20.612
+side pushes,SlipMPC,35 cm on L1 and L2,L0,10,748,253,226,33.824
+side pushes,SlipMPC,35 cm on L1 and L2,L0,12,748,334,298,44.652
+side pushes,SlipMPC,35 cm on L1 and L2,L0,14,748,377,335,50.401
+side pushes,SlipMPC,35 cm on L1 and L2,L1,8.4,748,6,1,0.80214
+side pushes,SlipMPC,35 cm on L1 and L2,L1,10,752,83,17,11.037
+side pushes,SlipMPC,35 cm on L1 and L2,L1,12,752,168,48,22.34
+side pushes,SlipMPC,35 cm on L1 and L2,L1,14,752,218,66,28.989
+side pushes,SlipMPC,35 cm on L1 and L2,L2,8.4,748,6,1,0.80214
+side pushes,SlipMPC,35 cm on L1 and L2,L2,10,752,81,16,10.771
+side pushes,SlipMPC,35 cm on L1 and L2,L2,12,752,168,49,22.34
+side pushes,SlipMPC,35 cm on L1 and L2,L2,14,752,221,69,29.388
+side pushes,SlipMPC,35 cm on every line,L0,8.4,80,0,0,0
+side pushes,SlipMPC,35 cm on every line,L0,10,80,8,6,10
+side pushes,SlipMPC,35 cm on every line,L0,12,80,23,17,28.75
+side pushes,SlipMPC,35 cm on every line,L0,14,80,26,20,32.5
+side pushes,SlipMPC,35 cm on every line,L1,8.4,80,0,0,0
+side pushes,SlipMPC,35 cm on every line,L1,10,80,6,4,7.5
+side pushes,SlipMPC,35 cm on every line,L1,12,80,24,15,30
+side pushes,SlipMPC,35 cm on every line,L1,14,80,26,16,32.5
+side pushes,SlipMPC,35 cm on every line,L2,8.4,80,0,0,0
+side pushes,SlipMPC,35 cm on every line,L2,10,80,6,4,7.5
+side pushes,SlipMPC,35 cm on every line,L2,12,80,24,15,30
+side pushes,SlipMPC,35 cm on every line,L2,14,80,26,16,32.5
+side pushes,SlipMPC,no wall within reach,L0,8.4,32,0,0,0
+side pushes,SlipMPC,no wall within reach,L0,10,32,7,5,21.875
+side pushes,SlipMPC,no wall within reach,L0,12,32,9,6,28.125
+side pushes,SlipMPC,no wall within reach,L0,14,32,9,6,28.125
+side pushes,SlipMPC,no wall within reach,L1,8.4,32,0,0,0
+side pushes,SlipMPC,no wall within reach,L1,10,32,6,4,18.75
+side pushes,SlipMPC,no wall within reach,L1,12,32,9,6,28.125
+side pushes,SlipMPC,no wall within reach,L1,14,32,9,6,28.125
+side pushes,SlipMPC,no wall within reach,L2,8.4,32,1,0,3.125
+side pushes,SlipMPC,no wall within reach,L2,10,32,6,4,18.75
+side pushes,SlipMPC,no wall within reach,L2,12,32,9,6,28.125
+side pushes,SlipMPC,no wall within reach,L2,14,32,9,6,28.125
+side pushes,residual,35 cm on L1 and L2,L0,8.4,2256,312,312,13.83
+side pushes,residual,35 cm on L1 and L2,L0,10,2256,419,399,18.573
+side pushes,residual,35 cm on L1 and L2,L0,12,2256,483,440,21.41
+side pushes,residual,35 cm on L1 and L2,L0,14,2252,523,469,23.224
+side pushes,residual,35 cm on L1 and L2,L1,8.4,2256,0,0,0
+side pushes,residual,35 cm on L1 and L2,L1,10,2256,47,16,2.0833
+side pushes,residual,35 cm on L1 and L2,L1,12,2256,106,28,4.6986
+side pushes,residual,35 cm on L1 and L2,L1,14,2256,124,32,5.4965
+side pushes,residual,35 cm on L1 and L2,L2,8.4,2256,0,0,0
+side pushes,residual,35 cm on L1 and L2,L2,10,2256,49,16,2.172
+side pushes,residual,35 cm on L1 and L2,L2,12,2256,105,27,4.6543
+side pushes,residual,35 cm on L1 and L2,L2,14,2252,120,29,5.3286
+side pushes,residual,35 cm on every line,L0,8.4,240,0,0,0
+side pushes,residual,35 cm on every line,L0,10,240,16,9,6.6667
+side pushes,residual,35 cm on every line,L0,12,240,42,19,17.5
+side pushes,residual,35 cm on every line,L0,14,240,44,20,18.333
+side pushes,residual,35 cm on every line,L1,8.4,240,0,0,0
+side pushes,residual,35 cm on every line,L1,10,240,14,7,5.8333
+side pushes,residual,35 cm on every line,L1,12,240,39,14,16.25
+side pushes,residual,35 cm on every line,L1,14,240,42,15,17.5
+side pushes,residual,35 cm on every line,L2,8.4,240,0,0,0
+side pushes,residual,35 cm on every line,L2,10,240,14,9,5.8333
+side pushes,residual,35 cm on every line,L2,12,240,39,14,16.25
+side pushes,residual,35 cm on every line,L2,14,240,42,15,17.5
+side pushes,residual,no wall within reach,L0,8.4,96,2,1,2.0833
+side pushes,residual,no wall within reach,L0,10,96,24,13,25
+side pushes,residual,no wall within reach,L0,12,96,26,9,27.083
+side pushes,residual,no wall within reach,L0,14,96,26,9,27.083
+side pushes,residual,no wall within reach,L1,8.4,96,0,0,0
+side pushes,residual,no wall within reach,L1,10,96,19,12,19.792
+side pushes,residual,no wall within reach,L1,12,96,23,10,23.958
+side pushes,residual,no wall within reach,L1,14,96,23,10,23.958
+side pushes,residual,no wall within reach,L2,8.4,96,0,0,0
+side pushes,residual,no wall within reach,L2,10,96,19,13,19.792
+side pushes,residual,no wall within reach,L2,12,96,24,10,25
+side pushes,residual,no wall within reach,L2,14,96,24,10,25
+yaw pushes,SlipMPC,35 cm on L1 and L2,L0,8.4,752,315,261,41.888
+yaw pushes,SlipMPC,35 cm on L1 and L2,L0,10,748,447,351,59.759
+yaw pushes,SlipMPC,35 cm on L1 and L2,L0,12,748,580,380,77.54
+yaw pushes,SlipMPC,35 cm on L1 and L2,L0,14,748,615,389,82.219
+yaw pushes,SlipMPC,35 cm on L1 and L2,L1,8.4,748,144,70,19.251
+yaw pushes,SlipMPC,35 cm on L1 and L2,L1,10,752,317,180,42.154
+yaw pushes,SlipMPC,35 cm on L1 and L2,L1,12,752,500,242,66.489
+yaw pushes,SlipMPC,35 cm on L1 and L2,L1,14,752,550,263,73.138
+yaw pushes,SlipMPC,35 cm on L1 and L2,L2,8.4,748,145,71,19.385
+yaw pushes,SlipMPC,35 cm on L1 and L2,L2,10,752,316,178,42.021
+yaw pushes,SlipMPC,35 cm on L1 and L2,L2,12,752,499,239,66.356
+yaw pushes,SlipMPC,35 cm on L1 and L2,L2,14,752,549,261,73.005
+yaw pushes,SlipMPC,35 cm on every line,L0,8.4,80,18,8,22.5
+yaw pushes,SlipMPC,35 cm on every line,L0,10,80,30,11,37.5
+yaw pushes,SlipMPC,35 cm on every line,L0,12,80,44,15,55
+yaw pushes,SlipMPC,35 cm on every line,L0,14,80,47,13,58.75
+yaw pushes,SlipMPC,35 cm on every line,L1,8.4,80,18,7,22.5
+yaw pushes,SlipMPC,35 cm on every line,L1,10,80,30,10,37.5
+yaw pushes,SlipMPC,35 cm on every line,L1,12,80,41,13,51.25
+yaw pushes,SlipMPC,35 cm on every line,L1,14,80,44,10,55
+yaw pushes,SlipMPC,35 cm on every line,L2,8.4,80,18,9,22.5
+yaw pushes,SlipMPC,35 cm on every line,L2,10,80,30,9,37.5
+yaw pushes,SlipMPC,35 cm on every line,L2,12,80,41,13,51.25
+yaw pushes,SlipMPC,35 cm on every line,L2,14,80,44,11,55
+yaw pushes,SlipMPC,no wall within reach,L0,8.4,32,10,2,31.25
+yaw pushes,SlipMPC,no wall within reach,L0,10,32,20,4,62.5
+yaw pushes,SlipMPC,no wall within reach,L0,12,32,19,3,59.375
+yaw pushes,SlipMPC,no wall within reach,L0,14,32,19,3,59.375
+yaw pushes,SlipMPC,no wall within reach,L1,8.4,32,10,2,31.25
+yaw pushes,SlipMPC,no wall within reach,L1,10,32,18,4,56.25
+yaw pushes,SlipMPC,no wall within reach,L1,12,32,19,2,59.375
+yaw pushes,SlipMPC,no wall within reach,L1,14,32,19,2,59.375
+yaw pushes,SlipMPC,no wall within reach,L2,8.4,32,10,2,31.25
+yaw pushes,SlipMPC,no wall within reach,L2,10,32,18,4,56.25
+yaw pushes,SlipMPC,no wall within reach,L2,12,32,19,2,59.375
+yaw pushes,SlipMPC,no wall within reach,L2,14,32,19,3,59.375
+yaw pushes,residual,35 cm on L1 and L2,L0,8.4,2256,454,396,20.124
+yaw pushes,residual,35 cm on L1 and L2,L0,10,2256,997,650,44.193
+yaw pushes,residual,35 cm on L1 and L2,L0,12,2256,1419,847,62.899
+yaw pushes,residual,35 cm on L1 and L2,L0,14,2252,1567,928,69.583
+yaw pushes,residual,35 cm on L1 and L2,L1,8.4,2256,134,49,5.9397
+yaw pushes,residual,35 cm on L1 and L2,L1,10,2256,700,243,31.028
+yaw pushes,residual,35 cm on L1 and L2,L1,12,2256,1231,454,54.566
+yaw pushes,residual,35 cm on L1 and L2,L1,14,2256,1380,515,61.17
+yaw pushes,residual,35 cm on L1 and L2,L2,8.4,2256,132,48,5.8511
+yaw pushes,residual,35 cm on L1 and L2,L2,10,2256,711,247,31.516
+yaw pushes,residual,35 cm on L1 and L2,L2,12,2256,1232,448,54.61
+yaw pushes,residual,35 cm on L1 and L2,L2,14,2252,1382,511,61.368
+yaw pushes,residual,35 cm on every line,L0,8.4,240,36,13,15
+yaw pushes,residual,35 cm on every line,L0,10,240,87,22,36.25
+yaw pushes,residual,35 cm on every line,L0,12,240,132,21,55
+yaw pushes,residual,35 cm on every line,L0,14,240,146,34,60.833
+yaw pushes,residual,35 cm on every line,L1,8.4,240,35,14,14.583
+yaw pushes,residual,35 cm on every line,L1,10,240,84,18,35
+yaw pushes,residual,35 cm on every line,L1,12,240,128,24,53.333
+yaw pushes,residual,35 cm on every line,L1,14,240,144,25,60
+yaw pushes,residual,35 cm on every line,L2,8.4,240,36,13,15
+yaw pushes,residual,35 cm on every line,L2,10,240,82,18,34.167
+yaw pushes,residual,35 cm on every line,L2,12,240,127,22,52.917
+yaw pushes,residual,35 cm on every line,L2,14,240,140,24,58.333
+yaw pushes,residual,no wall within reach,L0,8.4,96,24,3,25
+yaw pushes,residual,no wall within reach,L0,10,96,67,6,69.792
+yaw pushes,residual,no wall within reach,L0,12,96,71,10,73.958
+yaw pushes,residual,no wall within reach,L0,14,96,71,10,73.958
+yaw pushes,residual,no wall within reach,L1,8.4,96,22,3,22.917
+yaw pushes,residual,no wall within reach,L1,10,96,65,6,67.708
+yaw pushes,residual,no wall within reach,L1,12,96,73,7,76.042
+yaw pushes,residual,no wall within reach,L1,14,96,73,7,76.042
+yaw pushes,residual,no wall within reach,L2,8.4,96,23,3,23.958
+yaw pushes,residual,no wall within reach,L2,10,96,64,6,66.667
+yaw pushes,residual,no wall within reach,L2,12,96,73,7,76.042
+yaw pushes,residual,no wall within reach,L2,14,96,73,6,76.042

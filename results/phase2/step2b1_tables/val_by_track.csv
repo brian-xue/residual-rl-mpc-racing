@@ -1,0 +1,193 @@
+kind,family,track,speed,runs_L0,runs_L1,runs_L2,failed_L0,failed_L1,failed_L2
+P2-raw,SlipMPC,BrandsHatch,8.4,100,100,100,1,1,1
+P2-raw,SlipMPC,BrandsHatch,10,100,100,100,1,1,1
+P2-raw,SlipMPC,BrandsHatch,12,100,100,100,2,2,2
+P2-raw,SlipMPC,BrandsHatch,14,100,100,100,5,5,5
+P2-raw,SlipMPC,Monza,8.4,100,100,100,5,0,0
+P2-raw,SlipMPC,Monza,10,100,100,100,10,0,1
+P2-raw,SlipMPC,Monza,12,100,100,100,22,4,4
+P2-raw,SlipMPC,Monza,14,100,100,100,28,8,8
+P2-raw,SlipMPC,Oschersleben,8.4,100,100,100,12,4,4
+P2-raw,SlipMPC,Oschersleben,10,100,100,100,12,5,4
+P2-raw,SlipMPC,Oschersleben,12,100,100,100,15,7,6
+P2-raw,SlipMPC,Oschersleben,14,100,100,100,15,9,8
+P2-raw,SlipMPC,Sakhir,8.4,100,100,100,7,2,2
+P2-raw,SlipMPC,Sakhir,10,100,100,100,9,4,4
+P2-raw,SlipMPC,Sakhir,12,100,100,100,11,4,4
+P2-raw,SlipMPC,Sakhir,14,100,100,100,14,7,7
+P2-raw,SlipMPC,Spa,8.4,100,100,100,3,1,1
+P2-raw,SlipMPC,Spa,10,100,100,100,5,3,2
+P2-raw,SlipMPC,Spa,12,100,100,100,7,5,4
+P2-raw,SlipMPC,Spa,14,100,100,100,12,12,12
+P2-raw,SlipMPC,Zandvoort,8.4,100,100,100,4,1,1
+P2-raw,SlipMPC,Zandvoort,10,100,100,100,6,2,2
+P2-raw,SlipMPC,Zandvoort,12,100,100,100,11,9,9
+P2-raw,SlipMPC,Zandvoort,14,100,100,100,16,13,13
+P2-raw,residual,BrandsHatch,8.4,300,300,300,0,0,0
+P2-raw,residual,BrandsHatch,10,300,300,300,1,1,1
+P2-raw,residual,BrandsHatch,12,300,300,300,3,3,3
+P2-raw,residual,BrandsHatch,14,300,300,300,7,7,6
+P2-raw,residual,Monza,8.4,300,300,300,8,0,0
+P2-raw,residual,Monza,10,300,300,300,16,0,0
+P2-raw,residual,Monza,12,300,300,300,33,3,3
+P2-raw,residual,Monza,14,300,300,300,38,5,5
+P2-raw,residual,Oschersleben,8.4,300,300,300,18,4,3
+P2-raw,residual,Oschersleben,10,300,300,300,19,5,3
+P2-raw,residual,Oschersleben,12,300,300,300,22,5,3
+P2-raw,residual,Oschersleben,14,300,300,300,22,7,5
+P2-raw,residual,Sakhir,8.4,300,300,300,17,1,1
+P2-raw,residual,Sakhir,10,300,300,300,19,1,1
+P2-raw,residual,Sakhir,12,300,300,300,23,1,2
+P2-raw,residual,Sakhir,14,300,300,300,25,1,2
+P2-raw,residual,Spa,8.4,300,300,300,4,1,0
+P2-raw,residual,Spa,10,300,300,300,8,1,0
+P2-raw,residual,Spa,12,300,300,300,13,2,1
+P2-raw,residual,Spa,14,300,300,300,22,10,8
+P2-raw,residual,Zandvoort,8.4,300,300,300,14,6,6
+P2-raw,residual,Zandvoort,10,300,300,300,15,8,8
+P2-raw,residual,Zandvoort,12,300,300,300,23,16,15
+P2-raw,residual,Zandvoort,14,300,300,300,23,16,16
+P2-screened,SlipMPC,BrandsHatch,8.4,100,100,100,1,1,1
+P2-screened,SlipMPC,BrandsHatch,10,100,100,100,1,1,1
+P2-screened,SlipMPC,BrandsHatch,12,100,100,100,2,2,2
+P2-screened,SlipMPC,BrandsHatch,14,100,100,100,4,4,4
+P2-screened,SlipMPC,Monza,8.4,100,100,100,3,1,1
+P2-screened,SlipMPC,Monza,10,100,100,100,5,1,2
+P2-screened,SlipMPC,Monza,12,100,100,100,14,4,4
+P2-screened,SlipMPC,Monza,14,100,100,100,19,8,8
+P2-screened,SlipMPC,Oschersleben,8.4,100,100,100,11,5,5
+P2-screened,SlipMPC,Oschersleben,10,100,100,100,12,6,5
+P2-screened,SlipMPC,Oschersleben,12,100,100,100,13,7,6
+P2-screened,SlipMPC,Oschersleben,14,100,100,100,14,9,8
+P2-screened,SlipMPC,Sakhir,8.4,100,100,100,3,2,2
+P2-screened,SlipMPC,Sakhir,10,100,100,100,5,4,4
+P2-screened,SlipMPC,Sakhir,12,100,100,100,5,4,4
+P2-screened,SlipMPC,Sakhir,14,100,100,100,8,7,7
+P2-screened,SlipMPC,Spa,8.4,100,100,100,2,1,1
+P2-screened,SlipMPC,Spa,10,100,100,100,3,3,2
+P2-screened,SlipMPC,Spa,12,100,100,100,4,4,3
+P2-screened,SlipMPC,Spa,14,100,100,100,8,11,11
+P2-screened,SlipMPC,Zandvoort,8.4,100,100,100,1,1,1
+P2-screened,SlipMPC,Zandvoort,10,100,100,100,4,2,2
+P2-screened,SlipMPC,Zandvoort,12,100,100,100,9,7,7
+P2-screened,SlipMPC,Zandvoort,14,100,100,100,14,11,11
+P2-screened,residual,BrandsHatch,8.4,300,300,300,0,0,0
+P2-screened,residual,BrandsHatch,10,300,300,300,1,1,1
+P2-screened,residual,BrandsHatch,12,300,300,300,3,3,3
+P2-screened,residual,BrandsHatch,14,300,300,300,4,6,5
+P2-screened,residual,Monza,8.4,300,300,300,2,0,0
+P2-screened,residual,Monza,10,300,300,300,4,0,0
+P2-screened,residual,Monza,12,300,300,300,8,1,1
+P2-screened,residual,Monza,14,300,300,300,10,3,3
+P2-screened,residual,Oschersleben,8.4,300,300,300,12,4,3
+P2-screened,residual,Oschersleben,10,300,300,300,13,5,3
+P2-screened,residual,Oschersleben,12,300,300,300,13,5,3
+P2-screened,residual,Oschersleben,14,300,300,300,13,5,3
+P2-screened,residual,Sakhir,8.4,300,300,300,5,1,1
+P2-screened,residual,Sakhir,10,300,300,300,5,1,1
+P2-screened,residual,Sakhir,12,300,300,300,6,1,2
+P2-screened,residual,Sakhir,14,300,300,300,6,1,2
+P2-screened,residual,Spa,8.4,300,300,300,1,1,0
+P2-screened,residual,Spa,10,300,300,300,2,1,0
+P2-screened,residual,Spa,12,300,300,300,4,2,1
+P2-screened,residual,Spa,14,300,300,300,12,9,8
+P2-screened,residual,Zandvoort,8.4,300,300,300,5,6,6
+P2-screened,residual,Zandvoort,10,300,300,300,6,8,8
+P2-screened,residual,Zandvoort,12,300,300,300,14,13,12
+P2-screened,residual,Zandvoort,14,300,300,300,14,12,12
+side pushes,SlipMPC,BrandsHatch,8.4,192,192,192,0,0,1
+side pushes,SlipMPC,BrandsHatch,10,192,192,192,27,20,21
+side pushes,SlipMPC,BrandsHatch,12,192,192,192,35,33,33
+side pushes,SlipMPC,BrandsHatch,14,192,192,192,44,44,44
+side pushes,SlipMPC,Monza,8.4,160,160,160,40,0,0
+side pushes,SlipMPC,Monza,10,156,160,160,52,14,13
+side pushes,SlipMPC,Monza,12,156,160,160,75,37,37
+side pushes,SlipMPC,Monza,14,156,160,160,78,39,40
+side pushes,SlipMPC,Oschersleben,8.4,96,92,92,41,0,0
+side pushes,SlipMPC,Oschersleben,10,96,96,96,48,11,11
+side pushes,SlipMPC,Oschersleben,12,96,96,96,57,22,22
+side pushes,SlipMPC,Oschersleben,14,96,96,96,66,30,30
+side pushes,SlipMPC,Sakhir,8.4,160,160,160,26,2,2
+side pushes,SlipMPC,Sakhir,10,160,160,160,56,23,21
+side pushes,SlipMPC,Sakhir,12,160,160,160,71,37,38
+side pushes,SlipMPC,Sakhir,14,160,160,160,88,56,57
+side pushes,SlipMPC,Spa,8.4,160,160,160,26,3,3
+side pushes,SlipMPC,Spa,10,160,160,160,51,15,15
+side pushes,SlipMPC,Spa,12,160,160,160,81,44,43
+side pushes,SlipMPC,Spa,14,160,160,160,86,53,53
+side pushes,SlipMPC,Zandvoort,8.4,96,96,96,22,1,1
+side pushes,SlipMPC,Zandvoort,10,96,96,96,34,12,12
+side pushes,SlipMPC,Zandvoort,12,96,96,96,47,28,28
+side pushes,SlipMPC,Zandvoort,14,96,96,96,50,31,32
+side pushes,residual,BrandsHatch,8.4,576,576,576,1,0,0
+side pushes,residual,BrandsHatch,10,576,576,576,41,38,38
+side pushes,residual,BrandsHatch,12,576,576,576,78,65,65
+side pushes,residual,BrandsHatch,14,576,576,576,83,71,71
+side pushes,residual,Monza,8.4,480,480,480,87,0,0
+side pushes,residual,Monza,10,480,480,480,117,17,17
+side pushes,residual,Monza,12,480,480,480,132,40,41
+side pushes,residual,Monza,14,476,480,476,139,42,42
+side pushes,residual,Oschersleben,8.4,288,288,288,77,0,0
+side pushes,residual,Oschersleben,10,288,288,288,80,5,7
+side pushes,residual,Oschersleben,12,288,288,288,90,10,9
+side pushes,residual,Oschersleben,14,288,288,288,97,14,13
+side pushes,residual,Sakhir,8.4,480,480,480,57,0,0
+side pushes,residual,Sakhir,10,480,480,480,82,0,0
+side pushes,residual,Sakhir,12,480,480,480,90,5,5
+side pushes,residual,Sakhir,14,480,480,480,97,7,6
+side pushes,residual,Spa,8.4,480,480,480,53,0,0
+side pushes,residual,Spa,10,480,480,480,76,7,7
+side pushes,residual,Spa,12,480,480,480,93,23,23
+side pushes,residual,Spa,14,480,480,480,106,28,27
+side pushes,residual,Zandvoort,8.4,288,288,288,39,0,0
+side pushes,residual,Zandvoort,10,288,288,288,63,13,13
+side pushes,residual,Zandvoort,12,288,288,288,68,25,25
+side pushes,residual,Zandvoort,14,288,288,288,71,27,27
+yaw pushes,SlipMPC,BrandsHatch,8.4,192,192,192,42,34,34
+yaw pushes,SlipMPC,BrandsHatch,10,192,192,192,82,76,76
+yaw pushes,SlipMPC,BrandsHatch,12,192,192,192,127,121,120
+yaw pushes,SlipMPC,BrandsHatch,14,192,192,192,134,129,127
+yaw pushes,SlipMPC,Monza,8.4,160,160,160,70,31,31
+yaw pushes,SlipMPC,Monza,10,156,160,160,90,66,66
+yaw pushes,SlipMPC,Monza,12,156,160,160,116,107,108
+yaw pushes,SlipMPC,Monza,14,156,160,160,123,119,119
+yaw pushes,SlipMPC,Oschersleben,8.4,96,92,92,50,12,12
+yaw pushes,SlipMPC,Oschersleben,10,96,96,96,63,39,41
+yaw pushes,SlipMPC,Oschersleben,12,96,96,96,78,64,62
+yaw pushes,SlipMPC,Oschersleben,14,96,96,96,81,68,69
+yaw pushes,SlipMPC,Sakhir,8.4,160,160,160,71,38,40
+yaw pushes,SlipMPC,Sakhir,10,160,160,160,107,72,71
+yaw pushes,SlipMPC,Sakhir,12,160,160,160,129,105,105
+yaw pushes,SlipMPC,Sakhir,14,160,160,160,134,116,116
+yaw pushes,SlipMPC,Spa,8.4,160,160,160,64,33,32
+yaw pushes,SlipMPC,Spa,10,160,160,160,93,69,67
+yaw pushes,SlipMPC,Spa,12,160,160,160,121,105,105
+yaw pushes,SlipMPC,Spa,14,160,160,160,134,116,116
+yaw pushes,SlipMPC,Zandvoort,8.4,96,96,96,46,24,24
+yaw pushes,SlipMPC,Zandvoort,10,96,96,96,62,43,43
+yaw pushes,SlipMPC,Zandvoort,12,96,96,96,72,58,59
+yaw pushes,SlipMPC,Zandvoort,14,96,96,96,75,65,65
+yaw pushes,residual,BrandsHatch,8.4,576,576,576,59,57,57
+yaw pushes,residual,BrandsHatch,10,576,576,576,249,235,236
+yaw pushes,residual,BrandsHatch,12,576,576,576,366,360,360
+yaw pushes,residual,BrandsHatch,14,576,576,576,389,383,383
+yaw pushes,residual,Monza,8.4,480,480,480,114,35,36
+yaw pushes,residual,Monza,10,480,480,480,228,155,156
+yaw pushes,residual,Monza,12,480,480,480,319,285,284
+yaw pushes,residual,Monza,14,476,480,476,341,309,304
+yaw pushes,residual,Oschersleben,8.4,288,288,288,98,20,19
+yaw pushes,residual,Oschersleben,10,288,288,288,146,90,90
+yaw pushes,residual,Oschersleben,12,288,288,288,186,146,144
+yaw pushes,residual,Oschersleben,14,288,288,288,206,168,168
+yaw pushes,residual,Sakhir,8.4,480,480,480,90,13,12
+yaw pushes,residual,Sakhir,10,480,480,480,190,130,135
+yaw pushes,residual,Sakhir,12,480,480,480,283,222,226
+yaw pushes,residual,Sakhir,14,480,480,480,320,265,267
+yaw pushes,residual,Spa,8.4,480,480,480,87,36,37
+yaw pushes,residual,Spa,10,480,480,480,203,140,142
+yaw pushes,residual,Spa,12,480,480,480,293,263,262
+yaw pushes,residual,Spa,14,480,480,480,332,294,296
+yaw pushes,residual,Zandvoort,8.4,288,288,288,66,30,30
+yaw pushes,residual,Zandvoort,10,288,288,288,135,99,98
+yaw pushes,residual,Zandvoort,12,288,288,288,175,156,156
+yaw pushes,residual,Zandvoort,14,288,288,288,196,178,177

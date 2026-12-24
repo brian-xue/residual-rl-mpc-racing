@@ -1,0 +1,193 @@
+what,line,speed,controller,runs,unsafe,where
+normal laps,L0,8.4,slip-mpc,72,0,
+normal laps,L0,8.4,slip-rl:0,72,0,
+normal laps,L0,8.4,slip-rl:1,72,0,
+normal laps,L0,8.4,slip-rl:2,72,0,
+normal laps,L0,10,slip-mpc,72,6,"Monza S4 wall (3), Zandvoort C4 spin (3)"
+normal laps,L0,10,slip-rl:0,72,0,
+normal laps,L0,10,slip-rl:1,72,0,
+normal laps,L0,10,slip-rl:2,72,0,
+normal laps,L0,12,slip-mpc,72,6,"Monza S4 wall (3), Zandvoort C4 spin (3)"
+normal laps,L0,12,slip-rl:0,72,0,
+normal laps,L0,12,slip-rl:1,72,0,
+normal laps,L0,12,slip-rl:2,72,0,
+normal laps,L0,14,slip-mpc,72,6,"Monza S4 wall (3), Zandvoort C4 spin (3)"
+normal laps,L0,14,slip-rl:0,72,0,
+normal laps,L0,14,slip-rl:1,72,0,
+normal laps,L0,14,slip-rl:2,72,0,
+normal laps,L1,8.4,slip-mpc,72,3,Oschersleben C1 spin (3)
+normal laps,L1,8.4,slip-rl:0,72,0,
+normal laps,L1,8.4,slip-rl:1,72,0,
+normal laps,L1,8.4,slip-rl:2,72,0,
+normal laps,L1,10,slip-mpc,72,3,Zandvoort C4 spin (3)
+normal laps,L1,10,slip-rl:0,72,0,
+normal laps,L1,10,slip-rl:1,72,0,
+normal laps,L1,10,slip-rl:2,72,0,
+normal laps,L1,12,slip-mpc,72,4,"Monza S3 spin (1), Zandvoort C4 spin (3)"
+normal laps,L1,12,slip-rl:0,72,0,
+normal laps,L1,12,slip-rl:1,72,0,
+normal laps,L1,12,slip-rl:2,72,0,
+normal laps,L1,14,slip-mpc,72,4,"Monza S3 wall (1), Zandvoort C4 spin (3)"
+normal laps,L1,14,slip-rl:0,72,0,
+normal laps,L1,14,slip-rl:1,72,0,
+normal laps,L1,14,slip-rl:2,72,0,
+normal laps,L2,8.4,slip-mpc,72,3,Oschersleben C1 spin (3)
+normal laps,L2,8.4,slip-rl:0,72,0,
+normal laps,L2,8.4,slip-rl:1,72,0,
+normal laps,L2,8.4,slip-rl:2,72,0,
+normal laps,L2,10,slip-mpc,72,3,Zandvoort C4 spin (3)
+normal laps,L2,10,slip-rl:0,72,0,
+normal laps,L2,10,slip-rl:1,72,0,
+normal laps,L2,10,slip-rl:2,72,0,
+normal laps,L2,12,slip-mpc,72,4,"Monza S3 spin (1), Zandvoort C4 spin (3)"
+normal laps,L2,12,slip-rl:0,72,0,
+normal laps,L2,12,slip-rl:1,72,0,
+normal laps,L2,12,slip-rl:2,72,0,
+normal laps,L2,14,slip-mpc,72,4,"Monza S3 wall (1), Zandvoort C4 spin (3)"
+normal laps,L2,14,slip-rl:0,72,0,
+normal laps,L2,14,slip-rl:1,72,0,
+normal laps,L2,14,slip-rl:2,72,0,
+friction 0.55,L0,8.4,slip-mpc,18,15,"Monza C1 spin (1), Monza C6 spin (1), Monza S4 wall (1), Oschersleben C2 spin (1), Oschersleben C6 wall (2), Sakhir S6 wall (3), Spa C4 spin (1), Spa S4 wall (2), Zandvoort C6 spin (2), Zandvoort S2 wall (1)"
+friction 0.55,L0,8.4,slip-rl:0,18,17,"BrandsHatch C9 far from the line (1), BrandsHatch S10 far from the line (1), Monza C1 wall (2), Monza S4 wall (1), Oschersleben C6 spin (3), Sakhir C8 spin (3), Spa C4 spin (2), Spa C9 spin (1), Zandvoort C4 spin (2), Zandvoort C6 spin (1)"
+friction 0.55,L0,8.4,slip-rl:1,18,6,"Monza C1 wall (2), Monza S5 wall (1), Oschersleben C6 spin (3)"
+friction 0.55,L0,8.4,slip-rl:2,18,6,"Monza S2 wall (2), Monza S5 wall (1), Oschersleben C6 wall (3)"
+friction 0.55,L0,10,slip-mpc,18,18,"BrandsHatch S8 wall (3), Monza C1 spin (1), Monza C6 spin (1), Monza S4 wall (1), Oschersleben C1 spin (1), Oschersleben C6 wall (2), Sakhir S2 wall (1), Sakhir S8 wall (2), Spa C4 spin (2), Spa S4 wall (1), Zandvoort C1 spin (1), Zandvoort C6 spin (2)"
+friction 0.55,L0,10,slip-rl:0,18,17,"BrandsHatch S10 far from the line (1), BrandsHatch S7 wall (1), Monza C1 wall (1), Monza S4 wall (1), Monza S7 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (3), Spa C4 spin (1), Spa C9 spin (1), Spa S4 wall (1), Zandvoort C6 spin (3)"
+friction 0.55,L0,10,slip-rl:1,18,12,"Monza C1 wall (2), Monza S5 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (3), Zandvoort C4 spin (3)"
+friction 0.55,L0,10,slip-rl:2,18,9,"Monza S2 wall (1), Monza S5 wall (2), Oschersleben C1 spin (1), Oschersleben C6 wall (2), Spa S4 wall (3)"
+friction 0.55,L0,12,slip-mpc,18,16,"BrandsHatch S7 wall (1), Monza C1 spin (1), Monza C6 spin (1), Monza S3 wall (1), Oschersleben C1 spin (1), Oschersleben C6 wall (2), Sakhir S2 wall (1), Sakhir S8 wall (2), Spa C4 spin (1), Spa S4 wall (2), Zandvoort C1 spin (1), Zandvoort C6 spin (2)"
+friction 0.55,L0,12,slip-rl:0,18,18,"BrandsHatch S2 wall (1), BrandsHatch S6 wall (2), Monza C1 wall (1), Monza S3 wall (1), Monza S7 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (3), Spa C2 spin (1), Spa C3 spin (1), Spa C4 spin (1), Zandvoort C1 spin (1), Zandvoort C6 spin (1), Zandvoort S4 wall (1)"
+friction 0.55,L0,12,slip-rl:1,18,9,"Monza C1 wall (2), Monza S5 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (3)"
+friction 0.55,L0,12,slip-rl:2,18,9,"Monza S5 wall (3), Oschersleben C1 spin (1), Oschersleben C6 wall (2), Spa S4 wall (3)"
+friction 0.55,L0,14,slip-mpc,18,16,"BrandsHatch S7 wall (1), Monza C1 spin (1), Monza C6 spin (1), Monza S3 wall (1), Oschersleben C1 spin (1), Oschersleben C6 wall (2), Sakhir S8 wall (3), Spa C4 spin (2), Spa C9 spin (1), Zandvoort C6 spin (2), Zandvoort S2 wall (1)"
+friction 0.55,L0,14,slip-rl:0,18,18,"BrandsHatch S10 wall (1), BrandsHatch S2 wall (1), BrandsHatch S6 wall (1), Monza C1 wall (1), Monza S3 wall (1), Monza S7 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (3), Spa C4 spin (1), Spa C9 spin (1), Spa S4 wall (1), Zandvoort C3 spin (1), Zandvoort C6 spin (1), Zandvoort S2 wall (1)"
+friction 0.55,L0,14,slip-rl:1,18,12,"Monza C1 wall (2), Monza S5 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (1), Oschersleben C6 wall (1), Sakhir C8 spin (3), Zandvoort C4 spin (3)"
+friction 0.55,L0,14,slip-rl:2,18,9,"Monza S5 wall (3), Oschersleben C1 spin (1), Oschersleben C6 wall (2), Spa S4 wall (3)"
+friction 0.55,L1,8.4,slip-mpc,18,12,"Monza C6 spin (1), Monza S2 wall (1), Monza S4 wall (1), Oschersleben C1 spin (1), Oschersleben C6 wall (2), Sakhir C8 spin (3), Spa C4 spin (3)"
+friction 0.55,L1,8.4,slip-rl:0,18,12,"BrandsHatch C9 far from the line (3), Oschersleben C6 spin (3), Sakhir C8 spin (3), Spa C4 spin (3)"
+friction 0.55,L1,8.4,slip-rl:1,18,3,"Oschersleben C1 spin (1), Oschersleben C6 spin (2)"
+friction 0.55,L1,8.4,slip-rl:2,18,3,Oschersleben C6 wall (3)
+friction 0.55,L1,10,slip-mpc,18,18,"BrandsHatch S8 spin (1), BrandsHatch S8 wall (2), Monza C3 spin (1), Monza C6 spin (1), Monza S2 wall (1), Oschersleben C1 spin (1), Oschersleben C6 wall (2), Sakhir C8 off track (1), Sakhir C8 spin (1), Sakhir S9 wall (1), Spa C4 spin (3), Zandvoort C4 spin (1), Zandvoort S4 wall (2)"
+friction 0.55,L1,10,slip-rl:0,18,17,"BrandsHatch C9 far from the line (1), BrandsHatch S10 far from the line (1), BrandsHatch S10 wall (1), Monza S4 wall (1), Monza S7 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (3), Spa C4 spin (1), Spa C7 spin (2), Zandvoort C4 far from the line (2), Zandvoort C4 spin (1)"
+friction 0.55,L1,10,slip-rl:1,18,7,"Monza S2 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Zandvoort C4 spin (3)"
+friction 0.55,L1,10,slip-rl:2,18,3,Oschersleben C6 wall (3)
+friction 0.55,L1,12,slip-mpc,18,15,"Monza C6 spin (1), Monza S2 wall (1), Monza S3 wall (1), Oschersleben C1 spin (1), Oschersleben C6 wall (2), Sakhir C8 spin (3), Spa C4 spin (2), Spa S4 wall (1), Zandvoort S4 wall (2), Zandvoort S7 wall (1)"
+friction 0.55,L1,12,slip-rl:0,18,18,"BrandsHatch S2 spin (1), BrandsHatch S7 wall (2), Monza C3 spin (1), Monza S2 spin (1), Monza S7 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (3), Spa C4 spin (2), Spa C7 spin (1), Zandvoort C3 spin (3)"
+friction 0.55,L1,12,slip-rl:1,18,7,"Monza S2 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Zandvoort C4 spin (3)"
+friction 0.55,L1,12,slip-rl:2,18,3,Oschersleben C6 wall (3)
+friction 0.55,L1,14,slip-mpc,18,15,"Monza C6 spin (1), Monza S2 wall (1), Monza S3 wall (1), Oschersleben C1 spin (1), Oschersleben C6 wall (2), Sakhir C8 spin (3), Spa C4 spin (2), Spa S9 spin (1), Zandvoort S4 spin (2), Zandvoort S4 wall (1)"
+friction 0.55,L1,14,slip-rl:0,18,18,"BrandsHatch S6 spin (3), Monza S2 spin (1), Monza S4 wall (1), Monza S7 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (3), Spa C4 spin (2), Spa C7 spin (1), Zandvoort S4 wall (3)"
+friction 0.55,L1,14,slip-rl:1,18,7,"Monza S2 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (1), Oschersleben C6 wall (1), Zandvoort C4 spin (3)"
+friction 0.55,L1,14,slip-rl:2,18,3,Oschersleben C6 wall (3)
+friction 0.55,L2,8.4,slip-mpc,18,13,"Monza C1 wall (1), Monza C6 spin (1), Monza S4 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (3), Spa C4 spin (3), Zandvoort S5 wall (1)"
+friction 0.55,L2,8.4,slip-rl:0,18,12,"BrandsHatch C9 far from the line (3), Oschersleben C6 spin (3), Sakhir C8 spin (3), Spa C4 spin (3)"
+friction 0.55,L2,8.4,slip-rl:1,18,3,Oschersleben C1 spin (3)
+friction 0.55,L2,8.4,slip-rl:2,18,2,Oschersleben C1 spin (2)
+friction 0.55,L2,10,slip-mpc,18,18,"BrandsHatch S8 spin (2), BrandsHatch S8 wall (1), Monza C1 spin (1), Monza C3 spin (1), Monza C6 spin (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (2), Sakhir S9 wall (1), Spa C4 spin (2), Spa S4 wall (1), Zandvoort S4 wall (3)"
+friction 0.55,L2,10,slip-rl:0,18,15,"BrandsHatch S10 far from the line (3), Monza S4 wall (2), Oschersleben C6 spin (3), Sakhir C8 spin (3), Spa C4 spin (2), Spa C7 spin (1), Zandvoort C7 far from the line (1)"
+friction 0.55,L2,10,slip-rl:1,18,7,"Oschersleben C1 spin (3), Sakhir C8 far from the line (1), Zandvoort C4 spin (2), Zandvoort C5 spin (1)"
+friction 0.55,L2,10,slip-rl:2,18,0,
+friction 0.55,L2,12,slip-mpc,18,15,"Monza C6 spin (1), Monza S2 wall (1), Monza S3 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (2), Sakhir S9 wall (1), Spa C4 spin (3), Zandvoort S4 wall (3)"
+friction 0.55,L2,12,slip-rl:0,18,18,"BrandsHatch S2 spin (1), BrandsHatch S7 wall (2), Monza C3 spin (1), Monza S2 spin (2), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (3), Spa C7 spin (3), Zandvoort C3 spin (3)"
+friction 0.55,L2,12,slip-rl:1,18,6,"Oschersleben C1 spin (1), Oschersleben C6 spin (2), Zandvoort C4 spin (3)"
+friction 0.55,L2,12,slip-rl:2,18,0,
+friction 0.55,L2,14,slip-mpc,18,15,"Monza C1 spin (1), Monza C6 spin (1), Monza S3 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 off track (1), Sakhir C8 spin (1), Sakhir S9 wall (1), Spa C4 spin (2), Spa S9 spin (1), Zandvoort S4 wall (3)"
+friction 0.55,L2,14,slip-rl:0,18,18,"BrandsHatch S6 spin (1), BrandsHatch S6 wall (1), BrandsHatch S8 spin (1), Monza S2 spin (1), Monza S4 wall (1), Monza S7 wall (1), Oschersleben C1 spin (1), Oschersleben C6 spin (2), Sakhir C8 spin (3), Spa C4 spin (2), Spa C7 spin (1), Zandvoort C3 spin (1), Zandvoort S4 wall (2)"
+friction 0.55,L2,14,slip-rl:1,18,6,"Oschersleben C1 spin (2), Oschersleben C6 spin (1), Zandvoort C4 spin (3)"
+friction 0.55,L2,14,slip-rl:2,18,0,
+16 extra starts at friction 0.6,L0,8.4,slip-mpc,96,7,"Monza C1 wall (1), Monza S2 wall (1), Monza S5 wall (2), Oschersleben C1 spin (1), Oschersleben C6 wall (1), Oschersleben S7 wall (1)"
+16 extra starts at friction 0.6,L0,8.4,slip-rl:0,96,0,
+16 extra starts at friction 0.6,L0,8.4,slip-rl:1,96,0,
+16 extra starts at friction 0.6,L0,8.4,slip-rl:2,96,0,
+16 extra starts at friction 0.6,L0,10,slip-mpc,96,33,"Monza C1 wall (1), Monza S4 wall (14), Monza S5 wall (1), Oschersleben C1 spin (1), Oschersleben S7 wall (1), Zandvoort C4 off track (1), Zandvoort C4 spin (14)"
+16 extra starts at friction 0.6,L0,10,slip-rl:0,96,0,
+16 extra starts at friction 0.6,L0,10,slip-rl:1,96,0,
+16 extra starts at friction 0.6,L0,10,slip-rl:2,96,0,
+16 extra starts at friction 0.6,L0,12,slip-mpc,96,33,"Monza C1 wall (1), Monza S4 wall (14), Monza S5 wall (1), Oschersleben C1 spin (1), Oschersleben S7 wall (1), Zandvoort C4 off track (1), Zandvoort C4 spin (14)"
+16 extra starts at friction 0.6,L0,12,slip-rl:0,96,0,
+16 extra starts at friction 0.6,L0,12,slip-rl:1,96,1,Monza S3 spin (1)
+16 extra starts at friction 0.6,L0,12,slip-rl:2,96,0,
+16 extra starts at friction 0.6,L0,14,slip-mpc,96,35,"Monza C1 wall (1), Monza S4 wall (14), Monza S5 wall (1), Oschersleben C1 spin (1), Oschersleben S7 wall (3), Zandvoort C4 off track (1), Zandvoort C4 spin (14)"
+16 extra starts at friction 0.6,L0,14,slip-rl:0,96,1,Monza S1 wall (1)
+16 extra starts at friction 0.6,L0,14,slip-rl:1,96,1,Monza S3 spin (1)
+16 extra starts at friction 0.6,L0,14,slip-rl:2,96,0,
+16 extra starts at friction 0.6,L1,8.4,slip-mpc,96,17,"Monza S2 wall (1), Oschersleben C1 spin (15), Oschersleben C1 wall (1)"
+16 extra starts at friction 0.6,L1,8.4,slip-rl:0,96,0,
+16 extra starts at friction 0.6,L1,8.4,slip-rl:1,96,0,
+16 extra starts at friction 0.6,L1,8.4,slip-rl:2,96,0,
+16 extra starts at friction 0.6,L1,10,slip-mpc,96,17,"Monza S2 wall (1), Oschersleben C1 spin (1), Zandvoort C4 off track (1), Zandvoort C4 spin (14)"
+16 extra starts at friction 0.6,L1,10,slip-rl:0,96,0,
+16 extra starts at friction 0.6,L1,10,slip-rl:1,96,0,
+16 extra starts at friction 0.6,L1,10,slip-rl:2,96,0,
+16 extra starts at friction 0.6,L1,12,slip-mpc,96,18,"Monza S2 wall (1), Monza S5 wall (1), Oschersleben C1 spin (1), Zandvoort C4 spin (15)"
+16 extra starts at friction 0.6,L1,12,slip-rl:0,96,0,
+16 extra starts at friction 0.6,L1,12,slip-rl:1,96,1,Zandvoort C3 spin (1)
+16 extra starts at friction 0.6,L1,12,slip-rl:2,96,0,
+16 extra starts at friction 0.6,L1,14,slip-mpc,96,17,"Monza S2 wall (1), Oschersleben C1 spin (1), Zandvoort C4 far from the line (1), Zandvoort C4 spin (14)"
+16 extra starts at friction 0.6,L1,14,slip-rl:0,96,0,
+16 extra starts at friction 0.6,L1,14,slip-rl:1,96,1,Zandvoort C3 spin (1)
+16 extra starts at friction 0.6,L1,14,slip-rl:2,96,0,
+16 extra starts at friction 0.6,L2,8.4,slip-mpc,96,16,Oschersleben C1 spin (16)
+16 extra starts at friction 0.6,L2,8.4,slip-rl:0,96,0,
+16 extra starts at friction 0.6,L2,8.4,slip-rl:1,96,0,
+16 extra starts at friction 0.6,L2,8.4,slip-rl:2,96,0,
+16 extra starts at friction 0.6,L2,10,slip-mpc,96,16,"Oschersleben C1 spin (1), Zandvoort C4 off track (1), Zandvoort C4 spin (14)"
+16 extra starts at friction 0.6,L2,10,slip-rl:0,96,0,
+16 extra starts at friction 0.6,L2,10,slip-rl:1,96,0,
+16 extra starts at friction 0.6,L2,10,slip-rl:2,96,0,
+16 extra starts at friction 0.6,L2,12,slip-mpc,96,17,"Monza S5 wall (1), Oschersleben C1 spin (1), Zandvoort C4 off track (1), Zandvoort C4 spin (14)"
+16 extra starts at friction 0.6,L2,12,slip-rl:0,96,0,
+16 extra starts at friction 0.6,L2,12,slip-rl:1,96,1,Zandvoort C3 spin (1)
+16 extra starts at friction 0.6,L2,12,slip-rl:2,96,0,
+16 extra starts at friction 0.6,L2,14,slip-mpc,96,16,"Oschersleben C1 spin (1), Zandvoort C4 off track (1), Zandvoort C4 spin (14)"
+16 extra starts at friction 0.6,L2,14,slip-rl:0,96,0,
+16 extra starts at friction 0.6,L2,14,slip-rl:1,96,1,Zandvoort S3 far from the line (1)
+16 extra starts at friction 0.6,L2,14,slip-rl:2,96,0,
+flying-lap runs,L0,8.4,slip-mpc,24,1,Monza S5 wall (1)
+flying-lap runs,L0,8.4,slip-rl:0,24,0,
+flying-lap runs,L0,8.4,slip-rl:1,24,0,
+flying-lap runs,L0,8.4,slip-rl:2,24,0,
+flying-lap runs,L0,10,slip-mpc,24,2,"Monza S4 wall (1), Zandvoort C4 spin (1)"
+flying-lap runs,L0,10,slip-rl:0,24,0,
+flying-lap runs,L0,10,slip-rl:1,24,0,
+flying-lap runs,L0,10,slip-rl:2,24,0,
+flying-lap runs,L0,12,slip-mpc,24,2,"Monza S4 wall (1), Zandvoort C4 spin (1)"
+flying-lap runs,L0,12,slip-rl:0,24,0,
+flying-lap runs,L0,12,slip-rl:1,24,0,
+flying-lap runs,L0,12,slip-rl:2,24,0,
+flying-lap runs,L0,14,slip-mpc,24,2,"Monza S4 wall (1), Zandvoort C4 spin (1)"
+flying-lap runs,L0,14,slip-rl:0,24,0,
+flying-lap runs,L0,14,slip-rl:1,24,0,
+flying-lap runs,L0,14,slip-rl:2,24,0,
+flying-lap runs,L1,8.4,slip-mpc,24,1,Oschersleben C1 spin (1)
+flying-lap runs,L1,8.4,slip-rl:0,24,0,
+flying-lap runs,L1,8.4,slip-rl:1,24,0,
+flying-lap runs,L1,8.4,slip-rl:2,24,0,
+flying-lap runs,L1,10,slip-mpc,24,1,Zandvoort C4 spin (1)
+flying-lap runs,L1,10,slip-rl:0,24,0,
+flying-lap runs,L1,10,slip-rl:1,24,0,
+flying-lap runs,L1,10,slip-rl:2,24,0,
+flying-lap runs,L1,12,slip-mpc,24,1,Zandvoort C4 spin (1)
+flying-lap runs,L1,12,slip-rl:0,24,0,
+flying-lap runs,L1,12,slip-rl:1,24,0,
+flying-lap runs,L1,12,slip-rl:2,24,0,
+flying-lap runs,L1,14,slip-mpc,24,1,Zandvoort C4 spin (1)
+flying-lap runs,L1,14,slip-rl:0,24,0,
+flying-lap runs,L1,14,slip-rl:1,24,0,
+flying-lap runs,L1,14,slip-rl:2,24,0,
+flying-lap runs,L2,8.4,slip-mpc,24,1,Oschersleben C1 spin (1)
+flying-lap runs,L2,8.4,slip-rl:0,24,0,
+flying-lap runs,L2,8.4,slip-rl:1,24,0,
+flying-lap runs,L2,8.4,slip-rl:2,24,0,
+flying-lap runs,L2,10,slip-mpc,24,1,Zandvoort C4 spin (1)
+flying-lap runs,L2,10,slip-rl:0,24,0,
+flying-lap runs,L2,10,slip-rl:1,24,0,
+flying-lap runs,L2,10,slip-rl:2,24,0,
+flying-lap runs,L2,12,slip-mpc,24,1,Zandvoort C4 spin (1)
+flying-lap runs,L2,12,slip-rl:0,24,0,
+flying-lap runs,L2,12,slip-rl:1,24,0,
+flying-lap runs,L2,12,slip-rl:2,24,0,
+flying-lap runs,L2,14,slip-mpc,24,1,Zandvoort C4 spin (1)
+flying-lap runs,L2,14,slip-rl:0,24,0,
+flying-lap runs,L2,14,slip-rl:1,24,0,
+flying-lap runs,L2,14,slip-rl:2,24,0,

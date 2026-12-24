@@ -1,0 +1,7 @@
+a,b,kind,net,places,better,worse,tracks_better,best_three
+L0,L1,disturbed starts,240,26,23,3,5,81
+L0,L1,side pushes,1166,26,25,0,6,296
+L0,L1,yaw pushes,682,27,24,2,6,175
+L1,L2,disturbed starts,10,7,6,1,4,9
+L1,L2,side pushes,1,5,3,1,2,3
+L1,L2,yaw pushes,-10,22,10,10,3,10
