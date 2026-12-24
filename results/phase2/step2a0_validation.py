@@ -17,11 +17,19 @@ from pilot import bench, oracle, score
 
 HERE = pathlib.Path(__file__).parent
 MUS, REF = bench.spec()["mu_scale"]["main"], bench.reference_plan()
+SIMPLE = (REF, REF, "v10_a4_b4", "v10_a4_b4")  # not a best strategy, for comparison: two plans that differ in top speed only. Step 1 has driven it
 
 
 def load(folder) -> dict:
     parts = [bench.load(HERE / "step1_val"), *([bench.load(folder)] if pathlib.Path(folder).exists() else [])]
     return {k: pd.concat([p[k] for p in parts if k in p], ignore_index=True) for k in ("laps", "p2", "stints", "sectors", "profile", "inputs") if any(k in p for p in parts)}
+
+
+def to_judge(best=HERE / "step2a0_tables/best.csv") -> pd.DataFrame:
+    """The best strategies, and SIMPLE for both families with its gain on the development tracks."""
+    gain = pd.read_csv(pathlib.Path(best).parent / "cells.csv").set_index(["family", "mu_scale", "plan"]).gain
+    also = [dict(rules="comparison", set="10 m/s on good roads", family=f, gain=float(np.mean([gain[f, mu, p] for mu, p in zip(MUS, SIMPLE)])), **{f"plan_{mu:g}": p for mu, p in zip(MUS, SIMPLE)}) for f in ("SlipMPC", "residual")]
+    return pd.concat([pd.read_csv(best).dropna(subset="plan_0.6"), pd.DataFrame(also)], ignore_index=True)
 
 
 def judge(runs, plans: dict, family: str) -> pd.DataFrame | None:
@@ -51,10 +59,10 @@ def main():
     ap.add_argument("--best", default=str(HERE / "step2a0_tables/best.csv"))
     ap.add_argument("--out", default=str(HERE / "step2a0_tables/validation.csv"))
     a = ap.parse_args()
-    runs, best, out, seen = load(a.runs), pd.read_csv(a.best), [], set()
-    for _, x in best.iterrows():
+    runs, out, seen = load(a.runs), [], set()
+    for _, x in to_judge(a.best).iterrows():
         plans = {mu: x[f"plan_{mu:g}"] for mu in MUS}
-        if not all(isinstance(p, str) for p in plans.values()) or (x.family, *plans.values()) in seen:
+        if (x.family, *plans.values()) in seen:
             continue
         seen.add((x.family, *plans.values()))
         r = judge(runs, plans, x.family)

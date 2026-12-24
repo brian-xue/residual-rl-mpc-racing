@@ -79,7 +79,7 @@ def figure(t, path):
     mean = lambda col: q[col].map(lambda x: np.mean([int(v) for v in x.split("/")]))  # noqa: E731
     q = q.assign(wall=100 * mean("failed_there") / n, other=100 * mean("failed_elsewhere") / (q.starts - n))
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.9))
-    for ax, col, title in zip(axes, ("wall", "other"), (f"Beside a wall, pointing at it ({n} starts)", f"All other starts ({int(q.starts.iloc[0]) - n})")):
+    for ax, col, title in zip(axes, ("wall", "other"), (f"The {n} starts that failed the fixed-action screen", f"The other {int(q.starts.iloc[0]) - n} starts")):
         for p, (name, color) in look.items():
             x = q[q.plan == p]
             ax.plot(x.mu_scale, x[col], color=color, lw=2, marker="o", ms=8, mec="white", mew=1.2, label=name)

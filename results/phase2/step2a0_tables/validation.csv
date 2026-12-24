@@ -1,0 +1,31 @@
+controller,family,laps_ok,unsafe,screened,d_screened,raw,d_raw,d_stints,gain,passes,raw_ok,draws,gain_0.6,gain_0.65,gain_0.8,gain_1.0,rules,strategy,dev_gain
+slip-mpc,SlipMPC,True,0,21,0,32,0,0,0,True,True,600,0,0,0,0,all,v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4,0
+slip-mpc,SlipMPC,True,0,23,2,40,8,0,4.506,True,False,600,0,0,11.05,6.975,all,v8.4_a4_b4 / v8.4_a4_b4 / v12_a4_b4 / v10_a4_b4,4.132
+slip-mpc,SlipMPC,True,0,23,2,40,8,0,4.749,True,False,600,0,0,11.05,7.946,all,v8.4_a4_b4 / v8.4_a4_b4 / v12_a4_b4 / c0.50_v10,4.387
+slip-mpc,SlipMPC,True,0,25,4,42,10,0,5.019,True,False,600,0,6.198,11.05,2.826,all,v8.4_a4_b4 / c0.70_v10_x / v12_a4_b4 / c0.56_v8.4,4.709
+slip-mpc,SlipMPC,True,0,21,0,35,3,0,3.729,True,True,600,0,0,6.972,7.946,all,v8.4_a4_b4 / v8.4_a4_b4 / v10_a4_b4 / c0.50_v10,3.445
+slip-rl:0,residual,True,0,9,0,21,0,0,0,True,True,600,0,0,0,0,all,v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4,0
+slip-rl:1,residual,True,0,7,0,19,0,0,0,True,True,600,0,0,0,0,all,v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4,0
+slip-rl:2,residual,True,0,9,0,21,0,0,0,True,True,600,0,0,0,0,all,v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4,0
+slip-rl:0,residual,True,0,8,-1,23,2,0,3.185,True,True,600,0,0,12.74,0,all,v8.4_a4_b4 / v8.4_a4_b4 / v14_a4_b4 / v8.4_a4_b4,2.937
+slip-rl:1,residual,True,0,8,1,23,4,0,3.182,True,True,600,0,0,12.73,0,all,v8.4_a4_b4 / v8.4_a4_b4 / v14_a4_b4 / v8.4_a4_b4,2.937
+slip-rl:2,residual,True,0,9,0,24,3,0,3.184,True,True,600,0,0,12.74,0,all,v8.4_a4_b4 / v8.4_a4_b4 / v14_a4_b4 / v8.4_a4_b4,2.937
+slip-rl:0,residual,True,0,10,1,22,1,0,2.667,True,True,600,0,1.528,3.96,5.179,all,v8.4_a4_b4 / c0.80_v8.4 / c0.75_v8.4 / c0.65_v8.4,2.675
+slip-rl:1,residual,False,6,16,9,27,8,2,2.6,False,False,600,0,1.606,4.019,4.773,all,v8.4_a4_b4 / c0.80_v8.4 / c0.75_v8.4 / c0.65_v8.4,2.675
+slip-rl:2,residual,True,0,14,5,26,5,0,2.627,True,True,600,0,1.497,3.904,5.109,all,v8.4_a4_b4 / c0.80_v8.4 / c0.75_v8.4 / c0.65_v8.4,2.675
+slip-rl:0,residual,True,0,9,0,25,4,1,4.859,False,True,600,0,-1.111,15.37,5.179,all,v8.4_a4_b4 / c0.70_v8.4 / c0.70_v14 / c0.65_v8.4,4.958
+slip-rl:1,residual,True,0,13,6,29,10,0,5.122,True,False,600,0,-1.095,16.81,4.773,all,v8.4_a4_b4 / c0.70_v8.4 / c0.70_v14 / c0.65_v8.4,4.958
+slip-rl:2,residual,True,0,13,4,29,8,0,5.247,True,False,600,0,-1.096,16.97,5.109,all,v8.4_a4_b4 / c0.70_v8.4 / c0.70_v14 / c0.65_v8.4,4.958
+slip-rl:0,residual,False,1,8,-1,33,12,3,7.198,False,False,600,6.707,8.748,6.673,6.665,without P2-raw,f0.70_v14 / f0.70_v14 / f0.70_v14 / f0.70_v14,7.762
+slip-rl:1,residual,True,0,12,5,36,17,0,8.761,True,False,600,8.797,8.771,8.744,8.733,without P2-raw,f0.70_v14 / f0.70_v14 / f0.70_v14 / f0.70_v14,7.762
+slip-rl:2,residual,True,0,3,-6,27,6,0,8.769,True,True,600,8.801,8.777,8.756,8.743,without P2-raw,f0.70_v14 / f0.70_v14 / f0.70_v14 / f0.70_v14,7.762
+slip-rl:0,residual,True,0,11,2,34,13,0,9.554,True,False,600,0,12.73,12.74,12.75,without P2-raw,v8.4_a4_b4 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,8.809
+slip-rl:1,residual,True,0,12,5,37,18,0,9.544,True,False,600,0,12.71,12.73,12.74,without P2-raw,v8.4_a4_b4 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,8.809
+slip-rl:2,residual,True,0,13,4,37,16,0,9.549,True,False,600,0,12.72,12.74,12.74,without P2-raw,v8.4_a4_b4 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,8.809
+slip-rl:0,residual,True,0,8,-1,31,10,0,10.45,True,False,600,3.59,12.73,12.74,12.75,without P2-raw,c0.70_v10 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,9.534
+slip-rl:1,residual,True,0,11,4,36,17,0,10.45,True,False,600,3.632,12.71,12.73,12.74,without P2-raw,c0.70_v10 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,9.534
+slip-rl:2,residual,True,0,8,-1,32,11,0,10.46,True,False,600,3.633,12.72,12.74,12.74,without P2-raw,c0.70_v10 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,9.534
+slip-mpc,SlipMPC,True,0,21,0,35,3,0,3.487,True,True,600,0,0,6.972,6.975,comparison,v8.4_a4_b4 / v8.4_a4_b4 / v10_a4_b4 / v10_a4_b4,3.189
+slip-rl:0,residual,True,0,8,-1,22,1,0,3.496,True,True,600,0,0,6.989,6.997,comparison,v8.4_a4_b4 / v8.4_a4_b4 / v10_a4_b4 / v10_a4_b4,3.194
+slip-rl:1,residual,True,0,7,0,22,3,0,3.494,True,True,600,0,0,6.986,6.988,comparison,v8.4_a4_b4 / v8.4_a4_b4 / v10_a4_b4 / v10_a4_b4,3.194
+slip-rl:2,residual,True,0,9,0,22,1,0,3.496,True,True,600,0,0,6.99,6.992,comparison,v8.4_a4_b4 / v8.4_a4_b4 / v10_a4_b4 / v10_a4_b4,3.194

@@ -1,0 +1,33 @@
+rules,set,family,top_speed,corners,together,harder_braking,total,flying_laps
+all,"A, B: best fixed plan of step 1",SlipMPC,0,0,0,0,0,0
+all,"A, B, B': best fixed plan",SlipMPC,0,0,0,0,0,0
+all,C: top speed knows the friction,SlipMPC,4.132,0,0,0,4.132,4.132
+all,D: corners know the friction,SlipMPC,0,1.566,0,0,1.566,1.565
+all,"C, D, E: corners and top speed",SlipMPC,4.132,0.2186,0.03642,0,4.387,4.387
+all,C to F: all limits,SlipMPC,4.13,0.4829,-0.04696,0.143,4.709,4.709
+all,never lower on a better road,SlipMPC,3.189,0.2186,0.03642,0,3.444,3.445
+all,"two plans: up to 0.65, from 0.8",SlipMPC,3.189,0.1546,0.1493,0,3.493,3.494
+without P2-raw,"A, B: best fixed plan of step 1",SlipMPC,0,0,0,0,0,0
+without P2-raw,"A, B, B': best fixed plan",SlipMPC,0,0,0,0,0,0
+without P2-raw,C: top speed knows the friction,SlipMPC,7.064,0,0,0,7.064,7.064
+without P2-raw,D: corners know the friction,SlipMPC,0,1.566,0,0,1.566,1.565
+without P2-raw,"C, D, E: corners and top speed",SlipMPC,7.064,0.2186,0.07176,0,7.355,7.355
+without P2-raw,C to F: all limits,SlipMPC,7.064,0.3995,0.2056,0.143,7.812,7.813
+without P2-raw,never lower on a better road,SlipMPC,7.064,0.2186,0.07176,0,7.355,7.355
+without P2-raw,"two plans: up to 0.65, from 0.8",SlipMPC,5.868,0.1546,0.2899,0,6.312,6.312
+all,"A, B: best fixed plan of step 1",residual,0,0,0,0,0,0
+all,"A, B, B': best fixed plan",residual,0,0,0,0,0,0
+all,C: top speed knows the friction,residual,2.937,0,0,0,2.937,2.937
+all,D: corners know the friction,residual,0,2.673,0,0,2.673,2.675
+all,"C, D, E: corners and top speed",residual,2.937,1.734,0.2811,0,4.952,4.958
+all,C to F: all limits,residual,2.937,1.734,0.2811,0,4.952,4.958
+all,never lower on a better road,residual,0,2.673,0,0,2.673,2.675
+all,"two plans: up to 0.65, from 0.8",residual,0,2.021,0,0,2.021,2.021
+without P2-raw,"A, B: best fixed plan of step 1",residual,0,0,0,0,0,0
+without P2-raw,"A, B, B': best fixed plan",residual,11.74,-3.104,-0.8762,0,7.761,7.762
+without P2-raw,C: top speed knows the friction,residual,8.81,0,0,0,8.81,8.809
+without P2-raw,D: corners know the friction,residual,0,2.673,0,0,2.673,2.675
+without P2-raw,"C, D, E: corners and top speed",residual,10.4,-0.7667,-0.1093,0,9.526,9.534
+without P2-raw,C to F: all limits,residual,10.4,-0.7667,-0.1093,0,9.526,9.534
+without P2-raw,never lower on a better road,residual,10.4,-0.7667,-0.1093,0,9.526,9.534
+without P2-raw,"two plans: up to 0.65, from 0.8",residual,9.062,-0.7059,0.06355,0,8.42,8.437

@@ -159,6 +159,29 @@ def parts(t) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def sources(t, b) -> pd.DataFrame:
+    """The mean gain of every best strategy taken apart in the same way: single laps, worst seed, mean over the friction levels."""
+    q, rows = t.set_index(["family", "mu_scale", "plan"]).lap_gain, []
+    for x in b.dropna(subset="gain").to_dict("records"):
+        part = dict(top_speed=0.0, corners=0.0, together=0.0, harder_braking=0.0)
+        for mu in MUS:
+            p, get = x[f"plan_{mu:g}"], lambda name: float(q[x["family"], mu, name])  # noqa: B023
+            if p == REF:
+                continue
+            if (m := oracle.NAME.fullmatch(p)) is None:  # Phase I corners, higher top speed
+                part["top_speed"] += get(p) / 4
+                continue
+            fast, slow = "" if float(m["v"]) == 8.4 else f"v{m['v']}_a4_b4", f"{m['kind']}{m['share']}_v8.4"
+            both = get(p[:-2] if m["x"] else p)
+            a, c = get(fast) if fast else 0.0, get(slow)
+            part["top_speed"] += a / 4
+            part["corners"] += c / 4
+            part["together"] += (both - a - c) / 4
+            part["harder_braking"] += (get(p) - both) / 4
+        rows.append(dict(rules=x["rules"], set=x["set"], family=x["family"], **part, total=sum(part.values()), flying_laps=x["gain"]))
+    return pd.DataFrame(rows)
+
+
 def longitudinal(t) -> pd.DataFrame:
     """What braking and accelerating in proportion to the friction adds to a cell: the same plan with and without ``_x``."""
     a, b = t[~t.plan.str.endswith("_x")], t[t.plan.str.endswith("_x")].assign(plan=lambda d: d.plan.str[:-2])
@@ -318,6 +341,7 @@ def main():
     c = cells(runs)
     t = table(c)
     r = dict(cells=t, best=best(c), frontier=frontier(c), level_best=level_best(t), parts=parts(t), longitudinal=longitudinal(t), shares=shares_at_84(t), corner_speed=corner_speed(runs))
+    r["sources"] = sources(t, r["best"])
     timed = {(x.plan, x.mu_scale) for x in t.itertuples() if np.isfinite(x.gain) and x.plan != REF}
     r["sectors"] = sector_gain(runs, sorted(timed, key=lambda z: (z[1], z[0])))
     used = {(p, mu) for mu in MUS for p in r["best"][f"plan_{mu:g}"].dropna().unique() if p != REF}

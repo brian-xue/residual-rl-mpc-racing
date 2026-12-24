@@ -21,6 +21,7 @@ sys.path[:0] = [str(HERE)]
 from step15_analysis import CASE, CTL, P1, main_set, paired  # noqa: E402
 
 from step2a0_added import MUS, family, parse, register  # noqa: E402
+from step2a0_validation import to_judge  # noqa: E402
 
 from pilot import disturb, telemetry  # noqa: E402
 
@@ -45,8 +46,9 @@ def drive(cells, workers=8):
 
 
 def compare() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Every cell that a best strategy uses or that was driven, and every best strategy whose cells are all there, against Phase I."""
-    ref, best = main_set(read(HERE / "step15/pushes.csv.gz")), pd.read_csv(HERE / "step2a0_tables/best.csv").dropna(subset="plan_0.6")
+    """Every cell that a best strategy uses or that was driven, and every best strategy whose cells are all there, against Phase I.
+    The same for 10 m/s on good roads alone, which is not a best strategy but holds on the validation tracks."""
+    ref, best = main_set(read(HERE / "step15/pushes.csv.gz")), to_judge()
     picked = {f"{x[f'plan_{mu:g}']}@{mu:g}" for _, x in best.iterrows() for mu in MUS}
     had = ref.assign(plan=ref.plan + "@" + ref.mu_scale.map("{:g}".format))
     d = pd.concat([had[had.plan.isin(picked)], *([main_set(read(OUT / "pushes.csv.gz"))] if (OUT / "pushes.csv.gz").exists() else [])], ignore_index=True)

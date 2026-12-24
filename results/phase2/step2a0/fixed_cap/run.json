@@ -1,0 +1,94 @@
+{
+ "git": {
+  "commit": "bea8b6bb86f6fac3f2679d96f8daafdf8adc38ab",
+  "modified": false
+ },
+ "settings": {
+  "cap_share": [
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9
+  ],
+  "v_cap": [
+   8.4,
+   10.0,
+   14.0
+  ],
+  "top_speed_only": [
+   "v8.4_a4_b4",
+   "v10_a4_b4",
+   "v12_a4_b4",
+   "v14_a4_b4"
+  ],
+  "stages": {
+   "cap": 1,
+   "both": 2,
+   "fixed_cap": 3,
+   "longitudinal": 4
+  },
+  "rules": {
+   "per_level_points": 1.0,
+   "overall_points": 1.0,
+   "meaningful_percent": 3.0
+  }
+ },
+ "scenarios": "6bcafab901808cc688abb500936f6ebc09dddfa1e25b1f195c5aec0495a14b79",
+ "tracks": "dev",
+ "cells": [
+  [
+   "f0.70_v8.4",
+   0.65
+  ],
+  [
+   "f0.70_v8.4",
+   0.8
+  ],
+  [
+   "f0.70_v8.4",
+   1.0
+  ],
+  [
+   "f0.70_v10",
+   0.65
+  ],
+  [
+   "f0.70_v10",
+   0.8
+  ],
+  [
+   "f0.70_v10",
+   1.0
+  ],
+  [
+   "f0.75_v8.4",
+   0.65
+  ],
+  [
+   "f0.75_v8.4",
+   0.8
+  ],
+  [
+   "f0.75_v8.4",
+   1.0
+  ]
+ ],
+ "code": {
+  "pilot/oracle.py": "1195371a7ababf45cbd1d6ae0f3e2e267a30e9b3a4163112cb7cd1d8b97f4bb7",
+  "pilot/bench.py": "78e1f4e6e7fccb4930d3165f770580b0b733b29075950f107abc2c4a75041a30",
+  "pilot/score.py": "1faa8c4ccfd9e87d9282cbd63a4341bbfca920698ca64354d4092b1e6d3b81b4",
+  "pilot/diagnostics.py": "2358b646bdc784a59bbb9d1ee301d2c963fe5a1508a2d5650114574b541223ba",
+  "pilot/line.py": "c036887a99728f833c439264869cefe9aba9fd17a7965e13e318966bb78ef46e",
+  "pilot/closedloop.py": "e81a0169b589b036cdf76c3242655b9b6fee23c7acd41493a6dfed0a243593df",
+  "pilot/control.py": "ae8f77d73d057c86f0cca2a4d757f88d105c60e79890cf8957e6810450949048",
+  "pilot/runner.py": "c67d3fa6d2204262c2f0fbea50b8b2e429b779b3bdbe8f7dfd496830a5ced69b",
+  "pilot/mpc.py": "da12ed99f3571074a2e53a748b4776c89db0d05e06b53d80629ce583dcc5b860",
+  "pilot/reference.py": "b9f7a105d4e76f8e2d17378b3ec3625ec855cd3aafa5a2fa60ac2149911a8c25",
+  "pilot/residual_env.py": "e1f85d5e83235649c6fc837843874e52fdfd65079340fc6d9660525d9bfab828",
+  "pilot/tires.py": "817ca2577cb8d300f0eea929ebf3e3d458de2730804c84ba356e9d7c461a033d",
+  "pilot/trim.py": "ab19ef82cf482d7bba5238152ca1b49b85590d240762bd09849ae5a51fbed656",
+  "pilot_core/src/kernel.rs": "fef2dd38dd9693693f3c273ddc9230e5bdc64c92680295fa0ce47c1a30b5c959",
+  "uv.lock": "3f2781b0f203375f8495d5bb46924e67e584d5bd9a2ba568399ddec05735ee70"
+ }
+}
