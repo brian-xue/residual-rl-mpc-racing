@@ -111,6 +111,28 @@ def coverage(d, by=("level", "kind")) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def by_speed(d) -> pd.DataFrame:
+    """The same pushes as in H1, sorted by how much faster than on the Phase I plan the car is planned to be where it is pushed."""
+    v = {}
+    for t in d.track.unique():
+        s = d[d.track == t].s.unique()
+        for p in PLANS:
+            tk = bench.planned_track(t, p)
+            v.update({(t, p, x): y for x, y in zip(s, np.interp(s, np.r_[tk.ref.s, tk.ref.length], np.r_[bench.speeds(tk)[0], bench.speeds(tk)[0][0]]))})
+    rows, m = [], main_set(d)
+    for fam, cs in (("SlipMPC", (MPC,)), ("residual", RL)):
+        q = m[m.controller.isin(cs)]
+        j = q[q.plan == P1].merge(q[q.plan != P1], on=[*CASE, "controller", "s"], suffixes=("_a", "_b"), validate="one_to_many")
+        j = j[(j.twin_failure_a == "") & (j.twin_failure_b == "")]
+        j = j.assign(faster=[v[t, b, s] - v[t, P1, s] for t, b, s in zip(j.track, j.plan_b, j.s)], net=(~j.safe_b).astype(int) - (~j.safe_a).astype(int), n=1)
+        for name, lo, hi in (("same speed (within 0.1 m/s)", -9, 0.1), ("0.1 to 1", 0.1, 1.0), ("1 to 2", 1.0, 2.0), ("more than 2", 2.0, 99)):
+            g = j[(j.faster > lo) & (j.faster <= hi)]
+            if len(g):
+                a, b = interval(g, "net", "n")
+                rows.append(dict(family=fam, faster=name, pairs=len(g), places=g.groupby(["track", "corner", "place"]).ngroups, failed_ref=100 * (~g.safe_a).mean(), failed=100 * (~g.safe_b).mean(), points=100 * g.net.mean(), lo=a, hi=b))
+    return pd.DataFrame(rows)
+
+
 def severity(d) -> pd.DataFrame:
     """How hard the pushes hit, all residual seeds together: medians over all runs with a safe reference, failed ones included. The wall
     clearance is also given for the worst 5% of the runs that stayed safe."""
@@ -244,7 +266,7 @@ def main():
     read = lambda f: pd.read_csv(f).fillna({"failure": "", "twin_failure": "", "corner": "", "place": ""})  # noqa: E731
     d = read(runs / "pushes.csv.gz")
     t = dict(speed_effect=speed_effect(d), overview=coverage(main_set(d), ()), coverage=coverage(d), by_place=shares(d, ["place", "level"]), by_friction=shares(main_set(d), ["mu_scale"]), by_size=shares(main_set(d), ["kind", "level"]),
-             by_track=shares(main_set(d), ["track"]), by_corner=shares(main_set(d), ["track", "corner"]), severity=severity(main_set(d)), settling=settling(), deviation=deviation(d), reference_failures=reference_failures(d), failure_kinds=failure_kinds(d))
+             by_track=shares(main_set(d), ["track"]), by_corner=shares(main_set(d), ["track", "corner"]), by_speed=by_speed(d), severity=severity(main_set(d)), settling=settling(), deviation=deviation(d), reference_failures=reference_failures(d), failure_kinds=failure_kinds(d))
     t["gap"], t["gap_change"] = controller_gap(d)
     if (runs / "p2.csv.gz").exists():
         old = bench.load(HERE / "step1_dev")["p2"]

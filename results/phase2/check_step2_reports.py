@@ -107,6 +107,17 @@ def step15():
             x = o.loc[[(pl, c) for c in cs]]
             j = lambda col, f: " / ".join(f.format(v) for v in x[col])  # noqa: B023, E731
             add("step15", "what became of the runs", row(f"{label}, {fam}", x.runs.sum(), x.no_reference.sum(), x.failed.sum(), x.not_recovered.sum(), x.recovered.sum(), j("recovery_s_median", "{:.2f}") + " s", j("recovery_s_95", "{:.1f}") + " s", j("time_lost_ms_mean", "{:.0f}") + " ms"))
+    w = rd("by_speed")
+    for name in w.faster.unique():
+        z = w[w.faster == name].set_index("family")
+        x = lambda f: f"{z.failed_ref[f]:.0f}% → {z.failed[f]:.0f}% | {z.points[f]:+.1f} [{z.lo[f]:+.1f}, {z.hi[f]:+.1f}]"  # noqa: B023, E731
+        add("step15", "by speed difference", row(name[0].upper() + name[1:] + ("" if "same" in name else " m/s"), z.places.max(), x("SlipMPC"), x("residual")))
+    t = rd("by_corner")
+    t = t.assign(family=np.where(t.controller == MPC, "m", "r")).groupby(["track", "corner", "family", "plan"])[["runs", "failed"]].sum()
+    x = (100 * t.failed / t.runs).unstack(["family", "plan"])
+    x = x.assign(rise=x["r", TEN] - x["r", P1]).sort_values("rise", ascending=False)
+    for (tr, co), z in x.head(5).iterrows():
+        add("step15", "corners with the largest rise", row(f"{tr} {co}", *[" / ".join(f"{z[f, p]:.0f}" for p in (P1, TEN, FOURTEEN)) for f in "mr"]))
     v = rd("severity").set_index(["plan", "family"])
     for pl, label in ((P1, "8.4 m/s"), (TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
         for fam in ("SlipMPC", "residual"):
