@@ -12,6 +12,7 @@ from unittest import mock
 
 import numpy as np
 import pandas as pd
+import yaml
 
 from pilot import bench, disturb, line, oracle, room, score
 from pilot.closedloop import LapSim, Scenario, Track
@@ -489,6 +490,20 @@ class Phase2Room(unittest.TestCase):
         self.assertAlmostEqual(room.on_line(old, d).s.iloc[1], old.ref.s[2000], places=6)
         with self.assertRaisesRegex(ValueError, "more than"):
             room.on_line(old, d.assign(x=d.x + 3.0))
+
+    def test_the_validation_uses_the_same_rule_for_the_line(self):
+        """The settings of the validation against those of the development test, and its saved lines against their manifest. Needs no map."""
+        dev, val = (yaml.safe_load((bench.ROOT / f"configs/{n}.yaml").read_text()) for n in ("phase2_step2b0", "phase2_step2b0_val"))
+        for k in ("line", "suffix", "more_starts", "pushes"):
+            self.assertEqual(dev[k], val[k])
+        self.assertEqual(val["tracks"], bench.spec()["tracks"]["val"])
+        self.assertEqual(val["min_gain_percent"], bench.spec()["selection"]["min_validation_gain_percent"])
+        self.assertEqual({val["push_plans"]["new_line"][0], val["line"]["fast_plan"], val["driven"][0]}, {"v10_a4_b4"})
+        with mock.patch.object(room, "CONFIG", bench.ROOT / "configs/phase2_step2b0_val.yaml"), mock.patch.object(room, "DIR", bench.ROOT / "benchmarks/phase2_step2b0_val"), mock.patch.dict(room._C, clear=True):
+            m = room.frozen()
+        self.assertEqual((m["name"], [g["track"] for g in m["geometry"]]), ("phase2-step2b0-val", val["tracks"]))
+        self.assertGreaterEqual(min(g["new"]["room_fast_min"] for g in m["geometry"]), val["line"]["room_m"] - 1e-9)
+        self.assertEqual(room.spec()["tracks"], bench.spec()["tracks"]["dev"])
 
     def test_the_rule(self):
         """The verdict of the line test: every limit of the protocol, just met and just missed, and one bad seed is enough."""
