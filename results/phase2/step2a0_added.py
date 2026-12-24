@@ -43,7 +43,11 @@ def register():
 def load() -> dict:
     """Step 1, the planned stages and the added ones, in one set of tables."""
     parts = [oracle.load(HERE / "step2a0"), *(bench.load(OUT / s) for s in STAGES if (OUT / s / "laps.csv.gz").exists() or (OUT / s / "stints.csv.gz").exists())]
-    return {k: pd.concat([p[k] for p in parts if k in p], ignore_index=True) for k in ("laps", "p2", "stints", "sectors", "profile", "inputs") if any(k in p for p in parts)}
+    r = {k: pd.concat([p[k] for p in parts if k in p], ignore_index=True) for k in ("laps", "p2", "stints", "sectors", "profile", "inputs") if any(k in p for p in parts)}
+    for k, d in r.items():  # at the lowest friction f0.70 is c0.70, and oracle.at_level gives those runs both names; the stage "stints" drove two of them twice
+        twice = (d.mu_scale == oracle.LOW) & d.plan.str.startswith("f") & ("c" + d.plan.str[1:]).isin(d.plan[d.mu_scale == oracle.LOW].unique())
+        r[k] = d[~twice]
+    return r
 
 
 def within(runs) -> dict:
@@ -106,14 +110,29 @@ def cells_of(stage: str) -> list[tuple[str, float]]:
     return [c for c in dict.fromkeys(want) if not have(*c)]
 
 
+def parse(cell: str) -> tuple[str, float, str]:
+    """c0.70_v14@0.8 or c0.70_v14@0.8:residual -> plan, friction, family ("" for both)."""
+    p, _, rest = cell.partition("@")
+    mu, _, fam = rest.partition(":")
+    if fam not in ("", *score.FAMILIES):
+        sys.exit(f"error: no family {fam!r}, there are {', '.join(score.FAMILIES)}")
+    return p, float(mu), fam
+
+
+def family(controller: str) -> str:
+    return "SlipMPC" if controller == "slip-mpc" else "residual"
+
+
 def drive(cells, kinds, tracks: str, out: pathlib.Path, workers=8):
+    """``cells``: (plan, friction) or (plan, friction, family)."""
     if out.exists():
         sys.exit(f"error: {out} exists")
-    print(f"{out.parent.name}/{out.name}: {len(cells)} cells: " + " ".join(oracle.tag(*c) for c in cells), flush=True)
+    print(f"{out.parent.name}/{out.name}: {len(cells)} cells: " + " ".join(oracle.tag(*c[:2]) for c in cells), flush=True)
     info = dict(git=telemetry._git(), settings=oracle.spec(), added_shares={str(k): v for k, v in SHARES.items()}, scenarios=sha256(bench.DIR / "manifest.json"), tracks=tracks, cells=cells,
                 code={f: sha256(oracle.ROOT / f) for f in ("results/phase2/step2a0_added.py", "pilot/oracle.py", *bench.FROZEN)})
-    want = {oracle.tag(n, mu): mu for n, mu in cells}
-    jobs = [j for j in bench.make_jobs(kinds, list(want), bench.available(bench.spec()["controllers"]), bench.spec()["tracks"][tracks]) if j["mu_scale"] == want[j["plan"]]]
+    want = {oracle.tag(n, mu): mu for n, mu, *_ in cells}
+    only = {(oracle.tag(n, mu), f) for n, mu, *fam in cells for f in ([fam[0]] if fam and fam[0] else score.FAMILIES)}
+    jobs = [j for j in bench.make_jobs(kinds, list(want), bench.available(bench.spec()["controllers"]), bench.spec()["tracks"][tracks]) if j["mu_scale"] == want[j["plan"]] and (j["plan"], family(j["controller"])) in only]
     if tracks == "dev":  # some controllers may have been driven before
         done = {k: driven(load(), k) for k in kinds}
         jobs = [j for j in jobs if (j["plan"].split("@")[0], j["mu_scale"], j["controller"]) not in done[j["kind"]]]
@@ -126,7 +145,8 @@ def drive(cells, kinds, tracks: str, out: pathlib.Path, workers=8):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "val":
-        drive([(p, float(mu)) for p, _, mu in (c.partition("@") for c in a[1:])], ["laps", "p2", "stints"], "val", VAL)
+        w = int(a[a.index("-w") + 1]) if "-w" in a else 8
+        drive([parse(c) for c in a[1:] if "@" in c], ["laps", "p2", "stints"], "val", VAL, w)
     else:
         for s in STAGES:
             if (OUT / s).exists():

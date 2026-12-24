@@ -1,6 +1,6 @@
 """The strategies of step 2A-0 on the six validation tracks (docs/phase2_step2a0.md). A second look, not a final test: step 1 has used them.
 
-    PYTHONPATH=. uv run python results/phase2/step2a0_added.py val <plan@friction ...>          # drives them into step2a0_val/
+    PYTHONPATH=. uv run python results/phase2/step2a0_added.py val <plan@friction[:family] ...>  # drives them into step2a0_val/
     PYTHONPATH=. uv run python results/phase2/step2a0_validation.py
 
 Judges every strategy named in step2a0_tables/best.csv whose cells have been driven, with the rules of step 1: against Phase I with the same
@@ -13,7 +13,7 @@ import pathlib
 import numpy as np
 import pandas as pd
 
-from pilot import bench, oracle
+from pilot import bench, oracle, score
 
 HERE = pathlib.Path(__file__).parent
 MUS, REF = bench.spec()["mu_scale"]["main"], bench.reference_plan()
@@ -24,14 +24,14 @@ def load(folder) -> dict:
     return {k: pd.concat([p[k] for p in parts if k in p], ignore_index=True) for k in ("laps", "p2", "stints", "sectors", "profile", "inputs") if any(k in p for p in parts)}
 
 
-def judge(runs, plans: dict) -> pd.DataFrame | None:
-    """One row per controller: the strategy ``plans`` ({friction: plan}) over the four friction levels together."""
-    cells = []
+def judge(runs, plans: dict, family: str) -> pd.DataFrame | None:
+    """One row per controller of the family: the strategy ``plans`` ({friction: plan}) over the four friction levels together."""
+    cells, cs = [], [c for c in bench.spec()["controllers"] if (c == "slip-mpc") == (family == "SlipMPC")]
     for mu, p in plans.items():
         lv = oracle.at_level(runs, mu)
-        if p not in set(lv["laps"].plan) or p not in set(lv["p2"].plan) or p not in set(lv["stints"].plan):
+        if any(set(cs) - set(lv[k][lv[k].plan == p].controller) for k in ("laps", "p2", "stints")):
             return None
-        cells.append(oracle.judge(runs, mu, [p]).assign(mu_scale=mu))
+        cells.append(pd.DataFrame([dict(mu_scale=mu, family=family, **score.gates(lv, p, c, REF)) for c in cs]))
     d = pd.concat(cells)
     num = lambda c: pd.to_numeric(d[c], errors="coerce").fillna(0)  # noqa: E731
     d = d.assign(ds=num("screened") - num("screened_ref"), dr=num("raw") - num("raw_ref"), dt=num("failed_stints") - num("failed_stints_ref"), gain=pd.to_numeric(d.gain, errors="coerce"))
@@ -57,12 +57,12 @@ def main():
         if not all(isinstance(p, str) for p in plans.values()) or (x.family, *plans.values()) in seen:
             continue
         seen.add((x.family, *plans.values()))
-        r = judge(runs, plans)
+        r = judge(runs, plans, x.family)
         name = " / ".join(plans.values())
         if r is None:
             print("not driven:", x.family, name)
             continue
-        out.append(r[r.family == x.family].assign(rules=x.rules, strategy=name, dev_gain=x.gain))
+        out.append(r.assign(rules=x.rules, strategy=name, dev_gain=x.gain))
     d = pd.concat(out, ignore_index=True)
     d.to_csv(a.out, index=False, float_format="%.4g")
     print(d.drop(columns=["family", "strategy"]).assign(strategy=d.strategy).round(2).to_string(index=False))
