@@ -1,0 +1,129 @@
+kind,family,mu_scale,speed,runs_L0,runs_L1,runs_L2,failed_L0,failed_L1,failed_L2
+P2-raw,SlipMPC,0.6,8.4,100,100,100,4,3,3
+P2-raw,SlipMPC,0.6,10,100,100,100,15,9,8
+P2-raw,SlipMPC,0.6,12,100,100,100,23,18,18
+P2-raw,SlipMPC,0.6,14,100,100,100,26,23,24
+P2-raw,SlipMPC,0.65,8.4,100,100,100,10,3,2
+P2-raw,SlipMPC,0.65,10,100,100,100,15,4,3
+P2-raw,SlipMPC,0.65,12,100,100,100,17,8,6
+P2-raw,SlipMPC,0.65,14,100,100,100,21,11,9
+P2-raw,SlipMPC,0.8,8.4,100,100,100,5,1,0
+P2-raw,SlipMPC,0.8,10,100,100,100,6,1,0
+P2-raw,SlipMPC,0.8,12,100,100,100,6,1,0
+P2-raw,SlipMPC,0.8,14,100,100,100,8,1,0
+P2-raw,SlipMPC,1,8.4,100,100,100,5,0,0
+P2-raw,SlipMPC,1,10,100,100,100,8,0,0
+P2-raw,SlipMPC,1,12,100,100,100,12,0,0
+P2-raw,SlipMPC,1,14,100,100,100,12,0,0
+P2-raw,residual,0.6,8.4,300,300,300,3,0,0
+P2-raw,residual,0.6,10,300,300,300,13,3,3
+P2-raw,residual,0.6,12,300,300,300,27,13,14
+P2-raw,residual,0.6,14,300,300,300,31,15,16
+P2-raw,residual,0.65,8.4,300,300,300,24,9,8
+P2-raw,residual,0.65,10,300,300,300,32,9,8
+P2-raw,residual,0.65,12,300,300,300,36,10,9
+P2-raw,residual,0.65,14,300,300,300,36,11,10
+P2-raw,residual,0.8,8.4,300,300,300,12,3,0
+P2-raw,residual,0.8,10,300,300,300,16,3,0
+P2-raw,residual,0.8,12,300,300,300,18,3,0
+P2-raw,residual,0.8,14,300,300,300,18,3,0
+P2-raw,residual,1,8.4,300,300,300,12,0,0
+P2-raw,residual,1,10,300,300,300,26,0,0
+P2-raw,residual,1,12,300,300,300,33,0,0
+P2-raw,residual,1,14,300,300,300,37,0,0
+P2-screened,SlipMPC,0.6,8.4,100,100,100,3,3,3
+P2-screened,SlipMPC,0.6,10,100,100,100,14,8,8
+P2-screened,SlipMPC,0.6,12,100,100,100,20,14,14
+P2-screened,SlipMPC,0.6,14,100,100,100,23,19,20
+P2-screened,SlipMPC,0.65,8.4,100,100,100,3,0,0
+P2-screened,SlipMPC,0.65,10,100,100,100,6,1,1
+P2-screened,SlipMPC,0.65,12,100,100,100,8,4,3
+P2-screened,SlipMPC,0.65,14,100,100,100,13,6,5
+P2-screened,SlipMPC,0.8,8.4,100,100,100,3,1,0
+P2-screened,SlipMPC,0.8,10,100,100,100,3,1,0
+P2-screened,SlipMPC,0.8,12,100,100,100,3,1,0
+P2-screened,SlipMPC,0.8,14,100,100,100,5,1,0
+P2-screened,SlipMPC,1,8.4,100,100,100,0,0,0
+P2-screened,SlipMPC,1,10,100,100,100,0,0,0
+P2-screened,SlipMPC,1,12,100,100,100,1,0,0
+P2-screened,SlipMPC,1,14,100,100,100,1,0,0
+P2-screened,residual,0.6,8.4,300,300,300,1,0,0
+P2-screened,residual,0.6,10,300,300,300,11,3,3
+P2-screened,residual,0.6,12,300,300,300,19,9,9
+P2-screened,residual,0.6,14,300,300,300,23,9,10
+P2-screened,residual,0.65,8.4,300,300,300,4,0,0
+P2-screened,residual,0.65,10,300,300,300,6,0,0
+P2-screened,residual,0.65,12,300,300,300,9,0,0
+P2-screened,residual,0.65,14,300,300,300,9,1,1
+P2-screened,residual,0.8,8.4,300,300,300,6,3,0
+P2-screened,residual,0.8,10,300,300,300,6,3,0
+P2-screened,residual,0.8,12,300,300,300,6,3,0
+P2-screened,residual,0.8,14,300,300,300,6,3,0
+P2-screened,residual,1,8.4,300,300,300,0,0,0
+P2-screened,residual,1,10,300,300,300,2,0,0
+P2-screened,residual,1,12,300,300,300,3,0,0
+P2-screened,residual,1,14,300,300,300,3,0,0
+side pushes,SlipMPC,0.6,8.4,156,160,160,42,7,7
+side pushes,SlipMPC,0.6,10,160,160,160,102,72,72
+side pushes,SlipMPC,0.6,12,148,152,152,111,97,98
+side pushes,SlipMPC,0.6,14,152,152,152,136,127,127
+side pushes,SlipMPC,0.65,8.4,160,160,160,37,0,0
+side pushes,SlipMPC,0.65,10,160,160,160,65,13,12
+side pushes,SlipMPC,0.65,12,160,160,160,87,44,44
+side pushes,SlipMPC,0.65,14,160,160,160,104,71,68
+side pushes,SlipMPC,0.8,8.4,160,160,160,34,0,0
+side pushes,SlipMPC,0.8,10,160,160,160,40,0,0
+side pushes,SlipMPC,0.8,12,160,160,160,44,0,0
+side pushes,SlipMPC,0.8,14,160,160,160,42,0,0
+side pushes,SlipMPC,1,8.4,160,160,160,29,0,0
+side pushes,SlipMPC,1,10,160,160,160,37,0,0
+side pushes,SlipMPC,1,12,160,160,160,42,0,0
+side pushes,SlipMPC,1,14,160,160,160,41,0,0
+side pushes,residual,0.6,8.4,480,480,480,84,1,1
+side pushes,residual,0.6,10,480,480,480,124,35,38
+side pushes,residual,0.6,12,480,480,480,156,81,81
+side pushes,residual,0.6,14,480,480,480,173,88,89
+side pushes,residual,0.65,8.4,480,480,480,79,0,0
+side pushes,residual,0.65,10,480,480,480,96,10,11
+side pushes,residual,0.65,12,480,480,480,117,26,24
+side pushes,residual,0.65,14,480,480,480,131,27,26
+side pushes,residual,0.8,8.4,480,480,480,66,0,0
+side pushes,residual,0.8,10,480,480,480,75,2,2
+side pushes,residual,0.8,12,480,480,480,87,5,5
+side pushes,residual,0.8,14,480,480,480,88,5,5
+side pushes,residual,1,8.4,480,480,480,57,0,0
+side pushes,residual,1,10,480,480,480,66,1,0
+side pushes,residual,1,12,480,480,480,67,3,4
+side pushes,residual,1,14,480,480,480,70,3,4
+yaw pushes,SlipMPC,0.6,8.4,156,160,160,112,94,93
+yaw pushes,SlipMPC,0.6,10,160,160,160,143,135,133
+yaw pushes,SlipMPC,0.6,12,148,152,152,144,145,146
+yaw pushes,SlipMPC,0.6,14,152,152,152,151,150,150
+yaw pushes,SlipMPC,0.65,8.4,160,160,160,77,41,41
+yaw pushes,SlipMPC,0.65,10,160,160,160,128,112,112
+yaw pushes,SlipMPC,0.65,12,160,160,160,149,145,145
+yaw pushes,SlipMPC,0.65,14,160,160,160,154,150,150
+yaw pushes,SlipMPC,0.8,8.4,160,160,160,42,4,4
+yaw pushes,SlipMPC,0.8,10,160,160,160,72,41,42
+yaw pushes,SlipMPC,0.8,12,160,160,160,111,90,90
+yaw pushes,SlipMPC,0.8,14,160,160,160,122,93,93
+yaw pushes,SlipMPC,1,8.4,160,160,160,39,0,0
+yaw pushes,SlipMPC,1,10,160,160,160,45,3,3
+yaw pushes,SlipMPC,1,12,160,160,160,69,38,37
+yaw pushes,SlipMPC,1,14,160,160,160,78,54,54
+yaw pushes,residual,0.6,8.4,480,480,480,174,84,91
+yaw pushes,residual,0.6,10,480,480,480,338,288,286
+yaw pushes,residual,0.6,12,480,480,480,426,401,402
+yaw pushes,residual,0.6,14,480,480,480,444,431,429
+yaw pushes,residual,0.65,8.4,480,480,480,132,36,36
+yaw pushes,residual,0.65,10,480,480,480,278,216,218
+yaw pushes,residual,0.65,12,480,480,480,378,353,353
+yaw pushes,residual,0.65,14,480,480,480,412,379,383
+yaw pushes,residual,0.8,8.4,480,480,480,77,6,6
+yaw pushes,residual,0.8,10,480,480,480,151,72,71
+yaw pushes,residual,0.8,12,480,480,480,266,198,197
+yaw pushes,residual,0.8,14,480,480,480,303,237,236
+yaw pushes,residual,1,8.4,480,480,480,50,0,0
+yaw pushes,residual,1,10,480,480,480,91,25,24
+yaw pushes,residual,1,12,480,480,480,165,79,73
+yaw pushes,residual,1,14,480,480,480,182,95,94

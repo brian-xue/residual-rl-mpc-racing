@@ -2,7 +2,7 @@
 
 [Step 2B-0](phase2_step2b0_val.md) gave the 10 m/s plan a line with 35 cm of room where it is fast, and it kept Phase I robustness on ten tracks. Two questions are left. Does the same room help everywhere there is a wall, slow places included? And which top speed is worth its risk: 10, 12 or 14 m/s?
 
-*Not judged yet: this page holds the protocol only.*
+*The development tracks are judged, the validation tracks are still to come.*
 
 ## Protocol
 
@@ -121,3 +121,14 @@ Intervals: 95% bootstrap, over the starts within each track and friction level, 
 **Reported without a rule:** the gain and the extra failures of each step in speed; the rule that is broken first; how failures end on each line, run by run; friction 0.55; the 16 extra starts; sector times; policy inputs outside the training range.
 
 **Cost.** About 90 minutes with 8 workers. Before freezing, L1 at 10 m/s was driven again on the development tracks with the new code: all 2,244 laps, flying laps and disturbed starts agree with the saved ones in every column. On L2, only a handful of runs was driven after freezing and before this page was committed, to check the files, not the results.
+
+## Formal candidates
+
+Set by the rules above on the development tracks, and committed before the validation tracks were driven ([table](../results/phase2/step2b1_tables/candidates.csv)):
+
+| | L0 | L1 | L2 |
+| --- | --- | --- | --- |
+| **SlipMPC** | none | 10 m/s | 10 m/s |
+| **Residual** | none | 10, 12 and 14 m/s | 10, 12 and 14 m/s |
+
+Everything else is driven on the validation tracks for information only.

@@ -1,0 +1,7 @@
+set,line,family,fastest_within,first_broken_at,first_broken,spare_screened,spare_raw
+dev,L0,SlipMPC,,10,"P2-screened, P2-raw",,
+dev,L0,residual,,10,"P2-screened, P2-raw",,
+dev,L1,SlipMPC,10,12,P2-screened,3,14
+dev,L1,residual,14,,,1,10
+dev,L2,SlipMPC,10,12,P2-screened,4,17
+dev,L2,residual,14,,,2,11

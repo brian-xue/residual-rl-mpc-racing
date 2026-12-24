@@ -1,0 +1,9 @@
+family,line,speed,worst_gain
+SlipMPC,L1,10,6.1847
+residual,L1,10,6.0822
+residual,L1,12,9.8149
+residual,L1,14,11.386
+SlipMPC,L2,10,6.0966
+residual,L2,10,5.9979
+residual,L2,12,9.7211
+residual,L2,14,11.283
