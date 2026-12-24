@@ -3,6 +3,7 @@
     PYTHONPATH=. uv run python results/phase2/step2b0_analysis.py
 
 "Today's Phase I" is the Phase I plan on the Phase I line, same controller. Rule and expectations: configs/phase2_step2b0.yaml.
+step2b0_val_analysis.py uses the same functions for the validation tracks, where fewer plans, places and references were driven.
 """
 
 import argparse
@@ -24,8 +25,9 @@ from step15_analysis import CASE, CTL, GRID, INK, MUTED, interval, main_set  # n
 from pilot import bench, oracle, room, score  # noqa: E402
 
 FIG = HERE.parents[1] / "docs/assets/phase2"
-REF, TEN = room.spec()["plans"]
+REF, TEN = room.spec()["plans"][:2]
 NEW_REF, NEW_TEN = room.on_new_line(REF), room.on_new_line(TEN)
+ORDER = [*room.spec()["plans"], *map(room.on_new_line, room.spec()["plans"])]
 MUS = bench.spec()["mu_scale"]["main"]
 FAMS = {"SlipMPC": [c for c in CTL if c == "slip-mpc"], "residual": [c for c in CTL if c != "slip-mpc"]}
 COMPARE = {  # name: (reference, candidate)
@@ -37,21 +39,23 @@ COMPARE = {  # name: (reference, candidate)
 }
 OLD_LINE, NEW_LINE = "#8a8a84", "#4a3aa7"  # orange and blue are SlipMPC and the residual in this repository
 family = lambda c: "SlipMPC" if c == "slip-mpc" else "residual"  # noqa: E731
+there = lambda d: [p for p in ORDER if p in set(d.plan)]  # noqa: E731  (the plans that were driven, Phase I first)
+compare = lambda d: {n: (a, b) for n, (a, b) in COMPARE.items() if {a, b} <= set(d.plan)}  # noqa: E731
 
 
-def load(new=HERE / "step2b0") -> dict:
-    """The two plans on both lines, main friction levels."""
-    parts, out = [*map(bench.load, oracle.STEP1), bench.load(new)], {}
+def load(new=HERE / "step2b0", old=oracle.STEP1) -> dict:
+    """The plans on both lines, main friction levels."""
+    parts, out = [*map(bench.load, old), bench.load(new)], {}
     for k in ("laps", "p2", "stints", "sectors", "inputs"):
         d = pd.concat([p[k] for p in parts if k in p], ignore_index=True)
-        out[k] = d[d.plan.isin([REF, TEN, NEW_REF, NEW_TEN]) & d.mu_scale.isin(MUS)]
+        out[k] = d[d.plan.isin(ORDER) & d.mu_scale.isin(MUS)]
     return out
 
 
 # ------------------------------------------------------------------------------------------------ the rule
 def verdict(runs) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(one row per plan and family, one per controller), each against today's Phase I."""
-    d = pd.DataFrame([dict(family=family(c), **score.gates(runs, p, c, REF)) for p in (TEN, NEW_REF, NEW_TEN) for c in CTL])
+    d = pd.DataFrame([dict(family=family(c), **score.gates(runs, p, c, REF)) for p in there(runs["p2"])[1:] for c in CTL])
     least, out = room.spec()["min_gain_percent"], []
     for (p, f), g in d.groupby(["plan", "family"], sort=False):
         checks = {"laps": g.laps_ok.all(), "P2-screened": g.screened_ok.all(), "P2-raw": g.raw_ok.all(), "flying-lap runs": g.stints_ok.all()}
@@ -65,7 +69,7 @@ def verdict(runs) -> tuple[pd.DataFrame, pd.DataFrame]:
 def changes(runs) -> pd.DataFrame:
     """Runs that fail only on one side, start by start."""
     rows = []
-    for name, (a, b) in COMPARE.items():
+    for name, (a, b) in compare(runs["p2"]).items():
         for kind, d in (("laps", runs["laps"]), *((f"P2-{k}", d) for k, d in score.p2_sets(runs["p2"]).items()), ("flying-lap runs", runs["stints"])):
             for c in CTL:
                 m = score.paired(score.pick(d, a, c), score.pick(d, b, c))
@@ -76,7 +80,7 @@ def changes(runs) -> pd.DataFrame:
 def by_friction(runs) -> pd.DataFrame:
     d = pd.concat([x.assign(set=k) for k, x in score.p2_sets(runs["p2"]).items()]).assign(family=lambda x: x.controller.map(family))
     t = d.groupby(["set", "family", "mu_scale", "plan"]).safe.agg(runs="size", failed=lambda x: int((~x).sum())).reset_index()
-    return t.pivot(index=["set", "family", "mu_scale", "runs"], columns="plan", values="failed")[[REF, TEN, NEW_REF, NEW_TEN]].reset_index()
+    return t.pivot(index=["set", "family", "mu_scale", "runs"], columns="plan", values="failed")[there(d)].reset_index()
 
 
 # ------------------------------------------------------------------------------------------------ is it the room?
@@ -102,7 +106,7 @@ def by_place(runs, starts) -> pd.DataFrame:
     """Failed raw starts by kind of start, all controllers of a family together."""
     d = score.p2_sets(runs["p2"])["raw"].merge(starts[["track", "scenario", "kind"]].rename(columns=dict(kind="where")), on=["track", "scenario"], validate="many_to_one").assign(family=lambda x: x.controller.map(family))
     t = d.groupby(["family", "where", "plan"]).safe.agg(runs="size", failed=lambda x: int((~x).sum())).reset_index()
-    t = t.pivot(index=["family", "where", "runs"], columns="plan", values="failed")[[REF, TEN, NEW_REF, NEW_TEN]].reset_index()
+    t = t.pivot(index=["family", "where", "runs"], columns="plan", values="failed")[there(d)].reset_index()
     drop = t[TEN] - t[NEW_TEN]
     return t.assign(starts=t.runs / t.family.map({f: len(c) for f, c in FAMS.items()}), drop_at_10=drop, share_of_drop=100 * drop / drop.groupby(t.family).transform("sum"))
 
@@ -122,8 +126,8 @@ def still_failing(runs, starts) -> pd.DataFrame:
 def pace(runs) -> pd.DataFrame:
     """Flying laps per track against today's Phase I, and what the plans alone promise."""
     g = {x["track"]: x for x in room.frozen()["geometry"]}
-    t0 = {t: x["phase1"][f"plan_time_{REF}"] for t, x in g.items()}
-    planned = {TEN: {t: x["phase1"][f"plan_time_{TEN}"] for t, x in g.items()}, NEW_REF: {t: x["new"][f"plan_time_{REF}"] for t, x in g.items()}, NEW_TEN: {t: x["new"][f"plan_time_{TEN}"] for t, x in g.items()}}
+    t0, side = {t: x["phase1"][f"plan_time_{REF}"] for t, x in g.items()}, {**{p: ("phase1", p) for p in room.spec()["plans"]}, **{room.on_new_line(p): ("new", p) for p in room.spec()["plans"]}}
+    planned = {q: {t: x[side[q][0]][f"plan_time_{side[q][1]}"] for t, x in g.items()} for q in there(runs["stints"])[1:]}
     rows = []
     for p, times in planned.items():
         for t in (*g, "mean"):
@@ -150,10 +154,10 @@ def car_and_line(runs) -> pd.DataFrame:
     return d.assign(family=d.controller.map(family)).groupby(["family", "plan"]).agg(laps=("safe", "size"), max_ey=("max_ey", "max"), rms_ey=("rms_ey", "mean"), dsteer_rms=("dsteer_rms", "mean")).reset_index()
 
 
-def more_starts(new=HERE / "step2b0/laps_more_starts.csv.gz") -> pd.DataFrame:
+def more_starts(new=HERE / "step2b0/laps_more_starts.csv.gz", old=(HERE / "step1_dev_starts",)) -> pd.DataFrame:
     """Undisturbed laps at friction 0.6 from 16 more places per track."""
-    d = pd.concat([bench.load(HERE / "step1_dev_starts")["laps"], pd.read_csv(new)], ignore_index=True)
-    d = d[d.plan.isin([REF, TEN, NEW_REF, NEW_TEN])]
+    d = pd.concat([*(bench.load(f)["laps"] for f in old), pd.read_csv(new)], ignore_index=True)
+    d = d[d.plan.isin(ORDER)]
     return d.groupby(["plan", "controller"], sort=False).agg(laps=("safe", "size"), unsafe=("safe", lambda x: int((~x.astype(bool)).sum()))).reset_index().assign(
         where=lambda t: [", ".join(f"{a} {b} ({n})" for (a, b), n in d[(d.plan == p) & (d.controller == c) & ~d.safe.astype(bool)].groupby(["track", "fail_sector"]).size().items()) for p, c in zip(t.plan, t.controller)])
 
@@ -161,7 +165,7 @@ def more_starts(new=HERE / "step2b0/laps_more_starts.csv.gz") -> pd.DataFrame:
 def screened(new=HERE / "step2b0/screen.csv.gz") -> pd.DataFrame:
     """Raw starts on which all six constant commands end at a wall. No controller is involved."""
     d = pd.read_csv(new)
-    t = d.pivot_table(index="track", columns="plan", values="failed_screen", aggfunc="sum")[[REF, TEN, NEW_REF, NEW_TEN]].astype(int)
+    t = d.pivot_table(index="track", columns="plan", values="failed_screen", aggfunc="sum")[there(d)].astype(int)
     t.loc["all"] = t.sum()
     return t.reset_index()
 
@@ -171,17 +175,19 @@ PLACES = {"all five places": ("straight", "approach", "entry", "apex", "exit"), 
 read = lambda f: pd.read_csv(f, low_memory=False).fillna({"failure": "", "twin_failure": "", "corner": "", "place": ""})  # noqa: E731
 
 
-def push_runs(new=HERE / "step2b0/pushes.csv.gz") -> pd.DataFrame:
-    old = read(HERE / "step15/pushes.csv.gz")
+def push_runs(new=HERE / "step2b0/pushes.csv.gz", old=HERE / "step15/pushes.csv.gz") -> pd.DataFrame:
+    old = read(old)
     d = main_set(pd.concat([old[old.plan.isin([REF, TEN])], read(new)], ignore_index=True))
     return d.assign(safe=d.safe.astype(bool), family=d.controller.map(family))
 
 
 def push_table(d) -> pd.DataFrame:
-    """Every comparison on the same pushes, where both runs have a safe reference. 95% interval: bootstrap over the 20 corners."""
+    """Every comparison on the same pushes, where both runs have a safe reference. 95% interval: bootstrap over the corners."""
     rows = []
     for where, places in PLACES.items():
-        for name, (a, b) in COMPARE.items():
+        if not set(places) <= set(d.place):
+            continue
+        for name, (a, b) in compare(d).items():
             q = d[d.place.isin(places)]
             m = q[q.plan == a].merge(q[q.plan == b], on=[*CASE, "controller"], suffixes=("_a", "_b"), validate="one_to_one")
             m = m[(m.twin_failure_a == "") & (m.twin_failure_b == "")].assign(net=lambda z: z.safe_a.astype(int) - z.safe_b.astype(int), n=1)
@@ -195,14 +201,11 @@ def push_kinds(d) -> pd.DataFrame:
     """Failed pushes in percent by kind and size, straight and approach only, and how often a run had no usable reference."""
     q = d[d.place.isin(PLACES["straight and approach"])]
     u = q[q.twin_failure == ""]
-    t = 100 * (~u.safe).groupby([u.family, u.kind, u.level, u.plan]).mean().unstack("plan")[[REF, TEN, NEW_REF, NEW_TEN]]
+    t = 100 * (~u.safe).groupby([u.family, u.kind, u.level, u.plan]).mean().unstack("plan")[there(d)]
     return t.reset_index()
 
 
-# Added after the verdict was known. They describe where the limits of the new line are and decide nothing.
-FOUR = [REF, TEN, NEW_REF, NEW_TEN]
-
-
+# On the development tracks these two were added after the verdict was known. They describe where the limits of the new line are and decide nothing.
 def push_endings(d) -> pd.DataFrame:
     """How the pushes on the straight and the approach end, in percent of the runs with a safe reference."""
     q = d[d.place.isin(PLACES["straight and approach"]) & (d.twin_failure == "")]
@@ -229,7 +232,7 @@ def push_room(d) -> pd.DataFrame:
                 m = q.pivot(index=[*CASE, "controller"], columns="plan", values="safe")[ok].astype(int)
                 net = m.reset_index().assign(net=(m[REF] - m[NEW_TEN]).to_numpy(), n=1)
                 lo, hi = interval(net, "net", "n")
-                rows.append(dict(wall_near=wall, kind=kind, family=fam, places=q[["track", "corner", "place"]].drop_duplicates().shape[0], pairs=len(m), **{p: 100 * (1 - m[p].mean()) for p in FOUR}, points=100 * net.net.mean(), lo=lo, hi=hi))
+                rows.append(dict(wall_near=wall, kind=kind, family=fam, places=q[["track", "corner", "place"]].drop_duplicates().shape[0], pairs=len(m), **{p: 100 * (1 - m[p].mean()) for p in there(d)}, points=100 * net.net.mean(), lo=lo, hi=hi))
     return pd.DataFrame(rows)
 
 
@@ -246,6 +249,21 @@ def expectations(v, each, p, place, push=None) -> pd.DataFrame:
         z = push[(push["where"] == "straight and approach") & (push.comparison == "new line instead of the Phase I line, at 10 m/s") & push.controller.isin(CTL)]
         rows.append(dict(expectation="R4", value=z.points.max(), shown=bool(((z.points <= -e["material_points"]) & (z.hi < 0)).all()), text="smallest improvement of any controller, points"))
     return pd.DataFrame(rows)
+
+
+def confirmed(v, each, place, push) -> pd.DataFrame:
+    """V1 to V4 of docs/phase2_step2b0_val.md. Confirmed on validation: V1 and V2 are both shown."""
+    e = room.spec()["expectations"]
+    n = each.pivot(index="controller", columns="plan", values="raw").drop("slip-mpc")
+    fewer, r = n[TEN] - n[NEW_TEN], place[place.family == "residual"].set_index("where").drop_at_10
+    share = 100 * r["fast, wall near"] / r.sum() if r.sum() > 0 else np.nan
+    z = push[(push["where"] == "straight and approach") & (push.comparison == "new line instead of the Phase I line, at 10 m/s") & push.controller.isin(CTL)]
+    mpc = each[(each.plan == NEW_TEN) & (each.controller == "slip-mpc")].iloc[0]
+    return pd.DataFrame([
+        dict(expectation="V1", value=np.nan, shown=bool(v[(v.plan == NEW_TEN) & (v.family == "residual")].passes.iloc[0]), text="the residual meets the rule at 10 m/s on the new line"),
+        dict(expectation="V2", value=share, shown=bool((fewer > 0).all() and share >= e["min_share_percent"]), text=f"% of the net drop in failed raw starts where the Phase I line is fast and near a wall; fewer per seed: {'/'.join(map(str, fewer))}"),
+        dict(expectation="V3", value=z.points.max(), shown=bool(len(z) == len(CTL) and ((z.points <= -e["material_points"]) & (z.hi < 0)).all()), text="smallest improvement of any controller, points"),
+        dict(expectation="V4", value=mpc.unsafe - mpc.unsafe_ref, shown=not mpc.laps_ok, text="more unsafe laps with SlipMPC than today, all friction levels together")])
 
 
 # ------------------------------------------------------------------------------------------------ figures
@@ -287,10 +305,10 @@ def fig_line(path, name="Spielberg", at=99.0, half=4.0):
     plt.close(fig)
 
 
-def fig_failures(each, path):
+def fig_failures(each, path, limit=4, of=400):
     """Failed disturbed starts per controller: today's Phase I, what the rule allows, and 10 m/s on both lines."""
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.6), sharey=True)
-    names, limit = {"slip-mpc": "SlipMPC", "slip-rl:0": "Residual s0", "slip-rl:1": "Residual s1", "slip-rl:2": "Residual s2"}, 4
+    names = {"slip-mpc": "SlipMPC", "slip-rl:0": "Residual s0", "slip-rl:1": "Residual s1", "slip-rl:2": "Residual s2"}
     for ax, k, title in zip(axes, ("raw", "screened"), ("P2-raw", "P2-screened")):
         for y, c in enumerate(CTL):
             z = each[each.controller == c].set_index("plan")
@@ -301,7 +319,7 @@ def fig_failures(each, path):
                 ax.scatter(z.loc[p, k], y, s=80, color=col, marker=mk, ec="white", lw=1.2, zorder=3)
         ax.grid(axis="x", color=GRID, lw=0.8)
         ax.set_title(title, loc="left", fontsize=11, color=INK)
-        ax.set_xlabel("failed starts, of 400", color=INK, fontsize=9)
+        ax.set_xlabel(f"failed starts, of {of}", color=INK, fontsize=9)
         style(ax)
         ax.set_xlim(left=0)
     axes[0].set_yticks(range(len(CTL)), [names[c] for c in CTL])
@@ -309,7 +327,7 @@ def fig_failures(each, path):
     for ax in axes:
         ax.tick_params(axis="y", labelcolor=INK, labelsize=10, length=0)
     h = [plt.Line2D([], [], color=INK, marker="|", ls="", ms=10, mew=2.4), plt.Line2D([], [], color="#dcdcd6", lw=10), plt.Line2D([], [], color=OLD_LINE, marker="o", ls="", ms=9, mec="white"), plt.Line2D([], [], color=NEW_LINE, marker="D", ls="", ms=8, mec="white")]
-    fig.legend(h, ["today's Phase I", "allowed: 4 more", "10 m/s, Phase I line", "10 m/s, new line"], loc="lower center", ncol=4, frameon=False, fontsize=9.5, labelcolor=INK)
+    fig.legend(h, ["today's Phase I", f"allowed: {limit} more", "10 m/s, Phase I line", "10 m/s, new line"], loc="lower center", ncol=4, frameon=False, fontsize=9.5, labelcolor=INK)
     fig.tight_layout(rect=(0, 0.09, 1, 1))
     fig.savefig(path, dpi=160)
     plt.close(fig)

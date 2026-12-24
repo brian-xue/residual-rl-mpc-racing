@@ -2,6 +2,7 @@
 
     PYTHONPATH=. uv run python results/phase2/step2b0_check.py              # half a minute, 288 runs of 3 s
     PYTHONPATH=. uv run python results/phase2/step2b0_check.py --old-line   # some minutes, 3,464 runs of 3 s
+    PYTHONPATH=. uv run python results/phase2/step2b0_check.py --val        # the validation tracks (docs/phase2_step2b0_val.md)
 
 Drives disturbed starts at 10 m/s again, on both lines: all that the new line saves, all that still fail on it, and the 12 safe runs that leave it
 furthest. Not from pilot.room or pilot.geometry: the place of each start and its offsets, taken from the points of the line, and the distance
@@ -10,6 +11,7 @@ between the outline of the car and the wall squares, every 10 ms. The walls them
 ``--old-line`` is the opposite test: all disturbed starts through the whole program of the line test, but with the Phase I line. If the program
 itself made the starts easier, this would show it. The failures of step 1 have to come back."""
 
+import argparse
 import multiprocessing as mp
 import pathlib
 import sys
@@ -26,8 +28,13 @@ from pilot.checkpoints import find
 from pilot.control import make_controller
 from pilot.runner import run
 
-HERE = pathlib.Path(__file__).parent
-TEN = room.spec()["plans"][1]
+HERE = pathlib.Path(__file__).resolve().parent
+VAL = "--val" in sys.argv
+if VAL:  # here and not in main(): the worker processes need it too
+    sys.path[:0] = [str(HERE)]
+    import step2b0_validation  # noqa: F401  (points pilot.room to the validation tracks)
+OLD_RUNS, NEW_RUNS = ("step1_val", "step2b0_val") if VAL else ("step1_dev", "step2b0")
+REF, TEN = room.spec()["plans"][:2]
 KEY = ["track", "controller", "scenario", "mu_scale"]
 
 
@@ -93,10 +100,10 @@ def phase1_line():
 
 
 def old_line(workers) -> bool:
-    plans = room.spec()["plans"]
+    plans = [REF, TEN]
     names = {room.on_new_line(p): p for p in plans}
     got = bench.drive(bench.make_jobs(["p2"], list(names), bench.spec()["controllers"], room.spec()["tracks"]), workers, setup=phase1_line)["p2"]
-    want = pd.read_csv(HERE / "step1_dev/p2.csv.gz")
+    want = pd.read_csv(HERE / OLD_RUNS / "p2.csv.gz")
     m = want[want.plan.isin(plans)].merge(got.assign(plan=got.plan.map(names)), on=["plan", *KEY], suffixes=("", "_now"), validate="one_to_one")
     assert len(m) == len(got)
     n = m[m.raw].groupby(["plan", "controller"]).agg(starts=("safe", "size"), failed_in_step_1=("safe", lambda x: int((~x).sum())), failed_now=("safe_now", lambda x: int((~x).sum())))
@@ -106,9 +113,9 @@ def old_line(workers) -> bool:
     return bool(same.mean() > 0.995 and (n.failed_in_step_1 - n.failed_now).abs().max() <= 2)
 
 
-def main() -> bool:
+def main(workers) -> bool:
     new_plan = room.on_new_line(TEN)
-    old, new = pd.read_csv(HERE / "step1_dev/p2.csv.gz"), pd.read_csv(HERE / "step2b0/p2.csv.gz")
+    old, new = pd.read_csv(HERE / OLD_RUNS / "p2.csv.gz"), pd.read_csv(HERE / NEW_RUNS / "p2.csv.gz")
     m = old[(old.plan == TEN) & old.raw].merge(new[(new.plan == new_plan) & new.raw], on=KEY, suffixes=("_old", "_new"), validate="one_to_one")
     saved = ~m.safe_old & m.safe_new
     pick = m[saved | ~m.safe_new | m.index.isin(m[m.safe_old & m.safe_new].nlargest(12, "max_ey_new").index)].assign(saved=saved)
@@ -116,7 +123,7 @@ def main() -> bool:
     pick = pick.merge(d[["track", "draw", "x", "y", "ey0", "epsi0", "dv0"]].rename(columns=dict(draw="scenario")), on=["track", "scenario"], validate="many_to_one", suffixes=("_run", ""))
     jobs = [dict(**{k: r[k] for k in (*KEY, "x", "y", "ey0", "epsi0", "dv0", "saved")}, line=line, want=not r[f"safe_{line}"]) for r in pick.to_dict("records") for line in ("old", "new")]
     tracks = room.spec()["tracks"]
-    with ProcessPoolExecutor(6, mp_context=mp.get_context("spawn")) as ex:
+    with ProcessPoolExecutor(min(workers, 6), mp_context=mp.get_context("spawn")) as ex:
         w, z = dict(zip(tracks, ex.map(walls, tracks))), pd.DataFrame(ex.map(again, jobs, chunksize=6))
     for t, (n, same, share) in w.items():
         print(f"{t}: {n} wall squares, {'the same' if same else 'NOT the same'} for both lines, {100 * share:.0f}% of them wall in the map image")
@@ -131,4 +138,9 @@ def main() -> bool:
 
 
 if __name__ == "__main__":
-    sys.exit(not (old_line(8 if len(sys.argv) < 3 else int(sys.argv[2])) if "--old-line" in sys.argv else main()))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--val", action="store_true")
+    ap.add_argument("--old-line", action="store_true")
+    ap.add_argument("--workers", type=int, default=8)
+    a = ap.parse_args()
+    sys.exit(not (old_line(a.workers) if a.old_line else main(a.workers)))

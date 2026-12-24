@@ -491,6 +491,26 @@ class Phase2Room(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "more than"):
             room.on_line(old, d.assign(x=d.x + 3.0))
 
+    def test_what_counts_as_confirmed(self):
+        """V1 to V4 of the validation: each one just met and just missed."""
+        with mock.patch.object(sys, "path", [str(bench.ROOT / "results/phase2"), *sys.path]):
+            import step2b0_analysis as a
+
+        def shown(passes=True, raw=(20, 24, 26), near=40, other=10, points=-1.0, hi=-0.1, mpc_ok=False):
+            v = pd.DataFrame([dict(plan=a.NEW_TEN, family="residual", passes=passes), dict(plan=a.NEW_TEN, family="SlipMPC", passes=True)])
+            new = dict(zip(a.CTL, (99, *raw)))
+            each = pd.DataFrame([dict(plan=p, controller=c, raw=n, unsafe=3, unsafe_ref=0, laps_ok=mpc_ok) for p in (a.TEN, a.NEW_TEN) for c, n in (dict.fromkeys(a.CTL, 27) if p == a.TEN else new).items()])
+            place = pd.DataFrame([dict(family=f, where=w, drop_at_10=n) for f in a.FAMS for w, n in (("fast, wall near", near), ("fast, no wall near", 0), ("not faster", other))])
+            push = pd.DataFrame([dict(where="straight and approach", comparison="new line instead of the Phase I line, at 10 m/s", controller=c, points=points if c == "slip-rl:1" else -9.0, hi=hi if c == "slip-rl:1" else -5.0) for c in (*a.CTL, "residual")])
+            t = a.confirmed(v, each, place, push)
+            return "".join(str(int(x)) for x in t.shown)
+
+        self.assertEqual(shown(), "1111")
+        self.assertEqual(shown(passes=False), "0111")
+        self.assertEqual([shown(raw=r) for r in ((20, 24, 27), (27, 27, 27), (0, 0, 28))], ["1011"] * 3)  # one seed without a gain is enough
+        self.assertEqual([shown(near=n, other=m) for n, m in ((39, 11), (0, 0), (-1, -1))], ["1011"] * 3)
+        self.assertEqual([shown(points=-0.9), shown(hi=0.1), shown(mpc_ok=True)], ["1101", "1101", "1110"])
+
     def test_the_validation_uses_the_same_rule_for_the_line(self):
         """The settings of the validation against those of the development test, and its saved lines against their manifest. Needs no map."""
         dev, val = (yaml.safe_load((bench.ROOT / f"configs/{n}.yaml").read_text()) for n in ("phase2_step2b0", "phase2_step2b0_val"))
@@ -526,6 +546,8 @@ class Phase2Room(unittest.TestCase):
             self.assertEqual(len(each), 12)
             return {x.family: x.fails or "passes" for x in v[v.plan == a.NEW_TEN].itertuples()}
 
+        with mock.patch.dict(room.spec(), min_gain_percent=5.0):  # the limit on the validation tracks
+            self.assertEqual([judged(time=t)["residual"] for t in (56.99, 57.1)], ["passes", "gain"])
         self.assertEqual(judged(), dict(SlipMPC="passes", residual="passes"))
         self.assertEqual(judged(raw=4, screened=4, time=58.19), dict(SlipMPC="passes", residual="passes"))  # 58.19 s: 3.02%
         for change, name in ((dict(raw=5), "P2-raw"), (dict(screened=5), "P2-screened"), (dict(laps=1), "laps"), (dict(stints=1), "flying-lap runs"), (dict(time=58.3), "gain")):
