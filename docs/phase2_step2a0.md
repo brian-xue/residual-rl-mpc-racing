@@ -42,10 +42,11 @@ A, B and C are step 1 runs. B′ is a fixed plan, no knowledge needed: a bit slo
 
 The best strategy is put together from the cells after seeing them, so its numbers on the development tracks are optimistic. It is therefore driven once more on the six validation tracks. Those have already been used in step 1, so this is a second look, not a final test.
 
-**Added during the runs** ([step2a0_added.py](../results/phase2/step2a0_added.py)). Both additions were fixed before any strategy was put together, but after seeing the laps and disturbed starts of the first two stages.
+**Added during the runs** ([step2a0_added.py](../results/phase2/step2a0_added.py)). All three additions were fixed before any strategy was put together, but after seeing the laps and disturbed starts of the first two stages.
 
 1. *Smaller steps in the corners.* At friction 0.8 and 1.0 every share from 0.70 up failed on laps or P2-screened. The Phase I cap is a share of 0.60 and 0.48 there, so the range just above Phase I was not covered: the grid relied on K1, which turned out to be wrong. Added: *c* = 0.65 at friction 0.8, and 0.50, 0.55, 0.60 and 0.65 at 1.0.
 2. *The budget of a strategy.* The stages above only go on with cells that have at most 1 more failure of 100 at their own level. A strategy may have 4 more of 400, at whichever level it likes. The step 1 plans have flying laps anyway, so the search would have favored them over faster corners. All later stages are therefore repeated for every cell that a strategy could use: laps no worse and at most 4 more failures in P2-screened. Flying laps are left out where another cell of the same level is at least as fast with no more failures, for every seed.
+3. *14 m/s for all seeds.* Step 1 has flying laps at 14 m/s for SlipMPC and seed s2 only, so no residual strategy could have used that speed. The two other seeds are added where a strategy could use them.
 
 The first stage also suggested an explanation, tested on the added cells. SlipMPC wants to keep the rear slip angle below 0.12 rad at any friction. At that angle the tires give 4.87 / 5.06 / 5.49 / 5.87 m/s² at friction 0.6 / 0.65 / 0.8 / 1.0, which is 79 / 76 / 67 / 57% of the grip: the better the road, the smaller the share that SlipMPC lets itself use.
 

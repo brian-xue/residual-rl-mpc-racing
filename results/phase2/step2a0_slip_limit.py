@@ -91,6 +91,25 @@ def table(d) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def room(d) -> pd.DataFrame:
+    """Every corner of the development tracks: distance from the line to the wall on the outside (150 cm: that much or more), and how far to
+    the outside of the line each controller gets there [cm], per friction."""
+    rows = []
+    for t, q in d.groupby("track", sort=False):
+        tk, g = bench.bench_track(t), bench.scenarios_of(t)["gates"]
+        s_wall, left, right = tk.wall_side_clearance()
+        s = np.arange(0, tk.ref.length, 0.1)
+        at = lambda x: np.array([bench.sector_at(g, v, g.s.iloc[0], tk.ref.length) for v in x])  # noqa: B023, E731
+        k, here, q = tk.ref.kappa_at(s), at(s), q.assign(sector=at(q.s))
+        for c in [x for x in g.sector if x.startswith("C")]:
+            m = here == c
+            turn = np.sign(k[m][np.abs(k[m]).argmax()])  # +1: to the left, the outside is on the right
+            wall = np.interp(s[m], s_wall, right if turn > 0 else left).min()
+            wide = (-turn * q[q.sector == c].e_y).groupby([q.controller, q.mu]).max()
+            rows.append(dict(track=t, corner=c, turn="left" if turn > 0 else "right", wall_cm=100 * wall, **{f"{n}_{mu:g}": 100 * wide.get((x, mu), np.nan) for x, n in zip(CTL, ("SlipMPC", "s0", "s1", "s2")) for mu in MUS}))
+    return pd.DataFrame(rows).sort_values(["wall_cm", "track", "corner"])
+
+
 def figure(d, track="Spielberg", mu=1.0, start=0):
     """One corner: planned and driven speed, rear slip angle, distance to the line."""
     q = d[(d.track == track) & (d.mu == mu) & (d.start == start)]
@@ -133,4 +152,8 @@ if __name__ == "__main__":
     (HERE / "step2a0_tables").mkdir(exist_ok=True)
     t.to_csv(HERE / "step2a0_tables/slip_limit.csv", index=False, float_format="%.4g")
     print(t.round(3).to_string())
+    w = room(d)
+    w.to_csv(HERE / "step2a0_tables/corner_room.csv", index=False, float_format="%.4g")
+    print(w.head(8).round(0).to_string())
+    print("largest distance to the outside [cm], left and right turns:", w.groupby("turn")[[c for c in w if c[0] == "s"]].max().round(0).to_dict("index"))
     figure(d)

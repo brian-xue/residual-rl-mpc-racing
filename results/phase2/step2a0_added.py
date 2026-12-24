@@ -1,8 +1,9 @@
-"""Cells added to step 2A-0 while it was being driven (docs/phase2_step2a0.md, "Added during the runs"), for two reasons:
+"""Cells added to step 2A-0 while it was being driven (docs/phase2_step2a0.md, "Added during the runs"), for three reasons:
 
 1. The planned shares started at 0.70, and at friction 0.8 and 1.0 that is already too fast. The Phase I cap is a share of 0.60 and 0.48.
 2. A strategy may have 4 more failed starts of 400 at whichever level it likes, but the planned stages go on only with cells that have at most
    1 more of 100 at their own level. The step 1 plans have flying laps anyway, so the search would have favored them.
+3. In step 1, 14 m/s has flying laps for SlipMPC and s2 only. Without those of s0 and s1 no residual strategy could use it.
 
     PYTHONPATH=. uv run python results/phase2/step2a0_added.py [workers]                    # all stages, after those of pilot.oracle
     PYTHONPATH=. uv run python results/phase2/step2a0_added.py val c0.65_v8.4@0.8 ...       # named cells on the validation tracks
@@ -54,6 +55,11 @@ def within(runs) -> dict:
     return out
 
 
+def driven(runs, kind) -> set:
+    """(plan, friction, controller) with runs of this kind."""
+    return {(p, mu, c) for mu in MUS for p, c in oracle.at_level({kind: runs[kind]}, mu)[kind][["plan", "controller"]].drop_duplicates().itertuples(index=False)}
+
+
 def undominated(d) -> list[str]:
     """Plans of one level and family for which no other plan is at least as fast with no more failures in either set, for every seed."""
     gain = d.groupby("plan").lap_gain.min()
@@ -68,8 +74,8 @@ def cells_of(stage: str) -> list[tuple[str, float]]:
         return [(f"c{s:.2f}_v{SPEEDS[0]:g}", mu) for mu, shares in SHARES.items() for s in shares]
     runs = load()
     good = within(runs)
-    kind = "stints" if stage == "stints" else "laps"
-    have = {(p, mu) for mu in MUS for p in oracle.at_level({kind: runs[kind]}, mu)[kind].plan.unique()} | {("c0.80_v8.4", oracle.LOW)}  # Phase I itself
+    done = driven(runs, "stints" if stage == "stints" else "laps")
+    have = lambda p, mu: (p, mu) == ("c0.80_v8.4", oracle.LOW) or all((p, mu, c) in done for c in bench.spec()["controllers"])  # the first is Phase I  # noqa: E731
     of = lambda mu, fam: good[mu][good[mu].family == fam]  # noqa: E731
     fixed = lambda p: p[0] == "f" and float(p[1:5]) < 0.80  # noqa: E731
     if stage == "both":  # higher top speeds for every share that a strategy could use at 8.4 m/s
@@ -85,7 +91,7 @@ def cells_of(stage: str) -> list[tuple[str, float]]:
             for p in filter(fixed, of(oracle.LOW, fam).plan.unique()):
                 d = [of(mu, fam)[of(mu, fam).plan == p].set_index("controller").more for mu in MUS]
                 want += [(p, mu) for mu in MUS] if all(len(x) for x in d) and (sum(d) <= BUDGET).all() else []
-    return [c for c in dict.fromkeys(want) if c not in have]
+    return [c for c in dict.fromkeys(want) if not have(*c)]
 
 
 def drive(cells, kinds, tracks: str, out: pathlib.Path, workers=8):
@@ -96,6 +102,9 @@ def drive(cells, kinds, tracks: str, out: pathlib.Path, workers=8):
                 code={f: sha256(oracle.ROOT / f) for f in ("results/phase2/step2a0_added.py", "pilot/oracle.py", *bench.FROZEN)})
     want = {oracle.tag(n, mu): mu for n, mu in cells}
     jobs = [j for j in bench.make_jobs(kinds, list(want), bench.available(bench.spec()["controllers"]), bench.spec()["tracks"][tracks]) if j["mu_scale"] == want[j["plan"]]]
+    if tracks == "dev":  # some controllers may have been driven before
+        done = {k: driven(load(), k) for k in kinds}
+        jobs = [j for j in jobs if (j["plan"].split("@")[0], j["mu_scale"], j["controller"]) not in done[j["kind"]]]
     res = bench.drive(jobs, workers, setup=register) if jobs else {}
     out.mkdir(parents=True)
     bench.save({k: d.assign(plan=d.plan.str.split("@").str[0]) for k, d in res.items()}, out)
