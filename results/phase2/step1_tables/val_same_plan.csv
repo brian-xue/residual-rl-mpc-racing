@@ -1,0 +1,7 @@
+plan,controller,laps n,laps SlipMPC,laps residual,laps only residual safe,laps only SlipMPC safe,P2-raw n,P2-raw SlipMPC,P2-raw residual,P2-raw only residual safe,P2-raw only SlipMPC safe,P2-screened n,P2-screened SlipMPC,P2-screened residual,P2-screened only residual safe,P2-screened only SlipMPC safe,stress n,stress SlipMPC,stress residual,stress only residual safe,stress only SlipMPC safe,pace %
+v8.4_a4_b4,slip-rl:0,72,0,0,0,0,600,32,21,13,2,600,21,9,14,2,18,15,17,0,2,0.2909
+v8.4_a4_b4,slip-rl:1,72,0,0,0,0,600,32,19,14,1,600,21,7,15,1,18,15,6,9,0,0.2483
+v8.4_a4_b4,slip-rl:2,72,0,0,0,0,600,32,21,11,0,600,21,9,12,0,18,15,6,9,0,0.2769
+v10_a4_b4,slip-rl:0,72,6,0,6,0,600,43,26,21,4,600,30,11,23,4,18,18,17,1,0,0.3122
+v10_a4_b4,slip-rl:1,72,6,0,6,0,600,43,25,22,4,600,30,8,25,3,18,18,12,6,0,0.2592
+v10_a4_b4,slip-rl:2,72,6,0,6,0,600,43,27,17,1,600,30,12,19,1,18,18,9,9,0,0.2985

@@ -1,0 +1,15 @@
+{
+ "git": {
+  "commit": "a3badd3fc0184dbc93630a78599535197fe27880",
+  "modified": false
+ },
+ "changed_since_freeze": [],
+ "plans": [
+  "v8.4_a4_b4",
+  "v10_a4_b4",
+  "v14_a4_b4"
+ ],
+ "starts": "16 per track, evenly spaced, from 1/32 of the lap",
+ "mu_scale": 0.6,
+ "script": "results/phase2/step1_more_starts.py"
+}

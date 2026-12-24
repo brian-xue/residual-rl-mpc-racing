@@ -1,0 +1,5 @@
+set,plan,family,new_failures,draws,wall_hits,hits_where_line_is_near,median_time_s
+raw,v10_a4_b4,SlipMPC,13,13,9,7,0.75
+raw,v10_a4_b4,residual,18,11,15,11,0.3
+screened,v10_a4_b4,SlipMPC,11,11,5,4,2.43
+screened,v10_a4_b4,residual,7,7,4,3,2.29

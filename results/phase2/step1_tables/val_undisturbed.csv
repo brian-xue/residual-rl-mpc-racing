@@ -1,0 +1,9 @@
+plan,controller,laps,unsafe,unsafe_0.6,where
+v8.4_a4_b4,slip-mpc,123,1,1,Monza from 314 m
+v8.4_a4_b4,slip-rl:0,123,0,0,
+v8.4_a4_b4,slip-rl:1,123,0,0,
+v8.4_a4_b4,slip-rl:2,123,0,0,
+v10_a4_b4,slip-mpc,123,9,9,"Monza from 75 m, Monza from 214 m, Monza from 314 m, Monza from 175 m, Monza from 287 m, Zandvoort from 331 m, Zandvoort from 241 m, Zandvoort from 258 m, Zandvoort from 286 m"
+v10_a4_b4,slip-rl:0,123,0,0,
+v10_a4_b4,slip-rl:1,123,0,0,
+v10_a4_b4,slip-rl:2,123,0,0,

@@ -1,0 +1,17 @@
+set,plan,controller,runs,no_reference,failed,not_recovered,recovery_s_median,recovery_s_max,time_lost_ms_mean,time_lost_ms_max
+raw,v8.4_a4_b4,slip-mpc,80,2,1,0,0.35,2.45,7.61,43.35
+raw,v8.4_a4_b4,slip-rl:0,80,0,1,0,0.4,1.5,6.697,36.61
+raw,v8.4_a4_b4,slip-rl:1,80,0,1,0,0.4,1.55,7.03,32.13
+raw,v8.4_a4_b4,slip-rl:2,80,0,1,0,0.35,1.4,7.018,45.74
+raw,v10_a4_b4,slip-mpc,80,4,5,0,0.4,2.45,8.015,49.22
+raw,v10_a4_b4,slip-rl:0,80,1,3,0,0.45,1.5,7.717,33.36
+raw,v10_a4_b4,slip-rl:1,80,0,4,0,0.4,1.55,7.253,31.65
+raw,v10_a4_b4,slip-rl:2,80,0,3,0,0.4,1.45,7.836,48.73
+screened,v8.4_a4_b4,slip-mpc,80,2,0,0,0.35,2.45,8.221,43.35
+screened,v8.4_a4_b4,slip-rl:0,80,0,0,0,0.4,1.5,7.083,36.61
+screened,v8.4_a4_b4,slip-rl:1,80,0,0,0,0.4,1.55,7.482,32.13
+screened,v8.4_a4_b4,slip-rl:2,80,0,1,0,0.35,1.4,7.613,45.74
+screened,v10_a4_b4,slip-mpc,80,4,3,0,0.35,2.45,8.272,49.22
+screened,v10_a4_b4,slip-rl:0,80,1,1,0,0.45,1.5,7.755,33.36
+screened,v10_a4_b4,slip-rl:1,80,0,2,0,0.4,1.55,7.331,31.65
+screened,v10_a4_b4,slip-rl:2,80,0,1,0,0.4,1.45,7.84,48.73

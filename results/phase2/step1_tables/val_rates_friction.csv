@@ -1,0 +1,6 @@
+,raw,raw,raw,raw,raw,raw,raw,raw,screened,screened,screened,screened,screened,screened,screened,screened
+,SlipMPC,SlipMPC,SlipMPC,SlipMPC,residual,residual,residual,residual,SlipMPC,SlipMPC,SlipMPC,SlipMPC,residual,residual,residual,residual
+mu_scale,0.6,0.65,0.8,1.0,0.6,0.65,0.8,1.0,0.6,0.65,0.8,1.0,0.6,0.65,0.8,1.0
+plan,,,,,,,,,,,,,,,,
+v8.4_a4_b4,12,3.333,2.667,3.333,5.111,3.111,2.444,2.889,10,2,0.6667,1.333,3.111,1.111,0.4444,0.8889
+v10_a4_b4,16,4.667,3.333,4.667,6.222,4.667,2.667,3.778,16,2,0.6667,1.333,4.222,1.556,0.2222,0.8889

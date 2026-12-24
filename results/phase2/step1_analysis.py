@@ -4,6 +4,7 @@
 
 Verdicts come from the frozen pilot.score. Everything else only describes the runs, and part of it was added after the development
 results were known (the comparison with SlipMPC's Phase I level, the per-friction optimum, the wall distances, the undisturbed laps).
+The friction-switched plan and the sum over all ten tracks came after validation.
 """
 
 import argparse
@@ -146,6 +147,38 @@ def per_grip(runs) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def switched(runs, above=0.8) -> pd.DataFrame:
+    """Diagnostic only: the Phase I plan below friction ``above`` and a faster fixed plan from there on, as if the true friction were known.
+    Put together from runs that exist, because every run has one constant friction. ``gain`` is for the faster part."""
+    d, rows = {k: main(runs[k]) for k in ("laps", "p2")}, []
+    for fast in runs["laps"].plan.unique():
+        if fast == REF:
+            continue
+        mix = {k: pd.concat([x[x.plan == REF], x[(x.plan == REF) & (x.mu_scale < above)].assign(plan="mix"), x[(x.plan == fast) & (x.mu_scale >= above)].assign(plan="mix")]) for k, x in d.items()}
+        for fam in score.FAMILIES:
+            cs = [c for c in d["laps"].controller.unique() if (c == "slip-mpc") == (fam == "SlipMPC")]
+            g = pd.DataFrame([score.gates(mix, "mix", c, REF) for c in cs])
+            hi = mix["laps"][mix["laps"].mu_scale >= above]
+            row = {"fast_plan": fast, "family": fam, "gain": min(score.pace(score.pick(hi, REF, c), score.pick(hi, "mix", c))["percent"] for c in cs)}
+            for k in ("unsafe", "screened", "raw"):
+                row |= {k: "/".join(map(str, g[k])), f"{k}_ref": "/".join(map(str, g[f"{k}_ref"])), f"{k}_ok": bool(g[{"unsafe": "laps"}.get(k, k) + "_ok"].all())}
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def all_tracks(dev, val, plan="v10_a4_b4") -> pd.DataFrame:
+    """Development and validation together, which no rule asks for: failures on the Phase I plan and on ``plan``."""
+    rows = []
+    for k in ("laps", "P2-screened", "P2-raw"):
+        d = pd.concat([main(r["laps"]) if k == "laps" else score.p2_sets(main(r["p2"]))[k[3:]] for r in (dev, val)])
+        for c in d.controller.unique():
+            m = score.paired(score.pick(d, REF, c), score.pick(d, plan, c))
+            new, back = int((m.safe_ref & ~m.safe).sum()), int((~m.safe_ref & m.safe).sum())
+            half = 196 * np.sqrt(max(new + back - (new - back) ** 2 / len(m), 0)) / len(m)
+            rows.append(dict(set=k, controller=c, runs=len(m), failed_ref=int((~m.safe_ref).sum()), failed=int((~m.safe).sum()), new_failures=new, newly_safe=back, rise_points=100 * (new - back) / len(m), interval_95=half))
+    return pd.DataFrame(rows)
+
+
 def screened_draws(runs) -> pd.DataFrame:
     """Every raw draw that failed the fixed-action screen: what it is, and how many of the controllers saved it on the first and last plan."""
     d = bench.load_scenarios()["p2_draws"]
@@ -212,6 +245,19 @@ def recoveries(runs) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def new_failures(runs) -> pd.DataFrame:
+    """Every run whose outcome differs from the same controller's on the Phase I plan: newly failed or newly safe."""
+    out = []
+    for k in ("laps", "P2-screened", "P2-raw"):
+        d = main(runs["laps"]) if k == "laps" else score.p2_sets(main(runs["p2"]))[k[3:]]
+        for p in d.plan.unique():
+            for c in d.controller.unique() if p != REF else ():
+                m = score.paired(score.pick(d, REF, c), score.pick(d, p, c))
+                m = m[m.safe != m.safe_ref]
+                out.append(m[["track", "mu_scale", "scenario", "failure", "fail_sector", "time_s"]].assign(set=k, plan=p, controller=c, change=np.where(m.safe, "newly safe", "new failure")))
+    return pd.concat(out, ignore_index=True)[["set", "plan", "controller", "change", "track", "mu_scale", "scenario", "failure", "fail_sector", "time_s"]]
+
+
 def undisturbed(runs) -> pd.DataFrame:
     """The undisturbed laps driven beside the recovery laps: up to 27 more start positions per track. Unsafe ones, per friction level."""
     d = main(runs["recovery"]).drop_duplicates(["plan", "controller", "track", "scenario"]).assign(twin=lambda x: x.twin_safe.astype(bool))
@@ -219,6 +265,19 @@ def undisturbed(runs) -> pd.DataFrame:
     k = d[~d.twin].groupby(["plan", "controller", "mu_scale"]).size().unstack(fill_value=0).add_prefix("unsafe_")
     where = d[~d.twin].assign(w=lambda x: x.track + " from " + x.start_s.round().astype(int).astype(str) + " m").groupby(["plan", "controller"]).w.agg(", ".join).rename("where")
     return n.join(k).join(where).fillna({c: 0 for c in k}).reset_index()
+
+
+def normal_laps(dev, val, more, mu=0.6) -> pd.DataFrame:
+    """All undisturbed laps at the lowest friction, unsafe of driven: the three standard starts, the laps beside the recovery runs, and
+    the 16 extra starts per development track."""
+    rows = []
+    for split, r in (("dev", dev), ("val", val)):
+        twin = r["recovery"].drop_duplicates(["plan", "controller", "track", "scenario"])
+        parts = {"standard starts": r["laps"], "beside recovery runs": twin.assign(safe=twin.twin_safe.astype(bool)), **({"extra starts": more} if split == "dev" else {})}
+        for name, d in parts.items():
+            d = d[(d.mu_scale == mu) & d.plan.isin([REF, "v10_a4_b4", "v14_a4_b4"])]
+            rows += [dict(split=split, starts=name, plan=p, controller=c, laps=len(g), unsafe=int((~g.safe).sum())) for (p, c), g in d.groupby(["plan", "controller"], sort=False)]
+    return pd.DataFrame(rows)
 
 
 # ------------------------------------------------------------------------------------------------ 4. policy inputs
@@ -374,7 +433,7 @@ def sector_figure(near, far, path, title):
         ax.set_xticks(x, b.sector, fontsize=7.5)
         ax.set_ylim(0, top)
         sums = [z / 1e3 for z in (a.straight_line.sum(), b.straight_line.sum(), b["corner_cap_0.8"].sum(), b.corner_cap_1.sum())]
-        ax.set_title(f"{t}, {b.time.sum():.1f} s:  top speed {sums[0]:.1f} to {sums[1]:.1f} s,  corner limit {sums[2]:.1f} to {sums[3]:.1f} s,  tracking {b.tracking.sum() / 1e3:+.2f} s", fontsize=9.5, color=INK, loc="left")
+        ax.set_title(f"{t}, {b.time.sum():.1f} s:  top speed {sums[0]:.1f} to {sums[1]:.1f} s,  corner limit {sums[2]:.1f} to {sums[3]:.1f} s,  tracking {round(b.tracking.sum() / 1e3, 2) + 0.0:.2f} s", fontsize=9.5, color=INK, loc="left")
         ax.set_ylabel("s per lap", fontsize=8.5, color=MUTED)
         ax.margins(x=0.01)
         _style(ax)
@@ -394,8 +453,8 @@ def named(names, f, *args) -> dict:
 def tables(runs, split) -> list[tuple]:
     """(names, function, arguments) of every table. They do not depend on each other."""
     plans, tracks, sel = list(runs["laps"].plan.unique()), list(runs["laps"].track.unique()), bench.spec()["selection"]
-    out = [(("text",), score.select_text, runs, REF, split), (("same_plan",), matched, runs), (("changes",), changes, runs), (("against_slipmpc",), budget, runs), (("rates_friction",), rates, runs, "mu_scale"),
-           (("rates_track",), rates, runs, "track"), (("per_grip",), per_grip, runs), (("screened_out",), score.screened_out, runs["p2"]), (("screened_draws",), screened_draws, runs),
+    out = [(("text",), score.select_text, runs, REF, split), (("same_plan",), matched, runs), (("changes",), changes, runs), (("new_failures",), new_failures, runs), (("against_slipmpc",), budget, runs), (("rates_friction",), rates, runs, "mu_scale"),
+           (("rates_track",), rates, runs, "track"), (("per_grip",), per_grip, runs), (("switched",), switched, runs), (("screened_out",), score.screened_out, runs["p2"]), (("screened_draws",), screened_draws, runs),
            (("near_walls", "line_clearance"), near_walls, runs, [p for p in plans if p != REF]), (("by_clearance",), by_clearance, runs), (("inputs_outside", "inputs_outside_groups"), outside, runs), (("failure_places",), places, runs, plans)]
     if split == "dev":
         out.append((("plans", "contributions"), contributions, runs))
@@ -419,12 +478,18 @@ def main_(dev, val, out, figures):
         print(f"\n######## {split}\n{got.pop('text')}")
         for name, d in got.items():
             d.to_csv(out / f"{split}_{name}.csv", index=not isinstance(d.index, pd.RangeIndex), float_format="%.4g")
-            print(f"\n== {split}_{name}\n{(d[d.mu_scale == 'all'] if name == 'changes' else d).round(2).to_string()}")
+            print(f"\n== {split}_{name}\n{(d[d.mu_scale == 'all'] if name == 'changes' else d.head(20) if name == 'new_failures' else d).round(2).to_string()}")
         tracks, some = {"dev": "development", "val": "validation"}[split], [p for p in (REF, "v10_a4_b4", "v14_a4_b4") if p in set(runs["laps"].plan)]
-        frontier(runs, figures / f"step1_{split}_frontier.png", f"Faster plans and disturbed starts, {tracks} tracks")
+        if split == "dev":
+            frontier(runs, figures / "step1_dev_frontier.png", "Faster plans and disturbed starts, development tracks")
         failure_map(runs, some, figures / f"step1_{split}_failures.png", f"Where runs fail as the top speed rises, {tracks} tracks (failed runs: SlipMPC / residual)")
         if "remaining_v14_a4.94_b4.94" in got:
             sector_figure(got["remaining_v10_a4_b4"], got["remaining_v14_a4.94_b4.94"], figures / f"step1_{split}_sectors.png", "Where the Phase I lap could be faster, per sector (S straight, C corner)")
+    if dev and val:
+        a, b = gather(dev), gather(val)
+        for name, d in (("all_tracks", all_tracks(a, b)), ("normal_laps", normal_laps(a, b, bench.load(HERE / "step1_dev_starts")["laps"]))):
+            d.to_csv(out / f"{name}.csv", index=False, float_format="%.4g")
+            print(f"\n== {name}\n{d.round(2).to_string()}")
 
 
 if __name__ == "__main__":

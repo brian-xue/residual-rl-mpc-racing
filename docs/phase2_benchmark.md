@@ -110,6 +110,8 @@ An earlier version of this page called these starts impossible to save. That was
 
 ## Step 1 protocol
 
+Results: [step 1 report](phase2_step1.md).
+
 Fixed before any plan was ranked. Rules and numbers are in `selection` in [configs/phase2.yaml](../configs/phase2.yaml), the code in [`pilot.score`](../pilot/score.py).
 
 1. **Development, all 16 plans:** single laps and both P2 sets. Then stints for every plan that passes laps and P2-screened for at least one controller family, always with all four controllers.
@@ -150,6 +152,12 @@ uv run python -m pilot.bench run --kinds laps stints --plans v8.4_a4_b4 v10_a4_b
 
 ```bash
 uv run python -m pilot.bench report runs/bench
+```
+
+`select` applies the step 1 rules to one results folder:
+
+```bash
+uv run python -m pilot.bench select results/phase2/step1_val --stage val
 ```
 
 Add `--traces` to save the full [telemetry](telemetry.md) of every run, and `--reverse` to drive the other way.

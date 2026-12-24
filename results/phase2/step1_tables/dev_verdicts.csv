@@ -1,0 +1,33 @@
+plan,family,status,worst_gain,mean_gain,lap_gain,unsafe,screened,raw,failed_stints,cells,sd_flag,screened_rate,v_cap,common,common_without_raw
+v8.4_a4_b4,SlipMPC,reference,0,0,0,3,9,24,1,15of16,False,0.0225,8.4,False,False
+v8.4_a4_b4,residual,reference,0,0,0,0/0/0,2/4/5,16/19/16,0/0/0,16of16/16of16/16of16,False,0.009167,8.4,,
+v8.4_a4_b4.94,SlipMPC,fails laps,0.4635,0.4635,0.4646,6,10,25,2,14of16,False,0.025,8.4,False,False
+v8.4_a4_b4.94,residual,gain too small,0.4367,0.4548,0.4366,0/0/0,3/5/5,17/20/16,0/0/0,16of16/16of16/16of16,False,0.01083,8.4,,
+v8.4_a4.94_b4,SlipMPC,fails laps,0.4377,0.4377,0.4366,6,18,30,2,14of16,False,0.045,8.4,False,False
+v8.4_a4.94_b4,residual,gain too small,0.449,0.4504,0.4482,0/0/0,4/7/6,18/22/17,0/0/0,16of16/16of16/16of16,False,0.01417,8.4,,
+v8.4_a4.94_b4.94,SlipMPC,fails laps,0.9207,0.9207,0.9182,7,19,31,2,14of16,False,0.0475,8.4,False,False
+v8.4_a4.94_b4.94,residual,gain too small,0.8961,0.9146,0.8934,0/0/0,6/7/6,20/22/17,0/0/0,16of16/16of16/16of16,False,0.01583,8.4,,
+v10_a4_b4,SlipMPC,fails P2-screened,6.487,6.487,6.485,3,23,44,1,15of16,False,0.0575,10,False,False
+v10_a4_b4,residual,fails P2-screened,6.38,6.389,6.379,0/0/0,6/10/9,25/32/30,0/0/0,16of16/16of16/16of16,False,0.02083,10,,
+v10_a4_b4.94,SlipMPC,fails laps,,,7.131,7,27,48,-,0of0,False,0.0675,10,False,False
+v10_a4_b4.94,residual,fails laps,,,7.029,8/0/0,8/14/11,28/36/32,-/-/-,0of0/0of0/0of0,False,0.0275,10,,
+v10_a4.94_b4,SlipMPC,fails laps,,,7.084,7,34,55,-,0of0,False,0.085,10,False,False
+v10_a4.94_b4,residual,fails laps,,,7.039,2/0/0,9/13/11,28/35/32,-/-/-,0of0/0of0/0of0,False,0.0275,10,,
+v10_a4.94_b4.94,SlipMPC,fails laps,,,7.702,9,36,57,-,0of0,False,0.09,10,False,False
+v10_a4.94_b4.94,residual,fails laps,,,7.668,9/0/0,10/18/13,30/40/34,-/-/-,0of0/0of0/0of0,False,0.03417,10,,
+v12_a4_b4,SlipMPC,fails P2-screened,,,10.32,3,32,58,-,0of0,False,0.08,12,False,False
+v12_a4_b4,residual,fails P2-screened,,,10.15,0/0/0,11/14/12,36/40/38,-/-/-,0of0/0of0/0of0,False,0.03083,12,,
+v12_a4_b4.94,SlipMPC,fails laps,,,11,11,45,71,-,0of0,False,0.1125,12,False,False
+v12_a4_b4.94,residual,fails laps,,,11.06,6/0/0,16/24/14,41/50/41,-/-/-,0of0/0of0/0of0,False,0.045,12,,
+v12_a4.94_b4,SlipMPC,fails laps,,,11.23,9,48,73,-,0of0,False,0.12,12,False,False
+v12_a4.94_b4,residual,fails P2-screened,,,11.03,0/0/0,16/22/17,42/48/43,-/-/-,0of0/0of0/0of0,False,0.04583,12,,
+v12_a4.94_b4.94,SlipMPC,fails laps,,,11.92,9,58,83,-,0of0,False,0.145,12,False,False
+v12_a4.94_b4.94,residual,fails laps,,,11.98,6/0/0,19/31/19,45/57/46,-/-/-,0of0/0of0/0of0,False,0.0575,12,,
+v14_a4_b4,SlipMPC,fails P2-screened,11.93,11.93,11.93,3,42,67,1,15of16,False,0.105,14,False,False
+v14_a4_b4,residual,fails P2-screened,,11.75,11.74,0/0/0,13/15/13,40/42/40,-/-/0,0of0/0of0/16of16,False,0.03417,14,,
+v14_a4_b4.94,SlipMPC,fails laps,,,12.91,12,58,83,-,0of0,False,0.145,14,False,False
+v14_a4_b4.94,residual,fails laps,,,12.81,2/3/0,18/29/15,45/56/43,-/-/-,0of0/0of0/0of0,False,0.05167,14,,
+v14_a4.94_b4,SlipMPC,fails laps,,,13.05,9,64,87,-,0of0,False,0.16,14,False,False
+v14_a4.94_b4,residual,fails P2-screened,,,12.79,0/0/0,19/23/19,46/50/46,-/-/-,0of0/0of0/0of0,False,0.05083,14,,
+v14_a4.94_b4.94,SlipMPC,fails laps,13.88,13.88,13.89,9,76,99,3,13of16,False,0.19,14,False,False
+v14_a4.94_b4.94,residual,fails laps,,14.03,13.92,3/3/0,22/37/22,49/64/49,-/-/0,0of0/0of0/16of16,False,0.0675,14,,

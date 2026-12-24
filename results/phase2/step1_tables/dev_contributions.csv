@@ -1,0 +1,39 @@
+family,change,planned,gain,unsafe_laps,screened,raw
+SlipMPC,top speed 8.4 to 10 m/s,6.382,6.485,0,3.5,5
+SlipMPC,top speed 8.4 to 12 m/s,10.15,10.32,0,5.75,8.5
+SlipMPC,top speed 8.4 to 14 m/s,11.73,11.93,0,8.25,10.75
+SlipMPC,acceleration 4 to 4.94 m/s² at 8.4 m/s,0.458,0.4366,6.25,2.25,1.5
+SlipMPC,braking 4 to 4.94 m/s² at 8.4 m/s,0.4682,0.4646,6.25,0.25,0.25
+SlipMPC,both 4 to 4.94 m/s² at 8.4 m/s,0.9354,0.9182,8.333,2.5,1.75
+SlipMPC,interaction 4 to 4.94 m/s² at 8.4 m/s,0.009257,0.01712,-4.167,0,0
+SlipMPC,acceleration 4 to 4.94 m/s² at 10 m/s,0.6652,0.5993,8.333,2.75,2.75
+SlipMPC,braking 4 to 4.94 m/s² at 10 m/s,0.7004,0.6463,8.333,1,1
+SlipMPC,both 4 to 4.94 m/s² at 10 m/s,1.386,1.217,12.5,3.25,3.25
+SlipMPC,interaction 4 to 4.94 m/s² at 10 m/s,0.02092,-0.02852,-4.167,-0.5,-0.5
+SlipMPC,acceleration 4 to 4.94 m/s² at 12 m/s,0.8905,0.9134,12.5,4,3.75
+SlipMPC,braking 4 to 4.94 m/s² at 12 m/s,0.9567,0.6789,16.67,3.25,3.25
+SlipMPC,both 4 to 4.94 m/s² at 12 m/s,1.882,1.594,12.5,6.5,6.25
+SlipMPC,interaction 4 to 4.94 m/s² at 12 m/s,0.03449,0.001895,-16.67,-0.75,-0.75
+SlipMPC,acceleration 4 to 4.94 m/s² at 14 m/s,1.066,1.12,12.5,5.5,5
+SlipMPC,braking 4 to 4.94 m/s² at 14 m/s,1.178,0.9788,18.75,4,4
+SlipMPC,both 4 to 4.94 m/s² at 14 m/s,2.285,1.959,12.5,8.5,8
+SlipMPC,interaction 4 to 4.94 m/s² at 14 m/s,0.04046,-0.1395,-18.75,-1,-1
+residual,top speed 8.4 to 10 m/s,6.382,6.386,0,1.167,3
+residual,top speed 8.4 to 12 m/s,10.15,10.16,0,2.167,5.25
+residual,top speed 8.4 to 14 m/s,11.73,11.75,0,2.5,5.917
+residual,acceleration 4 to 4.94 m/s² at 8.4 m/s,0.458,0.449,0,0.5,0.5
+residual,braking 4 to 4.94 m/s² at 8.4 m/s,0.4682,0.4556,0,0.1667,0.1667
+residual,both 4 to 4.94 m/s² at 8.4 m/s,0.9354,0.9118,0,0.6667,0.6667
+residual,interaction 4 to 4.94 m/s² at 8.4 m/s,0.009257,0.007137,0,1.11e-16,-8.882e-16
+residual,acceleration 4 to 4.94 m/s² at 10 m/s,0.6652,0.6604,1.389,0.6667,0.6667
+residual,braking 4 to 4.94 m/s² at 10 m/s,0.7004,0.6789,5.556,0.6667,0.75
+residual,both 4 to 4.94 m/s² at 10 m/s,1.386,1.327,6.25,1.333,1.417
+residual,interaction 4 to 4.94 m/s² at 10 m/s,0.02092,-0.01248,-0.6944,-4.441e-16,8.882e-16
+residual,acceleration 4 to 4.94 m/s² at 12 m/s,0.8905,0.8818,0,1.5,1.583
+residual,braking 4 to 4.94 m/s² at 12 m/s,0.9567,0.9428,4.167,1.417,1.5
+residual,both 4 to 4.94 m/s² at 12 m/s,1.882,1.863,4.167,2.667,2.833
+residual,interaction 4 to 4.94 m/s² at 12 m/s,0.03449,0.03839,0,-0.25,-0.25
+residual,acceleration 4 to 4.94 m/s² at 14 m/s,1.066,1.054,0,1.667,1.667
+residual,braking 4 to 4.94 m/s² at 14 m/s,1.178,1.139,3.472,1.75,1.833
+residual,both 4 to 4.94 m/s² at 14 m/s,2.285,2.276,4.167,3.333,3.333
+residual,interaction 4 to 4.94 m/s² at 14 m/s,0.04046,0.08188,0.6944,-0.08333,-0.1667

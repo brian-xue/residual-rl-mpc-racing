@@ -1,0 +1,3 @@
+plan,e_y,e_psi,v,v_error,yaw_rate,beta,yaw_rate_error,delta,delta_mpc,prev_steer_residual,curvature,planned_ay,prev_accel_residual,planned_ax,gap_left,gap_right,a_mpc
+v8.4_a4_b4,0,0.0002658,0.1783,0,0,0.0001586,0,0,3.429e-05,0,0.002237,0,0,0,0.1999,0,0
+v10_a4_b4,0,0.0002634,0.4774,0,0,0.000134,0,0,3.697e-05,0,0.002495,0,0,0,0.1882,0,0

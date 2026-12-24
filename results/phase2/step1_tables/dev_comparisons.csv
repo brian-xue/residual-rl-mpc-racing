@@ -1,0 +1,113 @@
+plan,controller,reference,unsafe,unsafe_ref,laps_ok,screened,screened_ref,screened_ok,raw,raw_ref,raw_ok,screened_rate,lap_gain,failed_stints,failed_stints_ref,stints_ok,gain,cells,cells_total,missing,sd_rise_ms,budget
+v8.4_a4_b4,slip-mpc,slip-mpc,3,3,True,9,9,True,24,24,True,0.0225,0,1,1,True,0,15,16,Austin forward 0.6,0,own
+v8.4_a4_b4,slip-mpc,slip-rl:0,3,0,False,9,2,False,24,16,False,0.0225,-0.3052,1,0,False,-0.3035,15,16,Austin forward 0.6,0.2783,common
+v8.4_a4_b4,slip-mpc,slip-rl:1,3,0,False,9,4,False,24,19,False,0.0225,-0.2206,1,0,False,-0.221,15,16,Austin forward 0.6,0.7356,common
+v8.4_a4_b4,slip-mpc,slip-rl:2,3,0,False,9,5,True,24,16,False,0.0225,-0.2804,1,0,False,-0.2793,15,16,Austin forward 0.6,0.476,common
+v8.4_a4_b4,slip-rl:0,slip-rl:0,0,0,True,2,2,True,16,16,True,0.005,0,0,0,True,0,16,16,,0,own
+v8.4_a4_b4,slip-rl:1,slip-rl:1,0,0,True,4,4,True,19,19,True,0.01,0,0,0,True,0,16,16,,0,own
+v8.4_a4_b4,slip-rl:2,slip-rl:2,0,0,True,5,5,True,16,16,True,0.0125,0,0,0,True,0,16,16,,0,own
+v8.4_a4_b4.94,slip-mpc,slip-mpc,6,3,False,10,9,True,25,24,True,0.025,0.4646,2,1,False,0.4635,14,16,"Austin forward 0.6, Silverstone forward 0.6",-0.01017,own
+v8.4_a4_b4.94,slip-mpc,slip-rl:0,6,0,False,10,2,False,25,16,False,0.025,0.161,2,0,False,0.1617,14,16,"Austin forward 0.6, Silverstone forward 0.6",0.2682,common
+v8.4_a4_b4.94,slip-mpc,slip-rl:1,6,0,False,10,4,False,25,19,False,0.025,0.2431,2,0,False,0.2416,14,16,"Austin forward 0.6, Silverstone forward 0.6",0.7254,common
+v8.4_a4_b4.94,slip-mpc,slip-rl:2,6,0,False,10,5,False,25,16,False,0.025,0.1828,2,0,False,0.1828,14,16,"Austin forward 0.6, Silverstone forward 0.6",0.4658,common
+v8.4_a4_b4.94,slip-rl:0,slip-rl:0,0,0,True,3,2,True,17,16,True,0.0075,0.4696,0,0,True,0.4692,16,16,,-0.003767,own
+v8.4_a4_b4.94,slip-rl:1,slip-rl:1,0,0,True,5,4,True,20,19,True,0.0125,0.4366,0,0,True,0.4367,16,16,,0.9022,own
+v8.4_a4_b4.94,slip-rl:2,slip-rl:2,0,0,True,5,5,True,16,16,True,0.0125,0.4606,0,0,True,0.4587,16,16,,0.05639,own
+v8.4_a4.94_b4,slip-mpc,slip-mpc,6,3,False,18,9,False,30,24,False,0.045,0.4366,2,1,False,0.4377,14,16,"Austin forward 0.6, Catalunya forward 0.6",-0.1516,own
+v8.4_a4.94_b4,slip-mpc,slip-rl:0,6,0,False,18,2,False,30,16,False,0.045,0.1411,2,0,False,0.1448,14,16,"Austin forward 0.6, Catalunya forward 0.6",0.1267,common
+v8.4_a4.94_b4,slip-mpc,slip-rl:1,6,0,False,18,4,False,30,19,False,0.045,0.2254,2,0,False,0.2271,14,16,"Austin forward 0.6, Catalunya forward 0.6",0.584,common
+v8.4_a4.94_b4,slip-mpc,slip-rl:2,6,0,False,18,5,False,30,16,False,0.045,0.1625,2,0,False,0.1653,14,16,"Austin forward 0.6, Catalunya forward 0.6",0.3243,common
+v8.4_a4.94_b4,slip-rl:0,slip-rl:0,0,0,True,4,2,True,18,16,True,0.01,0.4499,0,0,True,0.452,16,16,,-0.1164,own
+v8.4_a4.94_b4,slip-rl:1,slip-rl:1,0,0,True,7,4,True,22,19,True,0.0175,0.449,0,0,True,0.4503,16,16,,0.4167,own
+v8.4_a4.94_b4,slip-rl:2,slip-rl:2,0,0,True,6,5,True,17,16,True,0.015,0.4482,0,0,True,0.449,16,16,,0.3402,own
+v8.4_a4.94_b4.94,slip-mpc,slip-mpc,7,3,False,19,9,False,31,24,False,0.0475,0.9182,2,1,False,0.9207,14,16,"Austin forward 0.6, Silverstone forward 0.6",0.2456,own
+v8.4_a4.94_b4.94,slip-mpc,slip-rl:0,7,0,False,19,2,False,31,16,False,0.0475,0.6162,2,0,False,0.6202,14,16,"Austin forward 0.6, Silverstone forward 0.6",0.524,common
+v8.4_a4.94_b4.94,slip-mpc,slip-rl:1,7,0,False,19,4,False,31,19,False,0.0475,0.6979,2,0,False,0.6997,14,16,"Austin forward 0.6, Silverstone forward 0.6",0.9812,common
+v8.4_a4.94_b4.94,slip-mpc,slip-rl:2,7,0,False,19,5,False,31,16,False,0.0475,0.6378,2,0,False,0.6412,14,16,"Austin forward 0.6, Silverstone forward 0.6",0.7216,common
+v8.4_a4.94_b4.94,slip-rl:0,slip-rl:0,0,0,True,6,2,True,20,16,True,0.015,0.9253,0,0,True,0.9288,16,16,,-0.2545,own
+v8.4_a4.94_b4.94,slip-rl:1,slip-rl:1,0,0,True,7,4,True,22,19,True,0.0175,0.8934,0,0,True,0.8961,16,16,,1.817,own
+v8.4_a4.94_b4.94,slip-rl:2,slip-rl:2,0,0,True,6,5,True,17,16,True,0.015,0.9167,0,0,True,0.919,16,16,,0.436,own
+v10_a4_b4,slip-mpc,slip-mpc,3,3,True,23,9,False,44,24,False,0.0575,6.485,1,1,True,6.487,15,16,Austin forward 0.6,-0.1954,own
+v10_a4_b4,slip-mpc,slip-rl:0,3,0,False,23,2,False,44,16,False,0.0575,6.199,1,0,False,6.203,15,16,Austin forward 0.6,0.08293,common
+v10_a4_b4,slip-mpc,slip-rl:1,3,0,False,23,4,False,44,19,False,0.0575,6.279,1,0,False,6.28,15,16,Austin forward 0.6,0.5402,common
+v10_a4_b4,slip-mpc,slip-rl:2,3,0,False,23,5,False,44,16,False,0.0575,6.222,1,0,False,6.225,15,16,Austin forward 0.6,0.2805,common
+v10_a4_b4,slip-rl:0,slip-rl:0,0,0,True,6,2,True,25,16,False,0.015,6.393,0,0,True,6.397,16,16,,-0.278,own
+v10_a4_b4,slip-rl:1,slip-rl:1,0,0,True,10,4,False,32,19,False,0.025,6.379,0,0,True,6.38,16,16,,0.4467,own
+v10_a4_b4,slip-rl:2,slip-rl:2,0,0,True,9,5,True,30,16,False,0.0225,6.387,0,0,True,6.391,16,16,,0.08791,own
+v10_a4_b4.94,slip-mpc,slip-mpc,7,3,False,27,9,False,48,24,False,0.0675,7.131,-,-,False,,0,0,not driven,,own
+v10_a4_b4.94,slip-mpc,slip-rl:0,7,0,False,27,2,False,48,16,False,0.0675,6.848,-,-,False,,0,0,not driven,,common
+v10_a4_b4.94,slip-mpc,slip-rl:1,7,0,False,27,4,False,48,19,False,0.0675,6.925,-,-,False,,0,0,not driven,,common
+v10_a4_b4.94,slip-mpc,slip-rl:2,7,0,False,27,5,False,48,16,False,0.0675,6.868,-,-,False,,0,0,not driven,,common
+v10_a4_b4.94,slip-rl:0,slip-rl:0,8,0,False,8,2,False,28,16,False,0.02,7.087,-,-,False,,0,0,not driven,,own
+v10_a4_b4.94,slip-rl:1,slip-rl:1,0,0,True,14,4,False,36,19,False,0.035,7.029,-,-,False,,0,0,not driven,,own
+v10_a4_b4.94,slip-rl:2,slip-rl:2,0,0,True,11,5,False,32,16,False,0.0275,7.079,-,-,False,,0,0,not driven,,own
+v10_a4.94_b4,slip-mpc,slip-mpc,7,3,False,34,9,False,55,24,False,0.085,7.084,-,-,False,,0,0,not driven,,own
+v10_a4.94_b4,slip-mpc,slip-rl:0,7,0,False,34,2,False,55,16,False,0.085,6.801,-,-,False,,0,0,not driven,,common
+v10_a4.94_b4,slip-mpc,slip-rl:1,7,0,False,34,4,False,55,19,False,0.085,6.878,-,-,False,,0,0,not driven,,common
+v10_a4.94_b4,slip-mpc,slip-rl:2,7,0,False,34,5,False,55,16,False,0.085,6.821,-,-,False,,0,0,not driven,,common
+v10_a4.94_b4,slip-rl:0,slip-rl:0,2,0,False,9,2,False,28,16,False,0.0225,7.054,-,-,False,,0,0,not driven,,own
+v10_a4.94_b4,slip-rl:1,slip-rl:1,0,0,True,13,4,False,35,19,False,0.0325,7.039,-,-,False,,0,0,not driven,,own
+v10_a4.94_b4,slip-rl:2,slip-rl:2,0,0,True,11,5,False,32,16,False,0.0275,7.047,-,-,False,,0,0,not driven,,own
+v10_a4.94_b4.94,slip-mpc,slip-mpc,9,3,False,36,9,False,57,24,False,0.09,7.702,-,-,False,,0,0,not driven,,own
+v10_a4.94_b4.94,slip-mpc,slip-rl:0,9,0,False,36,2,False,57,16,False,0.09,7.417,-,-,False,,0,0,not driven,,common
+v10_a4.94_b4.94,slip-mpc,slip-rl:1,9,0,False,36,4,False,57,19,False,0.09,7.496,-,-,False,,0,0,not driven,,common
+v10_a4.94_b4.94,slip-mpc,slip-rl:2,9,0,False,36,5,False,57,16,False,0.09,7.436,-,-,False,,0,0,not driven,,common
+v10_a4.94_b4.94,slip-rl:0,slip-rl:0,9,0,False,10,2,False,30,16,False,0.025,7.668,-,-,False,,0,0,not driven,,own
+v10_a4.94_b4.94,slip-rl:1,slip-rl:1,0,0,True,18,4,False,40,19,False,0.045,7.71,-,-,False,,0,0,not driven,,own
+v10_a4.94_b4.94,slip-rl:2,slip-rl:2,0,0,True,13,5,False,34,16,False,0.0325,7.761,-,-,False,,0,0,not driven,,own
+v12_a4_b4,slip-mpc,slip-mpc,3,3,True,32,9,False,58,24,False,0.08,10.32,-,-,False,,0,0,not driven,,own
+v12_a4_b4,slip-mpc,slip-rl:0,3,0,False,32,2,False,58,16,False,0.08,10.05,-,-,False,,0,0,not driven,,common
+v12_a4_b4,slip-mpc,slip-rl:1,3,0,False,32,4,False,58,19,False,0.08,10.12,-,-,False,,0,0,not driven,,common
+v12_a4_b4,slip-mpc,slip-rl:2,3,0,False,32,5,False,58,16,False,0.08,10.07,-,-,False,,0,0,not driven,,common
+v12_a4_b4,slip-rl:0,slip-rl:0,0,0,True,11,2,False,36,16,False,0.0275,10.17,-,-,False,,0,0,not driven,,own
+v12_a4_b4,slip-rl:1,slip-rl:1,0,0,True,14,4,False,40,19,False,0.035,10.15,-,-,False,,0,0,not driven,,own
+v12_a4_b4,slip-rl:2,slip-rl:2,0,0,True,12,5,False,38,16,False,0.03,10.16,-,-,False,,0,0,not driven,,own
+v12_a4_b4.94,slip-mpc,slip-mpc,11,3,False,45,9,False,71,24,False,0.1125,11,-,-,False,,0,0,not driven,,own
+v12_a4_b4.94,slip-mpc,slip-rl:0,11,0,False,45,2,False,71,16,False,0.1125,10.73,-,-,False,,0,0,not driven,,common
+v12_a4_b4.94,slip-mpc,slip-rl:1,11,0,False,45,4,False,71,19,False,0.1125,10.8,-,-,False,,0,0,not driven,,common
+v12_a4_b4.94,slip-mpc,slip-rl:2,11,0,False,45,5,False,71,16,False,0.1125,10.74,-,-,False,,0,0,not driven,,common
+v12_a4_b4.94,slip-rl:0,slip-rl:0,6,0,False,16,2,False,41,16,False,0.04,11.14,-,-,False,,0,0,not driven,,own
+v12_a4_b4.94,slip-rl:1,slip-rl:1,0,0,True,24,4,False,50,19,False,0.06,11.06,-,-,False,,0,0,not driven,,own
+v12_a4_b4.94,slip-rl:2,slip-rl:2,0,0,True,14,5,False,41,16,False,0.035,11.11,-,-,False,,0,0,not driven,,own
+v12_a4.94_b4,slip-mpc,slip-mpc,9,3,False,48,9,False,73,24,False,0.12,11.23,-,-,False,,0,0,not driven,,own
+v12_a4.94_b4,slip-mpc,slip-rl:0,9,0,False,48,2,False,73,16,False,0.12,10.97,-,-,False,,0,0,not driven,,common
+v12_a4.94_b4,slip-mpc,slip-rl:1,9,0,False,48,4,False,73,19,False,0.12,11.05,-,-,False,,0,0,not driven,,common
+v12_a4.94_b4,slip-mpc,slip-rl:2,9,0,False,48,5,False,73,16,False,0.12,10.99,-,-,False,,0,0,not driven,,common
+v12_a4.94_b4,slip-rl:0,slip-rl:0,0,0,True,16,2,False,42,16,False,0.04,11.05,-,-,False,,0,0,not driven,,own
+v12_a4.94_b4,slip-rl:1,slip-rl:1,0,0,True,22,4,False,48,19,False,0.055,11.03,-,-,False,,0,0,not driven,,own
+v12_a4.94_b4,slip-rl:2,slip-rl:2,0,0,True,17,5,False,43,16,False,0.0425,11.05,-,-,False,,0,0,not driven,,own
+v12_a4.94_b4.94,slip-mpc,slip-mpc,9,3,False,58,9,False,83,24,False,0.145,11.92,-,-,False,,0,0,not driven,,own
+v12_a4.94_b4.94,slip-mpc,slip-rl:0,9,0,False,58,2,False,83,16,False,0.145,11.64,-,-,False,,0,0,not driven,,common
+v12_a4.94_b4.94,slip-mpc,slip-rl:1,9,0,False,58,4,False,83,19,False,0.145,11.72,-,-,False,,0,0,not driven,,common
+v12_a4.94_b4.94,slip-mpc,slip-rl:2,9,0,False,58,5,False,83,16,False,0.145,11.66,-,-,False,,0,0,not driven,,common
+v12_a4.94_b4.94,slip-rl:0,slip-rl:0,6,0,False,19,2,False,45,16,False,0.0475,12.07,-,-,False,,0,0,not driven,,own
+v12_a4.94_b4.94,slip-rl:1,slip-rl:1,0,0,True,31,4,False,57,19,False,0.0775,11.98,-,-,False,,0,0,not driven,,own
+v12_a4.94_b4.94,slip-rl:2,slip-rl:2,0,0,True,19,5,False,46,16,False,0.0475,12.03,-,-,False,,0,0,not driven,,own
+v14_a4_b4,slip-mpc,slip-mpc,3,3,True,42,9,False,67,24,False,0.105,11.93,1,1,True,11.93,15,16,Austin forward 0.6,0.1494,own
+v14_a4_b4,slip-mpc,slip-rl:0,3,0,False,42,2,False,67,16,False,0.105,11.66,1,0,False,11.66,15,16,Austin forward 0.6,0.4278,common
+v14_a4_b4,slip-mpc,slip-rl:1,3,0,False,42,4,False,67,19,False,0.105,11.73,1,0,False,11.73,15,16,Austin forward 0.6,0.8851,common
+v14_a4_b4,slip-mpc,slip-rl:2,3,0,False,42,5,False,67,16,False,0.105,11.68,1,0,False,11.68,15,16,Austin forward 0.6,0.6254,common
+v14_a4_b4,slip-rl:0,slip-rl:0,0,0,True,13,2,False,40,16,False,0.0325,11.76,-,-,False,,0,0,not driven,,own
+v14_a4_b4,slip-rl:1,slip-rl:1,0,0,True,15,4,False,42,19,False,0.0375,11.74,-,-,False,,0,0,not driven,,own
+v14_a4_b4,slip-rl:2,slip-rl:2,0,0,True,13,5,False,40,16,False,0.0325,11.76,0,0,True,11.75,16,16,,0.009965,own
+v14_a4_b4.94,slip-mpc,slip-mpc,12,3,False,58,9,False,83,24,False,0.145,12.91,-,-,False,,0,0,not driven,,own
+v14_a4_b4.94,slip-mpc,slip-rl:0,12,0,False,58,2,False,83,16,False,0.145,12.65,-,-,False,,0,0,not driven,,common
+v14_a4_b4.94,slip-mpc,slip-rl:1,12,0,False,58,4,False,83,19,False,0.145,12.72,-,-,False,,0,0,not driven,,common
+v14_a4_b4.94,slip-mpc,slip-rl:2,12,0,False,58,5,False,83,16,False,0.145,12.66,-,-,False,,0,0,not driven,,common
+v14_a4_b4.94,slip-rl:0,slip-rl:0,2,0,False,18,2,False,45,16,False,0.045,12.94,-,-,False,,0,0,not driven,,own
+v14_a4_b4.94,slip-rl:1,slip-rl:1,3,0,False,29,4,False,56,19,False,0.0725,12.81,-,-,False,,0,0,not driven,,own
+v14_a4_b4.94,slip-rl:2,slip-rl:2,0,0,True,15,5,False,43,16,False,0.0375,12.93,-,-,False,,0,0,not driven,,own
+v14_a4.94_b4,slip-mpc,slip-mpc,9,3,False,64,9,False,87,24,False,0.16,13.05,-,-,False,,0,0,not driven,,own
+v14_a4.94_b4,slip-mpc,slip-rl:0,9,0,False,64,2,False,87,16,False,0.16,12.79,-,-,False,,0,0,not driven,,common
+v14_a4.94_b4,slip-mpc,slip-rl:1,9,0,False,64,4,False,87,19,False,0.16,12.86,-,-,False,,0,0,not driven,,common
+v14_a4.94_b4,slip-mpc,slip-rl:2,9,0,False,64,5,False,87,16,False,0.16,12.81,-,-,False,,0,0,not driven,,common
+v14_a4.94_b4,slip-rl:0,slip-rl:0,0,0,True,19,2,False,46,16,False,0.0475,12.82,-,-,False,,0,0,not driven,,own
+v14_a4.94_b4,slip-rl:1,slip-rl:1,0,0,True,23,4,False,50,19,False,0.0575,12.79,-,-,False,,0,0,not driven,,own
+v14_a4.94_b4,slip-rl:2,slip-rl:2,0,0,True,19,5,False,46,16,False,0.0475,12.81,-,-,False,,0,0,not driven,,own
+v14_a4.94_b4.94,slip-mpc,slip-mpc,9,3,False,76,9,False,99,24,False,0.19,13.89,3,1,False,13.88,13,16,"Austin forward 0.6, Silverstone forward 0.6, Spielberg forward 0.6",0.8195,own
+v14_a4.94_b4.94,slip-mpc,slip-rl:0,9,0,False,76,2,False,99,16,False,0.19,13.62,3,0,False,13.62,13,16,"Austin forward 0.6, Silverstone forward 0.6, Spielberg forward 0.6",1.098,common
+v14_a4.94_b4.94,slip-mpc,slip-rl:1,9,0,False,76,4,False,99,19,False,0.19,13.7,3,0,False,13.69,13,16,"Austin forward 0.6, Silverstone forward 0.6, Spielberg forward 0.6",1.555,common
+v14_a4.94_b4.94,slip-mpc,slip-rl:2,9,0,False,76,5,False,99,16,False,0.19,13.64,3,0,False,13.64,13,16,"Austin forward 0.6, Silverstone forward 0.6, Spielberg forward 0.6",1.295,common
+v14_a4.94_b4.94,slip-rl:0,slip-rl:0,3,0,False,22,2,False,49,16,False,0.055,14.14,-,-,False,,0,0,not driven,,own
+v14_a4.94_b4.94,slip-rl:1,slip-rl:1,3,0,False,37,4,False,64,19,False,0.0925,13.92,-,-,False,,0,0,not driven,,own
+v14_a4.94_b4.94,slip-rl:2,slip-rl:2,0,0,True,22,5,False,49,16,False,0.055,14.03,0,0,True,14.03,16,16,,0.2447,own

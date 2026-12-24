@@ -1,0 +1,9 @@
+plan,controller,draws,survived,failed
+v8.4_a4_b4,slip-mpc,32,20,12
+v8.4_a4_b4,slip-rl:0,32,20,12
+v8.4_a4_b4,slip-rl:1,32,20,12
+v8.4_a4_b4,slip-rl:2,32,20,12
+v10_a4_b4,slip-mpc,32,15,17
+v10_a4_b4,slip-rl:0,32,16,16
+v10_a4_b4,slip-rl:1,32,15,17
+v10_a4_b4,slip-rl:2,32,17,15
