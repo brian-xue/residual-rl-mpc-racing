@@ -95,7 +95,7 @@ Some P2 draws put the car a few centimeters from a wall and pointing at it. A fa
 | 12 m/s | 30 | 28 |
 | 14 m/s = replaced in P2-screened | 33 | 32 |
 
-Only the top speed matters here, not the acceleration or braking limit. The replaced draws start closer to a wall: median 0.14 m, against 1.36 m for the others.
+Only the top speed matters here, not the acceleration or braking limit. The replaced draws start closer to a wall: median 0.15 m, against 1.36 m for the others.
 
 **Failing the screen does not mean unrecoverable.** The screen tries six constant commands; a controller can change its command every 50 ms. On the Phase I plan, 20 development draws fail the screen, and at least one controller saves 7 of them:
 
@@ -125,6 +125,14 @@ The limits are selection criteria on a finite sample. Passing them does not prov
 **Diagnostics**, which no rule uses: the share of control steps with a policy input outside its training range, and one profile per sector (speeds, braking and acceleration points, wall clearance, tire use, what limited the car). The training runs did not save their inputs. The ranges in [`policy_inputs.csv`](../benchmarks/phase2_v2/policy_inputs.csv) come from replaying the training environment with the finished policies, 64,000 steps per seed, so the true ranges are somewhat wider.
 
 Before the freeze, the code was tried once with the fastest plan on Austin. No rule or limit was changed afterwards.
+
+### Runs added after the development ranking
+
+On the development tracks, no plan above 8.4 m/s passed the rules for either family ([runs](../results/phase2/step1_dev/run.json)). The following was written down before any of it was driven:
+
+- **Sector diagnostics, development tracks.** Beyond the stints the protocol asks for: `v10_a4_b4` with all four controllers, and `v14_a4_b4` and `v14_a4.94_b4.94` with SlipMPC and seed 2.
+- **Recovery laps, development tracks.** For the Phase I plan and `v10_a4_b4`.
+- **Validation.** The plan asks for a 10 m/s comparison in any case. `v10_a4_b4` is driven beside the Phase I plan, because it is the 10 m/s plan with no unsafe residual laps and the fewest failed disturbed starts. This only describes it. It failed on the development tracks, so it cannot be selected, whatever happens on validation.
 
 ## Commands
 

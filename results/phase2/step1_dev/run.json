@@ -1,0 +1,44 @@
+{
+ "git": {
+  "commit": "421a42ede684ad3c57900c7a603d749f6ef9a93f",
+  "modified": false
+ },
+ "changed_since_freeze": [],
+ "scenarios": "6bcafab901808cc688abb500936f6ebc09dddfa1e25b1f195c5aec0495a14b79",
+ "kinds": [
+  "laps",
+  "p2"
+ ],
+ "plans": [
+  "v8.4_a4_b4",
+  "v8.4_a4_b4.94",
+  "v8.4_a4.94_b4",
+  "v8.4_a4.94_b4.94",
+  "v10_a4_b4",
+  "v10_a4_b4.94",
+  "v10_a4.94_b4",
+  "v10_a4.94_b4.94",
+  "v12_a4_b4",
+  "v12_a4_b4.94",
+  "v12_a4.94_b4",
+  "v12_a4.94_b4.94",
+  "v14_a4_b4",
+  "v14_a4_b4.94",
+  "v14_a4.94_b4",
+  "v14_a4.94_b4.94"
+ ],
+ "controllers": [
+  "slip-mpc",
+  "slip-rl:0",
+  "slip-rl:1",
+  "slip-rl:2"
+ ],
+ "tracks": [
+  "Austin",
+  "Catalunya",
+  "Silverstone",
+  "Spielberg"
+ ],
+ "reverse": false,
+ "stress": true
+}
