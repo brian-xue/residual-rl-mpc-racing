@@ -4,7 +4,7 @@
     uv run python -m pilot.bench run --kinds laps stints --plans v8.4_a4_b4 v10_a4_b4 --out runs/bench
     uv run python -m pilot.bench report runs/bench --ref v8.4_a4_b4
     uv run python -m pilot.bench check                              # exit checks of step 0 (Phase I settings)
-    uv run python -m pilot.bench select runs/bench --stage dev       # selection rules of step 1B
+    uv run python -m pilot.bench select runs/bench --stage dev       # selection rules of step 1B; its saved output is the shortlist
 
 Four kinds of run, all with ``pilot.runner.run`` and the controllers of ``pilot.control``:
 
@@ -647,6 +647,8 @@ def main():
     q = sub.add_parser("select", help="apply the selection rules of step 1B to saved runs")
     q.add_argument("folder")
     q.add_argument("--stage", choices=("dev", "val"), required=True)
+    q.add_argument("--shortlist", metavar="FILE", help="saved output of --stage dev; required for --stage val, where only its plans can be selected")
+    q.add_argument("--descriptive", nargs="+", default=[], metavar="PLAN", help="plans driven on validation for information only")
     c = sub.add_parser("check", help="exit checks: Phase I laps through this harness, timing")
     for q in (r, c):
         q.add_argument("--workers", type=int, default=8)
@@ -659,7 +661,9 @@ def main():
         if a.cmd == "report":
             return print(score.report(a.folder, a.ref))
         if a.cmd == "select":
-            return print(score.select_text(load(a.folder), reference_plan(), a.stage))
+            if a.stage == "val" and not a.shortlist:
+                sys.exit("error: --stage val needs --shortlist, the file frozen after development")
+            return print(score.select_text(load(a.folder), reference_plan(), a.stage, score.read_shortlist(a.shortlist) if a.shortlist else None, a.descriptive))
         names = list(plans()) if a.plans == ["all"] else a.plans
         if set(names) - set(plans()):
             sys.exit(f"error: unknown plan {sorted(set(names) - set(plans()))}; choose from {', '.join(plans())}")

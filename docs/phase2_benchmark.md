@@ -119,7 +119,7 @@ Fixed before any plan was ranked. Rules and numbers are in `selection` in [confi
    - *Qualified:* no more unsafe laps at any friction level, at most 1 percentage point more failures on P2-screened **and** on P2-raw, no more failed stints.
    - *Trade-off candidate:* the same, but P2-raw fails. It is faster and does not keep Phase I robustness, so it can never replace the baseline.
 3. **Validation:** up to three plans per family, qualified ones first, by the flying-lap gain of the worst seed. The fastest passing 10 m/s plan is always included.
-4. **Selection on validation:** qualified again, and at least 5% faster on flying laps for every seed. Otherwise Phase I stays.
+4. **Selection on validation:** on the shortlist, qualified again, and at least 5% faster on flying laps for every seed. Otherwise Phase I stays.
 5. **Common budget:** SlipMPC is also judged against each residual seed's Phase I failures, so that both families can be compared at the same level of safety.
 
 The limits are selection criteria on a finite sample. Passing them does not prove equal safety.
@@ -154,10 +154,10 @@ uv run python -m pilot.bench run --kinds laps stints --plans v8.4_a4_b4 v10_a4_b
 uv run python -m pilot.bench report runs/bench
 ```
 
-`select` applies the step 1 rules to one results folder:
+`select` applies the step 1 rules to one results folder. On validation it needs the shortlist frozen after development, and only plans on it can be selected. Plans driven for information are named with `--descriptive`:
 
 ```bash
-uv run python -m pilot.bench select results/phase2/step1_val --stage val
+uv run python -m pilot.bench select results/phase2/step1_val --stage val --shortlist results/phase2/step1_shortlist.txt --descriptive v10_a4_b4
 ```
 
 Add `--traces` to save the full [telemetry](telemetry.md) of every run, and `--reverse` to drive the other way.

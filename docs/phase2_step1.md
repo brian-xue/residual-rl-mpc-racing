@@ -110,7 +110,7 @@ The Phase II plan asks for a 10 m/s comparison in every case. `v10_a4_b4` was dr
 | Flying laps faster by | 6.4% | 7.0% | |
 
 - **The two track sets disagree.** On development one seed misses the P2-screened limit by 2 starts, and all seeds clearly miss P2-raw. On validation everything passes, with P2-raw exactly at the limit for two seeds.
-- The selection code prints "selected: v10_a4_b4" for the validation runs, because it does not know the shortlist. The shortlist was empty.
+- When this report was first written, the selection code still printed "selected: v10_a4_b4" for the validation runs, because it did not know the shortlist. That is [fixed](#closing-step-1). The verdict was never based on that line.
 - The last column adds both sets together. No rule foresees that, so it is only a description: P2-screened within 1 point (95% intervals ± 0.5–0.6), P2-raw above it for every seed (± 0.8–0.9). That is the profile of a speed–robustness trade-off, not of a replacement for Phase I.
 - **SlipMPC at 10 m/s misses both P2 limits on both track sets**, and on validation also the one for normal laps.
 
@@ -256,6 +256,53 @@ The inputs concerned are speed (above the 8 m/s of training), planned accelerati
 - **What decides 2A** is whether the car can tell high from low friction early and reliably enough at the cautious plan's speeds. In Phase I, a probe could read it from the motion only during hard cornering, and no estimator ever drove the car. The plan's offline test answers this without driving.
 - **2A alone may not be enough for P2-raw.** Starts next to a wall fail at high friction too. A line that keeps more distance to the walls (2B) could help, but the wall pattern above did not repeat, so that needs its own controlled test.
 - **10 m/s stays open.** Settling it would take a new test with more starts, declared before it is run.
+
+## Closing step 1
+
+Added after the review of this report. The verdict above has not changed.
+
+**Final checks**
+
+| Check | Result |
+| --- | --- |
+| Phase I baseline, `pilot.baseline check --full` | 352 reference laps and 288 laps of the original study, no different outcome, largest difference 0 |
+| Benchmark exit checks, `pilot.bench check` | all pass |
+| Rust and Python kernels | identical |
+| Frozen files | unchanged while the runs were made: every `run.json` has an empty `changed_since_freeze` |
+| Tables from the saved runs | the same files again, byte for byte |
+| This report against its tables, [check_step1_report.py](../results/phase2/check_step1_report.py) | every row of its result tables found |
+
+**Selection now obeys the shortlist.** `select --stage val` needs the frozen shortlist file and can only select plans on it. Any other plan that was driven must be named with `--descriptive`. It is then shown with its verdict, marked as descriptive, and can never be selected; a plan that is neither stops the command. For step 1 the result is now "selected: none (the shortlist is empty)", for both controllers. This changed `pilot/score.py` and `pilot/bench.py` after the runs. The scores of the saved runs are the same as before.
+
+**"Fastest eligible plan" has two meanings**, and the answers differ:
+
+| Question | SlipMPC | Residual |
+| --- | --- | --- |
+| 1. Which plan is the fastest that keeps the controller's *own* Phase I robustness? | Phase I's | Phase I's |
+| 2. Which plan is the fastest that keeps the *residual's* Phase I robustness, the same limit for both? | **none, not even Phase I's** | Phase I's |
+
+The second question compares the controllers at one level of safety. SlipMPC on the Phase I plan, against the limits set by residual seeds s0 / s1 / s2:
+
+| SlipMPC, Phase I plan | Development | Validation |
+| --- | --- | --- |
+| Unsafe normal laps | **3** (limit 0) | 0 (limit 0) |
+| Failed P2-screened starts | **9** (limits 6 / 8 / 9) | **21** (limits 15 / 13 / 15) |
+| Failed P2-raw starts | **24** (limits 20 / 23 / 20) | **32** (limits 27 / 25 / 27) |
+| Failed five-lap runs | **1** (limit 0) | **1** (limit 0) |
+
+So the residual's advantage does not start at higher speeds. It is there on the Phase I plan, and SlipMPC would have to drive slower than Phase I to match it. No such plan was tested.
+
+**Presets.** The three plans that later steps use are saved as configurations. They differ in the top speed only and work with every command that takes `--config`.
+
+| Preset | File | Plan | Status |
+| --- | --- | --- | --- |
+| Phase I | [phase1.yaml](../configs/phase1.yaml) | 8.4 m/s, 4 / 4 m/s² | **the official robustness baseline** |
+| Performance | [phase2_performance.yaml](../configs/phase2_performance.yaml) | 10 m/s, 4 / 4 m/s² | experimental |
+| Aggressive | [phase2_aggressive.yaml](../configs/phase2_aggressive.yaml) | 14 m/s, 4 / 4 m/s² | experimental |
+
+```bash
+uv run python -m pilot.demo --config configs/phase2_performance.yaml --controller slip-rl --mu-scale 0.6
+```
 
 ## Files
 

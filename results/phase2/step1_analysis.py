@@ -24,6 +24,7 @@ from pilot.sim import NOMINAL_PARAMS
 
 HERE = pathlib.Path(__file__).parent
 REF = bench.reference_plan()
+DESCRIPTIVE = ("v10_a4_b4",)  # driven on validation for information only
 ORANGE, BLUE, INK, MUTED, GRID = "#eb6834", "#2a78d6", "#222222", "#6b6b6b", "#e4e4e1"  # controllers as in pilot.replay
 STACK = ("#4a34b0", "#a08cf0", "#00806a", "#3fc4a6")  # sector figure: one hue per limit, darker = the first step
 NAMES = {"slip-mpc": "SlipMPC", "slip-rl:0": "residual s0", "slip-rl:1": "residual s1", "slip-rl:2": "residual s2"}
@@ -453,7 +454,8 @@ def named(names, f, *args) -> dict:
 def tables(runs, split) -> list[tuple]:
     """(names, function, arguments) of every table. They do not depend on each other."""
     plans, tracks, sel = list(runs["laps"].plan.unique()), list(runs["laps"].track.unique()), bench.spec()["selection"]
-    out = [(("text",), score.select_text, runs, REF, split), (("same_plan",), matched, runs), (("changes",), changes, runs), (("new_failures",), new_failures, runs), (("against_slipmpc",), budget, runs), (("rates_friction",), rates, runs, "mu_scale"),
+    listed = score.read_shortlist(HERE / "step1_shortlist.txt") if split == "val" else None  # only its plans can be selected; it is empty
+    out = [(("text",), score.select_text, runs, REF, split, listed, DESCRIPTIVE if split == "val" else ()), (("same_plan",), matched, runs), (("changes",), changes, runs), (("new_failures",), new_failures, runs), (("against_slipmpc",), budget, runs), (("rates_friction",), rates, runs, "mu_scale"),
            (("rates_track",), rates, runs, "track"), (("per_grip",), per_grip, runs), (("switched",), switched, runs), (("screened_out",), score.screened_out, runs["p2"]), (("screened_draws",), screened_draws, runs),
            (("near_walls", "line_clearance"), near_walls, runs, [p for p in plans if p != REF]), (("by_clearance",), by_clearance, runs), (("inputs_outside", "inputs_outside_groups"), outside, runs), (("failure_places",), places, runs, plans)]
     if split == "dev":

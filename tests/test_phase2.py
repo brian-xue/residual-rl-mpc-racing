@@ -4,6 +4,7 @@
 """
 
 import pathlib
+import runpy
 import tempfile
 import unittest
 from unittest import mock
@@ -14,7 +15,7 @@ import pandas as pd
 from pilot import bench, line, score
 from pilot.closedloop import LapSim, Scenario, Track
 from pilot.control import make_controller
-from pilot.runner import run
+from pilot.runner import load_config, run
 from pilot.sim import agent
 
 
@@ -267,7 +268,7 @@ class Phase2Scores(unittest.TestCase):
         """Plans that differ in one rule each; residual seeds 0 and 1 share one plan."""
         names = list(bench.plans())
         ref, good, fast_raw, unsafe, ten = names[0], names[12], names[15], names[14], names[4]
-        lap = {ref: 60.0, good: 54.0, fast_raw: 52.0, unsafe: 50.0, ten: 57.0}
+        lap = {ref: 60.0, good: 54.0, fast_raw: 52.0, unsafe: 50.0, ten: 56.0}
 
         def runs_of(ctl, plan, seed_shift):
             laps = rows(plan, [plan != unsafe] + [1] * 11)
@@ -292,8 +293,80 @@ class Phase2Scores(unittest.TestCase):
         partial = {**runs, "stints": runs["stints"][runs["stints"].plan != ten]}
         r = score.judge(partial, ref, 1.0)[0].query("family == 'residual'").set_index("plan")
         self.assertEqual((r.status[good], r.status[ten], r.status[unsafe]), ("qualified", "fails stints", "fails laps"))
-        self.assertIn(f"selected: {good}", score.select_text(runs, ref, "val"))
         self.assertIsNone(score.winner(score.judge(runs, ref, 20.0)[0], "residual"))
+        self.assertEqual((score.fastest(j, "residual"), score.fastest(j, "SlipMPC")), ((good, good), (good, good)))  # here both families are equally safe
+        self.runs, self.plans = runs, (ref, good, fast_raw, unsafe, ten)
+
+    def test_validation_selects_from_the_frozen_shortlist_only(self):
+        self.test_selection()
+        runs, (ref, good, fast_raw, unsafe, ten) = self.runs, self.plans
+        text = lambda listed, other=(): score.select_text(runs, ref, "val", dict(SlipMPC=[], residual=listed), other)  # noqa: E731
+        end = lambda t: t[t.index("residual:"):]  # noqa: E731
+        self.assertIn(f"selected: {good};", end(text([good, ten, fast_raw], [unsafe])))
+        self.assertIn(f"trade-off candidate: {fast_raw}", end(text([good, ten, fast_raw], [unsafe])))
+        # the fastest qualified plan is only descriptive: the next one on the list is selected, not this one
+        t = end(text([ten], [good, fast_raw, unsafe]))
+        self.assertIn(f"selected: {ten};", t)
+        self.assertIn("trade-off candidate: none", t)
+        self.assertRegex(t, rf"{good}\s+descriptive\s+qualified")
+        # an empty shortlist selects nothing, whatever qualifies
+        t = text([], [good, ten, fast_raw, unsafe])
+        self.assertEqual(t.count(f"selected: none (the shortlist is empty), keep {ref}"), 2)
+        with self.assertRaisesRegex(ValueError, f"neither on the frozen shortlist nor named as descriptive: .*{unsafe}"):
+            text([good, ten, fast_raw])
+        with self.assertRaisesRegex(ValueError, "not only descriptive"):
+            text([good, ten, fast_raw], [unsafe, good])
+        with self.assertRaisesRegex(ValueError, "needs the shortlist"):
+            score.select_text(runs, ref, "val")
+        self.assertIn("on the shortlist but not driven: v12_a4_b4", end(text([good, ten, fast_raw, "v12_a4_b4"], [unsafe])))
+
+    def test_step1_verdict_is_unchanged(self):
+        """The saved step 1 runs: nothing is selected, although the descriptive 10 m/s plan passes every limit on validation."""
+        here, ref = bench.ROOT / "results/phase2", bench.reference_plan()
+        listed = score.read_shortlist(here / "step1_shortlist.txt")
+        self.assertEqual(listed, dict(SlipMPC=[], residual=[]))
+        runs = bench.load(here / "step1_val")
+        t = score.select_text(runs, ref, "val", listed, ["v10_a4_b4"])
+        self.assertEqual(t.count(f"selected: none (the shortlist is empty), keep {ref}; fastest trade-off candidate: none"), 2)
+        self.assertRegex(t[t.index("residual:"):], r"v10_a4_b4\s+descriptive\s+qualified")
+        with self.assertRaisesRegex(ValueError, "v10_a4_b4"):
+            score.select_text(runs, ref, "val", listed)
+
+    def test_step1_report_says_what_its_tables_say(self):
+        with self.assertRaises(SystemExit) as end, mock.patch("builtins.print"):
+            runpy.run_path(str(bench.ROOT / "results/phase2/check_step1_report.py"))
+        self.assertEqual(end.exception.code, False)
+
+    def test_common_safety_budget(self):
+        """SlipMPC keeps its own Phase I failures on every plan, but has more of them than the residual even on the Phase I plan."""
+        ref, fast = "v8.4_a4_b4", "v10_a4_b4"
+        def one(plan, ctl, failed, lap):  # noqa: E306
+            p2 = rows(plan, [0] * failed + [1] * (400 - failed), starts=100).assign(raw=True, screened=True)
+            return dict(laps=rows(plan, [1] * 12), stints=rows(plan, [1] * 4, starts=1).assign(**{f"lap{i}": lap for i in range(1, 6)}), p2=p2), ctl
+        parts = [one(ref, "slip-mpc", 20, 60.0), one(fast, "slip-mpc", 20, 56.0), one(ref, "slip-rl:0", 5, 60.0), one(fast, "slip-rl:0", 8, 56.0)]
+        runs = {k: pd.concat([x[k].assign(controller=c) for x, c in parts], ignore_index=True) for k in ("laps", "stints", "p2")}
+        j, _ = score.judge(runs, ref, 1.0)
+        self.assertEqual((score.fastest(j, "SlipMPC"), score.fastest(j, "residual")), ((fast, None), (fast, fast)))
+        self.assertIn(f"limits of every residual seed on {ref}: none, not even {ref}", score.select_text(runs, ref, "dev"))
+
+    def test_shortlist_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = pathlib.Path(tmp) / "list.txt"
+            f.write_text("notes\nSlipMPC: counts\nshortlist for validation: none\nresidual: counts\nshortlist for validation: v10_a4_b4, v12_a4_b4\n")
+            self.assertEqual(score.read_shortlist(f), dict(SlipMPC=[], residual=["v10_a4_b4", "v12_a4_b4"]))
+            f.write_text("SlipMPC: counts\nshortlist for validation: none\n")
+            with self.assertRaisesRegex(ValueError, "no complete shortlist"):
+                score.read_shortlist(f)
+            f.write_text("SlipMPC: x\nshortlist for validation: v99\nresidual: x\nshortlist for validation: none\n")
+            with self.assertRaisesRegex(ValueError, "v99"):
+                score.read_shortlist(f)
+
+    def test_presets_change_the_top_speed_only(self):
+        base = load_config()
+        for name, v, plan in (("performance", 10.0, "v10_a4_b4"), ("aggressive", 14.0, "v14_a4_b4")):
+            cfg = load_config(bench.ROOT / f"configs/phase2_{name}.yaml")
+            self.assertEqual(cfg, {**base, "speed_plan": {**base["speed_plan"], "v_cap": v}})
+            self.assertEqual({k: cfg["speed_plan"][k] for k in ("v_cap", "a_acc", "a_dec")}, bench.plans()[plan])
 
     def test_consistency(self):
         d = rows("p", [1, 1, 1, 0], starts=1).assign(**{f"lap{i}": 60 + 0.01 * i for i in range(1, 6)})

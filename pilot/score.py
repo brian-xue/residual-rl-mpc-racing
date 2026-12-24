@@ -6,6 +6,8 @@ Gains are positive for faster laps. They are averaged within each track and fric
 
 from __future__ import annotations
 
+import pathlib
+
 import numpy as np
 import pandas as pd
 
@@ -193,25 +195,78 @@ def shortlist(judged: pd.DataFrame, family: str) -> list[str]:
     return out
 
 
-def winner(judged: pd.DataFrame, family: str, statuses=("qualified",)) -> str | None:
-    """Largest worst-seed gain; ties by fewer P2-screened failures, then lower top speed."""
+def winner(judged: pd.DataFrame, family: str, statuses=("qualified",), eligible=None) -> str | None:
+    """Largest worst-seed gain; ties by fewer P2-screened failures, then lower top speed. ``eligible``: only these plans (the frozen shortlist)."""
     d = judged[(judged.family == family) & judged.status.isin(statuses)]
+    d = d if eligible is None else d[d.plan.isin(eligible)]
     return None if d.empty else d.assign(g=-d.worst_gain).sort_values(["g", "screened_rate", "v_cap"]).plan.iloc[0]
 
 
-def select_text(runs: dict, ref_plan: str, stage: str) -> str:
+def fastest(judged: pd.DataFrame, family: str) -> tuple[str | None, str | None]:
+    """The fastest plan under two different questions, the reference plan included:
+
+    own:     it keeps this family's own Phase I failure counts, within the limits
+    common:  it keeps those of EVERY residual seed on the Phase I plan. The same for the residual; stricter for SlipMPC, which may miss it
+             even on the Phase I plan (None)"""
+    own = winner(judged, family, ("reference", "qualified"))
+    if family == "residual" or "common" not in judged:
+        return own, own
+    return own, winner(judged[judged.common == True], family, tuple(judged.status.unique()))  # noqa: E712
+
+
+def read_shortlist(path) -> dict[str, list[str]]:
+    """{family: plans} from the frozen output of ``select --stage dev``: the line "shortlist for validation" below each family."""
+    out, fam = {}, None
+    for line in pathlib.Path(path).read_text().splitlines():
+        head, _, rest = line.partition(":")
+        if head in FAMILIES:
+            fam = head
+        elif head == "shortlist for validation" and fam:
+            out[fam] = [] if rest.strip() == "none" else [x.strip() for x in rest.split(",")]
+    if set(out) != set(FAMILIES) or (unknown := {p for ps in out.values() for p in ps} - set(plans())):
+        raise ValueError(f"{path} holds no complete shortlist" + (f": unknown plan {sorted(unknown)}" if set(out) == set(FAMILIES) else ""))
+    return out
+
+
+def roles(driven, ref_plan: str, listed: dict, descriptive=()) -> dict[str, str]:
+    """{plan: role} on validation. Only plans of the frozen shortlist can be selected. Any other plan has to be named as descriptive, so
+    that a comparison made for information can never turn into a selection."""
+    names = {p for ps in listed.values() for p in ps}
+    if both := sorted(names & set(descriptive)):
+        raise ValueError(f"on the frozen shortlist, so not only descriptive: {', '.join(both)}")
+    if extra := [p for p in driven if p not in names | {ref_plan, *descriptive}]:
+        raise ValueError(f"driven on validation but neither on the frozen shortlist nor named as descriptive: {', '.join(extra)}")
+    return {p: "reference" if p == ref_plan else "shortlisted" if p in names else "descriptive" for p in driven}
+
+
+def select_text(runs: dict, ref_plan: str, stage: str, listed: dict | None = None, descriptive=()) -> str:
+    """``listed`` (validation): the frozen shortlist per family, see ``read_shortlist``. ``descriptive``: plans driven for information."""
     c = spec()["selection"]
+    if stage == "val":
+        if listed is None:
+            raise ValueError("selection on validation needs the shortlist frozen after development")
+        role = roles(runs["laps"].plan.unique(), ref_plan, listed, descriptive)
     if "stints" not in runs:
         return "stints to drive next: " + " ".join(next_stints(runs, ref_plan))
     j, _ = judge(runs, ref_plan, spec()["min_gain_percent"] if stage == "dev" else c["min_validation_gain_percent"])
     out = []
     for fam in j.family.unique():
         d = j[j.family == fam].dropna(axis=1, how="all").drop(columns=["family", "screened_rate", "v_cap"])
+        if stage == "val":
+            d.insert(1, "role", [role[p] if role[p] != "shortlisted" or p in listed[fam] else "shortlisted for the other family" for p in d.plan])
         out += [f"{fam}: failure counts per seed; gain = flying laps, worst seed, against the same controller on {ref_plan}", d.round(2).to_string(index=False)]
         if stage == "dev":
-            out += [f"shortlist for validation: {', '.join(shortlist(j, fam)) or 'none'}", ""]
+            out += [f"shortlist for validation: {', '.join(shortlist(j, fam)) or 'none'}"]
         else:
-            out += [f"selected: {winner(j, fam) or f'none qualifies, keep {ref_plan}'}; fastest trade-off candidate: {winner(j, fam, ('trade-off',)) or 'none'}", ""]
+            pick_ = lambda *s: winner(j, fam, s, listed[fam])  # noqa: E731
+            why = "none of the shortlist qualifies" if listed[fam] else "the shortlist is empty"
+            out += [f"selected: {pick_('qualified') or f'none ({why}), keep {ref_plan}'}; fastest trade-off candidate: {pick_('trade-off') or 'none'}"]
+            if missing := [p for p in listed[fam] if p not in role]:
+                out += [f"incomplete: on the shortlist but not driven: {', '.join(missing)}"]
+        if stage == "dev":  # on validation the first question is the selection itself
+            own, common = fastest(j, fam)
+            out += [f"fastest plan within its own Phase I limits: {own}", f"fastest plan within the limits of every residual seed on {ref_plan}: {common or f'none, not even {ref_plan}'}"]
+        out += [""]
     return "\n".join(out)
 
 
