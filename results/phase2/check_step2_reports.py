@@ -76,6 +76,16 @@ def step2a1():
             add("step2a1", "validation", row(label, *[f"{share(z.dangerous_06)} / {share(z.dangerous_065)}" for z in (a, b)], *[f"{share(z.useful_08)} / {share(z.useful_10)}" for z in (a, b)], *[f"{secs(z.reach_s_08)} / {secs(z.reach_s_10)}" for z in (a, b)]))
 
 
+    z = pd.read_csv(HERE / "step2a1_tables/projection.csv")
+    z = z[z.rules != "without P2-raw"].groupby(["family", "rules", "estimator", "case"])[["oracle_percent", "first_percent", "later_percent"]].mean()
+    for fam in ("SlipMPC", "residual"):
+        for rules, est, text in (("all", "lap, tires", "the lower bound as a number"), ("all", "lap, tires, two levels", "only whether it is at least 0.75"), ("10 m/s on good roads", "lap, tires, two levels", "the same, and then only the top speed: 10 m/s")):
+            for case, signals in (("exact", "exact"), ("noise low", "small noise")):
+                x = z.loc[(fam, rules, est, case)]
+                part = lambda v: f"{v:.1f}% ({100 * v / x.oracle_percent:.0f}%)"  # noqa: B023, E731
+                add("step2a1", "projection", row({"residual": "Residual"}.get(fam, fam), text, signals, f"{x.oracle_percent:.1f}%", part(x.first_percent), part(x.later_percent)))
+
+
 # ------------------------------------------------------------------------------------------------ step 1.5
 def step15():
     rd = lambda n: pd.read_csv(HERE / f"step15_tables/{n}.csv")  # noqa: E731
@@ -139,6 +149,13 @@ def step15():
 
 
 # ------------------------------------------------------------------------------------------------ step 2A-0
+    z = rd("room")
+    z = z[z["where"] == "straights and approaches"].set_index(["wall", "family", "plan"])
+    for wall, text in (("towards the near wall", "Towards a wall closer than 35 cm"), ("away from it", "Away from that wall"), ("no near wall", "No wall that close on either side")):
+        three = lambda fam, k: " / ".join(f"{z.loc[(wall, fam, p), k]:.0f}" for p in (P1, TEN, FOURTEEN))  # noqa: B023, E731
+        add("step15", "near a wall", row(text, f"{z.loc[(wall, 'residual', P1), 'places']:.0f}", three("SlipMPC", "failed_percent"), three("residual", "failed_percent"), three("residual", "side_percent"), three("residual", "yaw_percent")))
+
+
 def plan_name(p):
     """c0.70_v10_x -> 70%, 10 m/s, harder braking: share of the grip in corners and top speed. Step 1 plans, with the Phase I corners: their speed."""
     if p == P1:
@@ -151,35 +168,71 @@ def plan_name(p):
 
 def step2a0():
     rd = lambda n: pd.read_csv(HERE / f"step2a0_tables/{n}.csv")  # noqa: E731
-    b, mus = rd("best"), ("0.6", "0.65", "0.8", "1")
-    label = {"A, B, B': best fixed plan": "Nothing: best fixed plan", "D: corners know the friction": "Corner speed", "C: top speed knows the friction": "Top speed",
-             "C, D, E: corners and top speed": "Corner speed and top speed", "C to F: all limits": "All limits"}
+    b, mus = rd("best").dropna(subset="plan_0.6"), ("0.6", "0.65", "0.8", "1")
+    v = rd("validation")
+    pick = lambda rules, fam, name: b[(b.rules == rules) & (b.family == fam) & (b["set"] == name)].iloc[0]  # noqa: E731
+    FIXED, ANY, RISING, TWO, OFF = "A, B, B': best fixed plan", "C to F: all limits", "never lower on a better road", "two plans: up to 0.65, from 0.8", "without P2-raw"
+    for rules, name, text in (("all", FIXED, "All rules, best fixed plan"), ("all", ANY, "All rules, friction known"), ("all", RISING, "All rules, friction known, never slower on a better road"), (OFF, FIXED, "Without P2-raw, best fixed plan"), (OFF, ANY, "Without P2-raw, friction known")):
+        cells = []
+        for fam in ("SlipMPC", "residual"):
+            x = pick(rules, fam, name)
+            q = v[(v.family == fam) & (v.strategy == " / ".join(x[f"plan_{m}"] for m in mus))]
+            holds = q.passes.all() and (q.raw_ok.all() or rules == OFF)
+            cells += [f"{x.gain + 1e-9:.1f}%", "not driven" if q.empty else f"{q.gain.min() + 1e-9:.1f}%" if holds else "fails"]
+        add("step2a0", "result", row(text, *cells))
     of = lambda x, m: plan_name(x[f"plan_{m}"]) + (f" ({x[f'gain_{m}']:.1f}%)" if x[f"plan_{m}"] != P1 else "")  # noqa: E731
-    for rules, fam in ((r, f) for r in ("all", "without P2-raw") for f in ("SlipMPC", "residual")):
-        for name, text in label.items():
-            x = b[(b.rules == rules) & (b.family == fam) & (b["set"] == name)].iloc[0]
-            add("step2a0", f"best strategies, {fam}, rules: {rules}", row(text, *[of(x, m) for m in mus], f"{x.gain:.1f}%", x.d_screened, x.d_raw))
+    four = lambda strategy: " / ".join(plan_name(p) for p in p4) if len(set(p4 := strategy.split(" / "))) > 1 else plan_name(p4[0]) + " on every road"  # noqa: E731
+    label = {FIXED: "Nothing, best fixed plan", "C: top speed knows the friction": "Top speed", "D: corners know the friction": "Corner speed", ANY: "All limits", RISING: "All limits, never slower on a better road", TWO: "All limits, two plans only"}
+    for rules, names in (("all", list(label)[1:]), (OFF, [FIXED, *list(label)[1:]])):
+        for fam in ("SlipMPC", "residual"):
+            for name in names:
+                x = pick(rules, fam, name)
+                add("step2a0", f"best strategies, rules: {rules}", row({"residual": "Residual"}.get(fam, fam), label[name], *[of(x, m) for m in mus], f"{x.gain + 1e-9:.1f}%", x.d_screened, x.d_raw))
+    z = rd("level_best")
+    for mu in (0.6, 0.65, 0.8, 1.0):
+        y = z[(z.mu_scale == mu) & (z.among == "all plans")].set_index(["rules", "family"])
+        cell = lambda k: plan_name(y.loc[k, "plan"]) + ("" if y.loc[k, "plan"] == P1 else f" ({y.loc[k, 'gain']:.1f}%)")  # noqa: B023, E731
+        add("step2a0", "fastest plan per friction level", row(mu, *[cell((r, f)) for r in ("all", OFF) for f in ("SlipMPC", "residual")]))
+    z = rd("sources").set_index(["rules", "family", "set"])
+    for rules, name, text in (("all", RISING, "All rules, never slower on a better road"), ("all", ANY, "All rules, any plans"), (OFF, ANY, "Without P2-raw, any plans")):
+        for fam in ("SlipMPC", "residual"):
+            x = z.loc[(rules, fam, name)]
+            add("step2a0", "sources", row({"residual": "Residual"}.get(fam, fam), text, *[f"{x[k] + 0.0:+.1f}" if abs(x[k]) >= 0.05 else "0" for k in ("top_speed", "corners", "together", "harder_braking")], f"{x.flying_laps + 1e-9:.1f}%"))
     s, gain = rd("shares"), lambda v: "–" if not np.isfinite(v) else f"{v:+.1f}%"
     for (mu, cap), q in s.groupby(["mu_scale", "cap"], sort=False):
         m, r = (q[q.family == f].iloc[0] for f in ("SlipMPC", "residual"))
         add("step2a0", "corner speed alone", row(mu, f"{100 * m.share:.0f}%" + (" (Phase I)" if m["plan"] == P1 else ""), f"{cap:.2f}", f"{gain(m.lap_gain)} / {gain(r.lap_gain)}", f"{m.unsafe} · {r.unsafe}", f"{m.screened} · {r.screened}", f"{m.raw} · {r.raw}"))
-    c = rd("cells").set_index(["mu_scale", "plan", "family"])
-    for mu in (0.6, 0.65, 0.8, 1.0):
-        for p in (P1, TEN, "v12_a4_b4", FOURTEEN):
-            m, r = c.loc[(mu, p, "SlipMPC")], c.loc[(mu, p, "residual")]
-            add("step2a0", "top speed alone", row(mu, plan_name(p), f"{gain(m.lap_gain)} / {gain(r.lap_gain)}" if p != P1 else "", f"{m.screened} · {r.screened}", f"{m.raw} · {r.raw}"))
     for x in (z := rd("slip_limit").set_index(["mu_scale", "family"])).index.get_level_values(0).unique():
         m, r = z.loc[(x, "SlipMPC")], z.loc[(x, "residual")]
         add("step2a0", "slip limit", row(x, f"{m.cap:.1f}", f"{m.at_limit:.1f}", f"{m.plans_at_limit_percent:.0f}%", f"{100 * m.speed_share:.0f}%", f"{m.outside_95_cm:.0f} cm", f"{m.unsafe:.0f} of {m.laps:.0f}", f"{r.outside_95_cm:.0f} cm", f"{r.unsafe:.0f} of {r.laps:.0f}"))
-    for x in rd("in_motion").itertuples():
-        p, mu = x.cell.split("@")
-        add("step2a0", "in motion", row(float(mu), plan_name(p), {"slip-mpc": "SlipMPC"}.get(x.controller, "s" + x.controller[-1]), f"{100 * x.failed_ref / x.pairs:.0f}%", f"{100 * x.failed / x.pairs:.0f}%", f"{x.points:+.1f} [{x.lo:.1f}, {x.hi:.1f}]"))
-    v = rd("validation")
-    for (rules, strategy, fam), q in v.groupby(["rules", "strategy", "family"], sort=False):
-        add("step2a0", "validation", row(fam, {"all": "all"}.get(rules, rules), " / ".join(plan_name(p) for p in strategy.split(" / ")), f"{q.dev_gain.iloc[0]:.1f}%", f"{q.gain.min():.1f}%", "/".join(f"{k:+.0f}" for k in q.d_screened), "/".join(f"{k:+.0f}" for k in q.d_raw), "yes" if q.laps_ok.all() and (q.d_stints <= 0).all() else "no"))
+    d = rd("all_draws").set_index(["mu_scale", "plan", "family"])
+    more = lambda x, p: "" if p == P1 else f"{x.points:+.1f} [{x.lo:.1f}, {x.hi:.1f}]"  # noqa: E731
+    for mu in (0.6, 0.65, 0.8, 1.0):
+        for p in (P1, TEN, FOURTEEN):
+            m, r = d.loc[(mu, p, "SlipMPC")], d.loc[(mu, p, "residual")]
+            add("step2a0", "all starts", row(mu, plan_name(p), f"{m.failed_there} · {r.failed_there}", f"{m.failed_elsewhere} · {r.failed_elsewhere}", more(m, p), more(r, p)))
+    who = lambda c: {"slip-mpc": "SlipMPC"}.get(c, "s" + c[-1])  # noqa: E731
+    for (strategy, fam), q in rd("in_motion_strategies").groupby(["strategy", "family"], sort=False):
+        if set(strategy.split(" / ")) != {P1}:
+            g = v[(v.family == fam) & (v.strategy == strategy)].dev_gain.iloc[0]
+            add("step2a0", "in motion", row({"residual": "Residual"}.get(fam, fam), four(strategy), f"{g + 1e-9:.1f}%", " / ".join(f"{100 * x.failed_ref / x.pairs:.0f}" for x in q.itertuples()) + "%", " / ".join(f"{x.points:+.1f} [{x.lo:.1f}, {x.hi:.1f}]" for x in q.itertuples())))
+    for (strategy, fam), q in v.groupby(["strategy", "family"], sort=False):
+        if set(strategy.split(" / ")) != {P1}:
+            assert (q.controller.map(who) == (["SlipMPC"] if fam == "SlipMPC" else ["s0", "s1", "s2"])).all()
+            bad = "" if fam == "SlipMPC" else " (" + ", ".join(who(c) for c in q.controller[~q.passes.astype(bool)]) + ")"
+            ok = "yes" if q.passes.all() and q.raw_ok.all() else "all but P2-raw" if q.passes.all() else "**no**" + bad
+            add("step2a0", "validation", row({"residual": "Residual"}.get(fam, fam), four(strategy), f"{q.dev_gain.iloc[0] + 1e-9:.1f}%", f"{q.gain.min() + 1e-9:.1f}%", "/".join(f"{k:+.0f}" for k in q.d_screened), "/".join(f"{k:+.0f}" for k in q.d_raw), ok))
 
 
-REPORTS = {"step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1)}
+def summary():
+    z = pd.read_csv(HERE / "step2a0_tables/room_starts.csv")
+    for p, v in ((TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
+        for near, text in ((True, "yes"), (False, "no")):
+            x = z[(z.plan == p) & (z.wall_within_10_m == near)].set_index("family")
+            add("summary", "room", row(v, text, x.starts["residual"], *[f"{x.points[f]:+.1f} [{x.lo[f]:.1f}, {x.hi[f]:.1f}]" for f in ("SlipMPC", "residual")]))
+
+
+REPORTS = {"summary": ("phase2_decision_summary.md", summary), "step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1)}
 
 if __name__ == "__main__":
     bad = 0
@@ -189,7 +242,7 @@ if __name__ == "__main__":
         build()
         text = (DOCS / doc).read_text().replace("**", "")
         for table, rows in out[name].items():
-            missing = [r for r in rows if r not in text]
+            missing = [r for r in rows if r.replace("**", "") not in text]
             bad += len(missing)
             print(f"{name}, {table}: {len(rows) - len(missing)} of {len(rows)} rows found")
             for r in rows if "--print" in sys.argv else missing:

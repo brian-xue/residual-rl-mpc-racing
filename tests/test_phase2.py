@@ -373,6 +373,17 @@ class Phase2Oracle(unittest.TestCase):
         self.assertEqual(added.cells_of("cap"), [("c0.65_v8.4", 0.8), ("c0.50_v8.4", 1.0), ("c0.55_v8.4", 1.0), ("c0.60_v8.4", 1.0), ("c0.65_v8.4", 1.0)])
 
 
+    def test_every_cell_counts_once(self):
+        """At friction 0.6 a plan that keeps the cap of 0.6 has two names. Two stages drove it once under each."""
+        with mock.patch.object(sys, "path", [str(bench.ROOT / "results/phase2"), *sys.path]):
+            runs = runpy.run_path(str(bench.ROOT / "results/phase2/step2a0_added.py"), run_name="added")["load"]()
+        for mu in bench.spec()["mu_scale"]["main"]:
+            for kind, d in oracle.at_level(runs, mu).items():
+                if kind in ("laps", "p2", "stints"):
+                    key = ["plan", "controller", "track", "scenario", *(["raw", "screened"] if kind == "p2" else [])]
+                    self.assertFalse(d.duplicated(key).any(), (kind, mu))
+
+
 class Phase2Friction(unittest.TestCase):
     """The friction estimators of step 2A-1 (results/phase2), on a made-up stretch of cornering."""
 
@@ -542,6 +553,11 @@ class Phase2Scores(unittest.TestCase):
     def test_step1_report_says_what_its_tables_say(self):
         with self.assertRaises(SystemExit) as end, mock.patch("builtins.print"):
             runpy.run_path(str(bench.ROOT / "results/phase2/check_step1_report.py"))
+        self.assertEqual(end.exception.code, False)
+
+    def test_step2_reports_say_what_their_tables_say(self):
+        with self.assertRaises(SystemExit) as end, mock.patch("builtins.print"), mock.patch.object(sys, "argv", ["check"]):
+            runpy.run_path(str(bench.ROOT / "results/phase2/check_step2_reports.py"), run_name="__main__")
         self.assertEqual(end.exception.code, False)
 
     def test_common_safety_budget(self):

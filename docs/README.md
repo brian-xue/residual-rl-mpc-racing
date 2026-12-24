@@ -13,6 +13,9 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [phase2_benchmark.md](phase2_benchmark.md) | The Phase II benchmark: scenarios, timing, scores, rules, checks |
 | [phase2_step1.md](phase2_step1.md) | Phase II, step 1: 16 speed plans. Phase I stays the baseline |
 | [phase2_step15.md](phase2_step15.md) | Phase II, step 1.5: pushes while driving. Faster plans recover less often |
+| [phase2_step2a0.md](phase2_step2a0.md) | Phase II, step 2A-0: a speed planner that knows the true friction |
+| [phase2_step2a1.md](phase2_step2a1.md) | Phase II, step 2A-1: how well friction can be told from recorded laps |
+| [phase2_decision_summary.md](phase2_decision_summary.md) | What steps 1 to 2A-1 say together, and what to do next |
 | [releases/v1.0.0.md](releases/v1.0.0.md) | Notes of the Phase I release |
 
 ## Experiment records by stage
