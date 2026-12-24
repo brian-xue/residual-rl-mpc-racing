@@ -241,6 +241,30 @@ def corners(which="dev") -> pd.DataFrame:
     return t.join(g[["time_share", "information_share"]].sum().div(n, level="track", axis=0)).assign(laps=g.size()).reset_index()
 
 
+def transients(which="dev") -> pd.DataFrame:
+    """Steady against transient cornering at the same lateral acceleration: friction information per second in every state the car passes
+    through, Phase I plan, start 0, all controllers. In units of the information that makes +-0.05 a two-sigma effect in one second."""
+    from step2a1_data import load
+
+    laps, rows, col = load(which)
+    q = laps[laps.mu.isin(MU) & (laps.start == 0) & (laps.plan == "v8.4_a4_b4") & (laps.failure == "")]
+    out = []
+    for x in q.itertuples():
+        d = rows[x.first:x.last]
+        gain = (whitened_sensitivity(d, col, x.mu) ** 2).sum(axis=1) / TS * 0.025**2
+        v, r = (d[:, col[c]] for c in ("v", "yaw_rate"))
+        lat, turn, ax = np.abs(v * r)[:-1], np.abs(np.diff(r)) / TS, np.abs(np.diff(v)) / TS
+        out.append(pd.DataFrame(dict(mu=x.mu, gain=gain, lat=pd.cut(lat, [1.5, 3, 4, 6]), yaw=np.where(turn < 3, "steady", "turning in or out"), long=np.where(ax < 1.5, "coasting", "braking or accelerating"))))
+    d = pd.concat(out).dropna()
+    return d.groupby(["mu", "lat", "long", "yaw"], observed=True).gain.agg(["size", "mean"]).rename(columns=dict(size="steps", mean="information_per_second")).reset_index()
+
+
+def whitened_sensitivity(rows, col, mu, e=0.005):
+    """Change of the predicted yaw rate and sideslip per unit of friction, in units of the low noise."""
+    w = whitener(rows, col, NOISE["low"], mu=mu)
+    return w((step(rows, col, mu + e) - step(rows, col, mu - e)) / (2 * e))
+
+
 if __name__ == "__main__":
     c = load_config()
     set_plant(c["model"], c["tire"])
@@ -258,6 +282,9 @@ if __name__ == "__main__":
         d.to_csv(OUT / f"{name}.csv", index=False, float_format="%.4g")
         keys = [k for k in ("mu", "plan", "noise", "tires", "where") if k in d]
         print(f"\n{name}\n", d.groupby(keys, sort=False).mean(numeric_only=True).round(4).to_string())
+    t = transients()
+    t.to_csv(OUT / "transients.csv", index=False, float_format="%.4g")
+    print("\ntransients\n", t.pivot_table(index=["lat", "long", "yaw"], columns="mu", values=["information_per_second", "steps"], observed=True).round(3).to_string())
     t = corners()
     t.to_csv(OUT / "corners.csv", index=False, float_format="%.4g")
     print("\ncorners\n", t.sort_values(["track", "information_share"], ascending=[True, False]).groupby("track").head(4).round(3).to_string(index=False))

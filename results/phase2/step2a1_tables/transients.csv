@@ -1,0 +1,49 @@
+mu,lat,long,yaw,steps,information_per_second
+0.6,"(1.5, 3.0]",braking or accelerating,steady,678,0.1162
+0.6,"(1.5, 3.0]",braking or accelerating,turning in or out,196,0.1466
+0.6,"(1.5, 3.0]",coasting,steady,1390,0.01555
+0.6,"(1.5, 3.0]",coasting,turning in or out,204,0.1211
+0.6,"(3.0, 4.0]",braking or accelerating,steady,1154,0.3452
+0.6,"(3.0, 4.0]",braking or accelerating,turning in or out,119,0.2472
+0.6,"(3.0, 4.0]",coasting,steady,698,0.09076
+0.6,"(3.0, 4.0]",coasting,turning in or out,102,0.3052
+0.6,"(4.0, 6.0]",braking or accelerating,steady,2292,0.4596
+0.6,"(4.0, 6.0]",braking or accelerating,turning in or out,111,0.5698
+0.6,"(4.0, 6.0]",coasting,steady,2923,0.2574
+0.6,"(4.0, 6.0]",coasting,turning in or out,130,0.5213
+0.65,"(1.5, 3.0]",braking or accelerating,steady,767,0.05942
+0.65,"(1.5, 3.0]",braking or accelerating,turning in or out,215,0.09173
+0.65,"(1.5, 3.0]",coasting,steady,1431,0.005603
+0.65,"(1.5, 3.0]",coasting,turning in or out,197,0.04966
+0.65,"(3.0, 4.0]",braking or accelerating,steady,1283,0.1822
+0.65,"(3.0, 4.0]",braking or accelerating,turning in or out,165,0.1643
+0.65,"(3.0, 4.0]",coasting,steady,706,0.04816
+0.65,"(3.0, 4.0]",coasting,turning in or out,117,0.1343
+0.65,"(4.0, 6.0]",braking or accelerating,steady,2373,0.2668
+0.65,"(4.0, 6.0]",braking or accelerating,turning in or out,147,0.395
+0.65,"(4.0, 6.0]",coasting,steady,3232,0.1483
+0.65,"(4.0, 6.0]",coasting,turning in or out,163,0.3154
+0.8,"(1.5, 3.0]",braking or accelerating,steady,826,0.01234
+0.8,"(1.5, 3.0]",braking or accelerating,turning in or out,245,0.02701
+0.8,"(1.5, 3.0]",coasting,steady,1344,0.001504
+0.8,"(1.5, 3.0]",coasting,turning in or out,205,0.01201
+0.8,"(3.0, 4.0]",braking or accelerating,steady,1243,0.04255
+0.8,"(3.0, 4.0]",braking or accelerating,turning in or out,224,0.05036
+0.8,"(3.0, 4.0]",coasting,steady,685,0.009959
+0.8,"(3.0, 4.0]",coasting,turning in or out,110,0.04315
+0.8,"(4.0, 6.0]",braking or accelerating,steady,2220,0.06614
+0.8,"(4.0, 6.0]",braking or accelerating,turning in or out,265,0.09225
+0.8,"(4.0, 6.0]",coasting,steady,3148,0.0372
+0.8,"(4.0, 6.0]",coasting,turning in or out,277,0.08572
+1,"(1.5, 3.0]",braking or accelerating,steady,817,0.002917
+1,"(1.5, 3.0]",braking or accelerating,turning in or out,241,0.005981
+1,"(1.5, 3.0]",coasting,steady,1338,0.0003735
+1,"(1.5, 3.0]",coasting,turning in or out,204,0.003336
+1,"(3.0, 4.0]",braking or accelerating,steady,1256,0.009561
+1,"(3.0, 4.0]",braking or accelerating,turning in or out,252,0.01297
+1,"(3.0, 4.0]",coasting,steady,727,0.00257
+1,"(3.0, 4.0]",coasting,turning in or out,127,0.0102
+1,"(4.0, 6.0]",braking or accelerating,steady,2067,0.0155
+1,"(4.0, 6.0]",braking or accelerating,turning in or out,337,0.02219
+1,"(4.0, 6.0]",coasting,steady,3032,0.009296
+1,"(4.0, 6.0]",coasting,turning in or out,328,0.02064

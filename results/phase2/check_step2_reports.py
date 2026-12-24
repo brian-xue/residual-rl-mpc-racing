@@ -1,0 +1,167 @@
+"""Do the reports of steps 1.5, 2A-0 and 2A-1 say what the generated tables say? Rebuilds the rows of their result tables and looks each one up.
+
+    uv run python results/phase2/check_step2_reports.py            # check
+    uv run python results/phase2/check_step2_reports.py --print    # show the rows, ready to paste
+    uv run python results/phase2/check_step2_reports.py step2a1    # only one report
+"""
+
+import pathlib
+import sys
+
+import numpy as np
+import pandas as pd
+
+HERE = pathlib.Path(__file__).parent
+DOCS = HERE.parents[1] / "docs"
+MPC, RL = "slip-mpc", ["slip-rl:0", "slip-rl:1", "slip-rl:2"]
+P1, TEN, FOURTEEN = "v8.4_a4_b4", "v10_a4_b4", "v14_a4_b4"
+row = lambda *cells: "|" + "".join(f" {c} |" if c != "" else " |" for c in cells)  # noqa: E731
+out = {}
+
+
+def add(report, table, *rows):
+    out.setdefault(report, {}).setdefault(table, []).extend(rows)
+
+
+def share(x):
+    """Percent, without pretending that a few steps are none."""
+    return "0" if x == 0 else "< 0.01%" if x < 0.01 else f"{x:.2g}%" if x < 1 else f"{x + 1e-9:.1f}%" if x < 10 else f"{x + 1e-9:.0f}%"
+
+
+def secs(x):
+    return "never" if not np.isfinite(x) else f"{x + 1e-9:.0f} s" if x >= 10 else f"{x + 1e-9:.1f} s"
+
+
+# ------------------------------------------------------------------------------------------------ step 2A-1
+def step2a1():
+    rd = lambda n: pd.read_csv(HERE / f"step2a1_tables/{n}.csv")  # noqa: E731
+    c, s = rd("criteria"), rd("scores")
+    q = c[c.case == "exact"].set_index("estimator")
+    real = ["noise low", "tires 5% softer", "tires 5% stiffer"]
+    for e in ("constant", "innovation", "window", "classifier", "network", "lap", "lap, tires"):
+        x, r = q.loc[e], c[(c.estimator == e) & c.case.isin(real)]
+        fails = [n for n, k in enumerate(("screening", "no_long_errors", "used", "early"), 1) if not x[k]]
+        later = [n for n, k in enumerate(("screening", "no_long_errors", "used", "early"), 1) if not r[k].all()]
+        add("step2a1", "estimators, exact signals", row(e, f"{share(x.useful_08)} / {share(x.useful_10)}", f"{secs(x.reach_s_08)} / {secs(x.reach_s_10)}", "all met" if not fails else "fails " + ", ".join(map(str, fails)), "all met" if not later else "fails " + ", ".join(map(str, later))))
+    names = {"exact": "Exact", "noise low": "Small noise", "tires 5% softer": "Small noise, tires 5% softer", "tires 5% stiffer": "Small noise, tires 5% stiffer", "noise medium": "Medium noise (not required)"}
+    for case, label in names.items():
+        z = s[(s.case == case) & (s.estimator == "lap, tires")].set_index("mu")
+        add("step2a1", "lap, tires", row(label, f"{share(z.dangerous[0.6])} / {share(z.dangerous[0.65])}", f"{max(z.longest_s[0.6], z.longest_s[0.65]):.3g} s", f"{share(z.useful[0.8])} / {share(z.useful[1.0])}", f"{secs(z.reach_s_median[0.8])} / {secs(z.reach_s_median[1.0])}", f"{secs(z.reach_s_90[0.8])} / {secs(z.reach_s_90[1.0])}"))
+    levels = [0.55, 0.6, 0.625, 0.65, 0.7, 0.75, 0.8, 0.875, 0.95, 1.0]
+    for case in ("exact", "noise low"):
+        for e in ("constant", "innovation", "network", "window", "lap", "lap, tires"):
+            z = s[(s.case == case) & (s.estimator == e)].set_index("mu")
+            add("step2a1", f"mean error, {case}", row(e, *[f"{z.mae[m]:.3f}" for m in levels]))
+    m = rd("memory")
+    for case in ("exact", "noise low"):
+        z = m[(m.case == case)].pivot(index="memory_s", columns="mu", values="useful")
+        add("step2a1", "memory", row({"exact": "Exact", "noise low": "Small noise"}[case], *[f"{z.loc[k, 0.8]:.0f} / {z.loc[k, 1.0]:.0f}%" for k in (1, 5, 10, 20, 40, np.inf)]))
+    k = rd("tire_curve").set_index("share_of_peak")
+    for u in (0.3, 0.5, 0.8):
+        x = k.loc[u]
+        add("step2a1", "tire curve", row(f"{100 * u:.0f}%", f"{x.below_linear_percent:.0f}%", f"{x.force_change_percent_for_10_percent_friction:.1f}%", f"{x.stiffness_error_percent_that_looks_the_same:.{0 if x.stiffness_error_percent_that_looks_the_same >= 10 else 1}f}%"))
+    i = rd("information")
+    i = i[i.plan == P1].groupby("where")[["time_share", "information_share"]].mean() * 100
+    i.loc["straights"] = i.loc["straight"] + i.loc["braking, straight"]
+    for w, label, n in (("braking in a corner", "Braking in a corner", 0), ("accelerating in a corner", "Accelerating in a corner", 0), ("steady corner", "Steady cornering", 0), ("straights", "Straights, braking on straights", 1)):
+        add("step2a1", "where", row(label, f"{i.time_share[w]:.0f}%", f"{i.information_share[w]:.{n}f}%"))
+    b = rd("time_to_estimate")
+    b = b[(b.noise == "low") & (b.tires == "stiffness within 5%")].fillna(dict(seconds=np.inf, metres=np.inf)).groupby(["mu", "plan"])[["seconds", "metres"]].median()
+    for mu in (0.6, 0.65, 0.8, 1.0):
+        cell = lambda p: "not within a lap" if not np.isfinite(b.seconds[mu, p]) else f"{b.seconds[mu, p] + 1e-9:.0f} s, {b.metres[mu, p]:.0f} m"  # noqa: B023, E731
+        add("step2a1", "best possible", row(f"{mu:.2f}", *[cell(p) for p in (P1, TEN, FOURTEEN)]))
+    if (HERE / "step2a1_tables/criteria_val.csv").exists():
+        v = rd("criteria_val")
+        for case, label in names.items():
+            a, b = (t[(t.case == case) & (t.estimator == "lap, tires")].iloc[0] for t in (c, v))
+            add("step2a1", "validation", row(label, *[f"{share(z.dangerous_06)} / {share(z.dangerous_065)}" for z in (a, b)], *[f"{share(z.useful_08)} / {share(z.useful_10)}" for z in (a, b)], *[f"{secs(z.reach_s_08)} / {secs(z.reach_s_10)}" for z in (a, b)]))
+
+
+# ------------------------------------------------------------------------------------------------ step 1.5
+def step15():
+    rd = lambda n: pd.read_csv(HERE / f"step15_tables/{n}.csv")  # noqa: E731
+    name = {MPC: "SlipMPC", RL[0]: "s0", RL[1]: "s1", RL[2]: "s2"}
+    e = rd("speed_effect").set_index(["group", "controller", "plan"])
+    o = rd("overview").set_index(["plan", "controller"])
+    cell = lambda x: f"{x.points:+.1f} [{x.lo:+.1f}, {x.hi:+.1f}] | {x.new} / {x.saved}"  # noqa: E731
+    for c in (MPC, *RL):
+        x = o.loc[(P1, c)]
+        add("step15", "same push, faster plan", row(name[c], f"{100 * x.failed / (x.runs - x.no_reference):.1f}%", cell(e.loc[("all", c, TEN)]), cell(e.loc[("all", c, FOURTEEN)])))
+    g, h = rd("gap").set_index(["seed", "plan"]), rd("gap_change").set_index(["seed", "plan"])
+    for s in (*RL, "all seeds"):
+        ch = lambda p: f"{h.points[s, p]:+.1f} [{h.lo[s, p]:+.1f}, {h.hi[s, p]:+.1f}]"  # noqa: B023, E731
+        add("step15", "residual against SlipMPC", row(name.get(s, s), *[f"{g.gap[s, p]:.1f}" for p in (P1, TEN, FOURTEEN)], ch(TEN), ch(FOURTEEN)))
+
+    def by(t, key, order, label):
+        t = t.assign(family=np.where(t.controller == MPC, "m", "r")).groupby([key, "family", "plan"])[["runs", "failed"]].sum()
+        x = 100 * t.failed / t.runs
+        for k in order:
+            add("step15", f"by {key}", row(label(k), *[" / ".join(f"{x[k, f, p]:.0f}" for p in (P1, TEN, FOURTEEN)) for f in "mr"]))
+
+    t = rd("by_place")
+    by(t[t.level.isin(["moderate", "strong"])], "place", ("straight", "approach", "braking", "entry", "apex", "exit"), lambda k: k.capitalize())
+    by(rd("by_friction"), "mu_scale", (0.6, 0.65, 0.8, 1.0), lambda k: f"Friction {k}")
+    t = rd("by_size")
+    by(t.assign(push=t.kind + ", " + t.level), "push", ("side, moderate", "side, strong", "yaw, moderate", "yaw, strong"), lambda k: k.capitalize())
+    for pl, label in ((P1, "8.4 m/s"), (TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
+        for fam, cs in (("SlipMPC", [MPC]), ("residual", RL)):
+            x = o.loc[[(pl, c) for c in cs]]
+            j = lambda col, f: " / ".join(f.format(v) for v in x[col])  # noqa: B023, E731
+            add("step15", "what became of the runs", row(f"{label}, {fam}", x.runs.sum(), x.no_reference.sum(), x.failed.sum(), x.not_recovered.sum(), x.recovered.sum(), j("recovery_s_median", "{:.2f}") + " s", j("recovery_s_95", "{:.1f}") + " s", j("time_lost_ms_mean", "{:.0f}") + " ms"))
+    if (HERE / "step15_tables/p2_in_motion.csv").exists():
+        m = rd("p2_in_motion").set_index(["set", "plan", "controller"])
+        for st, label in (("screened", "P2-screened"), ("raw", "P2-raw")):
+            for pl, v in ((P1, "8.4"), (TEN, "10"), (FOURTEEN, "14")):
+                x = m.loc[[(st, pl, c) for c in (MPC, *RL)]]
+                j = lambda col: f"{x[col].iloc[0]} · " + "/".join(str(k) for k in x[col].iloc[1:])  # noqa: B023, E731
+                add("step15", "P2 in motion", row(f"{label}, {v} m/s", j("failed_reset"), j("failed_motion"), j("only_reset"), j("only_motion"), f"{x.same.min():.1f}%"))
+
+
+# ------------------------------------------------------------------------------------------------ step 2A-0
+def plan_name(p):
+    """c0.80_v10_x -> 0.80 · 10 x: share of the grip in corners, top speed, x = longitudinal limits scaled too. Fixed plans: their speed."""
+    if p == P1:
+        return "Phase I"
+    if p.startswith("v"):
+        return f"{p.split('_')[0][1:]} m/s"
+    share_, v, *x = p.split("_")
+    return f"{'fixed ' if share_[0] == 'f' else ''}{share_[1:]} · {v[1:]}{' x' if x else ''}"
+
+
+def step2a0():
+    rd = lambda n: pd.read_csv(HERE / f"step2a0_tables/{n}.csv")  # noqa: E731
+    b, mus = rd("best"), ("0.6", "0.65", "0.8", "1")
+    label = {"A, B, B': best fixed plan": "One fixed plan", "C: top speed knows the friction": "Top speed knows the friction", "D: corners know the friction": "Corners know it",
+             "C, D, E: corners and top speed": "Corners and top speed know it", "C to F: all limits": "All limits know it"}
+    for rules, fam in ((r, f) for r in ("all", "without P2-raw") for f in ("SlipMPC", "residual")):
+        for name, text in label.items():
+            x = b[(b.rules == rules) & (b.family == fam) & (b["set"] == name)].iloc[0]
+            if isinstance(x["plan_0.6"], str):
+                add("step2a0", f"best strategies, {fam}, rules: {rules}", row(text, " / ".join(plan_name(x[f"plan_{m}"]) for m in mus), " / ".join(f"{x[f'gain_{m}']:.1f}" for m in mus), f"{x.gain:.1f}%", x.d_screened, x.d_raw))
+            else:
+                add("step2a0", f"best strategies, {fam}, rules: {rules}", row(text, "none passes", "", "", "", ""))
+    c = rd("cells")
+    for mu in (0.6, 0.65, 0.8, 1.0):
+        q = c[c.mu_scale == mu].set_index(["plan", "family"])
+        for p in q.index.get_level_values(0).unique():
+            m, r = q.loc[(p, "SlipMPC")], q.loc[(p, "residual")]
+            verdict = lambda x: "reference" if p == P1 else "all rules" if x.passes_raw_too else "all but P2-raw" if x.passes else "fails " + ("laps" if not x.laps_ok else "P2-screened" if not x.screened_ok else "flying laps")  # noqa: B023, E731
+            add("step2a0", f"cells at {mu}", row(plan_name(p), f"{m.lap_gain:.1f} / {r.lap_gain:.1f}%", f"{m.unsafe} · {r.unsafe}", f"{m.screened} · {r.screened}", f"{m.raw} · {r.raw}", verdict(m), verdict(r)))
+
+
+REPORTS = {"step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1)}
+
+if __name__ == "__main__":
+    bad = 0
+    for name, (doc, build) in REPORTS.items():
+        if (asked := [a for a in sys.argv[1:] if a in REPORTS]) and name not in asked:
+            continue
+        build()
+        text = (DOCS / doc).read_text().replace("**", "")
+        for table, rows in out[name].items():
+            missing = [r for r in rows if r not in text]
+            bad += len(missing)
+            print(f"{name}, {table}: {len(rows) - len(missing)} of {len(rows)} rows found")
+            for r in rows if "--print" in sys.argv else missing:
+                print("   ", r)
+    sys.exit(bool(bad))

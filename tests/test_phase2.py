@@ -5,6 +5,7 @@
 
 import pathlib
 import runpy
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -362,6 +363,63 @@ class Phase2Oracle(unittest.TestCase):
             np.testing.assert_allclose(r.log.v_plan, np.interp(r.log.s, tk.ref.s, bench.speeds(tk)[0]), atol=1e-6)
             with self.assertRaises(ValueError):
                 bench.add_plans({bench.reference_plan(): {}})
+
+
+class Phase2Friction(unittest.TestCase):
+    """The friction estimators of step 2A-1 (results/phase2), on a made-up stretch of cornering."""
+
+    @classmethod
+    def setUpClass(cls):
+        with mock.patch.object(sys, "path", [str(bench.ROOT / "results/phase2"), *sys.path]):
+            import step2a1_estimators as e
+            import step2a1_observability as o
+        e.set_up()
+        cls.e, cls.o, cls.col = e, o, {k: i for i, k in enumerate(("v", "yaw_rate", "slip", "delta"))}
+
+    def corner(self, mu, n=140, share=0.8):
+        """7 s in a corner at ``share`` of the grip, with the steering and the speed moving a little."""
+        t, k = trim_state(5.0, 0.0, share * mu * NOMINAL_PARAMS["mu"] * 9.81 / 25, mu), np.arange(n)
+        d = np.zeros((n, 4))
+        d[:, 0], d[:, 3] = 5 + 0.2 * np.sin(k / 9), t["delta"] * (1 + 0.1 * np.sin(k / 6))
+        d[0, 1:3] = 5.0 * share * mu * NOMINAL_PARAMS["mu"] * 9.81 / 25, t["beta"]
+        for i in range(n - 1):
+            d[i + 1, 1:3] = self.o.step(d[i:i + 2], self.col, mu)[0]
+        return d
+
+    def test_the_one_step_model_is_the_plant(self):
+        self.assertLess(self.o.check(self.corner(0.8), self.col, 0.8)[0], 1e-9)
+
+    def test_finds_the_friction_and_never_promises_too_much(self):
+        for mu in (0.6, 0.8):
+            for assumed in (1.0, 1 / 1.05, 1 / 0.95):  # the stiffness the estimator assumes
+                *_, tires = self.e.inputs(self.corner(mu), self.col, None, assumed, 1)
+                self.assertLess(abs(tires[-1, 0] - mu), 0.04, (mu, assumed))
+                self.assertLessEqual(tires[:, 1].max(), mu + 0.05, (mu, assumed))
+                self.assertGreater(tires[0, 2], tires[-1, 2])  # evidence adds up
+
+    def test_sees_only_the_past_and_not_the_start(self):
+        d, k = self.corner(0.8), 60
+        want = self.e.inputs(d, self.col, "low", 1.05, 1)
+        early, late = d.copy(), d.copy()
+        early[: self.e.SKIP - 1] = 7.0
+        late[self.e.SKIP + k:] = 7.0
+        for a, b, c in zip(want, self.e.inputs(early, self.col, "low", 1.05, 1), self.e.inputs(late, self.col, "low", 1.05, 1)):
+            np.testing.assert_array_equal(a, b)
+            np.testing.assert_allclose(a[:k], c[:k], rtol=0, atol=1e-9)
+
+    def test_unknown_tires_is_an_average_over_the_stiffness(self):
+        """Against a plain sum over a fine grid of front and rear stiffness errors."""
+        rng, sd = np.random.default_rng(0), self.e.TIRES
+        j = rng.normal(size=(3, 6, 2)) * 15  # three friction levels, six residuals each: change with the stiffness
+        r = rng.normal(size=(3, 6)) * 2
+        c, b = (r**2).sum(axis=1), np.einsum("nk,nki->ni", r, j)
+        a = np.stack([(j[..., 0] ** 2).sum(1), (j[..., 0] * j[..., 1]).sum(1), (j[..., 1] ** 2).sum(1)], axis=1)
+        g = np.linspace(-6 * sd, 6 * sd, 401)
+        f, q = np.meshgrid(g, g, indexing="ij")
+        for n in range(3):
+            e = r[n][:, None, None] - j[n, :, 0][:, None, None] * f - j[n, :, 1][:, None, None] * q
+            want = np.log((np.exp(-0.5 * (e**2).sum(axis=0) - 0.5 * (f**2 + q**2) / sd**2)).sum() * (g[1] - g[0]) ** 2 / (2 * np.pi * sd**2))
+            self.assertAlmostEqual(self.e.unknown_tires(c[n:n + 1], b[n:n + 1], a[n:n + 1])[0], want, places=4)
 
 
 class Phase2Scores(unittest.TestCase):
