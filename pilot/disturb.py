@@ -36,9 +36,11 @@ from .sim import NOMINAL_PARAMS  # noqa: E402
 
 CONFIG = ROOT / "configs/phase2_step15.yaml"
 DIR = ROOT / "benchmarks/phase2_step15"
+CALIBRATION = ROOT / "runs/phase2_step15_calibration.csv.gz"  # every calibration run, not in git
 FROZEN = ("configs/phase2_step15.yaml", "configs/phase2.yaml", "configs/phase1.yaml", "pilot/disturb.py", "pilot/bench.py", "pilot/closedloop.py", "pilot/control.py", "pilot/diagnostics.py",
           "pilot/mpc.py", "pilot/reference.py", "pilot/residual_env.py", "pilot/runner.py", "pilot/tires.py", "pilot/trim.py", "pilot_core/src/kernel.rs", "uv.lock")
 NEAR = 0.05  # [m] a control instant this close before the place counts as being there
+BEFORE = "before the place"  # ``failure`` of a run whose undisturbed twin fails before the car could be pushed
 _C: dict = {}
 
 
@@ -137,14 +139,18 @@ def _start(track, s: float, seconds: float) -> float:
     return k * ds
 
 
+def ids_of(case: dict) -> dict:
+    return {k: v for k, v in case.items() if k != "events"}
+
+
 def simulate(case: dict) -> list[dict]:
     """One place, plan, controller and friction level: the undisturbed run, then every entry of ``case["events"]``.
 
     An event is dict(kind, level, value, side) for a push, dict(kind="offset", draw, ey0, epsi0, dv0) for a P2 draw in motion.
     ``case["whole_lap"]``: drive on to the end of a lap instead of stopping when the car is back to normal."""
-    c, a_lat, mu, s = spec(), bench.spec()["a_lat"], case["mu_scale"], case["s"]
-    tk = bench.all_plans(bench.bench_track(case["track"]))[case["plan"]]
-    L = tk.ref.length
+    c, mu, s = spec(), case["mu_scale"], case["s"]
+    tk = bench.planned_track(case["track"], case["plan"])
+    a_lat, L = bench.requested(tk), tk.ref.length
     if case["controller"] not in _C:
         name, _, seed = case["controller"].partition(":")
         _C[case["controller"]] = make_controller(name, tk.cfg, find(int(seed)) if seed else None)
@@ -168,15 +174,17 @@ def simulate(case: dict) -> list[dict]:
     back = min(seen)[1]
     start = (s - back) % L
     twin = run(tk, ctl, a_lat, mu, start, duration=c["run_in_s"] + window + 1.0)
-    t0 = float(np.interp(back, twin.log.progress, twin.log.t))
     m = {**twin.metrics, "outcome": twin.metrics["outcome"] or "running"}
     why = bench.failure(m)
     fail_t = _when(why, twin) if why else np.inf
-    ids = {k: v for k, v in case.items() if k != "events"}
+    here = np.flatnonzero(twin.log.progress.to_numpy() >= back - NEAR)  # control instants at or after the place: the first is where a disturbance begins
+    if not len(here) and not why:
+        raise RuntimeError(f"the undisturbed car does not reach the place: {ids_of(case)}")
+    t0 = float(twin.log.t.iloc[here[0]]) if len(here) else np.inf
     v0 = float(np.interp(back, twin.log.progress, twin.log.v))
-    base = dict(**ids, start_s=start, v0=v0, twin_failure=why if fail_t <= t0 + window else "", twin_fail_after=fail_t - t0 if why else None)
-    if fail_t <= t0:  # the undisturbed car does not get here
-        return [dict(**base, **e, failure="not reached", safe=False) for e in case["events"]]
+    base = dict(**ids_of(case), start_s=start, v0=v0, twin_failure=why if fail_t <= t0 + window else "", twin_fail_after=fail_t - t0 if why and len(here) else None)
+    if fail_t <= t0:  # the undisturbed car has failed before it could be pushed
+        return [dict(**base, **e, failure=BEFORE, safe=False) for e in case["events"]]
     rows = []
     for e in case["events"]:
         d = Disturbance(back - NEAR, intervals=c["push"]["intervals"], **(dict(offset={k: e[k] for k in ("ey0", "epsi0", "dv0")}) if moved else {dict(side="force", yaw="moment")[e["kind"]]: e["value"] * e["side"]}))
@@ -197,6 +205,8 @@ def measure(r, twin, d: Disturbance, tk, mu) -> dict:
     m = {**r.metrics, "outcome": r.metrics["outcome"] or "running"}
     why = bench.failure(m)
     log = r.log[r.log.t >= d.t - 1e-9]
+    if log.empty:  # being moved ended the run at once
+        return dict(failure=why, safe=why == "", time_s=float(r.end["t"] - d.t), fail_t=0.0, fail_m=0.0, fail_s=d.s)
     lim, step = tk.cfg["limits"], tk.cfg["longitudinal"]["slip_mpc"]["da_max"]
     first = log[log.t <= d.t + 1.0]
     turn = r.log.delta_mpc.diff().abs().loc[first.index] >= lim["sv_max"] * tk.cfg["mpc"]["Ts"] - 1e-4
@@ -228,17 +238,19 @@ def _many(cases):
     return [r for c in cases for r in simulate(c)]
 
 
-def drive(cases: list[dict], workers=8) -> pd.DataFrame:
-    """All cases in parallel, in batches of one track. The order of the rows does not depend on timing."""
+def drive(cases: list[dict], workers=8, setup=None) -> pd.DataFrame:
+    """All cases in parallel, in batches of one track. The order of the rows does not depend on timing. ``setup``: as in ``bench.drive``."""
     size, batches = 12, []
     for t in sorted({c["track"] for c in cases}):
         mine = [(i, c) for i, c in enumerate(cases) if c["track"] == t]
         batches += [mine[k:k + size] for k in range(0, len(mine), size)]
     got, t0, shown = {}, time.time(), 0
     total = sum(len(c["events"]) for c in cases)
-    with ProcessPoolExecutor(min(workers, len(batches))) as ex:
+    with ProcessPoolExecutor(min(workers, len(batches)), initializer=setup) as ex:
         fs = {ex.submit(_many, [c for _, c in b]): b for b in batches}
         for f in as_completed(fs):
+            if f.exception():
+                ex.shutdown(wait=False, cancel_futures=True)  # stop here instead of driving the rest first
             got[fs[f][0][0]] = f.result()
             n = sum(map(len, got.values()))
             if n * 10 // total > shown:
@@ -280,12 +292,17 @@ def p2_cases(tracks, plans, controllers=None) -> list[dict]:
 
 
 # ------------------------------------------------------------------------------------------------ calibration and freeze
-def calibrate(workers=8) -> tuple[dict, pd.DataFrame]:
-    """The size of each push (configs/phase2_step15.yaml, push). Pooled over controllers on purpose."""
+def calibrate(workers=8) -> pd.DataFrame:
+    """Drives every step of both pushes on the calibration tracks (configs/phase2_step15.yaml, push)."""
     c = spec()["push"]
     steps = {k: {f"{v:g}": v for v in vs} for k, vs in c["steps"].items()}
-    d = drive(push_cases(spec()["tracks"]["calibration"], bench.plans().keys() & {bench.reference_plan()}, steps, corners=c["calibration_corners"], keep=spec()["places"]["fixed"]), workers)
-    d = d[d.twin_failure == ""]
+    return drive(push_cases(spec()["tracks"]["calibration"], [bench.reference_plan()], steps, corners=c["calibration_corners"], keep=spec()["places"]["fixed"]), workers)
+
+
+def sizes_of(d: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
+    """The size of each push from the calibration runs. Pooled over controllers on purpose."""
+    c = spec()["push"]
+    d = d[d.twin_failure == ""].copy()
     d["peak"] = d.peak_dey.where(d.safe, np.inf)
     t = d.groupby(["kind", "value"]).peak.median().reset_index(name="median_peak_m")
     t["runs"] = d.groupby(["kind", "value"]).size().to_numpy()
@@ -293,9 +310,10 @@ def calibrate(workers=8) -> tuple[dict, pd.DataFrame]:
     for k in c["steps"]:
         q = t[t.kind == k]
         x, y = np.r_[0.0, q.value], np.r_[0.0, q.median_peak_m]
-        if not (np.isfinite(y).all() and (np.diff(y) > 0).all() and y[-1] >= max(c["levels_m"].values())):
+        if y[-1] < max(c["levels_m"].values()) or not (np.diff(y[np.isfinite(y)]) > 0).all():
             raise ValueError(f"the steps for {k} do not cover the levels:\n{q.to_string(index=False)}")
-        sizes[k] = {n: float(f"{np.interp(z, y, x):.2g}") for n, z in c["levels_m"].items()}
+        ok = np.isfinite(y)  # past the last finite median more than half of the runs fail: np.interp then gives the last step before it
+        sizes[k] = {n: float(f"{np.interp(z, y[ok], x[ok]):.2g}") for n, z in c["levels_m"].items()}
     return sizes, t
 
 
@@ -349,16 +367,21 @@ def main():
     r.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
     if a.cmd == "calibrate":
-        sizes, table = calibrate(a.workers)
+        if (DIR / "manifest.json").exists():
+            sys.exit(f"error: {DIR} exists. The scenarios are fixed; a new version needs its own folder")
+        d = calibrate(a.workers)
+        CALIBRATION.parent.mkdir(exist_ok=True)
+        d.to_csv(CALIBRATION, index=False)
+        sizes, table = sizes_of(d)
         print(table.round(4).to_string(index=False), "\nsizes:", sizes)
         return freeze(sizes, table)
-    m, tracks = frozen(), a.tracks or spec()["tracks"]["main"]
+    m, tracks, changed = frozen(), a.tracks or spec()["tracks"]["main"], changed_code()
     cases = p2_cases(tracks, spec()["plans"]) if a.part == "p2" else push_cases(tracks, spec()["plans"], m["sizes"], mus=spec()["push"]["mu_scale"])
     cases = whole_laps(cases, spec()["whole_laps"]) if a.part == "whole_laps" else cases
     d, out = drive(cases, a.workers), pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     d.to_csv(out / f"{a.part}.csv.gz", index=False, float_format="%.7g", compression=dict(method="gzip", mtime=0))
-    (out / f"{a.part}.json").write_text(json.dumps(dict(git=telemetry._git(), changed_since_freeze=changed_code(), sizes=m["sizes"], tracks=tracks, cases=len(cases), runs=len(d)), indent=1) + "\n")
+    (out / f"{a.part}.json").write_text(json.dumps(dict(git=telemetry._git(), changed_since_freeze=changed, sizes=m["sizes"], tracks=tracks, cases=len(cases), runs=len(d)), indent=1) + "\n")
 
 
 if __name__ == "__main__":

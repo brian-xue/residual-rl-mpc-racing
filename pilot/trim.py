@@ -36,3 +36,27 @@ def trim_state(v: float, a: float, kappa: float, mu_scale: float) -> dict:
     f = axle_forces(np.array([0.0, 0.0, delta, v, 0.0, r, beta]), a, p, law)
     peak = [xi * p["mu"] * fz for xi, fz in ((f["xif"], f["fzf"]), (f["xir"], f["fzr"]))]
     return dict(beta=beta, delta=delta, r=r, a=a, resid=resid, use_f=abs(f["fyf"]) / peak[0], use_r=abs(f["fyr"]) / peak[1])
+
+
+def nearest_trim_state(v: float, a: float, kappa: float, mu_scale: float, use_max=0.95) -> dict:
+    """``trim_state``. Where none exists because the corner asks for more grip than there is: the steady state of the tightest corner in
+    the same direction, at the same speed and acceleration, that needs at most ``use_max`` of either axle's peak force. ``kappa`` in the
+    result tells which corner that is."""
+
+    def steady(share, most):
+        try:
+            z = trim_state(v, a, share * kappa, mu_scale)
+        except ValueError:
+            return None
+        return {**z, "kappa": share * kappa} if max(z["use_f"], z["use_r"]) <= most else None
+
+    if (z := steady(1.0, np.inf)) is not None:
+        return z
+    lo, hi, best = 0.0, 1.0, steady(0.0, use_max)
+    if best is None:
+        raise ValueError(f"no steady state at v={v:.2f}, a={a:.2f}, mu_scale={mu_scale}, not even on a straight")
+    for _ in range(12):
+        mid = 0.5 * (lo + hi)
+        z = steady(mid, use_max)
+        lo, hi, best = (mid, hi, z) if z is not None else (lo, mid, best)
+    return best

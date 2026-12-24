@@ -22,9 +22,11 @@ push:                          # constant for two control intervals (0.1 s), in 
   kinds: {side: "force at the centre of gravity [N]", yaw: "moment around it [N m]"}
   # Size: the push whose median peak deviation from the undisturbed run is 5 / 10 / 20 cm. Calibration tracks, Phase I plan,
   # all controllers, friction levels, directions and fixed places pooled; a failed run counts as larger than any deviation.
-  # Interpolated between the steps below and rounded to two digits. No result is shown per controller at this stage.
+  # Interpolated between the steps below and rounded to two digits. Where the median jumps past the level because more than half of the
+  # runs fail, the last step before the jump. No result is shown per controller at this stage.
   levels_m: {mild: 0.05, moderate: 0.10, strong: 0.20}
-  steps: {side: [10, 20, 30, 45, 60], yaw: [0.5, 1.0, 1.5, 2.25, 3.0]}
+  # A first round went up to 3.0 N m, where more than half of the runs fail. The steps near that point are finer now; the rule is the same.
+  steps: {side: [20, 30, 45, 60], yaw: [1.5, 2.25, 2.5, 2.6, 2.7, 2.8]}
   calibration_corners: 1       # per track: the first corner that qualifies
 
   # friction levels per size. Mild pushes rarely cause a failure; they are for recovery time and time lost

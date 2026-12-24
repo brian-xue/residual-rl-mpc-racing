@@ -279,6 +279,11 @@ class Phase2Disturbances(unittest.TestCase):
         self.assertGreater(r[0]["peak_dey"], 0.01)
         self.assertLess(abs(r[0]["time_lost"]), 0.05)
         self.assertGreater(r[1]["fail_t"], 0.0)
+        # a car that crashes on its own before it could be pushed: reported, not driven
+        with mock.patch.dict(disturb._C, crash=bench._Constant(0.4, 0.0)):
+            r = disturb.simulate(dict(track="Austin", corner=p.corner, place=p.place, turn=p.turn, s=p.s, plan=bench.reference_plan(), controller="crash", mu_scale=0.8, events=ev))
+        self.assertEqual({x["failure"] for x in r}, {disturb.BEFORE})
+        self.assertTrue(all(x["twin_failure"] for x in r))
 
     def test_places(self):
         d, g = disturb.places("Catalunya"), bench.scenarios_of("Catalunya")["gates"].set_index("sector")

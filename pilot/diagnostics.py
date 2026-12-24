@@ -115,7 +115,7 @@ def sector_profile(log: pd.DataFrame, track, gates: pd.DataFrame, start_s: float
     set_plant(cfg["model"], cfg["tire"])
     veh = vehicle_params(mu_scale)
     sp_ = cfg["speed_plan"]
-    v_ref = track.plan(min(8.0, sp_["a_lat_cap"]), None, sp_["friction_ellipse"])
+    v_ref = track.plan(sp_["a_lat_cap"], None, sp_["friction_ellipse"])
     d_max, a_step = cfg["limits"]["sv_max"] * cfg["mpc"]["Ts"], cfg["longitudinal"]["slip_mpc"]["da_max"]
     d = log[(log.progress > edges[0] - 2.0) & (log.progress < edges[-1] + 2.0)].copy()
     lim = veh["a_max"] * np.minimum(1.0, veh["v_switch"] / np.maximum(d.v, 1e-3))  # what the motor can give

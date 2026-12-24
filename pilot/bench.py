@@ -66,6 +66,19 @@ def plans() -> dict:
     return {f"v{v:g}_a{a:.3g}_b{b:.3g}": dict(v_cap=v, a_acc=a, a_dec=b) for v in p["v_cap"] for a in p["a_acc"] for b in p["a_dec"]}
 
 
+def add_plans(extra: dict, **cfg):
+    """More plans for ``simulate`` in this process: {name: limits}. The grid of the benchmark and its scenarios stay as they are.
+    ``cfg``: further settings of these plans, e.g. start=dict(beyond_grip="nearest")."""
+    if clash := set(extra) & set(plans()):
+        raise ValueError(f"already in the grid: {sorted(clash)}")
+    _C.setdefault("extra_plans", {}).update(extra)
+    _C["extra_cfg"] = cfg
+
+
+def limits_of(plan: str) -> dict:
+    return {**_C.get("extra_plans", {}), **plans()}[plan]
+
+
 def reference_plan() -> str:
     return next(iter(plans()))
 
@@ -89,6 +102,21 @@ def with_plan(track: Track, limits: dict) -> Track:
     return t
 
 
+def planned_track(name: str, plan: str, direction="forward") -> Track:
+    """The track with one plan, from the grid or added, cached per process."""
+    key = ("plan", name, direction, plan)
+    if key not in _C:
+        _C[key] = with_plan(bench_track(name, direction), limits_of(plan))
+        if plan not in plans():
+            _C[key].cfg.update(_C["extra_cfg"])
+    return _C[key]
+
+
+def requested(track: Track) -> float:
+    """The lateral level given to ``pilot.runner.run``: high enough that the plan's own cap is what is driven."""
+    return max(float(spec()["a_lat"]), track.cfg["speed_plan"]["a_lat_cap"])
+
+
 def all_plans(track: Track) -> dict:
     """{plan name: the track with that plan}, made once per track: computing a speed profile takes longer than a short run."""
     if not hasattr(track, "_all_plans"):
@@ -99,7 +127,7 @@ def all_plans(track: Track) -> dict:
 def speeds(track: Track):
     """(v, a) of the plan that is driven, at every point of the line."""
     sp_ = track.cfg["speed_plan"]
-    v = track.plan(min(spec()["a_lat"], sp_["a_lat_cap"]), None, sp_["friction_ellipse"])
+    v = track.plan(sp_["a_lat_cap"], None, sp_["friction_ellipse"])
     return v, v * np.gradient(v, track.ref.ds)
 
 
@@ -416,10 +444,7 @@ def simulate(job, traces=None):
     ``tables``: sectors and profile (stints), inputs (learned controllers).
     ``traces``: folder for the full telemetry of the run (docs/telemetry.md); pilot.replay can draw it."""
     base = bench_track(job["track"], job["direction"])
-    key = ("plan", job["track"], job["direction"], job["plan"])
-    if key not in _C:
-        _C[key] = with_plan(base, plans()[job["plan"]])
-    tk = _C[key]
+    tk = planned_track(job["track"], job["plan"], job["direction"])
     name, _, seed = job["controller"].partition(":")
     kc = ("controller", job["controller"])
     if kc not in _C:
@@ -427,7 +452,7 @@ def simulate(job, traces=None):
         if seed:
             t = (_C.get("scenarios") or load_scenarios())["policy_inputs"]
             _C[kc].policy.model = InputRecorder(_C[kc].policy.model, t[t.seed == int(seed)])
-    ctrl, a_lat, L = _C[kc], spec()["a_lat"], tk.ref.length
+    ctrl, a_lat, L = _C[kc], requested(tk), tk.ref.length
     gates, starts, draws = (scenarios_of(job["track"], job["direction"])[k] for k in ("gates", "starts", "p2_draws"))
     kind, k, extra = job["kind"], job["scenario"], {}
 
@@ -495,8 +520,9 @@ def _many(js, traces=None):
     return [simulate(j, traces) for j in js]
 
 
-def drive(jobs, workers=8, traces=None):
-    """All jobs in parallel, same-track batches. Returns {name: table} for the kinds driven and TABLES; row order does not depend on timing."""
+def drive(jobs, workers=8, traces=None, setup=None):
+    """All jobs in parallel, same-track batches. Returns {name: table} for the kinds driven and TABLES; row order does not depend on timing.
+    ``setup``: called once in every worker process, e.g. to add plans."""
     cost = dict(laps=1.0, p2=0.06, recovery=2.0, stints=6.0)
     batches = []
     for t in sorted({j["track"] for j in jobs}):
@@ -512,7 +538,7 @@ def drive(jobs, workers=8, traces=None):
     batches.sort(key=lambda b: -sum(cost[j["kind"]] for _, j in b))
     got, t0 = {}, time.time()
     n = 0
-    with ProcessPoolExecutor(min(workers, len(batches))) as ex:
+    with ProcessPoolExecutor(min(workers, len(batches)), initializer=setup) as ex:
         fs = {ex.submit(_many, [j for _, j in b], traces): b for b in batches}
         for f in as_completed(fs):
             got.update(zip([i for i, _ in fs[f]], f.result()))

@@ -42,7 +42,14 @@ Written before the comparison was driven. Settings: [configs/phase2_step15.yaml]
 
 The first five are the same points on the map for every plan and controller. "Braking" is an event, not a place, and is reported separately.
 
-**Size of the pushes.** Mild, moderate and strong pushes are those that move the car 5, 10 and 20 cm off its path (median of the largest deviation). They are found on the six validation tracks, one corner each, with the Phase I plan only and all controllers and friction levels pooled. No result per controller is looked at. The validation tracks are used for nothing else here.
+**Size of the pushes.** Mild, moderate and strong pushes are those that move the car 5, 10 and 20 cm off its path (median of the largest deviation). They are found on the six validation tracks, one corner each, with the Phase I plan only and all controllers and friction levels pooled. A failed run counts as larger than any deviation. No result per controller is looked at. The validation tracks are used for nothing else here. A first round of steps was too coarse near the strong yaw push, where the median jumps because half of the runs fail; it was repeated with finer steps and the same rule. The result:
+
+| Push, for 0.1 s | Mild | Moderate | Strong |
+| --- | --- | --- | --- |
+| Side force [N] | 20 | 35 | 55 |
+| Yaw moment [N m] | 1.5 | 2.2 | 2.7 |
+
+A side force of 55 N is 1.5 times the car's weight, a short hit from another car rather than a gust of wind.
 
 **Conditions.** SlipMPC and residual seeds 0, 1, 2; `v8.4_a4_b4`, `v10_a4_b4`, `v14_a4_b4`; friction 0.6, 0.65, 0.8, 1.0 (mild pushes: 0.6 and 1.0). No scenario is removed because every controller fails it.
 
@@ -62,4 +69,4 @@ H1 and H2 use the moderate and strong pushes at the five fixed places, both kind
 
 **Check of the early stop.** 240 of the pushes are driven to the end of the lap, to see whether a recovered car stays recovered.
 
-**Cost.** A trial on one calibration track gave about 40 short runs per second with 8 workers. Pushes: 57,600 runs and 5,760 references, about 25 minutes. P2 in motion: 5,196 draws, about 11 minutes. All 34 corners, with three sizes at every friction level, would take twice as long and mostly add corners where the plans do not differ.
+**Cost.** Measured on the calibration tracks: about 20 short runs per second with 8 workers. Pushes: 57,600 runs and 5,760 references, about 50 minutes. P2 in motion: 5,196 draws, about 10 minutes. All 34 corners, with three sizes at every friction level, would take twice as long and mostly add corners where the plans do not differ.

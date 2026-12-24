@@ -31,7 +31,7 @@ from .mpc import CoupledMPC, KinematicMPC, SlipMPC
 from .reference import Reference, speed_plan, wall_safe_raceline
 from .sim import (NOMINAL_PARAMS, SteeringServo, agent, make_env, plant_model, reset_to_state, set_env_params,
                   set_plant, vehicle_params)
-from .trim import trim_state
+from .trim import nearest_trim_state, trim_state
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -220,7 +220,9 @@ class LapSim:
             v0 = max(v0 + dv0, 0.5)
         d0 = r0 = b0 = a0 = 0.0
         if trim_init:
-            tr = trim_state(v0, float(self.aplan_at(scn.start_s)), float(ref.kappa_at(scn.start_s)), scn.mu_scale)
+            # start.beyond_grip: "nearest" is for experiments with faster corners, where a disturbed start may ask for more than the grip
+            steady = nearest_trim_state if cfg.get("start", {}).get("beyond_grip") == "nearest" else trim_state
+            tr = steady(v0, float(self.aplan_at(scn.start_s)), float(ref.kappa_at(scn.start_s)), scn.mu_scale)
             d0, r0, b0, a0 = tr["delta"], tr["r"], tr["beta"], tr["a"]
             psi0 = psi0 - b0  # the course (yaw + sideslip) points along the line
         elif steady_init:
