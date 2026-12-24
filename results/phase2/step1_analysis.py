@@ -7,6 +7,7 @@ results were known (the comparison with SlipMPC's Phase I level, the per-frictio
 """
 
 import argparse
+import functools
 import pathlib
 from concurrent.futures import ProcessPoolExecutor
 
@@ -156,15 +157,38 @@ def screened_draws(runs) -> pd.DataFrame:
     return x[["track", "draw", "mu_scale", "s", "ey0", "epsi0", "dv0", "wall_m", "plans_failed", *[c for c in x if c.startswith("saved_")]]]
 
 
+@functools.lru_cache
+def line_clearance(track):
+    """(positions, wall clearance of a car standing on the line there, lap length)."""
+    tk = bench.bench_track(track)
+    ref, k = tk.ref, np.arange(0, tk.ref.n, 5)
+    return ref.s[k], np.array([tk.geo.wall_clearance(ref.x[i], ref.y[i], ref.psi[i]) for i in k]), ref.length
+
+
+def by_clearance(runs, ahead=10.0, near=0.3) -> pd.DataFrame:
+    """Failed disturbed starts [%], split by whether the line comes closer than ``near`` to a wall in the next ``ahead`` metres.
+    Both numbers were fixed on the development tracks, before any validation result existed."""
+    d = main(runs["p2"])
+    x = d.drop_duplicates(["track", "scenario"])[["track", "scenario", "start_s"]]
+    lo = []
+    for r in x.itertuples():
+        s, c, length = line_clearance(r.track)
+        lo.append(c[np.mod(s - r.start_s, length) <= ahead].min())
+    d = d.merge(x.assign(close=np.array(lo) < near).drop(columns="start_s"), on=["track", "scenario"]).assign(family=lambda y: np.where(y.controller == "slip-mpc", "SlipMPC", "residual"))
+    rows = []
+    for k, q in score.p2_sets(d).items():
+        for (p, fam, close), g in q.groupby(["plan", "family", "close"], sort=False):
+            rows.append({"set": k, "plan": p, "family": fam, "line": f"{'closer than' if close else 'at least'} {near:g} m", "draws": g.groupby(["track", "scenario"]).ngroups, "runs": len(g), "failed": int((~g.safe).sum()), "percent": 100 * float((~g.safe).mean())})
+    return pd.DataFrame(rows).sort_values(["set", "family", "line"], kind="stable").reset_index(drop=True)
+
+
 def near_walls(runs, plans) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(new failures per plan, set and family; how close the line is to a wall per track). ``line_wall``: smallest clearance of a car on the
     line within 2 m of the place of the failure. New: safe on the Phase I plan, failed on this one."""
     clear, share = {}, []
     for t in runs["laps"].track.unique():
-        tk = bench.bench_track(t)
-        ref, k = tk.ref, np.arange(0, tk.ref.n, 5)
-        c = np.array([tk.geo.wall_clearance(ref.x[i], ref.y[i], ref.psi[i]) for i in k])
-        clear[t] = ref.s[k], c, ref.length
+        tk, (s, c, length) = bench.bench_track(t), line_clearance(t)
+        clear[t], k = (s, c, length), np.arange(0, tk.ref.n, 5)
         fast = bench.speeds(bench.with_plan(tk, bench.plans()["v10_a4_b4"]))[0][k] > bench.plans()[REF]["v_cap"]
         share.append(dict(track=t, clearance_min=c.min(), clearance_median=np.median(c), near_share=100 * (c < 0.3).mean(), near_share_above_phase1_speed=100 * (c[fast] < 0.3).mean()))
     at = lambda t, s: clear[t][1][np.abs((clear[t][0] - s + clear[t][2] / 2) % clear[t][2] - clear[t][2] / 2) <= 2.0].min()  # noqa: E731
@@ -372,7 +396,7 @@ def tables(runs, split) -> list[tuple]:
     plans, tracks, sel = list(runs["laps"].plan.unique()), list(runs["laps"].track.unique()), bench.spec()["selection"]
     out = [(("text",), score.select_text, runs, REF, split), (("same_plan",), matched, runs), (("changes",), changes, runs), (("against_slipmpc",), budget, runs), (("rates_friction",), rates, runs, "mu_scale"),
            (("rates_track",), rates, runs, "track"), (("per_grip",), per_grip, runs), (("screened_out",), score.screened_out, runs["p2"]), (("screened_draws",), screened_draws, runs),
-           (("near_walls", "line_clearance"), near_walls, runs, [p for p in plans if p != REF]), (("inputs_outside", "inputs_outside_groups"), outside, runs), (("failure_places",), places, runs, plans)]
+           (("near_walls", "line_clearance"), near_walls, runs, [p for p in plans if p != REF]), (("by_clearance",), by_clearance, runs), (("inputs_outside", "inputs_outside_groups"), outside, runs), (("failure_places",), places, runs, plans)]
     if split == "dev":
         out.append((("plans", "contributions"), contributions, runs))
     if "recovery" in runs:
