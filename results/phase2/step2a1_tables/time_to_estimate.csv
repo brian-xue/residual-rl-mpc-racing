@@ -1,0 +1,373 @@
+plan,controller,track,mu,noise,tires,seconds,metres,sd_after_lap
+v8.4_a4_b4,slip-mpc,Austin,0.65,low,stiffness known,6.1,47.78,0.00881
+v8.4_a4_b4,slip-mpc,Austin,0.65,low,stiffness within 5%,6.35,48.77,0.008813
+v8.4_a4_b4,slip-mpc,Austin,0.65,medium,stiffness known,46.95,318.4,0.02201
+v8.4_a4_b4,slip-mpc,Austin,0.65,medium,stiffness within 5%,47,318.5,0.02203
+v8.4_a4_b4,slip-mpc,Austin,0.8,low,stiffness known,39.5,282.4,0.01845
+v8.4_a4_b4,slip-mpc,Austin,0.8,low,stiffness within 5%,41.45,293.2,0.01922
+v8.4_a4_b4,slip-mpc,Austin,0.8,medium,stiffness known,,,0.04553
+v8.4_a4_b4,slip-mpc,Austin,0.8,medium,stiffness within 5%,,,0.04696
+v8.4_a4_b4,slip-mpc,Austin,1,low,stiffness known,,,0.03935
+v8.4_a4_b4,slip-mpc,Austin,1,low,stiffness within 5%,,,0.0435
+v8.4_a4_b4,slip-mpc,Austin,1,medium,stiffness known,,,0.09645
+v8.4_a4_b4,slip-mpc,Austin,1,medium,stiffness within 5%,,,0.1032
+v8.4_a4_b4,slip-rl:2,Austin,0.6,low,stiffness known,5.85,46.69,0.006661
+v8.4_a4_b4,slip-rl:2,Austin,0.6,low,stiffness within 5%,5.85,46.69,0.006685
+v8.4_a4_b4,slip-rl:2,Austin,0.6,medium,stiffness known,26.85,190,0.01664
+v8.4_a4_b4,slip-rl:2,Austin,0.6,medium,stiffness within 5%,26.85,190,0.01664
+v8.4_a4_b4,slip-rl:2,Austin,0.65,low,stiffness known,6.25,48.39,0.008746
+v8.4_a4_b4,slip-rl:2,Austin,0.65,low,stiffness within 5%,6.5,49.34,0.008765
+v8.4_a4_b4,slip-rl:2,Austin,0.65,medium,stiffness known,46.1,315.8,0.02171
+v8.4_a4_b4,slip-rl:2,Austin,0.65,medium,stiffness within 5%,46.45,317.1,0.02182
+v8.4_a4_b4,slip-rl:2,Austin,0.8,low,stiffness known,38.8,280,0.01776
+v8.4_a4_b4,slip-rl:2,Austin,0.8,low,stiffness within 5%,39.8,284.1,0.01869
+v8.4_a4_b4,slip-rl:2,Austin,0.8,medium,stiffness known,,,0.04361
+v8.4_a4_b4,slip-rl:2,Austin,0.8,medium,stiffness within 5%,,,0.04543
+v8.4_a4_b4,slip-rl:2,Austin,1,low,stiffness known,,,0.03706
+v8.4_a4_b4,slip-rl:2,Austin,1,low,stiffness within 5%,,,0.04135
+v8.4_a4_b4,slip-rl:2,Austin,1,medium,stiffness known,,,0.09042
+v8.4_a4_b4,slip-rl:2,Austin,1,medium,stiffness within 5%,,,0.0979
+v10_a4_b4,slip-mpc,Austin,0.65,low,stiffness known,5.4,47.8,0.00807
+v10_a4_b4,slip-mpc,Austin,0.65,low,stiffness within 5%,5.6,48.6,0.008083
+v10_a4_b4,slip-mpc,Austin,0.65,medium,stiffness known,39.2,295.3,0.02033
+v10_a4_b4,slip-mpc,Austin,0.65,medium,stiffness within 5%,39.2,295.3,0.02033
+v10_a4_b4,slip-mpc,Austin,0.8,low,stiffness known,35.7,278,0.01789
+v10_a4_b4,slip-mpc,Austin,0.8,low,stiffness within 5%,35.85,278.7,0.01855
+v10_a4_b4,slip-mpc,Austin,0.8,medium,stiffness known,,,0.04428
+v10_a4_b4,slip-mpc,Austin,0.8,medium,stiffness within 5%,,,0.04549
+v10_a4_b4,slip-mpc,Austin,1,low,stiffness known,,,0.03874
+v10_a4_b4,slip-mpc,Austin,1,low,stiffness within 5%,,,0.04267
+v10_a4_b4,slip-mpc,Austin,1,medium,stiffness known,,,0.09524
+v10_a4_b4,slip-mpc,Austin,1,medium,stiffness within 5%,,,0.1016
+v10_a4_b4,slip-rl:2,Austin,0.6,low,stiffness known,5.15,46.72,0.006385
+v10_a4_b4,slip-rl:2,Austin,0.6,low,stiffness within 5%,5.15,46.72,0.006426
+v10_a4_b4,slip-rl:2,Austin,0.6,medium,stiffness known,24.9,188.1,0.01605
+v10_a4_b4,slip-rl:2,Austin,0.6,medium,stiffness within 5%,24.9,188.1,0.01606
+v10_a4_b4,slip-rl:2,Austin,0.65,low,stiffness known,5.75,49.18,0.00858
+v10_a4_b4,slip-rl:2,Austin,0.65,low,stiffness within 5%,5.95,49.9,0.008588
+v10_a4_b4,slip-rl:2,Austin,0.65,medium,stiffness known,43.65,316.9,0.02139
+v10_a4_b4,slip-rl:2,Austin,0.65,medium,stiffness within 5%,43.8,317.4,0.02145
+v10_a4_b4,slip-rl:2,Austin,0.8,low,stiffness known,35.7,278.4,0.01749
+v10_a4_b4,slip-rl:2,Austin,0.8,low,stiffness within 5%,36.25,280.7,0.01833
+v10_a4_b4,slip-rl:2,Austin,0.8,medium,stiffness known,,,0.04312
+v10_a4_b4,slip-rl:2,Austin,0.8,medium,stiffness within 5%,,,0.04472
+v10_a4_b4,slip-rl:2,Austin,1,low,stiffness known,,,0.03673
+v10_a4_b4,slip-rl:2,Austin,1,low,stiffness within 5%,,,0.04074
+v10_a4_b4,slip-rl:2,Austin,1,medium,stiffness known,,,0.09
+v10_a4_b4,slip-rl:2,Austin,1,medium,stiffness within 5%,,,0.09685
+v14_a4_b4,slip-mpc,Austin,0.65,low,stiffness known,4.7,47.74,0.00761
+v14_a4_b4,slip-mpc,Austin,0.65,low,stiffness within 5%,4.9,48.54,0.00763
+v14_a4_b4,slip-mpc,Austin,0.65,medium,stiffness known,25.4,193,0.01928
+v14_a4_b4,slip-mpc,Austin,0.65,medium,stiffness within 5%,25.45,193.2,0.01928
+v14_a4_b4,slip-mpc,Austin,0.8,low,stiffness known,24.6,190.2,0.01725
+v14_a4_b4,slip-mpc,Austin,0.8,low,stiffness within 5%,24.85,191.1,0.01778
+v14_a4_b4,slip-mpc,Austin,0.8,medium,stiffness known,,,0.04292
+v14_a4_b4,slip-mpc,Austin,0.8,medium,stiffness within 5%,,,0.04389
+v14_a4_b4,slip-mpc,Austin,1,low,stiffness known,,,0.03734
+v14_a4_b4,slip-mpc,Austin,1,low,stiffness within 5%,,,0.04093
+v14_a4_b4,slip-mpc,Austin,1,medium,stiffness known,,,0.092
+v14_a4_b4,slip-mpc,Austin,1,medium,stiffness within 5%,,,0.09773
+v14_a4_b4,slip-rl:2,Austin,0.6,low,stiffness known,4.5,46.88,0.006303
+v14_a4_b4,slip-rl:2,Austin,0.6,low,stiffness within 5%,4.5,46.88,0.006356
+v14_a4_b4,slip-rl:2,Austin,0.6,medium,stiffness known,21.4,165.7,0.01587
+v14_a4_b4,slip-rl:2,Austin,0.6,medium,stiffness within 5%,21.4,165.7,0.01589
+v14_a4_b4,slip-rl:2,Austin,0.65,low,stiffness known,5.05,49.12,0.0084
+v14_a4_b4,slip-rl:2,Austin,0.65,low,stiffness within 5%,5.35,50.2,0.008409
+v14_a4_b4,slip-rl:2,Austin,0.65,medium,stiffness known,39.95,311.2,0.02101
+v14_a4_b4,slip-rl:2,Austin,0.65,medium,stiffness within 5%,40.05,311.8,0.02105
+v14_a4_b4,slip-rl:2,Austin,0.8,low,stiffness known,25.15,192.4,0.01695
+v14_a4_b4,slip-rl:2,Austin,0.8,low,stiffness within 5%,33.25,278.2,0.01767
+v14_a4_b4,slip-rl:2,Austin,0.8,medium,stiffness known,,,0.04191
+v14_a4_b4,slip-rl:2,Austin,0.8,medium,stiffness within 5%,,,0.04331
+v14_a4_b4,slip-rl:2,Austin,1,low,stiffness known,,,0.03546
+v14_a4_b4,slip-rl:2,Austin,1,low,stiffness within 5%,,,0.03897
+v14_a4_b4,slip-rl:2,Austin,1,medium,stiffness known,,,0.08722
+v14_a4_b4,slip-rl:2,Austin,1,medium,stiffness within 5%,,,0.09326
+v8.4_a4_b4,slip-mpc,Catalunya,0.6,low,stiffness known,10.95,85.8,0.007631
+v8.4_a4_b4,slip-mpc,Catalunya,0.6,low,stiffness within 5%,11.05,86.48,0.007936
+v8.4_a4_b4,slip-mpc,Catalunya,0.6,medium,stiffness known,41.45,305.6,0.01933
+v8.4_a4_b4,slip-mpc,Catalunya,0.6,medium,stiffness within 5%,41.8,307,0.01963
+v8.4_a4_b4,slip-mpc,Catalunya,0.65,low,stiffness known,18.55,144.6,0.01049
+v8.4_a4_b4,slip-mpc,Catalunya,0.65,low,stiffness within 5%,18.6,144.9,0.01059
+v8.4_a4_b4,slip-mpc,Catalunya,0.65,medium,stiffness known,,,0.0264
+v8.4_a4_b4,slip-mpc,Catalunya,0.65,medium,stiffness within 5%,,,0.02647
+v8.4_a4_b4,slip-mpc,Catalunya,0.8,low,stiffness known,46.75,335.3,0.0221
+v8.4_a4_b4,slip-mpc,Catalunya,0.8,low,stiffness within 5%,48.15,345.5,0.02275
+v8.4_a4_b4,slip-mpc,Catalunya,0.8,medium,stiffness known,,,0.05504
+v8.4_a4_b4,slip-mpc,Catalunya,0.8,medium,stiffness within 5%,,,0.05591
+v8.4_a4_b4,slip-mpc,Catalunya,1,low,stiffness known,,,0.04659
+v8.4_a4_b4,slip-mpc,Catalunya,1,low,stiffness within 5%,,,0.05091
+v8.4_a4_b4,slip-mpc,Catalunya,1,medium,stiffness known,,,0.1154
+v8.4_a4_b4,slip-mpc,Catalunya,1,medium,stiffness within 5%,,,0.121
+v8.4_a4_b4,slip-rl:2,Catalunya,0.6,low,stiffness known,11.05,86.58,0.007858
+v8.4_a4_b4,slip-rl:2,Catalunya,0.6,low,stiffness within 5%,11.15,87.31,0.008064
+v8.4_a4_b4,slip-rl:2,Catalunya,0.6,medium,stiffness known,41.6,306.6,0.01985
+v8.4_a4_b4,slip-rl:2,Catalunya,0.6,medium,stiffness within 5%,41.8,307.4,0.02004
+v8.4_a4_b4,slip-rl:2,Catalunya,0.65,low,stiffness known,18.7,145.8,0.01059
+v8.4_a4_b4,slip-rl:2,Catalunya,0.65,low,stiffness within 5%,18.75,146.1,0.01063
+v8.4_a4_b4,slip-rl:2,Catalunya,0.65,medium,stiffness known,,,0.02657
+v8.4_a4_b4,slip-rl:2,Catalunya,0.65,medium,stiffness within 5%,,,0.02658
+v8.4_a4_b4,slip-rl:2,Catalunya,0.8,low,stiffness known,44.45,324.2,0.02124
+v8.4_a4_b4,slip-rl:2,Catalunya,0.8,low,stiffness within 5%,46.05,332,0.022
+v8.4_a4_b4,slip-rl:2,Catalunya,0.8,medium,stiffness known,,,0.05282
+v8.4_a4_b4,slip-rl:2,Catalunya,0.8,medium,stiffness within 5%,,,0.05391
+v8.4_a4_b4,slip-rl:2,Catalunya,1,low,stiffness known,,,0.04363
+v8.4_a4_b4,slip-rl:2,Catalunya,1,low,stiffness within 5%,,,0.04802
+v8.4_a4_b4,slip-rl:2,Catalunya,1,medium,stiffness known,,,0.108
+v8.4_a4_b4,slip-rl:2,Catalunya,1,medium,stiffness within 5%,,,0.114
+v10_a4_b4,slip-mpc,Catalunya,0.6,low,stiffness known,9.55,84.66,0.006978
+v10_a4_b4,slip-mpc,Catalunya,0.6,low,stiffness within 5%,9.7,85.64,0.007466
+v10_a4_b4,slip-mpc,Catalunya,0.6,medium,stiffness known,31.2,245.8,0.01779
+v10_a4_b4,slip-mpc,Catalunya,0.6,medium,stiffness within 5%,32.6,256.4,0.01834
+v10_a4_b4,slip-mpc,Catalunya,0.65,low,stiffness known,13.3,111.3,0.009682
+v10_a4_b4,slip-mpc,Catalunya,0.65,low,stiffness within 5%,13.55,113.4,0.009895
+v10_a4_b4,slip-mpc,Catalunya,0.65,medium,stiffness known,50.1,373.7,0.0245
+v10_a4_b4,slip-mpc,Catalunya,0.65,medium,stiffness within 5%,50.85,379.1,0.02472
+v10_a4_b4,slip-mpc,Catalunya,0.8,low,stiffness known,39.7,310.7,0.02051
+v10_a4_b4,slip-mpc,Catalunya,0.8,low,stiffness within 5%,40.05,312.9,0.02096
+v10_a4_b4,slip-mpc,Catalunya,0.8,medium,stiffness known,,,0.05141
+v10_a4_b4,slip-mpc,Catalunya,0.8,medium,stiffness within 5%,,,0.05198
+v10_a4_b4,slip-mpc,Catalunya,1,low,stiffness known,,,0.04358
+v10_a4_b4,slip-mpc,Catalunya,1,low,stiffness within 5%,,,0.04708
+v10_a4_b4,slip-mpc,Catalunya,1,medium,stiffness known,,,0.1086
+v10_a4_b4,slip-mpc,Catalunya,1,medium,stiffness within 5%,,,0.1131
+v10_a4_b4,slip-rl:2,Catalunya,0.6,low,stiffness known,9.75,86.07,0.007096
+v10_a4_b4,slip-rl:2,Catalunya,0.6,low,stiffness within 5%,9.8,86.42,0.007442
+v10_a4_b4,slip-rl:2,Catalunya,0.6,medium,stiffness known,29.05,226.8,0.01806
+v10_a4_b4,slip-rl:2,Catalunya,0.6,medium,stiffness within 5%,31.15,246,0.01843
+v10_a4_b4,slip-rl:2,Catalunya,0.65,low,stiffness known,13.5,113.2,0.009758
+v10_a4_b4,slip-rl:2,Catalunya,0.65,low,stiffness within 5%,13.7,114.9,0.009879
+v10_a4_b4,slip-rl:2,Catalunya,0.65,medium,stiffness known,50.65,379,0.02465
+v10_a4_b4,slip-rl:2,Catalunya,0.65,medium,stiffness within 5%,50.8,380.1,0.02476
+v10_a4_b4,slip-rl:2,Catalunya,0.8,low,stiffness known,38.6,306.1,0.02015
+v10_a4_b4,slip-rl:2,Catalunya,0.8,low,stiffness within 5%,39.1,308.2,0.02065
+v10_a4_b4,slip-rl:2,Catalunya,0.8,medium,stiffness known,,,0.05046
+v10_a4_b4,slip-rl:2,Catalunya,0.8,medium,stiffness within 5%,,,0.05112
+v10_a4_b4,slip-rl:2,Catalunya,1,low,stiffness known,,,0.04113
+v10_a4_b4,slip-rl:2,Catalunya,1,low,stiffness within 5%,,,0.04462
+v10_a4_b4,slip-rl:2,Catalunya,1,medium,stiffness known,,,0.1026
+v10_a4_b4,slip-rl:2,Catalunya,1,medium,stiffness within 5%,,,0.1071
+v14_a4_b4,slip-mpc,Catalunya,0.6,low,stiffness known,7.9,84.58,0.006743
+v14_a4_b4,slip-mpc,Catalunya,0.6,low,stiffness within 5%,8.05,85.56,0.007314
+v14_a4_b4,slip-mpc,Catalunya,0.6,medium,stiffness known,26.65,223,0.01724
+v14_a4_b4,slip-mpc,Catalunya,0.6,medium,stiffness within 5%,27.95,232.5,0.0179
+v14_a4_b4,slip-mpc,Catalunya,0.65,low,stiffness known,11.7,111.6,0.009411
+v14_a4_b4,slip-mpc,Catalunya,0.65,low,stiffness within 5%,11.9,113.3,0.009701
+v14_a4_b4,slip-mpc,Catalunya,0.65,medium,stiffness known,46,362.6,0.0239
+v14_a4_b4,slip-mpc,Catalunya,0.65,medium,stiffness within 5%,46.5,365.6,0.02421
+v14_a4_b4,slip-mpc,Catalunya,0.8,low,stiffness known,36.3,306,0.02015
+v14_a4_b4,slip-mpc,Catalunya,0.8,low,stiffness within 5%,36.5,306.7,0.02058
+v14_a4_b4,slip-mpc,Catalunya,0.8,medium,stiffness known,,,0.05063
+v14_a4_b4,slip-mpc,Catalunya,0.8,medium,stiffness within 5%,,,0.05116
+v14_a4_b4,slip-mpc,Catalunya,1,low,stiffness known,,,0.04242
+v14_a4_b4,slip-mpc,Catalunya,1,low,stiffness within 5%,,,0.04567
+v14_a4_b4,slip-mpc,Catalunya,1,medium,stiffness known,,,0.106
+v14_a4_b4,slip-mpc,Catalunya,1,medium,stiffness within 5%,,,0.11
+v14_a4_b4,slip-rl:2,Catalunya,0.6,low,stiffness known,8.1,86,0.006861
+v14_a4_b4,slip-rl:2,Catalunya,0.6,low,stiffness within 5%,8.2,86.7,0.007295
+v14_a4_b4,slip-rl:2,Catalunya,0.6,medium,stiffness known,25.85,218.7,0.01752
+v14_a4_b4,slip-rl:2,Catalunya,0.6,medium,stiffness within 5%,26.85,224.6,0.01802
+v14_a4_b4,slip-rl:2,Catalunya,0.65,low,stiffness known,12,114.4,0.009263
+v14_a4_b4,slip-rl:2,Catalunya,0.65,low,stiffness within 5%,12.2,116.2,0.009448
+v14_a4_b4,slip-rl:2,Catalunya,0.65,medium,stiffness known,43.75,350.4,0.02349
+v14_a4_b4,slip-rl:2,Catalunya,0.65,medium,stiffness within 5%,44.95,357.8,0.02368
+v14_a4_b4,slip-rl:2,Catalunya,0.8,low,stiffness known,31.15,261.2,0.01932
+v14_a4_b4,slip-rl:2,Catalunya,0.8,low,stiffness within 5%,31.45,264,0.01977
+v14_a4_b4,slip-rl:2,Catalunya,0.8,medium,stiffness known,,,0.04854
+v14_a4_b4,slip-rl:2,Catalunya,0.8,medium,stiffness within 5%,,,0.04911
+v14_a4_b4,slip-rl:2,Catalunya,1,low,stiffness known,,,0.03997
+v14_a4_b4,slip-rl:2,Catalunya,1,low,stiffness within 5%,,,0.04304
+v14_a4_b4,slip-rl:2,Catalunya,1,medium,stiffness known,,,0.09994
+v14_a4_b4,slip-rl:2,Catalunya,1,medium,stiffness within 5%,,,0.1039
+v8.4_a4_b4,slip-mpc,Silverstone,0.6,low,stiffness known,8.3,65.94,0.007079
+v8.4_a4_b4,slip-mpc,Silverstone,0.6,low,stiffness within 5%,8.35,66.16,0.007279
+v8.4_a4_b4,slip-mpc,Silverstone,0.6,medium,stiffness known,24.3,166.3,0.018
+v8.4_a4_b4,slip-mpc,Silverstone,0.6,medium,stiffness within 5%,24.5,167.1,0.01817
+v8.4_a4_b4,slip-mpc,Silverstone,0.65,low,stiffness known,10.65,76.69,0.009845
+v8.4_a4_b4,slip-mpc,Silverstone,0.65,low,stiffness within 5%,10.7,76.88,0.009888
+v8.4_a4_b4,slip-mpc,Silverstone,0.65,medium,stiffness known,59.5,435.6,0.02483
+v8.4_a4_b4,slip-mpc,Silverstone,0.65,medium,stiffness within 5%,59.55,436,0.02485
+v8.4_a4_b4,slip-mpc,Silverstone,0.8,low,stiffness known,51.1,380.4,0.02139
+v8.4_a4_b4,slip-mpc,Silverstone,0.8,low,stiffness within 5%,52.6,389.6,0.022
+v8.4_a4_b4,slip-mpc,Silverstone,0.8,medium,stiffness known,,,0.05325
+v8.4_a4_b4,slip-mpc,Silverstone,0.8,medium,stiffness within 5%,,,0.05424
+v8.4_a4_b4,slip-mpc,Silverstone,1,low,stiffness known,,,0.04546
+v8.4_a4_b4,slip-mpc,Silverstone,1,low,stiffness within 5%,,,0.04931
+v8.4_a4_b4,slip-mpc,Silverstone,1,medium,stiffness known,,,0.1125
+v8.4_a4_b4,slip-mpc,Silverstone,1,medium,stiffness within 5%,,,0.1182
+v8.4_a4_b4,slip-rl:2,Silverstone,0.6,low,stiffness known,8.8,68.08,0.007895
+v8.4_a4_b4,slip-rl:2,Silverstone,0.6,low,stiffness within 5%,8.9,68.48,0.007959
+v8.4_a4_b4,slip-rl:2,Silverstone,0.6,medium,stiffness known,40.2,294.8,0.01989
+v8.4_a4_b4,slip-rl:2,Silverstone,0.6,medium,stiffness within 5%,40.2,294.8,0.01992
+v8.4_a4_b4,slip-rl:2,Silverstone,0.65,low,stiffness known,11.15,78.56,0.01054
+v8.4_a4_b4,slip-rl:2,Silverstone,0.65,low,stiffness within 5%,11.15,78.56,0.01056
+v8.4_a4_b4,slip-rl:2,Silverstone,0.65,medium,stiffness known,,,0.02641
+v8.4_a4_b4,slip-rl:2,Silverstone,0.65,medium,stiffness within 5%,,,0.02644
+v8.4_a4_b4,slip-rl:2,Silverstone,0.8,low,stiffness known,50.15,374.4,0.02113
+v8.4_a4_b4,slip-rl:2,Silverstone,0.8,low,stiffness within 5%,52,386.6,0.02209
+v8.4_a4_b4,slip-rl:2,Silverstone,0.8,medium,stiffness known,,,0.0524
+v8.4_a4_b4,slip-rl:2,Silverstone,0.8,medium,stiffness within 5%,,,0.05394
+v8.4_a4_b4,slip-rl:2,Silverstone,1,low,stiffness known,,,0.04299
+v8.4_a4_b4,slip-rl:2,Silverstone,1,low,stiffness within 5%,,,0.04746
+v8.4_a4_b4,slip-rl:2,Silverstone,1,medium,stiffness known,,,0.1062
+v8.4_a4_b4,slip-rl:2,Silverstone,1,medium,stiffness within 5%,,,0.113
+v10_a4_b4,slip-mpc,Silverstone,0.6,low,stiffness known,3.55,33.16,0.00602
+v10_a4_b4,slip-mpc,Silverstone,0.6,low,stiffness within 5%,3.65,33.98,0.006301
+v10_a4_b4,slip-mpc,Silverstone,0.6,medium,stiffness known,18.7,145.8,0.01543
+v10_a4_b4,slip-mpc,Silverstone,0.6,medium,stiffness within 5%,18.9,147,0.0157
+v10_a4_b4,slip-mpc,Silverstone,0.65,low,stiffness known,7.4,64.69,0.008483
+v10_a4_b4,slip-mpc,Silverstone,0.65,low,stiffness within 5%,7.45,64.94,0.008654
+v10_a4_b4,slip-mpc,Silverstone,0.65,medium,stiffness known,47.05,380.6,0.02159
+v10_a4_b4,slip-mpc,Silverstone,0.65,medium,stiffness within 5%,47.15,381.2,0.02175
+v10_a4_b4,slip-mpc,Silverstone,0.8,low,stiffness known,26.9,198.7,0.01869
+v10_a4_b4,slip-mpc,Silverstone,0.8,low,stiffness within 5%,30,229.3,0.01896
+v10_a4_b4,slip-mpc,Silverstone,0.8,medium,stiffness known,,,0.04697
+v10_a4_b4,slip-mpc,Silverstone,0.8,medium,stiffness within 5%,,,0.04736
+v10_a4_b4,slip-mpc,Silverstone,1,low,stiffness known,,,0.04052
+v10_a4_b4,slip-mpc,Silverstone,1,low,stiffness within 5%,,,0.04299
+v10_a4_b4,slip-mpc,Silverstone,1,medium,stiffness known,,,0.1013
+v10_a4_b4,slip-mpc,Silverstone,1,medium,stiffness within 5%,,,0.1048
+v10_a4_b4,slip-rl:2,Silverstone,0.6,low,stiffness known,5.6,51.26,0.007053
+v10_a4_b4,slip-rl:2,Silverstone,0.6,low,stiffness within 5%,5.7,52.11,0.00726
+v10_a4_b4,slip-rl:2,Silverstone,0.6,medium,stiffness known,23.35,168.8,0.01794
+v10_a4_b4,slip-rl:2,Silverstone,0.6,medium,stiffness within 5%,23.6,170.1,0.01814
+v10_a4_b4,slip-rl:2,Silverstone,0.65,low,stiffness known,7.9,67.01,0.009398
+v10_a4_b4,slip-rl:2,Silverstone,0.65,low,stiffness within 5%,8.15,68.02,0.009458
+v10_a4_b4,slip-rl:2,Silverstone,0.65,medium,stiffness known,52.35,420.1,0.02376
+v10_a4_b4,slip-rl:2,Silverstone,0.65,medium,stiffness within 5%,52.35,420.1,0.02379
+v10_a4_b4,slip-rl:2,Silverstone,0.8,low,stiffness known,29.75,227.9,0.01914
+v10_a4_b4,slip-rl:2,Silverstone,0.8,low,stiffness within 5%,30.95,237.7,0.01965
+v10_a4_b4,slip-rl:2,Silverstone,0.8,medium,stiffness known,,,0.04795
+v10_a4_b4,slip-rl:2,Silverstone,0.8,medium,stiffness within 5%,,,0.04873
+v10_a4_b4,slip-rl:2,Silverstone,1,low,stiffness known,,,0.03901
+v10_a4_b4,slip-rl:2,Silverstone,1,low,stiffness within 5%,,,0.0422
+v10_a4_b4,slip-rl:2,Silverstone,1,medium,stiffness known,,,0.09728
+v10_a4_b4,slip-rl:2,Silverstone,1,medium,stiffness within 5%,,,0.102
+v14_a4_b4,slip-mpc,Silverstone,0.6,low,stiffness known,2.65,28.73,0.00528
+v14_a4_b4,slip-mpc,Silverstone,0.6,low,stiffness within 5%,2.9,30.68,0.005635
+v14_a4_b4,slip-mpc,Silverstone,0.6,medium,stiffness known,17.35,143.9,0.01363
+v14_a4_b4,slip-mpc,Silverstone,0.6,medium,stiffness within 5%,17.55,145.2,0.01403
+v14_a4_b4,slip-mpc,Silverstone,0.65,low,stiffness known,4.6,45.8,0.007598
+v14_a4_b4,slip-mpc,Silverstone,0.65,low,stiffness within 5%,5.25,51.08,0.007872
+v14_a4_b4,slip-mpc,Silverstone,0.65,medium,stiffness known,32.3,270.1,0.01944
+v14_a4_b4,slip-mpc,Silverstone,0.65,medium,stiffness within 5%,32.65,274,0.01977
+v14_a4_b4,slip-mpc,Silverstone,0.8,low,stiffness known,23.85,179,0.01737
+v14_a4_b4,slip-mpc,Silverstone,0.8,low,stiffness within 5%,25.15,192.2,0.01757
+v14_a4_b4,slip-mpc,Silverstone,0.8,medium,stiffness known,,,0.04394
+v14_a4_b4,slip-mpc,Silverstone,0.8,medium,stiffness within 5%,,,0.0442
+v14_a4_b4,slip-mpc,Silverstone,1,low,stiffness known,,,0.03724
+v14_a4_b4,slip-mpc,Silverstone,1,low,stiffness within 5%,,,0.0392
+v14_a4_b4,slip-mpc,Silverstone,1,medium,stiffness known,,,0.09377
+v14_a4_b4,slip-mpc,Silverstone,1,medium,stiffness within 5%,,,0.09643
+v14_a4_b4,slip-rl:2,Silverstone,0.6,low,stiffness known,5.15,50.33,0.006448
+v14_a4_b4,slip-rl:2,Silverstone,0.6,low,stiffness within 5%,5.25,51.16,0.00675
+v14_a4_b4,slip-rl:2,Silverstone,0.6,medium,stiffness known,21.45,164.9,0.01648
+v14_a4_b4,slip-rl:2,Silverstone,0.6,medium,stiffness within 5%,21.7,165.9,0.01684
+v14_a4_b4,slip-rl:2,Silverstone,0.65,low,stiffness known,7.4,66.32,0.008656
+v14_a4_b4,slip-rl:2,Silverstone,0.65,low,stiffness within 5%,7.55,66.95,0.0088
+v14_a4_b4,slip-rl:2,Silverstone,0.65,medium,stiffness known,42.8,374.7,0.02203
+v14_a4_b4,slip-rl:2,Silverstone,0.65,medium,stiffness within 5%,43,376.3,0.02218
+v14_a4_b4,slip-rl:2,Silverstone,0.8,low,stiffness known,24.3,184.2,0.01791
+v14_a4_b4,slip-rl:2,Silverstone,0.8,low,stiffness within 5%,27.25,219.9,0.01832
+v14_a4_b4,slip-rl:2,Silverstone,0.8,medium,stiffness known,,,0.0452
+v14_a4_b4,slip-rl:2,Silverstone,0.8,medium,stiffness within 5%,,,0.04579
+v14_a4_b4,slip-rl:2,Silverstone,1,low,stiffness known,,,0.03719
+v14_a4_b4,slip-rl:2,Silverstone,1,low,stiffness within 5%,,,0.0398
+v14_a4_b4,slip-rl:2,Silverstone,1,medium,stiffness known,,,0.09343
+v14_a4_b4,slip-rl:2,Silverstone,1,medium,stiffness within 5%,,,0.09726
+v8.4_a4_b4,slip-mpc,Spielberg,0.6,low,stiffness known,13.45,106.9,0.009316
+v8.4_a4_b4,slip-mpc,Spielberg,0.6,low,stiffness within 5%,13.55,107.3,0.009929
+v8.4_a4_b4,slip-mpc,Spielberg,0.6,medium,stiffness known,41.45,310,0.02368
+v8.4_a4_b4,slip-mpc,Spielberg,0.6,medium,stiffness within 5%,41.9,312.8,0.02426
+v8.4_a4_b4,slip-mpc,Spielberg,0.65,low,stiffness known,22.25,170.4,0.01321
+v8.4_a4_b4,slip-mpc,Spielberg,0.65,low,stiffness within 5%,22.25,170.4,0.01341
+v8.4_a4_b4,slip-mpc,Spielberg,0.65,medium,stiffness known,,,0.03327
+v8.4_a4_b4,slip-mpc,Spielberg,0.65,medium,stiffness within 5%,,,0.03343
+v8.4_a4_b4,slip-mpc,Spielberg,0.8,low,stiffness known,,,0.02817
+v8.4_a4_b4,slip-mpc,Spielberg,0.8,low,stiffness within 5%,,,0.02858
+v8.4_a4_b4,slip-mpc,Spielberg,0.8,medium,stiffness known,,,0.07028
+v8.4_a4_b4,slip-mpc,Spielberg,0.8,medium,stiffness within 5%,,,0.07071
+v8.4_a4_b4,slip-mpc,Spielberg,1,low,stiffness known,,,0.05843
+v8.4_a4_b4,slip-mpc,Spielberg,1,low,stiffness within 5%,,,0.06207
+v8.4_a4_b4,slip-mpc,Spielberg,1,medium,stiffness known,,,0.1451
+v8.4_a4_b4,slip-mpc,Spielberg,1,medium,stiffness within 5%,,,0.1489
+v8.4_a4_b4,slip-rl:2,Spielberg,0.6,low,stiffness known,13.6,107.6,0.009615
+v8.4_a4_b4,slip-rl:2,Spielberg,0.6,low,stiffness within 5%,13.8,108.4,0.009953
+v8.4_a4_b4,slip-rl:2,Spielberg,0.6,medium,stiffness known,42,314,0.02437
+v8.4_a4_b4,slip-rl:2,Spielberg,0.6,medium,stiffness within 5%,42.35,316.3,0.02468
+v8.4_a4_b4,slip-rl:2,Spielberg,0.65,low,stiffness known,22.2,170.3,0.01301
+v8.4_a4_b4,slip-rl:2,Spielberg,0.65,low,stiffness within 5%,22.25,170.6,0.01309
+v8.4_a4_b4,slip-rl:2,Spielberg,0.65,medium,stiffness known,,,0.03275
+v8.4_a4_b4,slip-rl:2,Spielberg,0.65,medium,stiffness within 5%,,,0.0328
+v8.4_a4_b4,slip-rl:2,Spielberg,0.8,low,stiffness known,,,0.02672
+v8.4_a4_b4,slip-rl:2,Spielberg,0.8,low,stiffness within 5%,,,0.02713
+v8.4_a4_b4,slip-rl:2,Spielberg,0.8,medium,stiffness known,,,0.0667
+v8.4_a4_b4,slip-rl:2,Spielberg,0.8,medium,stiffness within 5%,,,0.06721
+v8.4_a4_b4,slip-rl:2,Spielberg,1,low,stiffness known,,,0.05321
+v8.4_a4_b4,slip-rl:2,Spielberg,1,low,stiffness within 5%,,,0.05659
+v8.4_a4_b4,slip-rl:2,Spielberg,1,medium,stiffness known,,,0.1323
+v8.4_a4_b4,slip-rl:2,Spielberg,1,medium,stiffness within 5%,,,0.1363
+v10_a4_b4,slip-mpc,Spielberg,0.6,low,stiffness known,11.95,107,0.008802
+v10_a4_b4,slip-mpc,Spielberg,0.6,low,stiffness within 5%,12.05,107.4,0.0096
+v10_a4_b4,slip-mpc,Spielberg,0.6,medium,stiffness known,35.6,290.8,0.02246
+v10_a4_b4,slip-mpc,Spielberg,0.6,medium,stiffness within 5%,36.95,300.9,0.02326
+v10_a4_b4,slip-mpc,Spielberg,0.65,low,stiffness known,19.9,170.2,0.01222
+v10_a4_b4,slip-mpc,Spielberg,0.65,low,stiffness within 5%,19.9,170.2,0.01258
+v10_a4_b4,slip-mpc,Spielberg,0.65,medium,stiffness known,,,0.03097
+v10_a4_b4,slip-mpc,Spielberg,0.65,medium,stiffness within 5%,,,0.03131
+v10_a4_b4,slip-mpc,Spielberg,0.8,low,stiffness known,,,0.02634
+v10_a4_b4,slip-mpc,Spielberg,0.8,low,stiffness within 5%,,,0.02662
+v10_a4_b4,slip-mpc,Spielberg,0.8,medium,stiffness known,,,0.06605
+v10_a4_b4,slip-mpc,Spielberg,0.8,medium,stiffness within 5%,,,0.06631
+v10_a4_b4,slip-mpc,Spielberg,1,low,stiffness known,,,0.05585
+v10_a4_b4,slip-mpc,Spielberg,1,low,stiffness within 5%,,,0.05884
+v10_a4_b4,slip-mpc,Spielberg,1,medium,stiffness known,,,0.1394
+v10_a4_b4,slip-mpc,Spielberg,1,medium,stiffness within 5%,,,0.1424
+v10_a4_b4,slip-rl:2,Spielberg,0.6,low,stiffness known,12,107.2,0.009004
+v10_a4_b4,slip-rl:2,Spielberg,0.6,low,stiffness within 5%,12.05,107.5,0.009371
+v10_a4_b4,slip-rl:2,Spielberg,0.6,medium,stiffness known,36.5,298.1,0.02289
+v10_a4_b4,slip-rl:2,Spielberg,0.6,medium,stiffness within 5%,36.95,301.6,0.02325
+v10_a4_b4,slip-rl:2,Spielberg,0.65,low,stiffness known,19.7,169.3,0.01226
+v10_a4_b4,slip-rl:2,Spielberg,0.65,low,stiffness within 5%,19.7,169.3,0.01238
+v10_a4_b4,slip-rl:2,Spielberg,0.65,medium,stiffness known,,,0.03098
+v10_a4_b4,slip-rl:2,Spielberg,0.65,medium,stiffness within 5%,,,0.03108
+v10_a4_b4,slip-rl:2,Spielberg,0.8,low,stiffness known,39.5,320,0.02488
+v10_a4_b4,slip-rl:2,Spielberg,0.8,low,stiffness within 5%,,,0.0252
+v10_a4_b4,slip-rl:2,Spielberg,0.8,medium,stiffness known,,,0.0623
+v10_a4_b4,slip-rl:2,Spielberg,0.8,medium,stiffness within 5%,,,0.06267
+v10_a4_b4,slip-rl:2,Spielberg,1,low,stiffness known,,,0.05151
+v10_a4_b4,slip-rl:2,Spielberg,1,low,stiffness within 5%,,,0.05421
+v10_a4_b4,slip-rl:2,Spielberg,1,medium,stiffness known,,,0.1286
+v10_a4_b4,slip-rl:2,Spielberg,1,medium,stiffness within 5%,,,0.1316
+v14_a4_b4,slip-mpc,Spielberg,0.6,low,stiffness known,8.3,91.62,0.008315
+v14_a4_b4,slip-mpc,Spielberg,0.6,low,stiffness within 5%,8.6,94.91,0.00921
+v14_a4_b4,slip-mpc,Spielberg,0.6,medium,stiffness known,27.95,241.8,0.02129
+v14_a4_b4,slip-mpc,Spielberg,0.6,medium,stiffness within 5%,29.75,257.7,0.02223
+v14_a4_b4,slip-mpc,Spielberg,0.65,low,stiffness known,11.4,111.2,0.01171
+v14_a4_b4,slip-mpc,Spielberg,0.65,low,stiffness within 5%,11.5,111.6,0.01212
+v14_a4_b4,slip-mpc,Spielberg,0.65,medium,stiffness known,,,0.02975
+v14_a4_b4,slip-mpc,Spielberg,0.65,medium,stiffness within 5%,,,0.03016
+v14_a4_b4,slip-mpc,Spielberg,0.8,low,stiffness known,,,0.02521
+v14_a4_b4,slip-mpc,Spielberg,0.8,low,stiffness within 5%,,,0.02543
+v14_a4_b4,slip-mpc,Spielberg,0.8,medium,stiffness known,,,0.06346
+v14_a4_b4,slip-mpc,Spielberg,0.8,medium,stiffness within 5%,,,0.06363
+v14_a4_b4,slip-mpc,Spielberg,1,low,stiffness known,,,0.05356
+v14_a4_b4,slip-mpc,Spielberg,1,low,stiffness within 5%,,,0.05621
+v14_a4_b4,slip-mpc,Spielberg,1,medium,stiffness known,,,0.1342
+v14_a4_b4,slip-mpc,Spielberg,1,medium,stiffness within 5%,,,0.1367
+v14_a4_b4,slip-rl:2,Spielberg,0.6,low,stiffness known,8.3,91.73,0.00847
+v14_a4_b4,slip-rl:2,Spielberg,0.6,low,stiffness within 5%,9.95,105.4,0.009029
+v14_a4_b4,slip-rl:2,Spielberg,0.6,medium,stiffness known,29.45,255.3,0.02163
+v14_a4_b4,slip-rl:2,Spielberg,0.6,medium,stiffness within 5%,30,261.2,0.02224
+v14_a4_b4,slip-rl:2,Spielberg,0.65,low,stiffness known,11.25,110.7,0.01146
+v14_a4_b4,slip-rl:2,Spielberg,0.65,low,stiffness within 5%,11.45,111.5,0.01169
+v14_a4_b4,slip-rl:2,Spielberg,0.65,medium,stiffness known,,,0.02908
+v14_a4_b4,slip-rl:2,Spielberg,0.65,medium,stiffness within 5%,,,0.02932
+v14_a4_b4,slip-rl:2,Spielberg,0.8,low,stiffness known,34.65,307.3,0.0238
+v14_a4_b4,slip-rl:2,Spielberg,0.8,low,stiffness within 5%,34.95,309.3,0.02405
+v14_a4_b4,slip-rl:2,Spielberg,0.8,medium,stiffness known,,,0.05986
+v14_a4_b4,slip-rl:2,Spielberg,0.8,medium,stiffness within 5%,,,0.0601
+v14_a4_b4,slip-rl:2,Spielberg,1,low,stiffness known,,,0.04998
+v14_a4_b4,slip-rl:2,Spielberg,1,low,stiffness within 5%,,,0.05263
+v14_a4_b4,slip-rl:2,Spielberg,1,medium,stiffness known,,,0.1251
+v14_a4_b4,slip-rl:2,Spielberg,1,medium,stiffness within 5%,,,0.128

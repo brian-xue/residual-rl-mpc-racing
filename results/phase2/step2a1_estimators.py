@@ -338,7 +338,7 @@ if __name__ == "__main__":
     which = sys.argv[1]
     set_up()
     print(check_leaks(which))
-    d, info, series = evaluate(which)
+    d, info, series = evaluate(which, int(sys.argv[2]) if len(sys.argv) > 2 else 8)
     np.savez_compressed(OUT / f"estimates_{which}.npz", **series)  # not in git, like the laps
     out = pathlib.Path(__file__).parent / "step2a1_tables"
     out.mkdir(exist_ok=True)

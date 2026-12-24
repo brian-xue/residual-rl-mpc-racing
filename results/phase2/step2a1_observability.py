@@ -129,6 +129,25 @@ def combined() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def steady(v=5.0) -> pd.DataFrame:
+    """A steady corner: how much of the low noise one control interval shows of a friction that is 0.05 higher, and how long it would take
+    to be sure (two standard deviations). At shares of the 4.94 m/s^2 that the Phase I plan allows, and at 80% of the true grip, coasting
+    and with 4 m/s^2 of braking: what a deliberate probe would have to do."""
+    from pilot.trim import trim_state
+
+    col, rows = {k: i for i, k in enumerate(("v", "yaw_rate", "slip", "delta"))}, []
+    for mu in MU:
+        grip = 0.8 * mu * NOMINAL_PARAMS["mu"] * 9.81
+        for what, lat, a in (("30% of the plan's limit", 0.3 * 4.93906, 0.0), ("60% of the plan's limit", 0.6 * 4.93906, 0.0), ("the plan's limit", 4.93906, 0.0), ("80% of the true grip", grip, 0.0),
+                             ("80% of the true grip, braking", (grip**2 - 16) ** 0.5, -4.0)):
+            kappa = lat / v**2
+            t = trim_state(v, a, kappa, mu)
+            two = np.array([[v, v * kappa, t["beta"], t["delta"]], [v + a * TS, v * kappa, t["beta"], t["delta"]]])
+            z = whitener(two, col, NOISE["low"], mu=mu)(step(two, col, mu + 0.05) - step(two, col, mu))[0]
+            rows.append(dict(mu=mu, corner=what, lateral=lat, sigmas_per_step=float(np.hypot(*z)), seconds_to_two_sigma=float(TS * (2 / np.hypot(*z)) ** 2)))
+    return pd.DataFrame(rows)
+
+
 def check(rows, col, mu) -> tuple[float, float]:
     """Largest difference between ``step`` and the plant itself (``pilot.tires``), over every 25th row: the vectorised copy is right."""
     p, worst = params(mu), 0.0
@@ -202,6 +221,9 @@ if __name__ == "__main__":
     t = combined()
     t.to_csv(OUT / "combined_slip.csv", index=False, float_format="%.4g")
     print(t.pivot_table(index=["mu", "rear_slip_rad"], columns="longitudinal", values=["share_of_peak", "side_force_change_percent"]).round(2).to_string())
+    t = steady()
+    t.to_csv(OUT / "steady_corner.csv", index=False, float_format="%.4g")
+    print(t.pivot(index="corner", columns="mu", values="seconds_to_two_sigma").round(1).to_string())
     for name, d in on_laps().items():
         d.to_csv(OUT / f"{name}.csv", index=False, float_format="%.4g")
         keys = [k for k in ("mu", "plan", "noise", "tires", "where") if k in d]

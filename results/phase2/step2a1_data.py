@@ -1,6 +1,6 @@
 """Drive the laps of the friction study (docs/phase2_step2a1.md) and keep what a controller can see, plus the friction as the answer.
 
-    PYTHONPATH=. uv run python results/phase2/step2a1_data.py dev      # 1440 laps, about 5 minutes
+    PYTHONPATH=. uv run python results/phase2/step2a1_data.py dev      # 1440 laps, about 15 minutes
     PYTHONPATH=. uv run python results/phase2/step2a1_data.py val      # 240 laps, driven once the estimators are fixed
 
 Writes runs/phase2_step2a1/<set>.npz (not in git: about 130 MB, and the same laps come out again). One row per control instant.
@@ -57,10 +57,10 @@ def load(name):
     return laps, z["rows"], {c: i for i, c in enumerate(z["columns"])}
 
 
-def main(which):
+def main(which, workers=8):
     c, t0 = SETS[which], time.time()
     jobs = [(t, a, p, k, c["mus"]) for t in c["tracks"] for p in c["plans"] for a in c.get("controllers", bench.spec()["controllers"]) for k in c["starts"]]
-    with ProcessPoolExecutor(min(8, len(jobs))) as ex:
+    with ProcessPoolExecutor(min(workers, len(jobs))) as ex:
         res = [x for r in ex.map(laps_of, jobs) for x in r]
     laps = pd.DataFrame([m for m, _ in res])
     n = np.array([len(d) for _, d in res])
@@ -73,4 +73,4 @@ def main(which):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 8)
