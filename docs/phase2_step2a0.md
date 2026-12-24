@@ -47,6 +47,12 @@ The best strategy is put together from the cells after seeing them, so its numbe
 1. *Smaller steps in the corners.* At friction 0.8 and 1.0 every share from 0.70 up failed on laps or P2-screened. The Phase I cap is a share of 0.60 and 0.48 there, so the range just above Phase I was not covered: the grid relied on K1, which turned out to be wrong. Added: *c* = 0.65 at friction 0.8, and 0.50, 0.55, 0.60 and 0.65 at 1.0.
 2. *The budget of a strategy.* The stages above only go on with cells that have at most 1 more failure of 100 at their own level. A strategy may have 4 more of 400, at whichever level it likes. The step 1 plans have flying laps anyway, so the search would have favored them over faster corners. All later stages are therefore repeated for every cell that a strategy could use: laps no worse and at most 4 more failures in P2-screened. Flying laps are left out where another cell of the same level is at least as fast with no more failures, for every seed.
 
+The first stage also suggested an explanation, tested on the added cells. SlipMPC wants to keep the rear slip angle below 0.12 rad at any friction. At that angle the tires give 4.87 / 5.06 / 5.49 / 5.87 m/s² at friction 0.6 / 0.65 / 0.8 / 1.0, which is 79 / 76 / 67 / 57% of the grip: the better the road, the smaller the share that SlipMPC lets itself use.
+
+| | Expectation, written before the added cells were driven | Counts as shown if |
+| --- | --- | --- |
+| K5 | SlipMPC's own slip limit sets its safe corner speed | with SlipMPC at 8.4 m/s, *c* = 0.65 at friction 0.8 and *c* = 0.50 and 0.55 at 1.0 pass laps and P2-screened, and *c* = 0.65 at 1.0 fails (0.60 is too close to 57% to say) |
+
 RESULTS_GO_HERE
 
 ### Limits

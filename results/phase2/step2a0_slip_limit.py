@@ -105,7 +105,7 @@ def figure(d, track="Spielberg", mu=1.0, start=0):
             for ax, y in ((axes[0], (-g.slip + P["lr"] * g.yaw_rate / g.v).abs().iloc[-1]), (axes[1], -100 * (g.e_y * np.sign(g.line_kappa.where(g.line_kappa.abs() > 0.05).ffill().bfill())).iloc[-1])):
                 ax.plot(x.iloc[-1], y, marker="X", ms=11, color=col, mec="white", mew=1.2, zorder=5)
     axes[0].axhline(0.12, color=MUTED, lw=1, ls=":")
-    axes[0].text(0.01, 0.125, "SlipMPC's limit, 0.12 rad", fontsize=8.5, color=MUTED, transform=axes[0].get_yaxis_transform())
+    axes[0].text(0.01, 0.123, "SlipMPC's limit, 0.12 rad", fontsize=8.5, color=MUTED, transform=axes[0].get_yaxis_transform())
     axes[0].set_title("rear slip angle, rad", loc="left", fontsize=10.5, color=INK)
     axes[1].set_title("distance to the outside of the line, cm", loc="left", fontsize=10.5, color=INK)
     for ax in axes:
@@ -115,7 +115,8 @@ def figure(d, track="Spielberg", mu=1.0, start=0):
         ax.grid(color=GRID, lw=0.8)
         ax.set_axisbelow(True)
         ax.set_xlabel("distance from the start, m", fontsize=9, color=INK)
-    axes[1].legend(frameon=False, fontsize=9, labelcolor=INK)
+    axes[0].legend(frameon=False, fontsize=9, labelcolor=INK, loc="upper left")
+    axes[1].annotate("hits the wall", (end - 1, 52), xytext=(8, -14), textcoords="offset points", fontsize=8.5, color=MUTED)
     fig.tight_layout()
     fig.savefig(FIG, dpi=160)
 

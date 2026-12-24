@@ -1,6 +1,6 @@
 """The strategies of step 2A-0 on the six validation tracks (docs/phase2_step2a0.md). A second look, not a final test: step 1 has used them.
 
-    uv run python -m pilot.oracle drive <plan@friction ...> --tracks val --out results/phase2/step2a0_val
+    PYTHONPATH=. uv run python results/phase2/step2a0_added.py val <plan@friction ...>          # drives them into step2a0_val/
     PYTHONPATH=. uv run python results/phase2/step2a0_validation.py
 
 Judges every strategy named in step2a0_tables/best.csv whose cells have been driven, with the rules of step 1: against Phase I with the same

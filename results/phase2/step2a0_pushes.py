@@ -18,7 +18,9 @@ HERE = pathlib.Path(__file__).parent
 sys.path[:0] = [str(HERE)]
 from step15_analysis import CTL, P1, main_set, paired  # noqa: E402
 
-from pilot import disturb, oracle, telemetry  # noqa: E402
+from step2a0_added import register  # noqa: E402
+
+from pilot import disturb, telemetry  # noqa: E402
 
 OUT = HERE / "step2a0_motion"
 read = lambda f: pd.read_csv(f).fillna({"failure": "", "twin_failure": "", "corner": "", "place": ""})  # noqa: E731
@@ -29,7 +31,7 @@ def drive(cells, workers=8):
     for c in cells:
         cases += disturb.push_cases(disturb.spec()["tracks"]["main"], [c], sizes, mus=[float(c.split("@")[1])], keep=disturb.spec()["places"]["fixed"])
     cases = [c for t in disturb.spec()["tracks"]["main"] for c in cases if c["track"] == t]
-    d = disturb.drive(cases, workers, setup=oracle.register)
+    d = disturb.drive(cases, workers, setup=register)
     OUT.mkdir(exist_ok=True)
     d.to_csv(OUT / "pushes.csv.gz", index=False, float_format="%.7g", compression=dict(method="gzip", mtime=0))
     (OUT / "pushes.json").write_text(json.dumps(dict(git=telemetry._git(), changed_since_freeze=disturb.changed_code(), cells=cells, sizes=sizes, runs=len(d)), indent=1) + "\n")

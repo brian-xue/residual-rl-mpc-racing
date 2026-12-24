@@ -1,4 +1,4 @@
-"""Tables and figures of docs/phase2_step2a0.md from the saved step 2A-0 and step 1 runs. Drives nothing.
+"""Tables and figures of docs/phase2_step2a0.md from the saved step 2A-0 (planned and added stages) and step 1 runs. Drives nothing.
 
     PYTHONPATH=. uv run python results/phase2/step2a0_analysis.py
 
@@ -18,6 +18,7 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 
+import step2a0_added as added  # next to this file
 from pilot import bench, oracle, score
 
 HERE = pathlib.Path(__file__).parent
@@ -40,19 +41,20 @@ def group(plan: str) -> str:
 
 def cells(runs) -> pd.DataFrame:
     """One row per friction level, plan and controller."""
-    keep = {*oracle.spec()["top_speed_only"], *oracle.names()}
-    d = pd.concat([oracle.judge(runs, mu, [p for p in oracle.at_level(runs, mu)["laps"].plan.unique() if p in keep]) for mu in MUS], ignore_index=True)
+    keep = lambda p: p in oracle.spec()["top_speed_only"] or oracle.NAME.fullmatch(p)  # noqa: E731
+    d = pd.concat([oracle.judge(runs, mu, [p for p in oracle.at_level(runs, mu)["laps"].plan.unique() if keep(p)]) for mu in MUS], ignore_index=True)
     num = lambda c: pd.to_numeric(d[c], errors="coerce")  # noqa: E731
     return d.assign(group=d.plan.map(group), d_screened=d.screened - d.screened_ref, d_raw=d.raw - d.raw_ref, d_stints=num("failed_stints") - num("failed_stints_ref"))
 
 
 def table(c) -> pd.DataFrame:
-    """The same, one row per family: counts per seed, gain of the worst seed."""
+    """The same, one row per family: counts per seed, gain of the worst seed. No lap gain for a cell with more unsafe laps than Phase I:
+    the laps that are left are not the same ones."""
     seeds = lambda x: "/".join(str(v) for v in x)  # noqa: E731
     g = c.groupby(["mu_scale", "plan", "family"], sort=False)
     t = g.agg(group=("group", "first"), unsafe=("unsafe", seeds), screened=("screened", seeds), raw=("raw", seeds), d_screened=("d_screened", "max"), d_raw=("d_raw", "max"), laps_ok=("laps_ok", "all"),
               screened_ok=("screened_ok", "all"), raw_ok=("raw_ok", "all"), stints_ok=("stints_ok", "all"), lap_gain=("lap_gain", "min"), gain=("gain", lambda x: x.min() if x.notna().all() else np.nan)).reset_index()
-    return t.assign(passes=t.laps_ok & t.screened_ok & t.stints_ok, passes_raw_too=t.laps_ok & t.screened_ok & t.stints_ok & t.raw_ok)
+    return t.assign(lap_gain=t.lap_gain.where(t.laps_ok), passes=t.laps_ok & t.screened_ok & t.stints_ok, passes_raw_too=t.laps_ok & t.screened_ok & t.stints_ok & t.raw_ok)
 
 
 def strategies(c, family, groups, budget=4, raw=True, fixed=False, floor=None) -> dict | None:
@@ -123,13 +125,15 @@ def level_best(t) -> pd.DataFrame:
 
 
 def parts(t) -> pd.DataFrame:
-    """The gain at the Phase I share of the grip, taken apart: top speed alone, corners alone, both, and what only appears together."""
+    """The gain of every cell with faster corners and a higher top speed, taken apart: top speed alone, corners alone, both, what only
+    appears together, and what braking and accelerating harder adds. Single laps, worst seed."""
     q = t.set_index(["family", "mu_scale", "plan"]).lap_gain
     get = lambda f, mu, p: q.get((f, mu, p), np.nan)  # noqa: E731
     rows = []
-    for fam, mu, v in itertools.product(FAMS, MUS[1:], (10.0, 14.0)):
-        a, b, ab = get(fam, mu, f"v{v:g}_a4_b4"), get(fam, mu, "c0.80_v8.4"), get(fam, mu, f"c0.80_v{v:g}")
-        rows.append(dict(family=fam, mu_scale=mu, v_cap=v, top_speed=a, corners=b, both=ab, together=ab - a - b, corner_share_percent=100 * b / (a + b)))
+    for x in t[t.group == "E"].itertuples():
+        m = oracle.NAME.fullmatch(x.plan)
+        a, b, ab = get(x.family, x.mu_scale, f"v{m['v']}_a4_b4"), get(x.family, x.mu_scale, f"c{m['share']}_v8.4"), x.lap_gain
+        rows.append(dict(family=x.family, mu_scale=x.mu_scale, plan=x.plan, top_speed=a, corners=b, both=ab, together=ab - a - b, corner_share_percent=100 * (ab - a) / ab, harder_braking=get(x.family, x.mu_scale, x.plan + "_x") - ab, passes=x.passes, passes_raw_too=x.passes_raw_too))
     return pd.DataFrame(rows)
 
 
@@ -196,11 +200,11 @@ def style(ax):
 
 
 def fig_cells(t, path):
-    """Residual: gain against additional failures for every cell, one panel per friction level."""
+    """Residual: gain against additional failures for every cell whose laps are as safe as in Phase I, one panel per friction level."""
     look = {"A": ("Phase I", INK, "o"), "B": ("top speed only", "#8a8a84", "s"), "D": ("corners only", "#3fc4a6", "^"), "E": ("corners and top speed", BLUE, "D"), "F": ("all limits", "#4a34b0", "v"), "B'": ("fixed, slower corners", "#d9a200", "P")}
     fig, axes = plt.subplots(1, 4, figsize=(12, 3.9), sharey=True)
     for ax, mu in zip(axes, MUS):
-        q = t[(t.family == "residual") & (t.mu_scale == mu)].assign(worst=lambda d: d[["d_screened", "d_raw"]].max(axis=1), order=lambda d: d.group.map({g: i for i, g in enumerate(look)}))
+        q = t[(t.family == "residual") & (t.mu_scale == mu) & t.laps_ok].assign(worst=lambda d: d[["d_screened", "d_raw"]].max(axis=1), order=lambda d: d.group.map({g: i for i, g in enumerate(look)}))
         q = q.sort_values("order").drop_duplicates(["worst", "lap_gain"])  # at friction 0.6 a corner cap of 0.80 is the Phase I one
         for g, (name, col, mk) in look.items():
             x = q[q.group == g]
@@ -256,12 +260,10 @@ def same_as_phase1(folder) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", default=str(HERE / "step2a0"))
     ap.add_argument("--out", default=str(HERE / "step2a0_tables"))
     ap.add_argument("--no-figures", action="store_true")
     a = ap.parse_args()
-    folder, out = pathlib.Path(a.runs), pathlib.Path(a.out)
-    runs = oracle.load(folder)
+    folder, out, runs = HERE / "step2a0", pathlib.Path(a.out), added.load()
     c = cells(runs)
     t = table(c)
     r = dict(cells=t, best=best(c), frontier=frontier(c), level_best=level_best(t), parts=parts(t), longitudinal=longitudinal(t), shares=shares_at_84(t), corner_speed=corner_speed(runs))
@@ -273,8 +275,7 @@ def main():
     out.mkdir(exist_ok=True)
     for k, d in r.items():
         d.to_csv(out / f"{k}.csv", index=False, float_format="%.4g")
-    if (folder / "cap").exists():
-        print(same_as_phase1(folder))
+    print(same_as_phase1(folder))
     if not a.no_figures:
         FIG.mkdir(parents=True, exist_ok=True)
         fig_cells(t, FIG / "step2a0_cells.png")
