@@ -1,0 +1,23 @@
+# Phase II, step 2A-0 (docs/phase2_step2a0.md): what is perfect knowledge of the friction worth to the speed plan?
+# PRIVILEGED: the speed plan is told the true friction. SlipMPC, the policy, the plant and the actuators are those of Phase I and are not.
+# The benchmark (starts, disturbed starts, timing, rules) is that of configs/phase2.yaml, unchanged.
+#
+# Names of the plans, in the order they are driven:
+#   v10_a4_b4        fixed plan of step 1: cap 4.93906 m/s^2 at every friction level
+#   c0.80_v10        cap = 0.80 * mu * mu0 * g: the same share of the grip at every friction level. c0.80_v8.4 at 0.6 IS Phase I
+#   c0.80_v10_x      the same, and 4 m/s^2 * mu / 0.6 for acceleration and braking: also the same share of the grip as Phase I at 0.6
+#   f0.75_v10        fixed plan with another cap: 0.75 * 0.6 * mu0 * g at every friction level
+cap_share: [0.70, 0.75, 0.80, 0.85, 0.90]
+v_cap: [8.4, 10.0, 14.0]             # the three presets of step 1
+top_speed_only: ["v8.4_a4_b4", "v10_a4_b4", "v12_a4_b4", "v14_a4_b4"]   # step 1 runs, chosen per friction level: no new driving
+
+stages:                              # a cell is one plan at one friction level; the friction is constant within a run
+  cap: 1                             # every share at 8.4 m/s: friction-dependent cornering alone
+  both: 2                            # 10 and 14 m/s, for the shares that pass laps and P2-screened at 8.4 m/s and this friction, for either family
+  fixed_cap: 3                       # f plans with a share below 0.80: at the other friction levels, if they pass at 0.6 (laps, P2-screened)
+  longitudinal: 4                    # _x for the fastest eligible cell per friction level and family
+
+rules:                               # those of step 1 (configs/phase2.yaml), applied
+  per_level_points: 1.0              # to one friction level: at most this rise of the failed disturbed starts (1 of 100)
+  overall_points: 1.0                # to a whole strategy: over the four friction levels (4 of 400)
+  meaningful_percent: 3.0            # flying laps, worst seed, at 0.8 AND at 1.0 (docs/phase2_plan.md, 2A)

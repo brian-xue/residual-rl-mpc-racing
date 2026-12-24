@@ -12,12 +12,13 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
-from pilot import bench, disturb, line, score
+from pilot import bench, disturb, line, oracle, score
 from pilot.closedloop import LapSim, Scenario, Track
 from pilot.control import make_controller
 from pilot.disturb import Disturbance
 from pilot.runner import load_config, run
-from pilot.sim import NOMINAL_PARAMS, agent
+from pilot.sim import NOMINAL_PARAMS, agent, set_plant
+from pilot.trim import nearest_trim_state, trim_state
 
 
 def rows(plan, safe, times=None, mus=(0.6, 1.0), tracks=("A", "B"), starts=3):
@@ -295,6 +296,72 @@ class Phase2Disturbances(unittest.TestCase):
         own = d[d.place == "braking"].pivot(index="corner", columns="plan", values="s")
         gap = np.array([(fixed[c, "entry"] - own.loc[c]) % bench.bench_track("Catalunya").ref.length for c in own.index])
         self.assertTrue((np.diff(gap[:, [list(own).index(p) for p in disturb.spec()["plans"]]], axis=1) >= 0).all())  # faster plans brake earlier
+
+
+class Phase2Oracle(unittest.TestCase):
+    """pilot.oracle: speed plans that know the friction, and nothing else that does."""
+
+    def test_plans(self):
+        ref = bench.limits_of(bench.reference_plan())
+        base = bench.bench_track("Austin")
+        cap = base.cfg["speed_plan"]["a_lat_cap"]
+        self.assertEqual(oracle.limits("c0.80_v8.4", 0.6), {**ref, "a_lat_cap": cap})  # Phase I itself
+        v = lambda n, mu: bench.speeds(bench.with_plan(base, oracle.limits(n, mu)))[0]  # noqa: E731
+        np.testing.assert_array_equal(v("c0.80_v8.4", 0.6), bench.speeds(base)[0])
+        np.testing.assert_array_equal(v("c0.75_v10", 0.6), v("f0.75_v10", 1.0))  # f plans keep the cap for friction 0.6
+        self.assertAlmostEqual(oracle.limits("c0.80_v10", 1.0)["a_lat_cap"] / cap, 1 / 0.6, places=5)
+        x = oracle.limits("c0.80_v10_x", 1.0)
+        self.assertAlmostEqual(x["a_dec"] / x["a_lat_cap"], ref["a_dec"] / cap, places=5)
+        self.assertGreater(v("c0.80_v10", 1.0).max(), 9.99)
+        self.assertGreater((v("c0.90_v8.4", 1.0) ** 2 * np.abs(base.ref.kappa)).max(), 9.0)  # a cap above the usual request of 8 m/s^2 is driven
+        with self.assertRaises(ValueError):
+            oracle.limits("c0.80", 0.6)
+
+    def test_only_the_planner_knows(self):
+        """The same SlipMPC on every plan: model, weights and limits. The friction is in no input of a controller."""
+        base = bench.bench_track("Austin")
+        want = None
+        for n, mu in (("c0.80_v8.4", 0.6), ("c0.90_v14_x", 1.0)):
+            c = make_controller("slip-mpc", bench.with_plan(base, oracle.limits(n, mu)).cfg)
+            c.reset(None)
+            m = {k: v for k, v in vars(c.mpc).items() if isinstance(v, (int, float, str, dict, tuple, type(None)))}
+            self.assertEqual(m, want or m)
+            want = m
+
+    def test_starts_beyond_the_grip(self):
+        cfg = load_config(track="Austin")
+        set_plant(cfg["model"], cfg["tire"])
+        a, b = trim_state(6.0, -1.0, 0.15, 0.6), nearest_trim_state(6.0, -1.0, 0.15, 0.6)
+        self.assertEqual(a, {k: b[k] for k in a})  # where a steady state exists, it is the one that is used
+        for k in (0.2, -0.2):
+            with self.assertRaises(ValueError):
+                trim_state(6.0, -1.0, k, 0.6)
+            z = nearest_trim_state(6.0, -1.0, k, 0.6)
+            self.assertTrue(0.93 < max(z["use_f"], z["use_r"]) <= 0.95 and 0 < z["kappa"] / k < 1)
+
+    def test_stages_follow_the_results(self):
+        runs = {"stints": pd.DataFrame(dict(plan=["c0.75_v8.4", "v10_a4_b4"], mu_scale=[0.6, 0.6]))}
+        ok = {0.6: [("c0.75_v8.4", "residual"), ("c0.75_v10", "residual"), ("f0.75_v10", "residual"), ("v10_a4_b4", "residual")], 0.65: [], 0.8: [("c0.80_v8.4", "SlipMPC")], 1.0: [("c0.90_v8.4", "residual"), ("c0.85_v8.4", "residual")]}
+        table = lambda j: pd.DataFrame([dict(mu_scale=j, plan=p, family=f, ok=True, gain=np.nan, lap_gain=float(i)) for i, (p, f) in enumerate(ok[j])], columns=["mu_scale", "plan", "family", "ok", "gain", "lap_gain"])  # noqa: E731
+        with mock.patch.object(oracle, "judge", lambda r, mu: mu), mock.patch.object(oracle, "eligible", table):
+            self.assertEqual(oracle.cells_of("both", runs), [("c0.75_v10", 0.6), ("c0.75_v14", 0.6), ("c0.80_v10", 0.8), ("c0.80_v14", 0.8), ("c0.85_v10", 1.0), ("c0.85_v14", 1.0), ("c0.90_v10", 1.0), ("c0.90_v14", 1.0)])
+            self.assertEqual(oracle.cells_of("fixed_cap", runs), [("f0.75_v10", mu) for mu in (0.65, 0.8, 1.0)])
+            self.assertEqual(oracle.cells_of("longitudinal", runs), [("c0.80_v8.4_x", 0.8), ("c0.85_v8.4_x", 1.0)])
+            self.assertEqual(oracle.cells_of("stints", runs), [("c0.75_v10", 0.6), ("c0.80_v8.4", 0.8), ("c0.90_v8.4", 1.0), ("c0.85_v8.4", 1.0)])
+        self.assertEqual(len(oracle.cells_of("cap", {})), 20)
+
+    def test_added_plans(self):
+        with mock.patch.dict(bench._C):
+            oracle.register()
+            tk = bench.planned_track("Austin", "c0.90_v10@1")
+            self.assertEqual((tk.cfg["speed_plan"]["v_cap"], tk.cfg["start"]["beyond_grip"]), (10.0, "nearest"))
+            self.assertGreater(bench.requested(tk), 9.2)
+            self.assertNotIn("start", bench.bench_track("Austin").cfg)
+            self.assertNotIn("start", bench.planned_track("Austin", bench.reference_plan()).cfg)
+            r = run(tk, make_controller("slip-mpc", tk.cfg), bench.requested(tk), 1.0, 30.0, duration=1.0)
+            np.testing.assert_allclose(r.log.v_plan, np.interp(r.log.s, tk.ref.s, bench.speeds(tk)[0]), atol=1e-6)
+            with self.assertRaises(ValueError):
+                bench.add_plans({bench.reference_plan(): {}})
 
 
 class Phase2Scores(unittest.TestCase):
