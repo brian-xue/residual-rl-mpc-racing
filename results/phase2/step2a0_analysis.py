@@ -20,8 +20,12 @@ import pandas as pd
 
 import step2a0_added as added  # next to this file
 from pilot import bench, oracle, score
+from pilot.runner import load_config
+from pilot.sim import NOMINAL_PARAMS as P
+from pilot.tires import pacejka
 
 HERE = pathlib.Path(__file__).parent
+SHAPE, CAP = load_config()["tire"]["C"], load_config()["speed_plan"]["a_lat_cap"]  # CAP: Phase I, m/s^2
 FIG = HERE.parents[1] / "docs/assets/phase2"
 REF, MUS = bench.reference_plan(), bench.spec()["mu_scale"]["main"]
 ORANGE, BLUE, INK, MUTED, GRID = "#eb6834", "#2a78d6", "#222222", "#6b6b6b", "#e4e4e1"
@@ -57,10 +61,17 @@ def table(c) -> pd.DataFrame:
     return t.assign(lap_gain=t.lap_gain.where(t.laps_ok), passes=t.laps_ok & t.screened_ok & t.stints_ok, passes_raw_too=t.laps_ok & t.screened_ok & t.stints_ok & t.raw_ok)
 
 
-def strategies(c, family, groups, budget=4, raw=True, fixed=False, floor=None) -> dict | None:
+def absolute(plan, mu) -> np.ndarray:
+    """Cornering cap, top speed, acceleration and braking of a plan at one friction level, m/s^2 and m/s."""
+    z = oracle.limits(plan, mu)
+    return np.array([z.get("a_lat_cap", CAP), z["v_cap"], z["a_acc"], z["a_dec"]])
+
+
+def strategies(c, family, groups, budget=4, raw=True, fixed=False, floor=None, kind=None) -> dict | None:
     """The best strategy from the cells of ``groups``: laps no worse at any level, stints no worse in total, at most ``budget`` more failed
     disturbed starts of 400 (each set, each seed), highest mean flying-lap gain of the worst seed. ``fixed``: one plan name at all levels.
-    ``floor``: smallest gain of the worst seed at 0.8 and at 1.0."""
+    ``floor``: smallest gain of the worst seed at 0.8 and at 1.0. ``kind``: "rising": no limit is lower on a better road; "two": one plan
+    for 0.6 and 0.65 and one for 0.8 and 1.0, the same limits in m/s and m/s^2."""
     d = c[(c.family == family) & c.group.isin(groups)]
     opts = []
     for mu in MUS:
@@ -79,6 +90,14 @@ def strategies(c, family, groups, budget=4, raw=True, fixed=False, floor=None) -
     if fixed:
         names = [np.array([p for p, _ in g]) for g in opts]
         ok &= (names[0][:, None, None, None] == names[1][None, :, None, None]) & (names[0][:, None, None, None] == names[2][None, None, :, None]) & (names[0][:, None, None, None] == names[3][None, None, None, :])
+    if kind:
+        lim = [np.array([absolute(p, mu) for p, _ in g]) for mu, g in zip(MUS, opts)]
+        no_lower = lambda a, b: (b[None] >= a[:, None] - 0.01).all(-1)  # noqa: E731
+        same = lambda a, b: (abs(b[None] - a[:, None]) <= 0.01).all(-1)  # noqa: E731
+        low, mid, high = [no_lower(a, b) for a, b in zip(lim, lim[1:])]
+        if kind == "two":
+            low, high = same(lim[0], lim[1]), same(lim[2], lim[3])
+        ok &= low[:, :, None, None] & mid[None, :, :, None] & high[None, None, :, :]
     if not ok.any():
         return None
     gain = np.where(ok, (total("gain") / 4).min(-1), -np.inf)
@@ -88,20 +107,23 @@ def strategies(c, family, groups, budget=4, raw=True, fixed=False, floor=None) -
     return dict(family=family, gain=float(gain[i]), **{f"plan_{mu:g}": p for mu, (p, _) in zip(MUS, pick)}, **{f"gain_{mu:g}": float(x.gain.min()) for mu, (_, x) in zip(MUS, pick)}, d_screened=s("d_screened"), d_raw=s("d_raw"), d_stints=s("d_stints"))
 
 
-SETS = {  # what may be combined; B and B' as fixed plans need no knowledge of the friction
-    "A, B: best fixed plan of step 1": (["A", "B"], True),
-    "A, B, B': best fixed plan": (["A", "B", "B'"], True),
-    "C: top speed knows the friction": (["A", "B"], False),
-    "D: corners know the friction": (["A", "D"], False),
-    "C, D, E: corners and top speed": (["A", "B", "D", "E"], False),
-    "C to F: all limits": (["A", "B", "D", "E", "F"], False),
+ALL = ["A", "B", "D", "E", "F"]
+SETS = {  # what may be combined; B and B' as fixed plans need no knowledge of the friction. The last two were added after the runs
+    "A, B: best fixed plan of step 1": dict(groups=["A", "B"], fixed=True),
+    "A, B, B': best fixed plan": dict(groups=["A", "B", "B'"], fixed=True),
+    "C: top speed knows the friction": dict(groups=["A", "B"]),
+    "D: corners know the friction": dict(groups=["A", "D"]),
+    "C, D, E: corners and top speed": dict(groups=["A", "B", "D", "E"]),
+    "C to F: all limits": dict(groups=ALL),
+    "never lower on a better road": dict(groups=ALL, kind="rising"),
+    "two plans: up to 0.65, from 0.8": dict(groups=[*ALL, "B'"], kind="two"),
 }
 
 
 def best(c) -> pd.DataFrame:
     rows = []
-    for fam, raw, (name, (groups, fixed)) in itertools.product(FAMS, (True, False), SETS.items()):
-        r = strategies(c, fam, groups, RULES["overall_points"] * 4, raw, fixed)
+    for fam, raw, (name, kw) in itertools.product(FAMS, (True, False), SETS.items()):
+        r = strategies(c, fam, budget=RULES["overall_points"] * 4, raw=raw, **kw)
         rows.append(dict(rules="all" if raw else "without P2-raw", set=name, **(r or dict(family=fam))))
     return pd.DataFrame(rows)
 
@@ -110,7 +132,7 @@ def frontier(c) -> pd.DataFrame:
     """Best gain for every number of additional failures that one is willing to accept."""
     rows = []
     for fam, raw, name, n in itertools.product(FAMS, (True, False), ("A, B, B': best fixed plan", "C: top speed knows the friction", "C to F: all limits"), range(0, 21)):
-        r = strategies(c, fam, *(lambda s: (s[0], n, raw, s[1]))(SETS[name]))
+        r = strategies(c, fam, budget=n, raw=raw, **SETS[name])
         rows.append(dict(rules="both sets" if raw else "P2-screened only", set=name, more_failures=n, **(r or dict(family=fam))))
     return pd.DataFrame(rows)
 
@@ -146,9 +168,11 @@ def longitudinal(t) -> pd.DataFrame:
 
 def shares_at_84(t) -> pd.DataFrame:
     """Family D: how lap time and failures depend on the share of the grip used in corners, at 8.4 m/s top speed."""
-    q = t[t.plan.str.fullmatch(r"c\d\.\d\d_v8\.4") | ((t.mu_scale == 0.6) & (t.plan == REF))]
-    q = q.assign(share=[0.80 if p == REF else float(p[1:5]) for p in q.plan]).drop_duplicates(["mu_scale", "share", "family"])
-    return q[["mu_scale", "share", "family", "lap_gain", "unsafe", "screened", "raw", "d_screened", "d_raw", "passes", "passes_raw_too"]].sort_values(["mu_scale", "share", "family"])
+    q = t[t.plan.str.fullmatch(r"c\d\.\d\d_v8\.4") | (t.plan == REF)]
+    share = lambda p, mu: CAP / (mu * oracle.GRIP) if p == REF else float(p[1:5])  # Phase I: 0.80, 0.74, 0.60, 0.48 of the grip  # noqa: E731
+    q = q.assign(share=[round(share(p, mu), 2) for p, mu in zip(q.plan, q.mu_scale)], cap=[oracle.limits(p, mu).get("a_lat_cap", CAP) for p, mu in zip(q.plan, q.mu_scale)])
+    q = q.sort_values(["mu_scale", "share", "family", "plan"], ascending=[True, True, True, False]).drop_duplicates(["mu_scale", "share", "family"])
+    return q[["mu_scale", "share", "cap", "plan", "family", "lap_gain", "laps_ok", "unsafe", "screened", "raw", "d_screened", "d_raw", "passes", "passes_raw_too"]]
 
 
 def corner_speed(runs) -> pd.DataFrame:
@@ -227,6 +251,33 @@ def fig_cells(t, path):
     plt.close(fig)
 
 
+def fig_corners(s, path):
+    """Failed starts against the share of the grip used in corners, at 8.4 m/s. Hollow: more unsafe laps than Phase I."""
+    fig, axes = plt.subplots(1, 4, figsize=(12, 3.7), sharey=True)
+    worst = lambda x: max(int(v) for v in str(x).split("/"))  # noqa: E731
+    for ax, mu in zip(axes, MUS):
+        for fam, col in (("SlipMPC", ORANGE), ("residual", BLUE)):
+            q = s[(s.mu_scale == mu) & (s.family == fam)].sort_values("share")
+            y = q.screened.map(worst)
+            ax.plot(100 * q.share, y, color=col, lw=2, zorder=2, label="SlipMPC" if fam == "SlipMPC" else "residual, worst of three seeds")
+            for good, face in ((True, col), (False, "white")):
+                ax.scatter(100 * q.share[q.laps_ok == good], y[q.laps_ok == good], s=52, color=face, ec=col, lw=1.8, zorder=3)
+        at = 100 * float(9.81 * pacejka(0.12, P["mu"] * P["C_Sr"], mu * P["mu"], SHAPE)) / (mu * oracle.GRIP)
+        ax.axvline(at, color=MUTED, lw=1, ls=":", zorder=1)
+        ax.set_title(f"friction {mu:.2g}" if mu < 1 else "friction 1.0", loc="left", fontsize=10.5, color=INK)
+        ax.set_xlabel("share of the grip used in corners, %", fontsize=9, color=INK)
+        ax.set_xlim(45, 93)
+        style(ax)
+    axes[0].text(0.02, 0.97, "dotted: rear slip\n0.12 rad, SlipMPC's limit", fontsize=8.5, color=MUTED, transform=axes[0].transAxes, va="top")
+    axes[0].set_ylabel("failed starts, of 100 (P2-screened)", fontsize=9, color=INK)
+    h, n = axes[0].get_legend_handles_labels()
+    h.append(plt.Line2D([], [], marker="o", ls="", mfc="white", mec=INK, mew=1.8, ms=7))
+    fig.legend(h, [*n, "hollow: more unsafe laps than Phase I"], loc="lower center", ncol=3, frameon=False, fontsize=9, labelcolor=INK)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
 def fig_frontier(f, path):
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.3), sharey=True)
     look = {"C to F: all limits": ("all limits know the friction", "-", "o"), "C: top speed knows the friction": ("top speed knows it", "-", "^"), "A, B, B': best fixed plan": ("best fixed plan", "-", "s")}
@@ -279,6 +330,7 @@ def main():
     if not a.no_figures:
         FIG.mkdir(parents=True, exist_ok=True)
         fig_cells(t, FIG / "step2a0_cells.png")
+        fig_corners(r["shares"], FIG / "step2a0_corners.png")
         fig_frontier(r["frontier"], FIG / "step2a0_frontier.png")
     print("wrote", ", ".join(r))
 
