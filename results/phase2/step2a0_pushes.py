@@ -4,7 +4,8 @@
     PYTHONPATH=. uv run python results/phase2/step2a0_pushes.py --only-compare
 
 A cell is one plan at one friction level. Same places, sizes and tracks as in step 1.5 (benchmarks/phase2_step15), fixed places only.
-Compared push by push with the same controller on the Phase I plan, from the step 1.5 runs.
+Compared push by push with the same controller on the Phase I plan, from the step 1.5 runs. The plans of step 1.5 (10 and 14 m/s, Phase I
+corners) need no new runs; those that a best strategy uses are added to the table.
 """
 
 import argparse
@@ -38,8 +39,17 @@ def drive(cells, workers=8):
 
 
 def compare() -> pd.DataFrame:
-    d, ref, rows = main_set(read(OUT / "pushes.csv.gz")), main_set(read(HERE / "step15/pushes.csv.gz")), []
-    for p in d.plan.unique():
+    ref, rows = main_set(read(HERE / "step15/pushes.csv.gz")), []
+    best = pd.read_csv(HERE / "step2a0_tables/best.csv")
+    picked = {f"{p}@{c[5:]}" for c in best if c.startswith("plan_") for p in best[c].dropna().unique()}
+    had = ref.assign(plan=ref.plan + "@" + ref.mu_scale.map("{:g}".format))
+    d = [had[had.plan.isin(picked) & (ref.plan != P1)]]
+    if (OUT / "pushes.csv.gz").exists():
+        d.append(main_set(read(OUT / "pushes.csv.gz")))
+    d = pd.concat(d, ignore_index=True)
+    if missing := sorted(p for p in picked - set(d.plan) if p.split("@")[0] != P1):
+        print("no pushes yet:", " ".join(missing))
+    for p in sorted(d.plan.unique(), key=lambda x: (float(x.split("@")[1]), x)):
         mu = float(p.split("@")[1])
         for c in CTL:
             a, b = ref[(ref.plan == P1) & (ref.controller == c) & (ref.mu_scale == mu)], d[(d.plan == p) & (d.controller == c)]

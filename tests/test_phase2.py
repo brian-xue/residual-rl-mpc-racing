@@ -364,6 +364,14 @@ class Phase2Oracle(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bench.add_plans({bench.reference_plan(): {}})
 
+    def test_added_cells_skip_only_what_another_cell_beats(self):
+        with mock.patch.object(sys, "path", [str(bench.ROOT / "results/phase2"), *sys.path]):
+            import step2a0_added as added
+        rows = [("slow", 1.0, (0, 0), (0, 0)), ("fast", 3.0, (1, 0), (1, 1)), ("worse", 2.0, (1, 1), (1, 1)), ("same", 3.0, (1, 0), (1, 1)), ("risky", 4.0, (4, 0), (4, 1))]
+        d = pd.DataFrame([dict(plan=p, controller=c, lap_gain=g, more=m[i], more_raw=r[i]) for p, g, m, r in rows for i, c in enumerate(("slip-rl:0", "slip-rl:1"))])
+        self.assertEqual(added.undominated(d), ["fast", "risky", "slow"])  # "worse" is slower than "fast" with more failures, "same" is its equal
+        self.assertEqual(added.cells_of("cap"), [("c0.65_v8.4", 0.8), ("c0.50_v8.4", 1.0), ("c0.55_v8.4", 1.0), ("c0.60_v8.4", 1.0), ("c0.65_v8.4", 1.0)])
+
 
 class Phase2Friction(unittest.TestCase):
     """The friction estimators of step 2A-1 (results/phase2), on a made-up stretch of cornering."""

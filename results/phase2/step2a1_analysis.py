@@ -20,6 +20,7 @@ import pandas as pd
 
 HERE = pathlib.Path(__file__).parent
 sys.path[:0] = [str(HERE)]
+import step2a0_added  # noqa: E402
 from step2a1_data import BETWEEN, MAIN, OUT, PLANS, load  # noqa: E402
 from step2a1_estimators import CASES, SKIP, TS  # noqa: E402
 
@@ -173,7 +174,7 @@ def main():
     if a.project:
         from step2a0_analysis import SETS, cells, strategies
 
-        runs = oracle.load(HERE / "step2a0")
+        runs = step2a0_added.load()
         c, fams = cells(runs), {"SlipMPC": ["slip-mpc"], "residual": [x for x in bench.spec()["controllers"] if x != "slip-mpc"]}
         parts = []
         for raw in (True, False):
