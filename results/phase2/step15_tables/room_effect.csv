@@ -1,0 +1,7 @@
+family,plan,failed_percent,near_wall_share,near_wall_share_of_straights,with_room_percent
+SlipMPC,v10_a4_b4,39.89,23.78,47.78,34.59
+SlipMPC,v14_a4_b4,46.17,21.62,37.8,42.59
+SlipMPC,v8.4_a4_b4,31.36,26.71,64.56,24.83
+residual,v10_a4_b4,27.28,24.76,53.16,23.05
+residual,v14_a4_b4,33.39,24.57,43.65,29.51
+residual,v8.4_a4_b4,21.27,25.66,72.88,16.82

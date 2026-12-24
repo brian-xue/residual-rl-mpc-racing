@@ -59,6 +59,15 @@ def main():
     t = pd.DataFrame(rows)
     t.to_csv(HERE / "step15_tables/room_effect.csv", index=False, float_format="%.4g")
     print(t.round(1).to_string(index=False))
+    # how much better could recovery be at least? A push that one of the four controllers survives can be survived
+    push = ["plan", "track", "corner", "place", "kind", "level", "side", "mu_scale"]
+    n = d.groupby([*push, "where"]).agg(runs=("bad", "size"), all_fail=("bad", "all")).reset_index()
+    n = n[n.runs == len(CTL)]  # a usable reference for all four
+    r = d[d.controller != CTL[0]].merge(n[push], on=push)
+    rows = [dict(plan=p, where=loc, pushes=len(q), all_four_fail_percent=100 * q.all_fail.mean(), residual_percent=100 * r[(r.plan == p) & r["where"].isin(q["where"].unique())].bad.mean()) for p, z in n.groupby("plan") for loc, q in [("everywhere", z), *z.groupby("where")]]
+    t = pd.DataFrame(rows)
+    t.to_csv(HERE / "step15_tables/any_controller.csv", index=False, float_format="%.4g")
+    print(t.round(1).to_string(index=False))
 
 
 if __name__ == "__main__":

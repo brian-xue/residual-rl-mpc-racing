@@ -172,6 +172,20 @@ Failed runs in %, moderate and strong pushes at the fixed places:
 
 The rise is largest on slippery roads. The Phase I corners use the same 80% of the grip at 0.6 but only 48% at 1.0, so there is more left for recovering.
 
+### Near a wall and away from it
+
+Added while step 2A-0 was running, after the results above were known, so this is exploratory ([step15_room.py](../results/phase2/step15_room.py)). At 22 of the 40 places on straights and before corners, a car on the line could be moved less than 35 cm to one side before it touches a wall, and more than a meter to the other. The same pushes, sorted by their direction, failed runs in % at 8.4 / 10 / 14 m/s:
+
+| Push | Places | SlipMPC | Residual, mean of three seeds | of which side pushes | yaw pushes |
+| --- | --- | --- | --- | --- | --- |
+| Towards a wall closer than 35 cm | 22 | 76 / 86 / 89 | 50 / 61 / 75 | 48 / 50 / 59 | 52 / 73 / 90 |
+| Away from that wall | 22 | 14 / 32 / 57 | 3 / 17 / 32 | 0 / 2 / 3 | 7 / 31 / 61 |
+| No wall that close on either side | 18 | 17 / 38 / 56 | 9 / 23 / 39 | 4 / 10 / 16 | 14 / 36 / 63 |
+
+- **Close to a wall, the direction decides.** With the residual on the Phase I plan, half of the pushes towards the near wall end in a crash and 3% of those away from it. Pushes towards a near wall cause a quarter of all its failures.
+- **The rise with speed is there without a wall too,** and it comes from the yaw pushes. If the pushes towards near walls ended like those at places without one, the residual would fail 17 / 23 / 30% instead of 21 / 27 / 33%. That lowers all three speeds alike. It is an average over places, not something that was driven.
+- **Better recovery is possible.** All four controllers fail together in 15 / 19 / 25% of the pushes. So 24 to 30% of the residual's failures were survived by at least one of the others.
+
 ### What became of the runs
 
 Moderate and strong pushes at the fixed places. For the residual, the sum of the three seeds and the single values s0 / s1 / s2.
@@ -265,6 +279,7 @@ uv run python -m pilot.disturb run pushes --out results/phase2/step15       # 57
 uv run python -m pilot.disturb run p2 --out results/phase2/step15           # 5,196 disturbed starts, 10 min
 uv run python -m pilot.disturb run whole_laps --out results/phase2/step15   # 240 pushes driven to the end of the lap
 PYTHONPATH=. uv run python results/phase2/step15_analysis.py                # tables and figures
+PYTHONPATH=. uv run python results/phase2/step15_room.py                    # near a wall and away from it (added later)
 uv run python results/phase2/check_step2_reports.py                         # do these tables say what the CSV files say?
 ```
 
