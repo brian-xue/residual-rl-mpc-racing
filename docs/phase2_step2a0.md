@@ -41,3 +41,29 @@ A, B and C are step 1 runs. B′ is a fixed plan, no knowledge needed: a bit slo
 | K4 | SlipMPC holds back in fast corners | its limit on the rear slip angle is 0.12 rad whatever the friction, while the tires need 0.12 / 0.13 / 0.17 / 0.21 rad for 80% of their force at 0.6 / 0.65 / 0.8 / 1.0. The car then stays below the planned corner speed at 0.8 and 1.0 |
 
 The best strategy is put together from the cells after seeing them, so its numbers on the development tracks are optimistic. It is therefore driven once more on the six validation tracks. Those have already been used in step 1, so this is a second look, not a final test.
+
+**Added after the first stage.** At friction 0.8 and 1.0 every share from 0.70 up failed on laps or P2-screened. The Phase I cap is a share of 0.60 and 0.48 there, so the range just above Phase I was not covered: the grid relied on K1, which turned out to be wrong. Five cells were added, after seeing the first stage and before looking at any other: *c* = 0.65 at friction 0.8, and 0.50, 0.55, 0.60 and 0.65 at 1.0. Higher top speeds and flying laps follow by the same rules as for the planned cells ([step2a0_fine.py](../results/phase2/step2a0_fine.py)).
+
+RESULTS_GO_HERE
+
+### Limits
+
+- **Privileged information.** The planner is told the exact friction before the start. No real car has that. The numbers are the most that perfect knowledge brings *within the plans tested here*, not the most that is possible.
+- **Constant friction.** One friction per run, the same for all four tires and the whole track.
+- **The controllers stay as they are.** SlipMPC still plans with nominal friction and the policies were trained on slower plans. A controller made for the friction could do more.
+- **Coarse steps.** Five shares of the grip and three top speeds. With 100 disturbed starts per friction level, one more failure is already one point.
+- **Chosen after seeing.** The best strategy is picked from many cells, so its development numbers are optimistic. The validation run is a second look on tracks that step 1 has already used.
+
+## Reproduce
+
+```bash
+uv run python -m pilot.oracle run cap --out results/phase2/step2a0             # one stage after the other: later stages depend on earlier ones
+uv run python -m pilot.oracle run both --out results/phase2/step2a0
+uv run python -m pilot.oracle run fixed_cap --out results/phase2/step2a0
+uv run python -m pilot.oracle run longitudinal --out results/phase2/step2a0
+uv run python -m pilot.oracle run stints --out results/phase2/step2a0
+PYTHONPATH=. uv run python results/phase2/step2a0_analysis.py                  # tables and figures
+uv run python results/phase2/check_step2_reports.py step2a0                    # do these tables say what the CSV files say?
+```
+
+Families A, B and C reuse the step 1 runs. The validation and in-motion runs are driven with `pilot.oracle drive` and [step2a0_pushes.py](../results/phase2/step2a0_pushes.py). Tables: [step2a0_tables/](../results/phase2/step2a0_tables/).
