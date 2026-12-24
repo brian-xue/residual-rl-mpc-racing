@@ -14,6 +14,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 
@@ -185,15 +186,17 @@ def fig_cells(t, path):
     look = {"A": ("Phase I", INK, "o"), "B": ("top speed only", "#8a8a84", "s"), "D": ("corners only", "#3fc4a6", "^"), "E": ("corners and top speed", BLUE, "D"), "F": ("all limits", "#4a34b0", "v"), "B'": ("fixed, slower corners", "#d9a200", "P")}
     fig, axes = plt.subplots(1, 4, figsize=(12, 3.9), sharey=True)
     for ax, mu in zip(axes, MUS):
-        q = t[(t.family == "residual") & (t.mu_scale == mu)].assign(worst=lambda d: d[["d_screened", "d_raw"]].max(axis=1))
+        q = t[(t.family == "residual") & (t.mu_scale == mu)].assign(worst=lambda d: d[["d_screened", "d_raw"]].max(axis=1), order=lambda d: d.group.map({g: i for i, g in enumerate(look)}))
+        q = q.sort_values("order").drop_duplicates(["worst", "lap_gain"])  # at friction 0.6 a corner cap of 0.80 is the Phase I one
         for g, (name, col, mk) in look.items():
             x = q[q.group == g]
             if len(x):
                 ax.scatter(x.worst, x.lap_gain, s=62, color=col, marker=mk, ec="white", lw=1.0, label=name, zorder=3)
         ax.axvspan(-100, 1.5, color="#eef4fb", zorder=0)
         ax.set_xlim(min(-2, q.worst.min()) - 1, min(q.worst.max(), 40) + 2)
-        ax.set_title(f"friction {mu:g}", loc="left", fontsize=10.5, color=INK)
-        ax.set_xlabel("more failures, of 100", fontsize=9, color=INK)
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=6))
+        ax.set_title(f"friction {mu:.2g}" if mu < 1 else "friction 1.0", loc="left", fontsize=10.5, color=INK)
+        ax.set_xlabel("more failed starts, of 100", fontsize=9, color=INK)
         style(ax)
     axes[0].set_ylabel("faster than Phase I, %", color=INK)
     h, n = {}, None
@@ -207,17 +210,18 @@ def fig_cells(t, path):
 
 
 def fig_frontier(f, path):
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.1), sharey=True)
-    look = {"C to F: all limits": ("knows the friction, all limits", "-", "o"), "C: top speed knows the friction": ("knows the friction, top speed only", "-", "^"), "A, B, B': best fixed plan": ("best fixed plan", "-", "s")}
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.3), sharey=True)
+    look = {"C to F: all limits": ("all limits know the friction", "-", "o"), "C: top speed knows the friction": ("top speed knows it", "-", "^"), "A, B, B': best fixed plan": ("best fixed plan", "-", "s")}
     for ax, fam, tint in zip(axes, FAMS, (("#8f3412", ORANGE, "#f6b79c"), ("#12406f", BLUE, "#9cc3ee"))):
         for (s, (name, ls, mk)), col in zip(look.items(), tint):
             q = f[(f.family == fam) & (f["set"] == s) & (f.rules == "both sets")]
-            ax.plot(q.more_failures, q.gain, ls=ls, color=col, lw=1.6, marker=mk, ms=8, mec="white", mew=1.0, label=name, markevery=2)
+            ax.plot(q.more_failures, q.gain, ls=ls, color=col, lw=1.6, marker=mk, ms=8, mec="white", mew=1.0, label=name, markevery=2, drawstyle="steps-post")
         ax.axvline(4, color=MUTED, lw=0.9, ls=":")
-        ax.text(4.2, 0.2, "step 1 limit", fontsize=8.5, color=MUTED)
+        ax.text(3.8, 0.97, "step 1 limit", fontsize=8.5, color=MUTED, ha="right", va="top", transform=ax.get_xaxis_transform())
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True))
         ax.set_title("SlipMPC" if fam == "SlipMPC" else "Residual, worst of three seeds", loc="left", fontsize=11, color=INK)
         ax.set_xlabel("additional failed starts accepted, of 400 in each P2 set", color=INK, fontsize=9)
-        ax.legend(frameon=False, fontsize=9, labelcolor=INK, loc="upper left")
+        ax.legend(frameon=False, fontsize=8.5, labelcolor=INK, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3, columnspacing=1.0, handletextpad=0.4)
         style(ax)
     axes[0].set_ylabel("faster than Phase I, % (flying laps)", color=INK)
     fig.tight_layout()

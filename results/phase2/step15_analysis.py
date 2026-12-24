@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from pilot import bench, disturb
+from pilot.sim import NOMINAL_PARAMS
 
 HERE = pathlib.Path(__file__).parent
 FIG = HERE.parents[1] / "docs/assets/phase2"
@@ -108,6 +109,37 @@ def coverage(d, by=("level", "kind")) -> pd.DataFrame:
                          time_lost_ms_95=1e3 * q(r.time_lost, .95), peak_dey_cm=100 * q(u.peak_dey, .5), peak_dbeta=q(u.peak_dbeta, .5), peak_dr=q(u.peak_dr, .5), wall_min_m=q(u.wall_min, .05), use_front=q(u.use_front, .5), use_rear=q(u.use_rear, .5),
                          steer_limited=100 * float(u.steer_limited.mean()), accel_limited=100 * float(u.accel_limited.mean())))
     return pd.DataFrame(rows)
+
+
+def severity(d) -> pd.DataFrame:
+    """How hard the pushes hit, all residual seeds together: medians over all runs with a safe reference, failed ones included. The wall
+    clearance is also given for the worst 5% of the runs that stayed safe."""
+    q = d[d.twin_failure == ""].assign(family=lambda x: np.where(x.controller == MPC, "SlipMPC", "residual"))
+    g = q.groupby(["family", "plan"])
+    t = g[["peak_dey", "peak_dbeta", "peak_dr", "wall_min", "use_front", "use_rear"]].median()
+    return t.assign(wall_min_safe_5=q[q.safe].groupby(["family", "plan"]).wall_min.quantile(0.05), steer_limited=100 * g.steer_limited.mean(), accel_limited=100 * g.accel_limited.mean(), runs=g.size()).reset_index()
+
+
+def settling() -> pd.DataFrame:
+    """Why a faster car needs longer: sideways motion and rotation of the car alone, small slip, steering held. ``decay``: sum of both decay
+    rates; a push fades with half of it."""
+    p = NOMINAL_PARAMS
+    L, m, g = p["lf"] + p["lr"], p["m"], 9.81
+    cf, cr = p["mu"] * p["C_Sf"] * m * g * p["lr"] / L, p["mu"] * p["C_Sr"] * m * g * p["lf"] / L  # [N/rad]
+    rows = []
+    for v in SPEED.values():
+        a = np.array([[-(cf + cr) / (m * v), -1 - (p["lf"] * cf - p["lr"] * cr) / (m * v**2)], [-(p["lf"] * cf - p["lr"] * cr) / p["I"], -(p["lf"] ** 2 * cf + p["lr"] ** 2 * cr) / (p["I"] * v)]])
+        w = np.sqrt(np.linalg.det(a))
+        rows.append(dict(speed=v, frequency_hz=w / (2 * np.pi), damping_ratio=-np.trace(a) / (2 * w), decay_per_s=-np.trace(a)))
+    return pd.DataFrame(rows)
+
+
+def deviation(d) -> pd.DataFrame:
+    """How far the same push moves the car, by place: median of the largest deviation from the undisturbed run. A failed run counts as larger
+    than any other, so nothing is left out. All controllers together."""
+    q = d[(d.twin_failure == "") & d.place.isin([*FIXED, "braking"])].copy()
+    q["peak"] = q.peak_dey.where(q.safe, np.inf)
+    return (100 * q.groupby(["kind", "level", "place", "plan"]).peak.median()).rename("peak_cm").reset_index()
 
 
 def reference_failures(d) -> pd.DataFrame:
@@ -212,7 +244,7 @@ def main():
     read = lambda f: pd.read_csv(f).fillna({"failure": "", "twin_failure": "", "corner": "", "place": ""})  # noqa: E731
     d = read(runs / "pushes.csv.gz")
     t = dict(speed_effect=speed_effect(d), overview=coverage(main_set(d), ()), coverage=coverage(d), by_place=shares(d, ["place", "level"]), by_friction=shares(main_set(d), ["mu_scale"]), by_size=shares(main_set(d), ["kind", "level"]),
-             by_track=shares(main_set(d), ["track"]), by_corner=shares(main_set(d), ["track", "corner"]), reference_failures=reference_failures(d), failure_kinds=failure_kinds(d))
+             by_track=shares(main_set(d), ["track"]), by_corner=shares(main_set(d), ["track", "corner"]), severity=severity(main_set(d)), settling=settling(), deviation=deviation(d), reference_failures=reference_failures(d), failure_kinds=failure_kinds(d))
     t["gap"], t["gap_change"] = controller_gap(d)
     if (runs / "p2.csv.gz").exists():
         old = bench.load(HERE / "step1_dev")["p2"]

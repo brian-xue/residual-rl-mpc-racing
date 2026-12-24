@@ -48,10 +48,9 @@ def step2a1():
         z = s[(s.case == case) & (s.estimator == "lap, tires")].set_index("mu")
         add("step2a1", "lap, tires", row(label, f"{share(z.dangerous[0.6])} / {share(z.dangerous[0.65])}", f"{max(z.longest_s[0.6], z.longest_s[0.65]):.3g} s", f"{share(z.useful[0.8])} / {share(z.useful[1.0])}", f"{secs(z.reach_s_median[0.8])} / {secs(z.reach_s_median[1.0])}", f"{secs(z.reach_s_90[0.8])} / {secs(z.reach_s_90[1.0])}"))
     levels = [0.55, 0.6, 0.625, 0.65, 0.7, 0.75, 0.8, 0.875, 0.95, 1.0]
-    for case in ("exact", "noise low"):
-        for e in ("constant", "innovation", "network", "window", "lap", "lap, tires"):
-            z = s[(s.case == case) & (s.estimator == e)].set_index("mu")
-            add("step2a1", f"mean error, {case}", row(e, *[f"{z.mae[m]:.3f}" for m in levels]))
+    for e in ("constant", "innovation", "network", "window", "lap", "lap, tires"):
+        z = s[(s.case == "noise low") & (s.estimator == e)].set_index("mu")
+        add("step2a1", "mean error", row(e, *[f"{z.mae[m]:.3f}" for m in levels]))
     m = rd("memory")
     for case in ("exact", "noise low"):
         z = m[(m.case == case)].pivot(index="memory_s", columns="mu", values="useful")
@@ -108,6 +107,11 @@ def step15():
             x = o.loc[[(pl, c) for c in cs]]
             j = lambda col, f: " / ".join(f.format(v) for v in x[col])  # noqa: B023, E731
             add("step15", "what became of the runs", row(f"{label}, {fam}", x.runs.sum(), x.no_reference.sum(), x.failed.sum(), x.not_recovered.sum(), x.recovered.sum(), j("recovery_s_median", "{:.2f}") + " s", j("recovery_s_95", "{:.1f}") + " s", j("time_lost_ms_mean", "{:.0f}") + " ms"))
+    v = rd("severity").set_index(["plan", "family"])
+    for pl, label in ((P1, "8.4 m/s"), (TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
+        for fam in ("SlipMPC", "residual"):
+            x = v.loc[(pl, fam)]
+            add("step15", "how hard it hits", row(f"{label}, {fam}", f"{100 * x.peak_dey:.0f} cm", f"{x.peak_dbeta:.2f} rad", f"{x.peak_dr:.1f} rad/s", f"{x.wall_min:.2f} m", f"{100 * x.use_front:.0f} / {100 * x.use_rear:.0f}%", f"{x.steer_limited:.1f}%", f"{x.accel_limited:.2f}%"))
     if (HERE / "step15_tables/p2_in_motion.csv").exists():
         m = rd("p2_in_motion").set_index(["set", "plan", "controller"])
         for st, label in (("screened", "P2-screened"), ("raw", "P2-raw")):

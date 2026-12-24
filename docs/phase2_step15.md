@@ -70,3 +70,17 @@ H1 and H2 use the moderate and strong pushes at the five fixed places, both kind
 **Check of the early stop.** 240 of the pushes are driven to the end of the lap, to see whether a recovered car stays recovered.
 
 **Cost.** A pilot on one corner of Austin (2,880 pushes, looked at for speed and data quality only) ran 16.5 pushes per second with 8 workers. Pushes: 57,600 runs and 5,760 references, about an hour. P2 in motion: 5,196 draws, about 10 minutes. All 34 corners, with three sizes at every friction level, would take twice as long and mostly add corners where the plans do not differ.
+
+RESULTS_GO_HERE
+
+## Reproduce
+
+```bash
+uv run python -m pilot.disturb run pushes --out results/phase2/step15       # 57,600 pushes, about an hour with 8 workers
+uv run python -m pilot.disturb run p2 --out results/phase2/step15           # 5,196 disturbed starts, 10 min
+uv run python -m pilot.disturb run whole_laps --out results/phase2/step15   # 240 pushes driven to the end of the lap
+PYTHONPATH=. uv run python results/phase2/step15_analysis.py                # tables and figures
+uv run python results/phase2/check_step2_reports.py                         # do these tables say what the CSV files say?
+```
+
+The pushes were driven track by track and put together afterwards, which gives the same file as one run. The calibration (`uv run python -m pilot.disturb calibrate`) refuses to overwrite the frozen scenarios in [benchmarks/phase2_step15](../benchmarks/phase2_step15/). Tables: [step15_tables/](../results/phase2/step15_tables/).
