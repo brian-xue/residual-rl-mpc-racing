@@ -260,6 +260,53 @@ def step2b0(folder=HERE / "step2b0_tables"):
         add("step2b0", "expectations", row(k, text, value, "yes" if x.shown[k] else "no"))
 
 
+def step2b0_val(folder=HERE / "step2b0_val_tables"):
+    """As step2b0, on the validation tracks."""
+    rd = lambda n: pd.read_csv(folder / f"{n}.csv")  # noqa: E731
+    new, fams = f"{TEN}_r35", {"SlipMPC": [MPC], "Residual": RL}
+    e, v = rd("controllers").set_index(["plan", "controller"]), rd("verdict").set_index(["plan", "family"])
+    keys = ("unsafe", "screened", "raw", "failed_stints")
+    for fam, cs in fams.items():
+        j = lambda p, k: "/".join(f"{x:.0f}" for x in e.loc[[(p, c) for c in cs], k])  # noqa: B023, E731
+        add("step2b0_val", "the rule", row(f"{fam}, today's Phase I", *[j(TEN, f"{k}_ref") for k in keys], "–", "–"))
+        for p, text in ((TEN, "10 m/s, Phase I line"), (new, "10 m/s, new line"), (f"{FOURTEEN}_r35", "14 m/s, new line")):
+            x = v.loc[(p, fam if fam == "SlipMPC" else "residual")]
+            add("step2b0_val", "the rule", row(f"{fam}, {text}", *[j(p, k) for k in keys], f"{abs(x.worst_gain):.1f}% {'faster' if x.worst_gain > 0 else 'slower'}", "yes" if x.passes else f"no: {x.fails}"))
+    d = rd("by_place").set_index(["family", "where"])
+    three = lambda x: " / ".join(f"{x[p]:.0f}" for p in (P1, TEN, new))  # noqa: E731
+    for w, text in (("fast, wall near", "Fast, wall within 35 cm in the next 10 m"), ("fast, no wall near", "Fast, no wall that near"), ("not faster", "Not faster than 8.4 m/s")):
+        add("step2b0_val", "by place", row(text, f"{d.starts['SlipMPC', w]:.0f}", *[three(d.loc[(f, w)]) for f in ("SlipMPC", "residual")]))
+    d = rd("by_room").query("family == 'residual'").groupby(["near", "tracks"])[["starts", TEN, new]].sum()
+    for w, text in (("wall near, new line has 35 cm", "Phase I line within 35 cm of a wall, new line not"), ("wall near on both lines", "Both lines within 35 cm of a wall"), ("no wall near", "No wall that near on the Phase I line")):
+        add("step2b0_val", "by room", row(text, *[c for k in ("development", "validation") for c in (f"{d.starts[w, k]:.0f}", f"{d[TEN][w, k]:.0f} → {d[new][w, k]:.0f}")]))
+    d = rd("by_track").query("set == 'raw'").set_index(["family", "track"])
+    for n in d.loc["residual"].index:
+        add("step2b0_val", "by track", row(n.replace("BrandsHatch", "Brands Hatch"), *[three(d.loc[(f, n)]) for f in ("SlipMPC", "residual")]))
+    cell, who = lambda x: f"{x.points:+.1f} [{x.lo:+.1f}, {x.hi:+.1f}]", {MPC: "SlipMPC", RL[0]: "s0", RL[1]: "s1", RL[2]: "s2", "residual": "residual, all seeds"}  # noqa: E731
+    against = ("10 m/s on the Phase I line, against Phase I", "10 m/s on the new line, against Phase I", "new line instead of the Phase I line, at 10 m/s")
+    for kind, p in (("All", rd("pushes")), *((k.capitalize(), rd("push_by_kind").query("kind == @k")) for k in ("side", "yaw"))):
+        p = p.set_index(["comparison", "controller"])
+        for c in (MPC, *RL, "residual") if kind == "All" else (MPC, "residual"):
+            x = [p.loc[(n, c)] for n in against]
+            add("step2b0_val", "pushes", row(f"{kind}, {who[c]}", f"{x[0].failed_ref:.1f}%", *map(cell, x)))
+    z = rd("push_endings").set_index(["kind", "family", "plan"])
+    for k in ("side", "yaw"):
+        for fam in ("SlipMPC", "residual"):
+            add("step2b0_val", "how pushes end", row(f"{k.capitalize()}, {fam}", *[" / ".join(f"{x:.0f}" for x in z.loc[(k, fam, q), ["wall", "spin", "off the line or track"]]) + "%" for q in (P1, TEN, new)]))
+    c = rd("counts").query("set == 'raw'").set_index(["tracks", "controller"])
+    for a in (MPC, *RL):
+        x, y = c.loc[("development", a)], c.loc[("validation", a)]
+        add("step2b0_val", "all ten tracks", row({MPC: "SlipMPC"}.get(a, f"Residual {who[a]}"), three(x), three(y), three(x + y)))
+    x = rd("expectations").set_index("expectation")
+    q = rd("pushes").query("comparison == @against[2] and controller != 'residual'").points
+    drop, u = e.raw[TEN] - e.raw[new], rd("unsafe").query("runs == 'laps' and plan == @new and controller == @MPC")
+    at = " and ".join(sorted({f"{t} {s}" for t, s in zip(u.track, u.fail_sector)}))
+    for k, text, value in (("V1", "The residual meets the rule at 10 m/s", "/".join(f"{e.raw[new, c]:.0f}" for c in RL) + " failed raw starts, at most " + "/".join(f"{e.raw_ref[new, c] + 6:.0f}" for c in RL)),
+                           ("V2", "The line is the reason: every seed fails less often than on the Phase I line, at least 80% of it at fast places near a wall", "/".join(f"{drop[c]:.0f}" for c in RL) + f" fewer, {x.value['V2']:.0f}% of it at fast places near a wall"),
+                           ("V3", "Pushes on the straight and before the corner fail less often, by at least 1 point", f"{-q.max():.0f} to {-q.min():.0f} points, every interval below zero"), ("V4", "SlipMPC does not meet the rule, because of unsafe laps", f"{x.value['V4']:.0f} more unsafe laps, all at {at}")):
+        add("step2b0_val", "expectations", row(k, text, value, "yes" if x.shown[k] else "no"))
+
+
 def summary():
     z = pd.read_csv(HERE / "step2a0_tables/room_starts.csv")
     for p, v in ((TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
@@ -268,7 +315,8 @@ def summary():
             add("summary", "room", row(v, text, x.starts["residual"], *[f"{x.points[f]:+.1f} [{x.lo[f]:.1f}, {x.hi[f]:.1f}]" for f in ("SlipMPC", "residual")]))
 
 
-REPORTS = {"summary": ("phase2_decision_summary.md", summary), "step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1), "step2b0": ("phase2_step2b0.md", step2b0)}
+REPORTS = {"summary": ("phase2_decision_summary.md", summary), "step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1), "step2b0": ("phase2_step2b0.md", step2b0),
+           "step2b0_val": ("phase2_step2b0_val.md", step2b0_val)}
 
 if __name__ == "__main__":
     bad = 0

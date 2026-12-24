@@ -7,7 +7,7 @@ The [decision summary](phase2_decision_summary.md) proposed a small test. The ru
 - **The rule is met.** With at least 35 cm of room wherever the car is fast, the 10 m/s plan stays within every step 1 limit, for the residual with all three seeds and for SlipMPC. It laps 6.1% faster than today's Phase I. The room itself costs 0.3 points.
 - **It fails less often than today.** Each residual seed fails 5 of 400 raw disturbed starts. Today's Phase I fails 16 to 19, and the same 10 m/s plan on the Phase I line 25 to 32.
 - **Room helps against walls, not against spins.** For a car that is pushed while driving, the new line makes up for the higher speed on average. After a push that turns the car, it still fails more often than today: in 31% of the cases instead of 23% with the residual, on straights and before corners.
-- **It is not confirmed.** The idea came from these same tracks, so they cannot confirm it. Phase I stays the baseline.
+- **It is not confirmed.** The idea came from these same tracks, so they cannot confirm it. Phase I stays the baseline. *(The [validation tracks](phase2_step2b0_val.md) have been driven since.)*
 
 ![One corner exit with a car on each line, and the room to the closer wall along the lap: the new line keeps at least 35 cm wherever it is required](assets/phase2/step2b0_line.png)
 
