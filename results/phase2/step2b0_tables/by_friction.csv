@@ -1,0 +1,17 @@
+set,family,mu_scale,runs,v8.4_a4_b4,v10_a4_b4,v8.4_a4_b4_r35,v10_a4_b4_r35
+raw,SlipMPC,0.6,100,4,15,3,9
+raw,SlipMPC,0.65,100,10,15,3,4
+raw,SlipMPC,0.8,100,5,6,1,1
+raw,SlipMPC,1,100,5,8,0,0
+raw,residual,0.6,300,3,13,0,3
+raw,residual,0.65,300,24,32,9,9
+raw,residual,0.8,300,12,16,3,3
+raw,residual,1,300,12,26,0,0
+screened,SlipMPC,0.6,100,3,14,3,8
+screened,SlipMPC,0.65,100,3,6,0,1
+screened,SlipMPC,0.8,100,3,3,1,1
+screened,SlipMPC,1,100,0,0,0,0
+screened,residual,0.6,300,1,11,0,3
+screened,residual,0.65,300,4,6,0,0
+screened,residual,0.8,300,6,6,3,3
+screened,residual,1,300,0,2,0,0

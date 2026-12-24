@@ -1,4 +1,4 @@
-"""Do the reports of steps 1.5, 2A-0 and 2A-1 say what the generated tables say? Rebuilds the rows of their result tables and looks each one up.
+"""Do the reports of steps 1.5, 2A-0, 2A-1 and 2B-0 say what the generated tables say? Rebuilds the rows of their result tables and looks each one up.
 
     uv run python results/phase2/check_step2_reports.py            # check
     uv run python results/phase2/check_step2_reports.py --print    # show the rows, ready to paste
@@ -224,6 +224,42 @@ def step2a0():
             add("step2a0", "validation", row({"residual": "Residual"}.get(fam, fam), four(strategy), f"{q.dev_gain.iloc[0] + 1e-9:.1f}%", f"{q.gain.min() + 1e-9:.1f}%", "/".join(f"{k:+.0f}" for k in q.d_screened), "/".join(f"{k:+.0f}" for k in q.d_raw), ok))
 
 
+# ------------------------------------------------------------------------------------------------ step 2B-0
+def step2b0(folder=HERE / "step2b0_tables"):
+    """today: the Phase I plan on the Phase I line; the plans ending in _r35 are on the new line."""
+    rd = lambda n: pd.read_csv(folder / f"{n}.csv")  # noqa: E731
+    fams = {"SlipMPC": [MPC], "Residual": RL}
+    pace = lambda x: f"{abs(x):.1f}% {'faster' if x > 0 else 'slower'}"  # noqa: E731
+    e, v = rd("controllers").set_index(["plan", "controller"]), rd("verdict").set_index(["plan", "family"])
+    for fam, cs in fams.items():
+        j = lambda p, k: "/".join(f"{x:.0f}" for x in e.loc[[(p, c) for c in cs], k])  # noqa: B023, E731
+        keys = ("unsafe", "screened", "raw", "failed_stints")
+        add("step2b0", "the rule", row(f"{fam}, today's Phase I", *[j(TEN, f"{k}_ref") for k in keys], "–", "–"))
+        for p, text in ((TEN, "10 m/s, Phase I line"), (f"{P1}_r35", "8.4 m/s, new line"), (f"{TEN}_r35", "10 m/s, new line")):
+            x = v.loc[(p, fam if fam == "SlipMPC" else "residual")]
+            add("step2b0", "the rule", row(f"{fam}, {text}", *[j(p, k) for k in keys], pace(x.worst_gain), "yes" if x.passes else f"no: {x.fails}"))
+    d = rd("by_place").set_index(["family", "where"])
+    for w, text in (("fast, wall near", "Fast, wall within 35 cm in the next 10 m"), ("fast, no wall near", "Fast, no wall that near"), ("not faster", "Not faster than 8.4 m/s")):
+        add("step2b0", "by place", row(text, f"{d.starts['SlipMPC', w]:.0f}", *[" / ".join(f"{d.loc[(f, w), p]:.0f}" for p in (P1, TEN, f"{TEN}_r35")) for f in ("SlipMPC", "residual")]))
+    p = rd("pushes").set_index(["where", "comparison", "controller"])
+    cell = lambda x: f"{x.points:+.1f} [{x.lo:+.1f}, {x.hi:+.1f}]"  # noqa: E731
+    who = {MPC: "SlipMPC", RL[0]: "s0", RL[1]: "s1", RL[2]: "s2", "residual": "residual, all seeds"}
+    for w, cs in (("straight and approach", (MPC, *RL)), ("corner", (MPC, "residual")), ("all five places", (MPC, "residual"))):
+        for c in cs:
+            x = {n: p.loc[(w, n, c)] for n in ("10 m/s on the Phase I line, against Phase I", "10 m/s on the new line, against Phase I", "new line instead of the Phase I line, at 10 m/s")}
+            a, b, n = x.values()
+            add("step2b0", "pushes", row(f"{w[0].upper() + w[1:]}, {who[c]}", f"{a.failed_ref:.1f}%", cell(a), cell(b), cell(n)))
+    z = rd("push_endings").set_index(["kind", "family", "plan"])
+    for k in ("side", "yaw"):
+        for fam in ("SlipMPC", "residual"):
+            add("step2b0", "how pushes end", row(f"{k.capitalize()}, {fam}", *[" / ".join(f"{x:.0f}" for x in z.loc[(k, fam, q), ["wall", "spin", "off the line or track"]]) + "%" for q in (P1, TEN, f"{TEN}_r35")]))
+    x = rd("expectations").set_index("expectation")
+    q = rd("pushes").query("where == 'straight and approach' and comparison == 'new line instead of the Phase I line, at 10 m/s' and controller != 'residual'").points
+    for k, text, value in (("R1", "At 8.4 m/s, at most 0.5% slower", f"{x.value['R1']:.2f}% slower, slowest controller"), ("R2", "The residual meets the rule at 10 m/s", "all three seeds"), ("R3", "At least 80% of the avoided failures where the Phase I line is fast and near a wall", f"{x.value['R3']:.0f}%"),
+                           ("R4", "Pushes on the straight and before the corner fail less often, by at least 1 point", f"{-q.max():.0f} to {-q.min():.0f} points, every interval below zero")):
+        add("step2b0", "expectations", row(k, text, value, "yes" if x.shown[k] else "no"))
+
+
 def summary():
     z = pd.read_csv(HERE / "step2a0_tables/room_starts.csv")
     for p, v in ((TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
@@ -232,7 +268,7 @@ def summary():
             add("summary", "room", row(v, text, x.starts["residual"], *[f"{x.points[f]:+.1f} [{x.lo[f]:.1f}, {x.hi[f]:.1f}]" for f in ("SlipMPC", "residual")]))
 
 
-REPORTS = {"summary": ("phase2_decision_summary.md", summary), "step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1)}
+REPORTS = {"summary": ("phase2_decision_summary.md", summary), "step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1), "step2b0": ("phase2_step2b0.md", step2b0)}
 
 if __name__ == "__main__":
     bad = 0

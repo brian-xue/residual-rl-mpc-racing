@@ -1,0 +1,17 @@
+plan,controller,laps,unsafe,where
+v8.4_a4_b4,slip-mpc,64,9,Austin S2 (9)
+v8.4_a4_b4,slip-rl:0,64,0,
+v8.4_a4_b4,slip-rl:1,64,0,
+v8.4_a4_b4,slip-rl:2,64,0,
+v10_a4_b4,slip-mpc,64,6,Austin S2 (6)
+v10_a4_b4,slip-rl:0,64,0,
+v10_a4_b4,slip-rl:1,64,0,
+v10_a4_b4,slip-rl:2,64,0,
+v8.4_a4_b4_r35,slip-mpc,64,0,
+v8.4_a4_b4_r35,slip-rl:0,64,0,
+v8.4_a4_b4_r35,slip-rl:1,64,0,
+v8.4_a4_b4_r35,slip-rl:2,64,0,
+v10_a4_b4_r35,slip-mpc,64,0,
+v10_a4_b4_r35,slip-rl:0,64,0,
+v10_a4_b4_r35,slip-rl:1,64,0,
+v10_a4_b4_r35,slip-rl:2,64,0,

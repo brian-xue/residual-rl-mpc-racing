@@ -199,6 +199,40 @@ def push_kinds(d) -> pd.DataFrame:
     return t.reset_index()
 
 
+# Added after the verdict was known. They describe where the limits of the new line are and decide nothing.
+FOUR = [REF, TEN, NEW_REF, NEW_TEN]
+
+
+def push_endings(d) -> pd.DataFrame:
+    """How the pushes on the straight and the approach end, in percent of the runs with a safe reference."""
+    q = d[d.place.isin(PLACES["straight and approach"]) & (d.twin_failure == "")]
+    how = q.failure.map({"": "safe", "wall_collision": "wall", "spin": "spin"}).fillna("off the line or track")
+    t = 100 * how.groupby([q.family, q.kind, q.plan]).value_counts(normalize=True).unstack().fillna(0)
+    return t[["wall", "spin", "off the line or track", "safe"]].assign(runs=q.groupby(["family", "kind", "plan"]).size()).reset_index()
+
+
+def push_room(d) -> pd.DataFrame:
+    """The same pushes by the room the PHASE I line has there: less than 35 cm somewhere in the next 10 m, or not."""
+    c, near = room.spec()["line"], {}
+    for t in room.spec()["tracks"]:
+        tk = bench.bench_track(t)
+        z, n = np.minimum(*room.room(tk)), int(round(c["ahead_m"] / tk.ref.ds))
+        for co, pl, s in d[(d.track == t) & (d.plan == REF)][["corner", "place", "s"]].drop_duplicates().itertuples(index=False):
+            near[t, co, pl] = z[(int(tk.ref.idx(s)) + np.arange(n + 1)) % tk.ref.n].min() < c["room_m"] - 1e-9
+    d = d.assign(near=[near[k] for k in zip(d.track, d.corner, d.place)])
+    d, rows = d[d.place.isin(PLACES["straight and approach"])], []
+    for wall in (True, False):
+        for kind in ("side", "yaw"):
+            for fam in FAMS:
+                q = d[(d.near == wall) & (d.kind == kind) & (d.family == fam)]
+                ok = q.assign(ok=q.twin_failure == "").pivot(index=[*CASE, "controller"], columns="plan", values="ok").all(axis=1)
+                m = q.pivot(index=[*CASE, "controller"], columns="plan", values="safe")[ok].astype(int)
+                net = m.reset_index().assign(net=(m[REF] - m[NEW_TEN]).to_numpy(), n=1)
+                lo, hi = interval(net, "net", "n")
+                rows.append(dict(wall_near=wall, kind=kind, family=fam, places=q[["track", "corner", "place"]].drop_duplicates().shape[0], pairs=len(m), **{p: 100 * (1 - m[p].mean()) for p in FOUR}, points=100 * net.net.mean(), lo=lo, hi=hi))
+    return pd.DataFrame(rows)
+
+
 # ------------------------------------------------------------------------------------------------ expectations
 def expectations(v, each, p, place, push=None) -> pd.DataFrame:
     e = room.spec()["expectations"]
@@ -296,7 +330,7 @@ def main():
             r[k] = f(new / f"{name}.csv.gz")
     if (new / "pushes.csv.gz").exists():
         d = push_runs(new / "pushes.csv.gz")
-        r.update(pushes=push_table(d), push_kinds=push_kinds(d))
+        r.update(pushes=push_table(d), push_kinds=push_kinds(d), push_endings=push_endings(d), push_room=push_room(d))
     r["expectations"] = expectations(v, each, r["pace"], r["by_place"], r.get("pushes"))
     out.mkdir(exist_ok=True)
     for k, d in r.items():

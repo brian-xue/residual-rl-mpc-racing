@@ -1,0 +1,15 @@
+track,scenario,mu_scale,raw,screened,controllers,where_failed,failure,new_for,fast,room_old,room_new,kind
+Austin,21,0.65,True,False,slip-mpc slip-rl:0 slip-rl:1 slip-rl:2,C5,wall_collision,0,False,0.1,0.1,not faster
+Austin,36,0.6,True,True,slip-mpc,S4,off_track,1,True,1.5,1.5,"fast, no wall near"
+Austin,45,0.65,True,False,slip-mpc slip-rl:0 slip-rl:1 slip-rl:2,C5,wall_collision,0,False,0.1,0.1,not faster
+Austin,64,0.6,True,True,slip-mpc,C10,spin,0,False,0.09,0.37,not faster
+Austin,84,0.6,True,True,slip-mpc,S4,tracking,1,True,0.44,0.44,"fast, no wall near"
+Austin,86,0.8,True,True,slip-mpc slip-rl:0 slip-rl:1 slip-rl:2,C5,wall_collision,0,False,0.1,0.1,not faster
+Catalunya,0,0.6,True,True,slip-mpc,S10,wall_collision,1,False,1.5,1.5,not faster
+Catalunya,28,0.6,True,True,slip-mpc,C5,off_track,1,True,1.5,1.5,"fast, no wall near"
+Catalunya,32,0.6,True,True,slip-mpc slip-rl:0 slip-rl:1 slip-rl:2,S10,wall_collision,4,True,0.24,0.37,"fast, wall near"
+Catalunya,64,0.6,True,True,slip-mpc,C7,spin,0,False,0.24,0.37,not faster
+Spielberg,32,0.6,True,True,slip-mpc,S2,tracking,1,True,0.1,0.42,"fast, wall near"
+Spielberg,53,0.65,True,False,slip-mpc slip-rl:0 slip-rl:1 slip-rl:2,C6,wall_collision,0,False,0.1,0.1,not faster
+Spielberg,68,0.6,True,False,slip-mpc,C6,wall_collision,1,True,0.1,0.37,"fast, wall near"
+Spielberg,85,0.65,True,True,slip-mpc,C1,off_track,1,True,0.09,0.38,"fast, wall near"
