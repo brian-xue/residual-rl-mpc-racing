@@ -31,7 +31,7 @@ import pandas as pd
 
 sys.path[:0] = [str(pathlib.Path(__file__).parent)]
 from step2a1_data import MAIN, OUT, PLANS, load  # noqa: E402
-from step2a1_observability import NOISE, TS, params, step  # noqa: E402
+from step2a1_observability import NOISE, TS, params, step, whitener  # noqa: E402
 
 from pilot.runner import load_config  # noqa: E402
 from pilot.sim import set_plant  # noqa: E402
@@ -39,12 +39,13 @@ from pilot.sim import set_plant  # noqa: E402
 SKIP, WINDOW = 20, 20  # [steps] left out at the start of a lap; length of the window (1 s)
 GRID = np.round(np.arange(0.4125, 1.15, 0.025), 4)  # friction levels the physics-based estimators choose from. No tested level is on it
 TIRES = 0.05  # how well "lap, tires" believes to know the stiffness of the front and of the rear tires (relative, one sigma)
-CASES = {  # what the estimators see: (measurement noise, true tire stiffness relative to the one the estimator assumes)
-    "exact": (None, 1.0),
-    "noise low": ("low", 1.0),
-    "noise medium": ("medium", 1.0),
-    "tires 5% softer": ("low", 0.95),
-    "tires 5% stiffer": ("low", 1.05),
+CASES = {  # what the estimators see: (measurement noise, true tire stiffness relative to the assumed one, how far they trust their model)
+    "exact": (None, 1.0, 1),
+    "noise low": ("low", 1.0, 1),
+    "noise medium": ("medium", 1.0, 1),
+    "tires 5% softer": ("low", 0.95, 1),
+    "tires 5% stiffer": ("low", 1.05, 1),
+    "exact, model trusted 4x": (None, 1.0, 4),  # descriptive: how fast it could be in this simulator, where the model happens to be right
 }
 TRAIN = ("low", 0.10)  # what the learned estimators are fitted on: this noise, and tires up to this much softer or stiffer than assumed.
 #                        Fitted on exact laps they would rely on details that only hold in this simulator
@@ -78,15 +79,15 @@ def features(d, col, stiffness=1.0):
     return np.stack(x, axis=1)
 
 
-def evidence(d, col, noise, stiffness=1.0, h=0.03):
+def evidence(d, col, noise, stiffness=1.0, trust=1, h=0.03):
     """How badly every friction level of GRID explains each control interval: squared error in units of the noise, (steps, levels), and what
     is needed to see how it changes with the stiffness of the front and rear tires: gradient (steps, levels, 2), curvature (…, 3)."""
-    s = np.array([0.02, 0.01]) if noise is None else np.maximum(2 * np.array(NOISE[noise]), [0.02, 0.01])  # never surer than this about one step
+    w = whitener(d, col, NOISE.get(noise), trust=trust)
     c, b, a = (np.zeros((len(d), len(GRID), *k)) for k in ((), (2,), (3,)))
     real = d[1:][:, [col["yaw_rate"], col["slip"]]]
     for j, mu in enumerate(GRID):
-        e = (real - step(d, col, mu, stiffness)) / s
-        f, r = ((step(d, col, mu, stiffness * (1 + h * k)) - step(d, col, mu, stiffness * (1 - h * k))) / (2 * h) / s for k in np.eye(2))
+        e = w(real - step(d, col, mu, stiffness))
+        f, r = (w(step(d, col, mu, stiffness * (1 + h * k)) - step(d, col, mu, stiffness * (1 - h * k))) / (2 * h) for k in np.eye(2))
         c[1:, j] = (e**2).sum(axis=1)
         b[1:, j] = np.c_[(e * f).sum(axis=1), (e * r).sum(axis=1)]
         a[1:, j] = np.c_[(f * f).sum(axis=1), (f * r).sum(axis=1), (r * r).sum(axis=1)]
@@ -115,9 +116,8 @@ def measured(d, col, noise, rng):
     if noise is None:
         return d
     d = d.copy()
-    d[:, col["yaw_rate"]] += rng.normal(0, NOISE[noise][0], len(d))
-    d[:, col["slip"]] += rng.normal(0, NOISE[noise][1], len(d))
-    d[:, col["v"]] += rng.normal(0, 0.02 if noise == "low" else 0.05, len(d))
+    for k, sd in zip(("yaw_rate", "slip", "v"), NOISE[noise]):
+        d[:, col[k]] += rng.normal(0, sd, len(d))
     return d
 
 
@@ -130,13 +130,13 @@ def prepare(job):
     out = []
     for i in idx:
         x, rng = laps.iloc[i], np.random.default_rng(1000 + i)
-        noise, true_stiffness = CASES[case] if case != "train" else (TRAIN[0], rng.uniform(1 - TRAIN[1], 1 + TRAIN[1]))
+        noise, true_stiffness, trust = CASES[case] if case != "train" else (TRAIN[0], rng.uniform(1 - TRAIN[1], 1 + TRAIN[1]), 1)
         d = measured(rows[x["first"]:x["last"]], col, noise, rng)
         s = 1 / true_stiffness  # the recorded car has the nominal stiffness; the estimator assumes one that is off by this factor
         if case == "train":
             out.append((features(d, col, s)[SKIP:],))
             continue
-        c, b, a = (np.cumsum(z[SKIP:], axis=0) for z in evidence(d, col, noise, s))
+        c, b, a = (np.cumsum(z[SKIP:], axis=0) for z in evidence(d, col, noise, s, trust))
         win = c - np.r_[np.zeros((WINDOW, len(GRID))), c[:-WINDOW]] if len(c) > WINDOW else c
         out.append((features(d, col, s)[SKIP:], *(np.stack(posterior(z), axis=1) for z in (-0.5 * win, -0.5 * c, unknown_tires(c, b, a)))))
     return out

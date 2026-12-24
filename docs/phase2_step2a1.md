@@ -49,6 +49,8 @@ The three learned ones are fitted once, on laps with small measurement noise and
 4. *Early enough:* at 0.80, and at 1.00, the median lap gets there within 10 s, and at least 90% of the laps get there at all.
 5. *Not only in a perfect simulator:* 1 to 4 also hold with small measurement noise and with tires 5% softer or stiffer than assumed.
 
+**How sure the physics-based estimators may be.** They are never surer of one step than 0.02 rad/s and 0.01 rad, even without noise, because no model of a car is perfect. This sets how fast they learn. A run with a quarter of that is reported for comparison and does not count for the criteria.
+
 **Measurement noise** is added to the recorded signals only. The simulator has none, and without it a difference in the tenth digit would identify the friction. "Low" is 0.005 rad/s for the yaw rate, 0.005 rad for the sideslip and 0.02 m/s for the speed; "medium" is 0.02, 0.02 and 0.05. These are assumptions, not measurements of a real car.
 
 **Expectations**
@@ -60,6 +62,6 @@ The three learned ones are fitted once, on laps with small measurement noise and
 | I3 | One second of driving is not enough, evidence has to be added up over the lap | *window* fails criterion 3 or 4 where *lap* passes |
 | I4 | A higher top speed does not make the friction easier to see, because the corners stay the same | time to a useful estimate changes by less than 20% from 8.4 to 14 m/s |
 
-I1 to I3 are not blind guesses: the 30 trial laps (three development tracks, Phase I plan, start 0) already pointed that way. They are part of the full data as well.
+I1 to I3 are not blind guesses: the 30 trial laps (three development tracks, Phase I plan, start 0) already pointed that way. They are part of the full data as well. The trial also led to one correction before the full data were used: the uncertainty of a prediction now includes the noise of the state it starts from. Without that, the lower bound briefly jumped too high in the first corner. With it, the trial laps meet criteria 1 and 2 in every case, but need more than 10 s at friction 0.8.
 
 **Cost.** 1440 laps take about 10 minutes with 8 workers, the estimators about 5.

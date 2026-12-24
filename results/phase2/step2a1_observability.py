@@ -3,7 +3,8 @@
     PYTHONPATH=. uv run python results/phase2/step2a1_observability.py     # needs runs/phase2_step2a1/dev.npz
 
 Everything here uses the plant's own tire law with the true parameters, so it is about the information in the signals, not about an
-estimator: no estimator that sees the same noisy signals can do better than the bounds given here.
+estimator. The precision given is the best that comparing one-step predictions with noisy measurements allows (Cramer-Rao). Smoothing the
+signals over several steps could do better.
 """
 
 import pathlib
@@ -19,9 +20,10 @@ HERE = pathlib.Path(__file__).parent
 OUT = HERE / "step2a1_tables"
 MU = (0.6, 0.65, 0.8, 1.0)
 TS, SUB = 0.05, 2  # control interval [s] and RK4 steps in it (5 steps give the same to 1e-6)
-# Assumed 1-sigma measurement noise (yaw rate [rad/s], sideslip [rad]). The simulator has none; without noise any difference, however small,
-# would identify the friction exactly.
-NOISE = {"low": (0.005, 0.005), "medium": (0.02, 0.02)}
+# Assumed 1-sigma measurement noise (yaw rate [rad/s], sideslip [rad], speed [m/s]). The simulator has none; without noise any difference,
+# however small, would identify the friction exactly.
+NOISE = {"low": (0.005, 0.005, 0.02), "medium": (0.02, 0.02, 0.05)}
+FLOOR = (0.02, 0.01)  # nobody is surer than this about yaw rate [rad/s] and sideslip [rad] one step ahead, whatever the noise
 
 
 def params(mu, stiffness=1.0):
@@ -30,11 +32,12 @@ def params(mu, stiffness=1.0):
     return {**p, "C_Sf": p["C_Sf"] * f, "C_Sr": p["C_Sr"] * r}
 
 
-def step(rows, col, mu, stiffness=1.0):
+def step(rows, col, mu, stiffness=1.0, after=None):
     """Yaw rate and sideslip after one control interval, from the measured state, with the measured steering movement and acceleration.
-    ``rows``: consecutive samples of one lap. Fully vectorised copy of the plant's lateral dynamics (checked in ``check``)."""
+    ``rows``: consecutive samples of one lap (``after``: the samples at the end of each interval, if they are to be others). Fully
+    vectorised copy of the plant's lateral dynamics (checked in ``check``)."""
     p = params(mu, stiffness)
-    x, y = rows[:-1], rows[1:]
+    x, y = rows[:-1], rows[1:] if after is None else after
     v0, v1 = np.maximum(x[:, col["v"]], 0.5), np.maximum(y[:, col["v"]], 0.5)
     d0, d1 = x[:, col["delta"]], y[:, col["delta"]]
     a = (v1 - v0) / TS
@@ -63,6 +66,24 @@ def step(rows, col, mu, stiffness=1.0):
         k4 = rate(r + h * k3[0], b + h * k3[1], t + h)
         r, b = r + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), b + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
     return np.c_[r, b]
+
+
+def whitener(rows, col, noise=None, mu=0.8, trust=1.0):
+    """Turns prediction errors of one step (yaw rate, sideslip) into units of their own uncertainty. A noisy start state is carried through
+    the step: 0.005 rad of sideslip alone moves the predicted yaw rate by several hundredths of a rad/s. ``trust``: divides FLOOR."""
+    s = np.zeros((len(rows) - 1, 2, 2)) + np.diag(np.square(FLOOR)) / trust**2
+    if noise is not None:
+        s += np.diag(np.square(noise[:2]))  # the measurement at the end of the step
+        z, e = step(rows, col, mu), 1e-4
+        for k, sd in zip(("yaw_rate", "slip", "v"), noise):
+            moved = rows.copy()
+            moved[:, col[k]] += e
+            for g in ((step(moved, col, mu, after=rows[1:]) - z) / e, *([(step(rows, col, mu, after=moved[1:]) - z) / e] if k == "v" else [])):
+                s += sd**2 * g[:, :, None] * g[:, None, :]
+    a = np.sqrt(s[:, 0, 0])
+    b = s[:, 0, 1] / a
+    c = np.sqrt(s[:, 1, 1] - b**2)
+    return lambda q: np.c_[q[:, 0] / a, (q[:, 1] - b * q[:, 0] / a) / c]
 
 
 def sensitivity(rows, col, mu, e=0.005):
@@ -130,11 +151,11 @@ def check(rows, col, mu) -> tuple[float, float]:
 
 
 def bound(rows, col, mu, noise, stiffness_sd=None, start=20):
-    """Smallest standard deviation (Cramer-Rao) that any unbiased friction estimate can have after each control interval, from the yaw
-    rate and sideslip measured so far. ``stiffness_sd``: front and rear tire stiffness are not known better than this (relative)."""
-    w = 1 / np.array([2 * noise[0] ** 2, 2 * noise[1] ** 2])  # an innovation contains the noise of two samples
-    d = [z[start:] for z in sensitivity(rows, col, mu)]
-    info = lambda i, j: np.cumsum((d[i] * d[j] * w).sum(axis=1))  # noqa: E731
+    """Smallest standard deviation (Cramer-Rao) of a friction estimate after each control interval, from the one-step prediction errors of
+    yaw rate and sideslip so far. ``stiffness_sd``: front and rear tire stiffness are not known better than this (relative)."""
+    w = whitener(rows, col, noise)
+    d = [w(z)[start:] for z in sensitivity(rows, col, mu)]
+    info = lambda i, j: np.cumsum((d[i] * d[j]).sum(axis=1))  # noqa: E731
     i11 = info(0, 0)
     if stiffness_sd is not None:
         a, b, c, e, f = info(1, 1) + 1 / stiffness_sd**2, info(1, 2), info(2, 2) + 1 / stiffness_sd**2, info(0, 1), info(0, 2)
