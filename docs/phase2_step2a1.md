@@ -17,8 +17,8 @@ Written after a trial of the code on 30 laps and before the full data were colle
 | True friction, tire forces, simulator settings, file names | not in the recorded columns |
 | Track identity | no map position; judged on tracks that were not used for fitting |
 | A plan that depends on the friction | fixed plans only |
-| Later measurements | windows and filters look back only |
-| Start of a lap | the simulator computes the starting state with the true friction, so the first second is never used |
+| Later measurements | windows look back only; checked by replacing everything after a step with garbage |
+| Start of a lap | the simulator computes the starting state with the true friction, so the first second is never used, not even inside a window; checked the same way |
 | Neighbouring samples of one lap in training and test | split by whole tracks, never by rows |
 
 **Splits.** Leave one development track out. Thresholds and safety margins come from training tracks that the fitted model has not seen. The estimators that come out of this are then fitted on all four tracks and scored once on 240 laps from the six validation tracks. Those tracks were used in step 1, but not for anything about friction.

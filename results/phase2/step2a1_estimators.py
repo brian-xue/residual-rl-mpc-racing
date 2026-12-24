@@ -121,6 +121,30 @@ def measured(d, col, noise, rng):
     return d
 
 
+def inputs(d, col, noise, stiffness, trust):
+    """Everything the estimators get from one lap, for steps SKIP.. : features and the three posteriors. Uses nothing from before the
+    state at SKIP - 1, and at every step nothing later (``check_leaks``)."""
+    d = d[SKIP - 1:]
+    c, b, a = (np.cumsum(z[1:], axis=0) for z in evidence(d, col, noise, stiffness, trust))
+    win = c - np.r_[np.zeros((WINDOW, len(GRID))), c[:-WINDOW]] if len(c) > WINDOW else c
+    return (features(d, col, stiffness)[1:], *(np.stack(posterior(z), axis=1) for z in (-0.5 * win, -0.5 * c, unknown_tires(c, b, a))))
+
+
+def check_leaks(which="dev", laps_checked=(0, 7)):
+    """Garbage in the first second must change nothing, garbage after a step must change nothing up to that step."""
+    laps, rows, col = load(which)
+    for i in laps_checked:
+        d = rows[laps["first"][i]:laps["last"][i]]
+        want, k = inputs(d, col, "low", 1.05, 1), 200
+        early, late = d.copy(), d.copy()
+        early[: SKIP - 1] = 7.0
+        late[SKIP + k:] = 7.0
+        for a, b, c in zip(want, inputs(early, col, "low", 1.05, 1), inputs(late, col, "low", 1.05, 1)):
+            np.testing.assert_array_equal(a, b)
+            np.testing.assert_allclose(a[:k], c[:k], rtol=0, atol=1e-9)
+    return f"no leak from the first second or from later steps ({len(laps_checked)} laps)"
+
+
 def prepare(job):
     """Everything that is computed lap by lap. Returns (features, window posterior, lap posterior, the same with unknown tires) for steps
     SKIP.. of each lap; features only for ``case`` = "train"."""
@@ -133,12 +157,7 @@ def prepare(job):
         noise, true_stiffness, trust = CASES[case] if case != "train" else (TRAIN[0], rng.uniform(1 - TRAIN[1], 1 + TRAIN[1]), 1)
         d = measured(rows[x["first"]:x["last"]], col, noise, rng)
         s = 1 / true_stiffness  # the recorded car has the nominal stiffness; the estimator assumes one that is off by this factor
-        if case == "train":
-            out.append((features(d, col, s)[SKIP:],))
-            continue
-        c, b, a = (np.cumsum(z[SKIP:], axis=0) for z in evidence(d, col, noise, s, trust))
-        win = c - np.r_[np.zeros((WINDOW, len(GRID))), c[:-WINDOW]] if len(c) > WINDOW else c
-        out.append((features(d, col, s)[SKIP:], *(np.stack(posterior(z), axis=1) for z in (-0.5 * win, -0.5 * c, unknown_tires(c, b, a)))))
+        out.append((features(d[SKIP - 1:], col, s)[1:],) if case == "train" else inputs(d, col, noise, s, trust))
     return out
 
 
@@ -317,6 +336,8 @@ if __name__ == "__main__":
     import json
 
     which = sys.argv[1]
+    set_up()
+    print(check_leaks(which))
     d, info, series = evaluate(which)
     np.savez_compressed(OUT / f"estimates_{which}.npz", **series)  # not in git, like the laps
     out = pathlib.Path(__file__).parent / "step2a1_tables"

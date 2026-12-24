@@ -41,6 +41,7 @@ flowchart LR
 | Recording, drawing | [telemetry.py](../pilot/telemetry.py), [replay.py](../pilot/replay.py) |
 | Baseline checks | [baseline.py](../pilot/baseline.py) |
 | Phase II [benchmark](phase2_benchmark.md): scenarios and gate timing, scores and selection rules, policy-input and sector diagnostics, generated lines | [bench.py](../pilot/bench.py), [score.py](../pilot/score.py), [diagnostics.py](../pilot/diagnostics.py), [line.py](../pilot/line.py) |
+| Phase II experiments: [pushes while driving](phase2_step15.md), [speed plans that know the friction](phase2_step2a0.md) | [disturb.py](../pilot/disturb.py), [oracle.py](../pilot/oracle.py) |
 
 ## The controller interface
 
@@ -62,6 +63,7 @@ class MyController:
 - **`ReferenceData`** holds what is known before the lap: the line, the speed plan and the wall distances.
 - **Neither contains the friction**, the simulator, or the plant's parameters. One caveat: a standard start is a steady cornering state computed at the true friction, so the *initial* steering angle depends on it slightly, as a measured steering angle would.
 - **`Command`** is a target steering angle [rad] and an acceleration [m/s²]. `LapSim` clips and rate-limits it and applies the actuator delay, for every controller alike. `Command.info` can carry diagnostics for the log.
+- **An external push** (a side force and a yaw moment) can be passed to `LapSim.advance_interval`, or to a whole run with `run(..., disturb=...)`. The controller is not told. It is off unless an experiment uses it.
 
 Pass the controller to the simulation:
 
