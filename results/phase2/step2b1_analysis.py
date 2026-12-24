@@ -504,7 +504,7 @@ def fig_frontier(each: pd.DataFrame, shares: pd.DataFrame, path):
             if i == j == 0:
                 z = d[(d.controller == c) & (d.line == "L0")].sort_values("speed")
                 for x, y, v in zip(z.gain, z[k], z.speed):
-                    ax.annotate(f"{v:g} m/s" if v == z.speed.iloc[0] else f"{v:g}", (x, y), xytext=(0, 7), textcoords="offset points", ha="center", fontsize=8, color=INK)
+                    ax.annotate(f"{v:g} m/s" if v == z.speed.iloc[0] else f"{v:g}", (x, y), xytext=(-4, -15) if v == z.speed.iloc[0] else (-4, 7), textcoords="offset points", ha="left" if v == z.speed.iloc[0] else "center", fontsize=8, color=INK)
             if j == 0:
                 ax.set_ylabel(f"{title}\nfailed, %", fontsize=9.5, color=INK)
             if i == len(rows) - 1:

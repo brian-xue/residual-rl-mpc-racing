@@ -6,6 +6,7 @@
 """
 
 import pathlib
+import re
 import sys
 
 import numpy as np
@@ -349,7 +350,6 @@ def step2b1_results():
     rd = lambda n: pd.read_csv(HERE / f"step2b1_tables/{n}.csv")  # noqa: E731
     e, v, sets = rd("controllers"), rd("verdict"), {"dev": "development", "val": "validation"}
     fams, keys, names = {"SlipMPC": [MPC], "residual": RL}, ("unsafe", "screened", "raw", "failed_stints"), {"SlipMPC": "SlipMPC", "residual": "Residual"}
-    pct = lambda x: f"{pm(x.points)} [{pm(x.lo)}, {pm(x.hi)}]"  # noqa: E731
     line_of = lambda p: "L1" if p.endswith("_r35") else "L2" if p.endswith("_g35") else "L0"  # noqa: E731
     for w in [w for w in sets if w in set(e.set)]:
         z, r = e[e.set == w].set_index(["family", "line", "speed", "controller"]), v[v.set == w].set_index(["family", "line", "speed"])
@@ -360,26 +360,59 @@ def step2b1_results():
                 if f == fam:
                     yaw = "/".join(pm(z.loc[(fam, x, y, c), "more_yaw"], 0) for c in cs)
                     add("step2b1", f"the rules, {sets[w]}", row(f"{names[fam]}, {x}, {y:g} m/s", *[j(x, y, k) for k in keys], f"{pm(q.worst_gain)}%", "yes" if q.meets else f"no: {q.fails}", yaw))
-        c = rd(f"{w}_steps")
-        c = c[c.controller.isin(["slip-mpc", "residual"])].assign(line=lambda x: x.a.map(line_of), step=lambda x: x.a.str.extract(r"v([\d.]+)_")[0] + " → " + x.b.str.extract(r"v([\d.]+)_")[0])
-        for (who, x, st), g in c.groupby(["controller", "line", "step"], sort=False):
-            g = g.set_index("kind")
-            if len(g) == 4:
-                add("step2b1", f"steps in speed, {sets[w]}", row({"slip-mpc": "SlipMPC"}.get(who, "Residual") + f", {x}, {st} m/s", f"{pm(g.gain.iloc[0])}%", *[pct(g.loc[k]) for k in ("P2-raw", "P2-screened", "side pushes", "yaw pushes")]))
-        c = rd(f"{w}_lines")
-        c = c.assign(pair=c.a.map(line_of) + " → " + c.b.map(line_of), speed=lambda x: x.a.str.extract(r"v([\d.]+)_")[0].astype(float))
-        for who in ("slip-mpc", "residual"):
-            for (pair, speed), g in c[c.controller == who].groupby(["pair", "speed"], sort=False):
-                g = g.set_index("kind")
-                if len(g) == 4 and pair != "L0 → L2":
-                    add("step2b1", f"lines, {sets[w]}", row({"slip-mpc": "SlipMPC"}.get(who, "Residual") + f", {pair}, {speed:g} m/s", *[f"{g.failed_a[k]:.0f} → {g.failed_b[k]:.0f}" for k in ("P2-raw", "P2-screened")], *[f"{g.failed_a[k]:.0f} → {g.failed_b[k]:.0f}, {pct(g.loc[k])}" for k in ("side pushes", "yaw pushes")]))
-        k = rd(f"{w}_sector_kinds").set_index(["family", "line", "speed"])
-        for x in ("L0", "L1", "L2"):
-            if ("residual", x, 14.0) in k.index:
-                add("step2b1", f"sectors, {sets[w]}", row(x, *[f"{pm(k.straight['residual', x, y])} / {pm(k.corner['residual', x, y])}" for y in (10.0, 12.0, 14.0)]))
     if (HERE / "step2b1_tables/hypotheses.csv").exists():
-        for x in rd("hypotheses").itertuples():
-            add("step2b1", "hypotheses", row(x.hypothesis, x.value, "yes" if x.shown else "no"))
+        step2b1_both_sets(rd, v, names, line_of)
+
+
+def step2b1_both_sets(rd, v, names, line_of):
+    """Tables that need both sets of tracks."""
+    lines, both, rl = ("L0", "L1", "L2"), ("dev", "val"), lambda d: d[d.family == "residual"]
+    r = v.set_index(["set", "family", "line", "speed"])
+    for fam in names:
+        for x in lines:
+            cell = [" / ".join("yes" if r.meets[w, fam, x, y] else "no" for w in both) + f" ({pm(r.worst_gain['dev', fam, x, y])} / {pm(r.worst_gain['val', fam, x, y])}%)" for y in (10.0, 12.0, 14.0)]
+            add("step2b1", "verdicts", row(f"{names[fam]}, {x}", *cell))
+    f = rd("first_broken").set_index(["set", "family", "line"])
+    for fam in names:
+        for w, label in zip(both, ("development", "validation")):
+            q = [f.loc[(w, fam, x)] for x in lines]
+            add("step2b1", "first broken", row(f"{names[fam]}, {label}", *["nothing up to 14 m/s" if pd.isna(z.first_broken_at) else f"{z.first_broken_at:g} m/s: {z.first_broken}" for z in q]))
+    e, q = rd("controllers"), pd.concat([rd(f"{w}_pushes") for w in both], ignore_index=True)
+    e = e.assign(starts=e.set.map({"dev": 400, "val": 600})).groupby(["family", "speed", "line"])[["starts", "raw", "screened"]].sum()
+    q = q[q["where"] == "straight and approach"]
+    q = q[q.controller.isin(["slip-mpc", "residual"])].assign(family=q.controller.map({"slip-mpc": "SlipMPC", "residual": "residual"}), failed=q.failed * q.runs / 100).groupby(["kind", "family", "speed", "line"])[["runs", "failed"]].sum()  # the table holds percent
+    for fam in names:
+        for y in (8.4, 10.0, 12.0, 14.0):
+            starts = [" → ".join(f"{100 * e.loc[(fam, y, x), k] / e.loc[(fam, y, x), 'starts']:.1f}" for x in lines) for k in ("raw", "screened")]
+            pushed = [" → ".join(f"{100 * q.loc[(k, fam, y, x), 'failed'] / q.loc[(k, fam, y, x), 'runs']:.1f}" for x in lines) for k in ("side", "yaw")]
+            add("step2b1", "lines at the same speed", row(f"{names[fam]}, {y:g} m/s", *starts, *pushed))
+    z = rd("steps_together")
+    for st, g in z.groupby("step", sort=False):
+        g = g.set_index("kind")
+        add("step2b1", "steps together", row(st.replace("->", "→") + " m/s", f"{pm(g.gain.iloc[0])}%", *[f"{pm(g.points[k])} [{pm(g.lo[k])}, {pm(g.hi[k])}]" for k in g.index]))
+        add("step2b1", "price", row(st.replace("->", "→") + " m/s", *[f"{g.price[k]:.2f}" for k in g.index]))
+    d = pd.concat([rd(f"{w}_by_room") for w in both], ignore_index=True)
+    order = {"35 cm on L1 and L2": "35 cm on L1 and L2, less on L0", "35 cm on L2 only": "35 cm on L2 only", "35 cm on every line": "35 cm on every line", "no wall within reach": "no wall within 1.5 m"}
+    for kind in ("P2-raw", "yaw pushes"):
+        q = rl(d)[(rl(d).kind == kind) & (rl(d).speed == 12)].groupby(["where", "line"])[["runs", "failed", "wall"]].sum()
+        for k, label in order.items():
+            if (k, "L0") in q.index:
+                add("step2b1", f"where, {kind}", row(label, f"{q.runs[k, 'L0']:,}", *[f"{q.failed[k, x]:,} ({q.wall[k, x]:,})" for x in lines]))
+    q = pd.concat([rd(f"{w}_avoided") for w in both], ignore_index=True)
+    q = q[(q.a.map(line_of) == "L0") & (q.b.map(line_of) == "L2")].assign(speed=lambda x: x.a.str.extract(r"v([\d.]+)_")[0].astype(float))
+    for kind, g in q.groupby("kind", sort=False):
+        t = g.groupby("family")[["safe", "spin", "avoided"]].sum()
+        y = rl(g).groupby("speed")[["safe", "avoided"]].sum()
+        add("step2b1", "avoided", row(kind.capitalize(), *[f"{t.avoided[k]:,}: {100 * t.safe[k] / t.avoided[k]:.0f}% safe, {100 * t.spin[k] / t.avoided[k]:.0f}% spin" for k in names], " / ".join(f"{100 * a / b:.0f}" for a, b in zip(y.safe, y.avoided)) + "%"))
+    k = {w: rl(rd(f"{w}_sector_kinds")).set_index(["line", "speed"]) for w in both}
+    for x in lines:
+        add("step2b1", "sectors, both", row(x, *[" / ".join(f"{pm(k[w].straight[x, y])}, {pm(k[w].corner[x, y])}" for w in both) for y in (10.0, 12.0, 14.0)]))
+    k = {w: rl(rd(f"{w}_straights")).set_index(["line", "speed"]) for w in both}
+    for y in (8.4, 10.0, 12.0, 14.0):
+        add("step2b1", "straights", row(f"{y:g} m/s", *[f"{k['dev'].loc[('L2', y), c]:{n}} / {k['val'].loc[('L2', y), c]:{n}}" for c, n in (("reaches_top_percent", ".0f"), ("v_max", ".1f"), ("braking_begins_m", ".0f"), ("v_corner_entry", ".1f"))]))
+    pretty = lambda t: re.sub(r"(?<![\w.])-(?=\d)", "−", t.replace("->", "→")).replace("dev:", "development:").replace("val:", "validation:").replace("(dev,", "(development,")  # noqa: E731
+    for x in rd("hypotheses").itertuples():
+        add("step2b1", "hypotheses", row(x.hypothesis, pretty(x.value), "yes" if x.shown else "no"))
 
 
 def summary():
