@@ -3,6 +3,7 @@
     uv run python -m pilot.oracle plans                                         # planned lap times; nothing is driven
     uv run python -m pilot.oracle run cap --out results/phase2/step2a0          # one stage; the later ones read the earlier ones
     uv run python -m pilot.oracle run both --out results/phase2/step2a0         # then fixed_cap, longitudinal, stints
+    uv run python -m pilot.oracle drive c0.80_v8.4@0.8 c0.80_v8.4@1 --tracks val --out results/phase2/step2a0_val   # named cells
 
 PRIVILEGED: ``limits`` turns the TRUE friction into speed-plan limits. That is the only place where it goes. SlipMPC, the policy, their
 inputs, the plant and the actuators are those of Phase I. The friction is constant within a run, so a strategy that picks a plan per
@@ -31,7 +32,7 @@ from .closedloop import ROOT  # noqa: E402
 from .sim import NOMINAL_PARAMS  # noqa: E402
 
 CONFIG = ROOT / "configs/phase2_step2a0.yaml"
-STEP1 = ROOT / "results/phase2/step1_dev"
+STEP1 = [ROOT / "results/phase2" / f for f in ("step1_dev", "step1_dev_stints", "step1_dev_stints_v10", "step1_dev_stints_v14")]
 GRIP = NOMINAL_PARAMS["mu"] * 9.81  # [m/s^2] at friction 1.0
 LOW = 0.6  # the friction the Phase I plan is made for
 NAME = re.compile(r"(?P<kind>[cf])(?P<share>\d\.\d\d)_v(?P<v>[\d.]+)(?P<x>_x)?")
@@ -69,7 +70,7 @@ def names() -> list[str]:
 def register():
     """Makes ``pilot.bench`` and ``pilot.disturb`` know every plan here, in this process. A plan is made for one friction level, so its
     name carries it (c0.80_v10@0.8) until the tables are saved."""
-    bench.add_plans({tag(n, mu): limits(n, mu) for n in names() for mu in bench.spec()["mu_scale"]["main"]}, start=dict(beyond_grip="nearest"))
+    bench.add_plans({tag(n, mu): limits(n, mu) for n in (*spec()["top_speed_only"], *names()) for mu in bench.spec()["mu_scale"]["main"]}, start=dict(beyond_grip="nearest"))
 
 
 def plan_times(tracks=None) -> pd.DataFrame:
@@ -96,7 +97,7 @@ def drive(cells: list[tuple[str, float]], kinds, tracks=None, controllers=None, 
 
 def load(folder) -> dict:
     """Step 1 on the development tracks and every stage driven so far, in one set of tables."""
-    parts = [bench.load(STEP1), *(bench.load(f) for f in (pathlib.Path(folder) / s for s in STAGES) if f.exists())]
+    parts = [*map(bench.load, STEP1), *(bench.load(f) for f in (pathlib.Path(folder) / s for s in STAGES) if f.exists())]
     out = {k: pd.concat([p[k] for p in parts if k in p], ignore_index=True) for k in ("laps", "p2", "stints", "sectors", "profile", "inputs") if any(k in p for p in parts)}
     return out
 
@@ -157,7 +158,8 @@ def cells_of(stage: str, runs: dict) -> list[tuple[str, float]]:
         return list(dict.fromkeys(out))
     if stage == "stints":  # flying laps for every new cell that passes laps and P2-screened for one family at least
         done = {(p, mu) for mu in mus for p in at_level({"stints": runs["stints"]}, mu)["stints"].plan.unique()} if "stints" in runs else set()
-        return [(p, mu) for mu in mus for p in good[mu].plan.unique() if p not in bench.plans() and (p, mu) not in done and not (mu == LOW and p[0] == "f")]
+        new = lambda p: p not in bench.plans() or p in c["top_speed_only"]  # noqa: E731
+        return [(p, mu) for mu in mus for p in good[mu].plan.unique() if new(p) and (p, mu) not in done and not (mu == LOW and p[0] == "f")]
     raise ValueError(stage)
 
 
@@ -169,17 +171,26 @@ def main():
     r.add_argument("stage", choices=STAGES)
     r.add_argument("--out", required=True, help="folder of all stages")
     r.add_argument("--workers", type=int, default=8)
+    d = sub.add_parser("drive", help="drive named cells, plan@friction")
+    d.add_argument("cells", nargs="+")
+    d.add_argument("--tracks", choices=("dev", "val"), default="dev")
+    d.add_argument("--kinds", nargs="+", default=["laps", "p2", "stints"])
+    d.add_argument("--out", required=True)
+    d.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
     if a.cmd == "plans":
         t = plan_times()
         return print(t.pivot(index="plan", columns="mu_scale", values="gain").reindex([*spec()["top_speed_only"], *names()]).round(1).to_string())
-    out = pathlib.Path(a.out) / a.stage
+    out = pathlib.Path(a.out) / a.stage if a.cmd == "run" else pathlib.Path(a.out)
     if out.exists():
         sys.exit(f"error: {out} exists")
-    cells = cells_of(a.stage, load(a.out) if a.stage != "cap" else {})
-    print(f"{a.stage}: {len(cells)} cells: " + " ".join(tag(*c) for c in cells), flush=True)
-    info = dict(git=telemetry._git(), settings=spec(), scenarios=sha256(bench.DIR / "manifest.json"), cells=cells, code={f: sha256(ROOT / f) for f in ("pilot/oracle.py", *bench.FROZEN)})
-    res = drive(cells, ["stints"] if a.stage == "stints" else ["laps", "p2"], workers=a.workers)
+    if a.cmd == "run":
+        cells, kinds, tracks = cells_of(a.stage, load(a.out) if a.stage != "cap" else {}), ["stints"] if a.stage == "stints" else ["laps", "p2"], "dev"
+    else:
+        cells, kinds, tracks = [(p, float(mu)) for p, _, mu in (c.partition("@") for c in a.cells)], a.kinds, a.tracks
+    print(f"{a.cmd} {getattr(a, 'stage', '')}: {len(cells)} cells: " + " ".join(tag(*c) for c in cells), flush=True)
+    info = dict(git=telemetry._git(), settings=spec(), scenarios=sha256(bench.DIR / "manifest.json"), tracks=tracks, cells=cells, code={f: sha256(ROOT / f) for f in ("pilot/oracle.py", *bench.FROZEN)})
+    res = drive(cells, kinds, bench.spec()["tracks"][tracks], workers=a.workers)
     out.mkdir(parents=True)
     bench.save(res, out)
     (out / "run.json").write_text(json.dumps(info, indent=1) + "\n")

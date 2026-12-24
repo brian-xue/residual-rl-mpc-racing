@@ -69,4 +69,4 @@ H1 and H2 use the moderate and strong pushes at the five fixed places, both kind
 
 **Check of the early stop.** 240 of the pushes are driven to the end of the lap, to see whether a recovered car stays recovered.
 
-**Cost.** Measured on the calibration tracks: about 20 short runs per second with 8 workers. Pushes: 57,600 runs and 5,760 references, about 50 minutes. P2 in motion: 5,196 draws, about 10 minutes. All 34 corners, with three sizes at every friction level, would take twice as long and mostly add corners where the plans do not differ.
+**Cost.** A pilot on one corner of Austin (2,880 pushes, looked at for speed and data quality only) ran 16.5 pushes per second with 8 workers. Pushes: 57,600 runs and 5,760 references, about an hour. P2 in motion: 5,196 draws, about 10 minutes. All 34 corners, with three sizes at every friction level, would take twice as long and mostly add corners where the plans do not differ.

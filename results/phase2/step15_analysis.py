@@ -1,0 +1,234 @@
+"""Tables and figures of docs/phase2_step15.md from the saved step 1.5 runs. Drives nothing.
+
+    PYTHONPATH=. uv run python results/phase2/step15_analysis.py
+"""
+
+import argparse
+import pathlib
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from pilot import bench, disturb
+
+HERE = pathlib.Path(__file__).parent
+FIG = HERE.parents[1] / "docs/assets/phase2"
+P1, TEN, FOURTEEN = disturb.spec()["plans"]
+PLANS, SPEED = (P1, TEN, FOURTEEN), {P1: 8.4, TEN: 10.0, FOURTEEN: 14.0}
+MPC, RL = "slip-mpc", ("slip-rl:0", "slip-rl:1", "slip-rl:2")
+CTL = (MPC, *RL)
+FIXED = disturb.spec()["places"]["fixed"]
+CASE = ["track", "corner", "place", "mu_scale", "kind", "level", "side"]  # one push; the same for every plan and controller
+ORANGE, BLUE, INK, MUTED, GRID = "#eb6834", "#2a78d6", "#222222", "#6b6b6b", "#e4e4e1"
+CRIT = disturb.spec()["criteria"]
+
+
+def interval(d: pd.DataFrame, num: str, den: str):
+    """95% bootstrap interval of sum(num) / sum(den) in percent, resampling corners."""
+    g = d.groupby(["track", "corner"])[[num, den]].sum().to_numpy(float)
+    w = np.random.default_rng(0).multinomial(len(g), np.full(len(g), 1 / len(g)), CRIT["bootstrap"])
+    x = 100 * (w @ g[:, 0]) / (w @ g[:, 1])
+    a = (100 - CRIT["interval_percent"]) / 2
+    return tuple(np.percentile(x, [a, 100 - a]))
+
+
+def main_set(d):
+    """What H1 and H2 use: moderate and strong pushes at the fixed places."""
+    return d[d.place.isin(FIXED) & d.level.isin(["moderate", "strong"])]
+
+
+def paired(a: pd.DataFrame, b: pd.DataFrame) -> dict:
+    """Run b against run a, push by push, where both have a safe reference."""
+    m = a.merge(b, on=CASE, suffixes=("_a", "_b"), validate="one_to_one")
+    m = m[(m.twin_failure_a == "") & (m.twin_failure_b == "")]
+    m = m.assign(new=(m.safe_a & ~m.safe_b).astype(int), saved=(~m.safe_a & m.safe_b).astype(int), n=1)
+    m["net"] = m.new - m.saved
+    lo, hi = interval(m, "net", "n")
+    return dict(pairs=len(m), failed_ref=int((~m.safe_a).sum()), failed=int((~m.safe_b).sum()), new=int(m.new.sum()), saved=int(m.saved.sum()), points=100 * m.net.mean(), lo=lo, hi=hi)
+
+
+def speed_effect(d) -> pd.DataFrame:
+    """H1, and the same split by place, friction, kind and size."""
+    out, m = [], main_set(d)
+    groups = [("all", m)] + [(p, d[(d.place == p) & d.level.isin(["moderate", "strong"])]) for p in (*FIXED, "braking")] + [(f"friction {mu:g}", m[m.mu_scale == mu]) for mu in sorted(m.mu_scale.unique())] \
+        + [(f"{k}, {lv}", m[(m.kind == k) & (m.level == lv)]) for k in ("side", "yaw") for lv in ("moderate", "strong")]
+    for name, g in groups:
+        for c in CTL:
+            q = g[g.controller == c]
+            for p in PLANS[1:]:
+                out.append(dict(group=name, controller=c, plan=p, **paired(q[q.plan == P1], q[q.plan == p])))
+    t = pd.DataFrame(out)
+    t["shown"] = (t.points >= CRIT["material_points"]) & (t.lo > 0)
+    return t
+
+
+def controller_gap(d) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """H2: failed with SlipMPC minus failed with the residual, on the same pushes, and how that changes with speed."""
+    m, rows, change = main_set(d), [], []
+    for s in (*RL, "all seeds"):
+        seeds = RL if s == "all seeds" else (s,)
+        per = {}
+        for p in PLANS:
+            q = m[m.plan == p]
+            a = q[q.controller == MPC][[*CASE, "safe", "twin_failure"]]
+            z = pd.concat([a.merge(q[q.controller == c][[*CASE, "safe", "twin_failure"]], on=CASE, suffixes=("_m", "_r")).assign(seed=c) for c in seeds])
+            z = z[(z.twin_failure_m == "") & (z.twin_failure_r == "")].assign(n=1)
+            z["gap"] = (~z.safe_m).astype(int) - (~z.safe_r).astype(int)
+            lo, hi = interval(z, "gap", "n")
+            rows.append(dict(seed=s, plan=p, pairs=len(z), slipmpc=100 * (~z.safe_m).mean(), residual=100 * (~z.safe_r).mean(), gap=100 * z.gap.mean(), lo=lo, hi=hi))
+            per[p] = z.set_index([*CASE, "seed"])
+        for p in PLANS[1:]:
+            j = per[P1][["gap"]].join(per[p][["gap", "n"]], rsuffix="_fast", how="inner").reset_index()
+            j["more"] = j.gap_fast - j.gap
+            lo, hi = interval(j, "more", "n")
+            change.append(dict(seed=s, plan=p, pairs=len(j), points=100 * j.more.mean(), lo=lo, hi=hi, shown=bool(100 * j.more.mean() >= CRIT["material_points"] and lo > 0)))
+    return pd.DataFrame(rows), pd.DataFrame(change)
+
+
+def shares(d, by) -> pd.DataFrame:
+    """Failed runs in percent, over runs with a safe reference."""
+    q = d[d.twin_failure == ""]
+    g = q.groupby([*by, "plan", "controller"]).safe.agg(runs="size", failed=lambda x: int((~x).sum())).reset_index()
+    return g.assign(percent=100 * g.failed / g.runs)
+
+
+def coverage(d) -> pd.DataFrame:
+    """Every run is in exactly one column. Recovery times only describe the recovered ones."""
+    rows = []
+    for (lv, k, p, c), g in d.groupby(["level", "kind", "plan", "controller"]):
+        u = g[g.twin_failure == ""]
+        r = u[u.recovered == True]  # noqa: E712
+        q = lambda x, z: float(x.quantile(z)) if len(x) else None  # noqa: E731
+        rows.append(dict(level=lv, kind=k, plan=p, controller=c, runs=len(g), no_reference=len(g) - len(u), failed=int((~u.safe).sum()), not_recovered=int((u.safe & (u.recovered != True)).sum()),  # noqa: E712
+                         recovered=len(r), recovery_s_median=q(r.recovery_s, .5), recovery_s_95=q(r.recovery_s, .95), recovery_m_median=q(r.recovery_m, .5), recovery_m_95=q(r.recovery_m, .95), time_lost_ms_mean=1e3 * float(r.time_lost.mean()),
+                         time_lost_ms_95=1e3 * q(r.time_lost, .95), peak_dey_cm=100 * q(u.peak_dey, .5), peak_dbeta=q(u.peak_dbeta, .5), peak_dr=q(u.peak_dr, .5), wall_min_m=q(u.wall_min, .05), use_front=q(u.use_front, .5), use_rear=q(u.use_rear, .5),
+                         steer_limited=100 * float(u.steer_limited.mean()), accel_limited=100 * float(u.accel_limited.mean())))
+    return pd.DataFrame(rows)
+
+
+def reference_failures(d) -> pd.DataFrame:
+    q = d[d.twin_failure != ""]
+    return q.groupby(["plan", "controller", "track", "corner", "mu_scale"]).agg(places=("place", lambda x: " ".join(sorted(set(x)))), runs=("safe", "size"), safe_with_the_push=("safe", "sum"), why=("twin_failure", "first")).reset_index()
+
+
+def failure_kinds(d) -> pd.DataFrame:
+    q = d[(d.twin_failure == "") & ~d.safe & d.level.isin(["moderate", "strong"])]
+    return q.groupby(["kind", "place", "plan", q.controller.eq(MPC).map({True: "SlipMPC", False: "residual"}), "failure"]).size().rename("runs").reset_index()
+
+
+def p2_compare(m: pd.DataFrame, old: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """H3: the same draw from a reset and in motion."""
+    k = ["track", "plan", "controller", "draw"]
+    j = m.merge(old.rename(columns={"scenario": "draw"})[[*k, "safe", "failure", "beta0", "yaw_rate0", "delta0", "ey0"]], on=k, suffixes=("", "_reset"), validate="one_to_one")
+    rows = []
+    for (p, c), g in j.groupby(["plan", "controller"]):
+        for s in ("raw", "screened"):
+            q = g[g[s]]
+            a, b = q.safe_reset, q.safe
+            rows.append(dict(set=s, plan=p, controller=c, draws=len(q), failed_reset=int((~a).sum()), failed_motion=int((~b).sum()), only_reset=int((~a & b).sum()), only_motion=int((a & ~b).sum()), same=100 * float((a == b).mean()),
+                             no_reference=int((q.twin_failure != "").sum())))
+    t = pd.DataFrame(rows).sort_values(["set", "plan", "controller"], key=lambda x: x.map({p: i for i, p in enumerate(PLANS)}) if x.name == "plan" else x)
+    ref = t[t.plan == P1].set_index(["set", "controller"])
+    t["rise_reset"] = [x.failed_reset - ref.failed_reset[x.set, x.controller] for x in t.itertuples()]
+    t["rise_motion"] = [x.failed_motion - ref.failed_motion[x.set, x.controller] for x in t.itertuples()]
+    return t, j
+
+
+def state_audit(j: pd.DataFrame) -> pd.DataFrame:
+    """What a P2 start replaces: the driving car just before it is moved, against the steady state the P2 run begins with."""
+    x = pd.DataFrame(dict(controller=np.where(j.controller == MPC, "SlipMPC", "residual"), beside_the_line_cm=100 * j.before_e_y.abs(), speed_off_plan=j.before_dv.abs(), course_mrad=1e3 * j.before_course.abs(),
+                          sideslip_mrad=1e3 * (j.before_beta - j.beta0).abs(), yaw_rate=(j.before_yaw_rate - j.yaw_rate0).abs(), steering_mrad=1e3 * (j.before_delta - j.delta0).abs(),
+                          steering_still_to_come_mrad=1e3 * (j.before_steer_cmd - j.before_delta).abs(), last_residual_mrad=1e3 * j.before_steer_residual.abs()))
+    return x.groupby("controller").quantile([0.5, 0.95]).rename_axis(["controller", "quantile"]).reset_index()
+
+
+# ------------------------------------------------------------------------------------------------ figures
+def style(ax):
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.spines[["left", "bottom"]].set_color(MUTED)
+    ax.tick_params(colors=MUTED, labelsize=9)
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+
+
+def fig_places(d, path):
+    """Failed runs by place, one line per plan, SlipMPC and residual side by side."""
+    t = shares(d[d.level.isin(["moderate", "strong"])], ["place"])
+    t["family"] = np.where(t.controller == MPC, "SlipMPC", "Residual, mean of three seeds")
+    t = t.groupby(["family", "place", "plan"])[["runs", "failed"]].sum().reset_index().assign(percent=lambda x: 100 * x.failed / x.runs)
+    order = ["straight", "approach", "braking", "entry", "apex", "exit"]
+    names = ["straight", "approach", "braking\npoint*", "entry", "apex", "exit"]
+    tint = {"SlipMPC": ("#f6b79c", ORANGE, "#8f3412"), "Residual, mean of three seeds": ("#9cc3ee", BLUE, "#12406f")}
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
+    for ax, fam in zip(axes, tint):
+        for p, col, mk in zip(PLANS, tint[fam], "os^"):
+            q = t[(t.family == fam) & (t.plan == p)].set_index("place").percent.reindex(order)
+            ax.plot(range(6), q, color=col, lw=1.2, marker=mk, ms=8, mec="white", mew=1.2, label=f"{SPEED[p]:g} m/s")
+        ax.set_xticks(range(6), names)
+        ax.set_title(fam, loc="left", fontsize=11, color=INK)
+        ax.legend(frameon=False, fontsize=9, labelcolor=INK, loc="upper right")
+        style(ax)
+    axes[0].set_ylabel("failed runs, %", color=INK)
+    axes[0].set_ylim(bottom=0)
+    fig.text(0.01, 0.01, "Moderate and strong pushes, both kinds, four friction levels. *A different place on each plan.", fontsize=8.5, color=MUTED)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
+def fig_sizes(d, path):
+    """Failed runs against top speed, per kind and size."""
+    t = shares(main_set(d), ["kind", "level"])
+    fig, axes = plt.subplots(1, 4, figsize=(11, 3.7), sharex=True)
+    title = {"side": "Side push", "yaw": "Yaw push"}
+    for ax, (k, lv) in zip(axes, [(k, lv) for k in ("side", "yaw") for lv in ("moderate", "strong")]):
+        for c, mk in zip(CTL, "o^sD"):
+            q = t[(t.kind == k) & (t.level == lv) & (t.controller == c)].set_index("plan").percent.reindex(PLANS)
+            ax.plot([SPEED[p] for p in PLANS], q, color=ORANGE if c == MPC else BLUE, lw=1.2, marker=mk, ms=8, mec="white", mew=1.2, label="SlipMPC" if c == MPC else f"residual s{c[-1]}")
+        ax.set_title(f"{title[k]}, {lv}", loc="left", fontsize=10.5, color=INK)
+        ax.set_ylim(0, max(1.0, 1.25 * t[(t.kind == k) & (t.level == lv)].percent.max()))
+        ax.set_xticks([8.4, 10, 14], ["8.4", "10", "14"])
+        ax.set_xlabel("top speed, m/s", color=INK, fontsize=9)
+        style(ax)
+    axes[0].set_ylabel("failed runs, %", color=INK)
+    axes[0].legend(frameon=False, fontsize=8.5, labelcolor=INK, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runs", default=str(HERE / "step15"))
+    ap.add_argument("--out", default=str(HERE / "step15_tables"))
+    ap.add_argument("--no-figures", action="store_true")
+    a = ap.parse_args()
+    runs, out = pathlib.Path(a.runs), pathlib.Path(a.out)
+    out.mkdir(exist_ok=True)
+    read = lambda f: pd.read_csv(f).fillna({"failure": "", "twin_failure": "", "corner": "", "place": ""})  # noqa: E731
+    d = read(runs / "pushes.csv.gz")
+    t = dict(speed_effect=speed_effect(d), coverage=coverage(d), by_place=shares(d, ["place", "level"]), by_friction=shares(main_set(d), ["mu_scale"]), by_size=shares(main_set(d), ["kind", "level"]),
+             by_track=shares(main_set(d), ["track"]), by_corner=shares(main_set(d), ["track", "corner"]), reference_failures=reference_failures(d), failure_kinds=failure_kinds(d))
+    t["gap"], t["gap_change"] = controller_gap(d)
+    if (runs / "p2.csv.gz").exists():
+        old = bench.load(HERE / "step1_dev")["p2"]
+        t["p2_in_motion"], j = p2_compare(read(runs / "p2.csv.gz"), old[old.plan.isin(PLANS)])
+        t["p2_state_audit"] = state_audit(j)
+    if (runs / "whole_laps.csv.gz").exists():
+        w = read(runs / "whole_laps.csv.gz")
+        t["whole_laps"] = w[["track", "corner", "place", "plan", "controller", "mu_scale", "kind", "level", "side", "twin_failure", "failure", "fail_t", "recovered", "recovery_s", "time_lost"]]
+    for k, x in t.items():
+        x.to_csv(out / f"{k}.csv", index=False, float_format="%.4g")
+    if not a.no_figures:
+        FIG.mkdir(parents=True, exist_ok=True)
+        fig_places(d, FIG / "step15_places.png")
+        fig_sizes(d, FIG / "step15_sizes.png")
+    print("wrote", ", ".join(t))
+
+
+if __name__ == "__main__":
+    main()
