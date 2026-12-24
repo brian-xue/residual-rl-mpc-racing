@@ -211,6 +211,36 @@ def on_laps(which="dev") -> dict:
     return dict(operating_range=pd.DataFrame(use), information=pd.DataFrame(info), time_to_estimate=pd.DataFrame(first), model_check=pd.DataFrame(worst))
 
 
+def corners(which="dev") -> pd.DataFrame:
+    """Which corners say the most: the share of a lap's friction information that every corner gives, Phase I plan, start 0, all controllers.
+    A corner is a stretch where the plan asks for more than 1.5 m/s^2 of lateral acceleration in one direction."""
+    from step2a1_data import load
+
+    laps, rows, col = load(which)
+    q = laps[laps.mu.isin(MU) & (laps.start == 0) & (laps.plan == "v8.4_a4_b4") & (laps.failure == "")]
+    out = []
+    for x in q.itertuples():
+        d = rows[x.first:x.last]
+        gain = (sensitivity(d, col, x.mu)[0] ** 2).sum(axis=1)
+        prog, v, k, vp = (d[:-1, col[c]] for c in ("progress", "v", "kappa", "v_plan"))
+        side = np.where(np.abs(k) * vp**2 > 1.5, np.sign(k), 0).astype(int)
+        edge = np.flatnonzero(np.diff(np.r_[0, side, 0]))
+        for a, b in zip(edge[:-1], edge[1:]):
+            if side[a] == 0 or prog[b - 1] - prog[a] < 1.0:
+                continue
+            ahead = slice(max(0, a - 40), b)  # 2 s before the corner: how much speed is lost on the way in
+            out.append(dict(track=x.track, controller=x.controller, mu=x.mu, at_m=float(prog[a:b].mean()), length_m=float(prog[b - 1] - prog[a]), slowest=float(vp[a:b].min()), speed_drop=float(vp[ahead].max() - vp[a:b].min()),
+                            turned_deg=float(np.degrees(np.abs((k[a:b] * v[a:b]).sum() * TS))), time_share=float((b - a) / len(gain)), information_share=float(gain[a:b].sum() / gain.sum())))
+    d = pd.DataFrame(out)
+    # the same corner in different laps lies at almost the same distance from the start
+    d = d.sort_values(["track", "at_m"])
+    d["corner"] = d.groupby("track").at_m.transform(lambda s: (s.diff() > 2.0).cumsum() + 1)
+    n = q.groupby("track").size()
+    g = d.groupby(["track", "corner"])
+    t = g[["at_m", "length_m", "slowest", "speed_drop", "turned_deg"]].median()
+    return t.join(g[["time_share", "information_share"]].sum().div(n, level="track", axis=0)).assign(laps=g.size()).reset_index()
+
+
 if __name__ == "__main__":
     c = load_config()
     set_plant(c["model"], c["tire"])
@@ -228,3 +258,6 @@ if __name__ == "__main__":
         d.to_csv(OUT / f"{name}.csv", index=False, float_format="%.4g")
         keys = [k for k in ("mu", "plan", "noise", "tires", "where") if k in d]
         print(f"\n{name}\n", d.groupby(keys, sort=False).mean(numeric_only=True).round(4).to_string())
+    t = corners()
+    t.to_csv(OUT / "corners.csv", index=False, float_format="%.4g")
+    print("\ncorners\n", t.sort_values(["track", "information_share"], ascending=[True, False]).groupby("track").head(4).round(3).to_string(index=False))

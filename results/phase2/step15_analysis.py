@@ -96,14 +96,14 @@ def shares(d, by) -> pd.DataFrame:
     return g.assign(percent=100 * g.failed / g.runs)
 
 
-def coverage(d) -> pd.DataFrame:
+def coverage(d, by=("level", "kind")) -> pd.DataFrame:
     """Every run is in exactly one column. Recovery times only describe the recovered ones."""
     rows = []
-    for (lv, k, p, c), g in d.groupby(["level", "kind", "plan", "controller"]):
+    for (*key, p, c), g in d.groupby([*by, "plan", "controller"]):
         u = g[g.twin_failure == ""]
         r = u[u.recovered == True]  # noqa: E712
         q = lambda x, z: float(x.quantile(z)) if len(x) else None  # noqa: E731
-        rows.append(dict(level=lv, kind=k, plan=p, controller=c, runs=len(g), no_reference=len(g) - len(u), failed=int((~u.safe).sum()), not_recovered=int((u.safe & (u.recovered != True)).sum()),  # noqa: E712
+        rows.append(dict(**dict(zip(by, key)), plan=p, controller=c, runs=len(g), no_reference=len(g) - len(u), failed=int((~u.safe).sum()), not_recovered=int((u.safe & (u.recovered != True)).sum()),  # noqa: E712
                          recovered=len(r), recovery_s_median=q(r.recovery_s, .5), recovery_s_95=q(r.recovery_s, .95), recovery_m_median=q(r.recovery_m, .5), recovery_m_95=q(r.recovery_m, .95), time_lost_ms_mean=1e3 * float(r.time_lost.mean()),
                          time_lost_ms_95=1e3 * q(r.time_lost, .95), peak_dey_cm=100 * q(u.peak_dey, .5), peak_dbeta=q(u.peak_dbeta, .5), peak_dr=q(u.peak_dr, .5), wall_min_m=q(u.wall_min, .05), use_front=q(u.use_front, .5), use_rear=q(u.use_rear, .5),
                          steer_limited=100 * float(u.steer_limited.mean()), accel_limited=100 * float(u.accel_limited.mean())))
@@ -211,7 +211,7 @@ def main():
     out.mkdir(exist_ok=True)
     read = lambda f: pd.read_csv(f).fillna({"failure": "", "twin_failure": "", "corner": "", "place": ""})  # noqa: E731
     d = read(runs / "pushes.csv.gz")
-    t = dict(speed_effect=speed_effect(d), coverage=coverage(d), by_place=shares(d, ["place", "level"]), by_friction=shares(main_set(d), ["mu_scale"]), by_size=shares(main_set(d), ["kind", "level"]),
+    t = dict(speed_effect=speed_effect(d), overview=coverage(main_set(d), ()), coverage=coverage(d), by_place=shares(d, ["place", "level"]), by_friction=shares(main_set(d), ["mu_scale"]), by_size=shares(main_set(d), ["kind", "level"]),
              by_track=shares(main_set(d), ["track"]), by_corner=shares(main_set(d), ["track", "corner"]), reference_failures=reference_failures(d), failure_kinds=failure_kinds(d))
     t["gap"], t["gap_change"] = controller_gap(d)
     if (runs / "p2.csv.gz").exists():
