@@ -1,0 +1,27 @@
+{
+ "git": {
+  "commit": "eeedadfade65b5ae44aefb188eb2294c48533ff4",
+  "modified": true
+ },
+ "changed_since_freeze": [],
+ "sizes": {
+  "side": {
+   "mild": 20.0,
+   "moderate": 35.0,
+   "strong": 55.0
+  },
+  "yaw": {
+   "mild": 1.5,
+   "moderate": 2.2,
+   "strong": 2.7
+  }
+ },
+ "tracks": [
+  "Austin",
+  "Catalunya",
+  "Silverstone",
+  "Spielberg"
+ ],
+ "cases": 240,
+ "runs": 240
+}

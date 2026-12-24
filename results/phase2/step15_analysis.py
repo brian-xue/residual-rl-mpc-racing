@@ -67,9 +67,9 @@ def speed_effect(d) -> pd.DataFrame:
     return t
 
 
-def controller_gap(d) -> tuple[pd.DataFrame, pd.DataFrame]:
+def controller_gap(m) -> tuple[pd.DataFrame, pd.DataFrame]:
     """H2: failed with SlipMPC minus failed with the residual, on the same pushes, and how that changes with speed."""
-    m, rows, change = main_set(d), [], []
+    rows, change = [], []
     for s in (*RL, "all seeds"):
         seeds = RL if s == "all seeds" else (s,)
         per = {}
@@ -88,6 +88,33 @@ def controller_gap(d) -> tuple[pd.DataFrame, pd.DataFrame]:
             lo, hi = interval(j, "more", "n")
             change.append(dict(seed=s, plan=p, pairs=len(j), points=100 * j.more.mean(), lo=lo, hi=hi, shown=bool(100 * j.more.mean() >= CRIT["material_points"] and lo > 0)))
     return pd.DataFrame(rows), pd.DataFrame(change)
+
+
+def gap_by_kind(d) -> pd.DataFrame:
+    """The residual's advantage and its change from 8.4 to 14 m/s for each kind and size of push. Not one of the planned tests. Mild pushes
+    were driven at friction 0.6 and 1.0 only."""
+    rows, q = [], d[d.place.isin(FIXED)]
+    for k in ("side", "yaw"):
+        for lv in ("mild", "moderate", "strong"):
+            g, h = controller_gap(q[(q.kind == k) & (q.level == lv)])
+            for s in (*RL, "all seeds"):
+                x, y = g[g.seed == s].set_index("plan"), h[(h.seed == s) & (h.plan == FOURTEEN)].iloc[0]
+                rows.append(dict(kind=k, level=lv, seed=s, **{f"{c}_{SPEED[p]:g}": x[c][p] for c in ("slipmpc", "residual", "gap") for p in PLANS}, change=y.points, lo=y.lo, hi=y.hi))
+    return pd.DataFrame(rows)
+
+
+def faster_than_slipmpc(d) -> pd.DataFrame:
+    """The residual on a faster plan against SlipMPC on the Phase I plan, push by push: negative = the residual fails less although it is faster."""
+    m, rows = main_set(d), []
+    a = m[(m.controller == MPC) & (m.plan == P1)][[*CASE, "safe", "twin_failure"]]
+    for p in PLANS[1:]:
+        for s in (*RL, "all seeds"):
+            z = pd.concat([a.merge(m[(m.controller == c) & (m.plan == p)][[*CASE, "safe", "twin_failure"]], on=CASE, suffixes=("_m", "_r")) for c in (RL if s == "all seeds" else (s,))])
+            z = z[(z.twin_failure_m == "") & (z.twin_failure_r == "")].assign(n=1)
+            z["net"] = (~z.safe_r).astype(int) - (~z.safe_m).astype(int)
+            lo, hi = interval(z, "net", "n")
+            rows.append(dict(seed=s, plan=p, pairs=len(z), slipmpc_phase1=100 * (~z.safe_m).mean(), residual=100 * (~z.safe_r).mean(), points=100 * z.net.mean(), lo=lo, hi=hi))
+    return pd.DataFrame(rows)
 
 
 def shares(d, by) -> pd.DataFrame:
@@ -237,20 +264,21 @@ def fig_places(d, path):
 def fig_sizes(d, path):
     """Failed runs against top speed, per kind and size."""
     t = shares(main_set(d), ["kind", "level"])
-    fig, axes = plt.subplots(1, 4, figsize=(11, 3.7), sharex=True)
+    fig, axes = plt.subplots(1, 4, figsize=(11, 3.9), sharex=True, sharey=True)
     title = {"side": "Side push", "yaw": "Yaw push"}
     for ax, (k, lv) in zip(axes, [(k, lv) for k in ("side", "yaw") for lv in ("moderate", "strong")]):
         for c, mk in zip(CTL, "o^sD"):
             q = t[(t.kind == k) & (t.level == lv) & (t.controller == c)].set_index("plan").percent.reindex(PLANS)
             ax.plot([SPEED[p] for p in PLANS], q, color=ORANGE if c == MPC else BLUE, lw=1.2, marker=mk, ms=8, mec="white", mew=1.2, label="SlipMPC" if c == MPC else f"residual s{c[-1]}")
         ax.set_title(f"{title[k]}, {lv}", loc="left", fontsize=10.5, color=INK)
-        ax.set_ylim(0, max(1.0, 1.25 * t[(t.kind == k) & (t.level == lv)].percent.max()))
         ax.set_xticks([8.4, 10, 14], ["8.4", "10", "14"])
         ax.set_xlabel("top speed, m/s", color=INK, fontsize=9)
         style(ax)
     axes[0].set_ylabel("failed runs, %", color=INK)
-    axes[0].legend(frameon=False, fontsize=8.5, labelcolor=INK, loc="lower right")
-    fig.tight_layout()
+    axes[0].set_ylim(bottom=0)
+    h, n = axes[0].get_legend_handles_labels()
+    fig.legend(h, n, loc="lower center", ncol=4, frameon=False, fontsize=9.5, labelcolor=INK)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(path, dpi=160)
     plt.close(fig)
 
@@ -267,7 +295,8 @@ def main():
     d = read(runs / "pushes.csv.gz")
     t = dict(speed_effect=speed_effect(d), overview=coverage(main_set(d), ()), coverage=coverage(d), by_place=shares(d, ["place", "level"]), by_friction=shares(main_set(d), ["mu_scale"]), by_size=shares(main_set(d), ["kind", "level"]),
              by_track=shares(main_set(d), ["track"]), by_corner=shares(main_set(d), ["track", "corner"]), by_speed=by_speed(d), severity=severity(main_set(d)), settling=settling(), deviation=deviation(d), reference_failures=reference_failures(d), failure_kinds=failure_kinds(d))
-    t["gap"], t["gap_change"] = controller_gap(d)
+    t["gap"], t["gap_change"] = controller_gap(main_set(d))
+    t["gap_by_kind"], t["faster_than_slipmpc"] = gap_by_kind(d), faster_than_slipmpc(d)
     if (runs / "p2.csv.gz").exists():
         old = bench.load(HERE / "step1_dev")["p2"]
         t["p2_in_motion"], j = p2_compare(read(runs / "p2.csv.gz"), old[old.plan.isin(PLANS)])

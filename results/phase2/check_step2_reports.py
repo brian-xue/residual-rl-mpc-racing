@@ -91,17 +91,19 @@ def step15():
         ch = lambda p: f"{h.points[s, p]:+.1f} [{h.lo[s, p]:+.1f}, {h.hi[s, p]:+.1f}]"  # noqa: B023, E731
         add("step15", "residual against SlipMPC", row(name.get(s, s), *[f"{g.gap[s, p]:.1f}" for p in (P1, TEN, FOURTEEN)], ch(TEN), ch(FOURTEEN)))
 
+    z = rd("gap_by_kind").set_index(["kind", "level", "seed"])
+    for k in ("side", "yaw"):
+        for lv in ("mild", "moderate", "strong"):
+            x = z.loc[(k, lv, "all seeds")]
+            add("step15", "by kind and size", row(f"{k.capitalize()}, {lv}", *[" / ".join(f"{x[f'{c}_{v}']:.0f}" for v in ("8.4", "10", "14")) for c in ("slipmpc", "residual")], f"{x['gap_8.4']:.0f} → {x.gap_14:.0f}", f"{x.change:+.1f} [{x.lo:+.1f}, {x.hi:+.1f}]"))
+
     def by(t, key, order, label):
         t = t.assign(family=np.where(t.controller == MPC, "m", "r")).groupby([key, "family", "plan"])[["runs", "failed"]].sum()
         x = 100 * t.failed / t.runs
         for k in order:
             add("step15", f"by {key}", row(label(k), *[" / ".join(f"{x[k, f, p]:.0f}" for p in (P1, TEN, FOURTEEN)) for f in "mr"]))
 
-    t = rd("by_place")
-    by(t[t.level.isin(["moderate", "strong"])], "place", ("straight", "approach", "braking", "entry", "apex", "exit"), lambda k: k.capitalize())
     by(rd("by_friction"), "mu_scale", (0.6, 0.65, 0.8, 1.0), lambda k: f"Friction {k}")
-    t = rd("by_size")
-    by(t.assign(push=t.kind + ", " + t.level), "push", ("side, moderate", "side, strong", "yaw, moderate", "yaw, strong"), lambda k: k.capitalize())
     for pl, label in ((P1, "8.4 m/s"), (TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
         for fam, cs in (("SlipMPC", [MPC]), ("residual", RL)):
             x = o.loc[[(pl, c) for c in cs]]
@@ -115,14 +117,18 @@ def step15():
     t = rd("by_corner")
     t = t.assign(family=np.where(t.controller == MPC, "m", "r")).groupby(["track", "corner", "family", "plan"])[["runs", "failed"]].sum()
     x = (100 * t.failed / t.runs).unstack(["family", "plan"])
-    x = x.assign(rise=x["r", TEN] - x["r", P1]).sort_values("rise", ascending=False)
-    for (tr, co), z in x.head(5).iterrows():
+    for (tr, co), z in x.loc[(x["r", TEN] - x["r", P1]).sort_values(ascending=False).index[:5]].iterrows():
         add("step15", "corners with the largest rise", row(f"{tr} {co}", *[" / ".join(f"{z[f, p]:.0f}" for p in (P1, TEN, FOURTEEN)) for f in "mr"]))
     v = rd("severity").set_index(["plan", "family"])
     for pl, label in ((P1, "8.4 m/s"), (TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
         for fam in ("SlipMPC", "residual"):
             x = v.loc[(pl, fam)]
             add("step15", "how hard it hits", row(f"{label}, {fam}", f"{100 * x.peak_dey:.0f} cm", f"{x.peak_dbeta:.2f} rad", f"{x.peak_dr:.1f} rad/s", f"{x.wall_min:.2f} m", f"{100 * x.use_front:.0f} / {100 * x.use_rear:.0f}%", f"{x.steer_limited:.1f}%", f"{x.accel_limited:.2f}%"))
+    if (HERE / "step15_tables/p2_state_audit.csv").exists():
+        u = rd("p2_state_audit").set_index(["controller", "quantile"])
+        for col, label, unit in (("beside_the_line_cm", "Beside the line", "{:.1f} cm"), ("speed_off_plan", "Speed off the plan", "{:.2f} m/s"), ("course_mrad", "Course off the line", "{:.0f} mrad"), ("sideslip_mrad", "Sideslip differs by", "{:.0f} mrad"),
+                                 ("yaw_rate", "Yaw rate differs by", "{:.2f} rad/s"), ("steering_mrad", "Steering angle differs by", "{:.0f} mrad"), ("steering_still_to_come_mrad", "Steering commanded but not yet done", "{:.0f} mrad"), ("last_residual_mrad", "Last steering correction", "{:.0f} mrad")):
+            add("step15", "state audit", row(label, *[" / ".join(unit.format(u[col][f, q]).split(" ")[0] for q in (0.5, 0.95)) + " " + unit.split(" ")[1] for f in ("SlipMPC", "residual")]))
     if (HERE / "step15_tables/p2_in_motion.csv").exists():
         m = rd("p2_in_motion").set_index(["set", "plan", "controller"])
         for st, label in (("screened", "P2-screened"), ("raw", "P2-raw")):

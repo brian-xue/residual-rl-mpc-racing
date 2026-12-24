@@ -198,7 +198,7 @@ These tracks were used in step 1, so this is a check on tracks that are new to t
 
 ### What could be left of the step 2A-0 gain?
 
-PROJECTION_GOES_HERE
+*To follow. It needs the results of step 2A-0, which is being driven.*
 
 ### Would deliberate probing help?
 

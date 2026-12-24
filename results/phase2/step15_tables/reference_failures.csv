@@ -1,0 +1,8 @@
+plan,controller,track,corner,mu_scale,places,runs,safe_with_the_push,why
+v10_a4_b4,slip-mpc,Austin,C1,0.6,apex braking entry,36,7,wall_collision
+v10_a4_b4,slip-rl:0,Silverstone,C5,0.6,apex,12,3,wall_collision
+v14_a4_b4,slip-mpc,Austin,C1,0.6,apex entry,24,6,wall_collision
+v14_a4_b4,slip-mpc,Austin,C3,0.6,apex approach braking entry exit straight,72,6,tracking
+v14_a4_b4,slip-mpc,Silverstone,C5,0.6,exit,12,3,wall_collision
+v14_a4_b4,slip-rl:1,Silverstone,C5,0.6,exit,12,0,wall_collision
+v8.4_a4_b4,slip-mpc,Austin,C1,0.6,apex approach entry,36,6,wall_collision

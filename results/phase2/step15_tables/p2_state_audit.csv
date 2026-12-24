@@ -1,0 +1,5 @@
+controller,quantile,beside_the_line_cm,speed_off_plan,course_mrad,sideslip_mrad,yaw_rate,steering_mrad,steering_still_to_come_mrad,last_residual_mrad
+SlipMPC,0.5,0.7477,0.02337,3.363,6.331,0.05678,4.924,0,0
+SlipMPC,0.95,5.329,0.1695,25.3,32.21,0.3021,27.4,0,0
+residual,0.5,3.506,0.0228,5.716,7.742,0.06646,6.665,0,24.44
+residual,0.95,10.26,0.1733,26.46,32.05,0.3175,29.68,0,59.41
