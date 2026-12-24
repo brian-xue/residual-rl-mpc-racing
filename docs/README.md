@@ -16,6 +16,7 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [phase2_step2a0.md](phase2_step2a0.md) | Phase II, step 2A-0: a speed planner that knows the true friction |
 | [phase2_step2a1.md](phase2_step2a1.md) | Phase II, step 2A-1: how well friction can be told from recorded laps |
 | [phase2_decision_summary.md](phase2_decision_summary.md) | What steps 1 to 2A-1 say together, and what to do next |
+| [phase2_step2b0.md](phase2_step2b0.md) | Phase II, step 2B-0: a line with more room to the walls. 10 m/s meets the rules on the development tracks |
 | [releases/v1.0.0.md](releases/v1.0.0.md) | Notes of the Phase I release |
 
 ## Experiment records by stage

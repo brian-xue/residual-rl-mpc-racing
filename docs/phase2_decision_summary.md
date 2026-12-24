@@ -15,6 +15,8 @@ Step 1 finalization, pushes while driving ([step 1.5](phase2_step15.md)), a plan
 
 A first test could be small: one more line per development track, with at least 35 cm of room wherever the car drives faster than in Phase I, driven at 8.4 and 10 m/s. It is worth going on if the 10 m/s plan then stays within the step 1 rules against today's Phase I and is still at least 3% faster. This is a proposal, nothing of it has been started.
 
+*Update, 24 December: this test has been done, see [step 2B-0](phase2_step2b0.md). Both conditions are met on the four development tracks, with the residual and with SlipMPC. The page below is as it was before the test.*
+
 ## The seven questions
 
 **1. Is the 10 m/s candidate meaningfully less robust under disturbances during continuous driving?**
