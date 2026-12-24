@@ -269,12 +269,27 @@ def rooms(where: str) -> pd.DataFrame:
     return pd.concat(out, ignore_index=True)
 
 
-def by_room(p2: pd.DataFrame, r: pd.DataFrame) -> pd.DataFrame:
-    """Failed raw starts by where the closest wall is. ``wall near``: less than 35 cm of room on that line within the next 10 m."""
-    need = families.spec()["line"]["room_m"] - 1e-9
-    kind = np.select([r.room_L0 >= room.CAP - 1e-9, r.room_L0 >= need, r.room_L1 >= need], ["no wall within reach", "35 cm on every line", "35 cm on L1 and L2"], "35 cm on L2 only")
-    d = score.p2_sets(p2)["raw"].merge(r.assign(where=kind)[["track", "scenario", "where"]], on=["track", "scenario"], validate="many_to_one")
-    t = d.groupby(["family", "where", "line", "speed"]).safe.agg(runs="size", failed=failed).reset_index()
+def push_rooms(p: pd.DataFrame) -> pd.DataFrame:
+    """The same for the places of the pushes on the straight and before the corner."""
+    c, out = room.spec()["line"], []
+    at = p[p.place.isin(STRAIGHT)].drop_duplicates(["track", "corner", "place", "line"])
+    for (t, x), g in at.groupby(["track", "line"]):
+        tk = families.track_on(x, t)
+        near, n = np.minimum(*room.room(tk)), int(round(c["ahead_m"] / tk.ref.ds))
+        out.append(g[["track", "corner", "place", "line"]].assign(room=[float(near[(int(tk.ref.idx(s)) + np.arange(n + 1)) % tk.ref.n].min()) for s in g.s]))
+    return pd.concat(out).pivot(index=["track", "corner", "place"], columns="line", values="room").add_prefix("room_").reset_index()
+
+
+def by_room(runs: dict, r: pd.DataFrame, q: pd.DataFrame) -> pd.DataFrame:
+    """Failed raw starts and pushes by where the closest wall is: which line has at least 35 cm of room in the next 10 m. ``wall``: failures that end at one."""
+    need, out = families.spec()["line"]["room_m"] - 1e-9, []
+    near = lambda x: np.select([x.room_L0 >= room.CAP - 1e-9, x.room_L0 >= need, x.room_L1 >= need], ["no wall within reach", "35 cm on every line", "35 cm on L1 and L2"], "35 cm on L2 only")  # noqa: E731
+    d = score.p2_sets(runs["p2"])["raw"].assign(kind="P2-raw")
+    out.append(d.merge(r.assign(where=near(r))[["track", "scenario", "where"]], on=["track", "scenario"], validate="many_to_one"))
+    d = runs["pushes"][runs["pushes"].place.isin(STRAIGHT) & (runs["pushes"].twin_failure == "")].drop(columns="where", errors="ignore")
+    out.append(d.assign(kind=d.kind + " pushes").merge(q.assign(where=near(q))[["track", "corner", "place", "where"]], on=["track", "corner", "place"], validate="many_to_one"))
+    d = pd.concat([x.assign(hit=endings(x) == "wall")[["kind", "family", "where", "line", "speed", "safe", "hit"]] for x in out], ignore_index=True)
+    t = d.groupby(["kind", "family", "where", "line", "speed"]).agg(runs=("safe", "size"), failed=("safe", failed), wall=("hit", "sum")).reset_index()
     return t.assign(percent=100 * t.failed / t.runs)
 
 
@@ -419,6 +434,15 @@ def first_broken(v: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def fastest_each(each: pd.DataFrame) -> pd.DataFrame:
+    """Per controller, set and line: the highest top speed within its own rules, and the highest one within the common budget."""
+    d = each[(each.speed > SPEED[REF])].copy()
+    d["common"] = d.common.astype(bool)  # against the counts of every residual seed on today's Phase I
+    d["own"] = d[["laps_ok", "screened_ok", "raw_ok", "stints_ok"]].all(axis=1) & (d.gain >= d.set.map(R["min_gain_percent"]))
+    g = d.groupby(["set", "line", "controller"], sort=False)
+    return pd.DataFrame([dict(zip(("set", "line", "controller"), k), own=x[x.own].speed.max(), gain=x[x.own].gain.max(), common=x[x.common & x.own].speed.max()) for k, x in g])
+
+
 def sector_times(runs: dict) -> pd.DataFrame:
     """Flying laps: time won against today's Phase I in every sector [ms], mean over friction. Same gates on the map for every line and plan."""
     key = ["controller", "track", "mu_scale", "sector"]
@@ -477,6 +501,10 @@ def fig_frontier(each: pd.DataFrame, shares: pd.DataFrame, path):
             ax.set_ylim(bottom=0)
             if i == 0:
                 ax.set_title(who, loc="left", fontsize=10.5, color=INK)
+            if i == j == 0:
+                z = d[(d.controller == c) & (d.line == "L0")].sort_values("speed")
+                for x, y, v in zip(z.gain, z[k], z.speed):
+                    ax.annotate(f"{v:g} m/s" if v == z.speed.iloc[0] else f"{v:g}", (x, y), xytext=(0, 7), textcoords="offset points", ha="center", fontsize=8, color=INK)
             if j == 0:
                 ax.set_ylabel(f"{title}\nfailed, %", fontsize=9.5, color=INK)
             if i == len(rows) - 1:
@@ -502,7 +530,7 @@ def main():
     runs = {w: load(w, new) for w in o.sets}
     each = pd.concat([against_today(r, w) for w, r in runs.items()], ignore_index=True)
     v = verdict(each)
-    t = dict(controllers=each, verdict=v, first_broken=first_broken(v))
+    t = dict(controllers=each, verdict=v, first_broken=first_broken(v), fastest_each=fastest_each(each))
     out.mkdir(exist_ok=True)
     if "dev" in runs:
         formal = candidates(v)
@@ -512,7 +540,7 @@ def main():
         t[f"{w}_undisturbed"], t[f"{w}_pushes"] = undisturbed(r), push_shares(r)
         t[f"{w}_by_track"], t[f"{w}_by_friction"], t[f"{w}_inputs"] = by_group(r, "track"), by_group(r, "mu_scale"), inputs(r)
         near = rooms(w)
-        t[f"{w}_rooms"], t[f"{w}_by_room"] = near, by_room(r["p2"], near)
+        t[f"{w}_rooms"], t[f"{w}_by_room"] = near, by_room(r, near, push_rooms(r["pushes"]))
         tr = transitions(r, line_pairs())
         t[f"{w}_transitions"], t[f"{w}_avoided"] = tr, avoided(tr)
         t[f"{w}_by_corner"] = (at := by_corner(r))
