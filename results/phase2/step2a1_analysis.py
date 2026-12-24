@@ -60,7 +60,7 @@ def criteria(t: pd.DataFrame) -> pd.DataFrame:
 
 # ------------------------------------------------------------------------------------------------ what is left of the oracle gain (3.6)
 def sector_gains(runs, plans: dict, controllers) -> pd.DataFrame:
-    """Measured time saved against Phase I per track and sector, for the plan of each friction level: columns 0.6 (zero), 0.65, 0.8, 1.0."""
+    """Measured time saved against Phase I per track and sector, for the plan of each friction level, and the time of Phase I (``ref ...``)."""
     out = {}
     for mu, p in plans.items():
         s = oracle.at_level(runs, mu)["sectors"]
@@ -82,13 +82,16 @@ def lap_values(which="dev"):
         k += n
 
 
-def project(runs, plans: dict, controllers, which="dev") -> pd.DataFrame:
+def project(runs, plans: dict, two_plans: dict, controllers, which="dev") -> pd.DataFrame:
     """Lap time saved if every sector were driven on the plan for the friction known by then. Conservative: a sector uses the LOWEST value
     the estimator gave during the sector before it and the sector itself, and a sector that began in the skipped first second uses 0.6.
-    A plan made for friction u is assumed to save as much on a grippier road as it did at u; between levels the gain is interpolated.
+
+    ``plans``: {family: {friction: plan}}, never slower on a better road, for a planner that uses the lower bound as a number. A plan made for
+    friction u is assumed to save as much on a grippier road as it did at u; between levels the gain is interpolated.
+    ``two_plans``: one plan up to 0.65 and one from 0.8, for a planner that only asks whether the bound is at least 0.75 ("two levels").
     ``later``: a second lap, with the last value of the first one."""
-    gains, sc = {fam: sector_gains(runs, plans[fam], cs) for fam, cs in controllers.items()}, bench.load_scenarios()
-    fam_of = {c: f for f, cs in controllers.items() for c in cs}
+    gains = {(fam, two): sector_gains(runs, (two_plans if two else plans)[fam], cs) for fam, cs in controllers.items() for two in (False, True)}
+    fam_of, sc, levels = {c: f for f, cs in controllers.items() for c in cs}, bench.load_scenarios(), np.array(MAIN)
     rows = []
     for x, prog, est in lap_values(which):
         mu, fam = float(x["mu"]), fam_of[x["controller"]]
@@ -99,25 +102,21 @@ def project(runs, plans: dict, controllers, which="dev") -> pd.DataFrame:
         at = np.mod(g.s.to_numpy() - s0, x["length"])
         o = np.argsort(at)
         names, at = g.sector.to_numpy()[o], at[o]
-        G = gains[fam].loc[x["track"]].reindex(names)
-        levels = np.array([0.6, *[m for m in MAIN[1:]]])
-        table = np.c_[np.zeros(len(names)), *[G[m].to_numpy() for m in MAIN[1:]]]
-        save = lambda u: np.array([np.interp(v, levels, r) for v, r in zip(u, table)])  # noqa: E731
-        T = float(G[f"ref {mu:g}" if mu > 0.6 else "ref 0.65"].sum())
-        full = float(save(np.full(len(names), mu)).sum())
-        ends = np.r_[at[1:], x["length"]]
-        before = np.r_[0.0, at[:-1]]
-        two = {f"{k}, two levels": np.c_[v[:, 0], np.where(v[:, 1] >= 0.75, 0.8, 0.6)] for k, v in est.items() if k.endswith("|lap, tires")}  # high grip or not
-        for key, v in {**est, **two}.items():
+        ends, before = np.r_[at[1:], x["length"]], np.r_[0.0, at[:-1]]
+        for key, v in est.items():
             case, name = key.split("|")
             u = np.array([v[(prog >= a) & (prog < b), 1].min(initial=1.0) if a > prog[0] else 0.6 for a, b in zip(before, ends)])
-            last = float(v[-1, 1])
-            rows.append(dict(case=case, estimator=name, family=fam, controller=x["controller"], track=x["track"], start=x["start"], mu=mu, oracle_percent=100 * full / T, first_percent=100 * float(save(u).sum()) / T,
-                             later_percent=100 * float(save(np.full(len(names), last)).sum()) / T, too_fast=bool((u > mu + 0.05).any() or last > mu + 0.05)))
+            for two in (False, True) if name == "lap, tires" else (False,):
+                G = gains[fam, two].loc[x["track"]].reindex(names)
+                table, T = G[list(MAIN)].to_numpy(), float(G[f"ref {mu:g}"].sum())
+                use = (lambda w: np.where(np.asarray(w) >= 0.75, max(mu, 0.8), 0.6)) if two else np.asarray
+                save = lambda w: 100 * sum(np.interp(a, levels, r) for a, r in zip(w, table)) / T  # noqa: B023, E731
+                now, last = use(u), use(np.full(len(names), v[-1, 1]))
+                rows.append(dict(case=case, estimator=name + ", two levels" * two, family=fam, controller=x["controller"], track=x["track"], start=x["start"], mu=mu, oracle_percent=save(np.full(len(names), mu)),
+                                 first_percent=save(now), later_percent=save(last), too_fast=bool((now > mu + 0.05).any() or last[0] > mu + 0.05)))
     d = pd.DataFrame(rows)
     d.loc[~d.estimator.str.startswith("lap"), "later_percent"] = np.nan  # an estimate from the last second does not carry over
-    t = d.groupby(["case", "estimator", "family", "mu"], sort=False).agg(laps=("mu", "size"), oracle_percent=("oracle_percent", "mean"), first_percent=("first_percent", "mean"), later_percent=("later_percent", "mean"), laps_too_fast=("too_fast", "sum")).reset_index()
-    return t
+    return d.groupby(["case", "estimator", "family", "mu"], sort=False).agg(laps=("mu", "size"), oracle_percent=("oracle_percent", "mean"), first_percent=("first_percent", "mean"), later_percent=("later_percent", "mean"), laps_too_fast=("too_fast", "sum")).reset_index()
 
 
 # ------------------------------------------------------------------------------------------------ figures
@@ -178,9 +177,8 @@ def main():
         c, fams = cells(runs), {"SlipMPC": ["slip-mpc"], "residual": [x for x in bench.spec()["controllers"] if x != "slip-mpc"]}
         parts = []
         for raw in (True, False):
-            best = {f: strategies(c, f, *(lambda s: (s[0], 4, raw, s[1]))(SETS["C to F: all limits"])) for f in fams}
-            plans = {f: {mu: best[f][f"plan_{mu:g}"] for mu in MAIN[1:]} for f in fams}
-            parts.append(project(runs, plans, fams).assign(rules="all" if raw else "without P2-raw"))
+            best = lambda name: {f: {mu: strategies(c, f, budget=4, raw=raw, **SETS[name])[f"plan_{mu:g}"] for mu in MAIN} for f in fams}  # noqa: B023, E731
+            parts.append(project(runs, best("never lower on a better road"), best("two plans: up to 0.65, from 0.8"), fams).assign(rules="all" if raw else "without P2-raw"))
         out["projection"] = pd.concat(parts)
     for k, t in out.items():
         t.to_csv(TAB / f"{k}.csv", index="mu" in t.index.names, float_format="%.4g")

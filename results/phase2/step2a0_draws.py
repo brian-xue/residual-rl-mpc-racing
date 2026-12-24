@@ -45,8 +45,9 @@ def drive(cells, workers):
 def table() -> pd.DataFrame:
     d = pd.read_csv(OUT / "p2.csv.gz", low_memory=False).fillna({"failure": ""})
     d = d.assign(safe=d.safe.astype(bool), family=np.where(d.controller == "slip-mpc", "SlipMPC", "residual"))
-    own = bench.load_scenarios()["p2_draws"].set_index(["track", "draw"]).mu_scale
-    d["own"] = own.loc[pd.MultiIndex.from_frame(d[["track", "scenario"]])].to_numpy() == d.mu_scale  # drawn for this friction
+    draws = bench.load_scenarios()["p2_draws"].set_index(["track", "draw"]).loc[pd.MultiIndex.from_frame(d[["track", "scenario"]])]
+    d["own"] = draws.mu_scale.to_numpy() == d.mu_scale  # drawn for this friction
+    d["at_wall"] = (draws.failed_screen.fillna("").astype(str) != "").to_numpy()  # failed the fixed-action screen, at its own friction
     a = load()["p2"]  # where a start was drawn for this friction, this is the benchmark run again
     a = a[a.plan.isin(d.plan.unique()) & (a.scenario < 100)].set_index(["plan", "mu_scale", *KEY]).safe.astype(bool)
     b = d[d.own].set_index(["plan", "mu_scale", *KEY]).safe
@@ -59,8 +60,9 @@ def table() -> pd.DataFrame:
             more = (~g.set_index(KEY).safe).astype(int) - (~ref.loc[pd.MultiIndex.from_frame(g[KEY])]).astype(int).to_numpy()
             by_start = more.groupby(["track", "scenario"]).mean().to_numpy()  # the three seeds share their starts
             boot = by_start[rng.integers(0, len(by_start), (10000, len(by_start)))].mean(axis=1)
-            seeds = [int((~x.safe).sum()) for _, x in g.groupby("controller")]
-            rows.append(dict(mu_scale=mu, plan=p, family=fam, starts=len(by_start), failed="/".join(map(str, seeds)), failed_percent=100 * float((~g.safe).mean()), points=100 * by_start.mean(), lo=100 * np.quantile(boot, 0.025), hi=100 * np.quantile(boot, 0.975),
+            seeds = lambda z: "/".join(str(int((~x.safe).sum())) for _, x in z.groupby("controller"))  # noqa: E731
+            rows.append(dict(mu_scale=mu, plan=p, family=fam, starts=len(by_start), failed=seeds(g), failed_screen_starts=int(g.at_wall.sum()) // g.controller.nunique(), failed_there=seeds(g[g.at_wall]), failed_elsewhere=seeds(g[~g.at_wall]),
+                             failed_percent=100 * float((~g.safe).mean()), points=100 * by_start.mean(), lo=100 * np.quantile(boot, 0.025), hi=100 * np.quantile(boot, 0.975),
                              own_points=100 * float(more[g.set_index(KEY).own].mean()), other_points=100 * float(more[~g.set_index(KEY).own].mean())))
     return pd.DataFrame(rows).sort_values(["mu_scale", "family", "points"])
 

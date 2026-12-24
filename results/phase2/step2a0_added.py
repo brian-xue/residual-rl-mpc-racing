@@ -1,9 +1,11 @@
-"""Cells added to step 2A-0 while it was being driven (docs/phase2_step2a0.md, "Added during the runs"), for three reasons:
+"""Cells added to step 2A-0 while it was being driven (docs/phase2_step2a0.md, "Added during the runs"), for four reasons:
 
 1. The planned shares started at 0.70, and at friction 0.8 and 1.0 that is already too fast. The Phase I cap is a share of 0.60 and 0.48.
 2. A strategy may have 4 more failed starts of 400 at whichever level it likes, but the planned stages go on only with cells that have at most
    1 more of 100 at their own level. The step 1 plans have flying laps anyway, so the search would have favored them.
 3. In step 1, 14 m/s has flying laps for SlipMPC and s2 only. Without those of s0 and s1 no residual strategy could use it.
+4. A planner that can only tell low from high grip drives one plan at friction 0.8 and at 1.0. Shares of the grip mean different speeds there,
+   so the plans for 0.8 are driven at 1.0 as well (stages twins and twin_stints).
 
     PYTHONPATH=. uv run python results/phase2/step2a0_added.py [workers]                    # all stages, after those of pilot.oracle
     PYTHONPATH=. uv run python results/phase2/step2a0_added.py val c0.65_v8.4@0.8 ...       # named cells on the validation tracks
@@ -24,7 +26,8 @@ from pilot.checkpoints import sha256
 HERE = pathlib.Path(__file__).parent
 OUT, VAL = HERE / "step2a0_added", HERE / "step2a0_val"
 SHARES = {0.8: (0.65,), 1.0: (0.50, 0.55, 0.60, 0.65)}
-STAGES = ("cap", "both", "fixed_cap", "longitudinal", "stints")
+TWINS = {0.65: 0.52, 0.70: 0.56, 0.75: 0.60}  # share at friction 0.8: the share at 1.0 with the same cap in m/s^2
+STAGES = ("cap", "both", "fixed_cap", "longitudinal", "stints", "twins", "twin_stints")
 MUS, SPEEDS = bench.spec()["mu_scale"]["main"], oracle.spec()["v_cap"]
 BUDGET = 4 * oracle.spec()["rules"]["overall_points"]  # more failed starts of 400 that a strategy may have
 
@@ -32,7 +35,8 @@ BUDGET = 4 * oracle.spec()["rules"]["overall_points"]  # more failed starts of 4
 def register():
     """All plans of ``pilot.oracle`` and the added shares, in this process."""
     oracle.register()
-    more = [(f"c{s:.2f}_v{v:g}{x}", mu) for mu, shares in SHARES.items() for s in shares for v in SPEEDS for x in ("", "_x")]
+    shares = {**SHARES, 1.0: sorted({*SHARES[1.0], *TWINS.values()})}
+    more = [(f"c{s:.2f}_v{v:g}{x}", mu) for mu, ss in shares.items() for s in ss for v in SPEEDS for x in ("", "_x")]
     bench.add_plans({oracle.tag(n, mu): oracle.limits(n, mu) for n, mu in more}, start=dict(beyond_grip="nearest"))
 
 
@@ -74,7 +78,7 @@ def cells_of(stage: str) -> list[tuple[str, float]]:
         return [(f"c{s:.2f}_v{SPEEDS[0]:g}", mu) for mu, shares in SHARES.items() for s in shares]
     runs = load()
     good = within(runs)
-    done = driven(runs, "stints" if stage == "stints" else "laps")
+    done = driven(runs, "stints" if "stints" in stage else "laps")
     have = lambda p, mu: (p, mu) == ("c0.80_v8.4", oracle.LOW) or all((p, mu, c) in done for c in bench.spec()["controllers"])  # the first is Phase I  # noqa: E731
     of = lambda mu, fam: good[mu][good[mu].family == fam]  # noqa: E731
     fixed = lambda p: p[0] == "f" and float(p[1:5]) < 0.80  # noqa: E731
@@ -85,6 +89,14 @@ def cells_of(stage: str) -> list[tuple[str, float]]:
     elif stage == "longitudinal":  # harder braking and accelerating for the fastest cell of every level and family
         c = lambda mu, fam: of(mu, fam)[of(mu, fam).plan.str.fullmatch(r"c\d\.\d\d_v[\d.]+")]  # noqa: E731
         want = [(c(mu, fam).groupby("plan").lap_gain.min().idxmax() + "_x", mu) for mu in MUS[1:] for fam in score.FAMILIES if len(c(mu, fam))]
+    elif stage.startswith("twin"):  # the plans for 0.8 at 1.0; flying laps if one family could use the same plan at both
+        twin = lambda p: f"c{TWINS[float(p[1:5])]:.2f}{p[5:]}"  # noqa: E731
+        pairs = [(p, twin(p), fam) for fam in score.FAMILIES for p in of(0.8, fam).plan.unique() if re.fullmatch(r"c0\.(65|70|75)_v[\d.]+", p)]
+        if stage == "twins":
+            want = [(q, 1.0) for _, q, _ in pairs]
+        else:
+            more = lambda mu, fam, p: of(mu, fam)[of(mu, fam).plan == p].set_index("controller").more  # noqa: E731
+            want = [c for p, q, fam in pairs if len(b := more(1.0, fam, q)) and (more(0.8, fam, p) + b <= BUDGET).all() for c in ((p, 0.8), (q, 1.0))]
     else:  # flying laps: cells chosen per level unless another one is as good or better, and fixed plans that could pass as a whole
         want = [(p, mu) for mu in MUS for fam in score.FAMILIES for p in undominated(of(mu, fam)[~of(mu, fam).plan.str.startswith("f")])]
         for fam in score.FAMILIES:
@@ -120,4 +132,4 @@ if __name__ == "__main__":
             if (OUT / s).exists():
                 print(s, "has been driven")
             else:
-                drive(cells_of(s), ["stints"] if s == "stints" else ["laps", "p2"], "dev", OUT / s, int(a[0]) if a else 8)
+                drive(cells_of(s), ["stints"] if "stints" in s else ["laps", "p2"], "dev", OUT / s, int(a[0]) if a else 8)

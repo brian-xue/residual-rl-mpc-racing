@@ -131,7 +131,7 @@ def best(c) -> pd.DataFrame:
 def frontier(c) -> pd.DataFrame:
     """Best gain for every number of additional failures that one is willing to accept."""
     rows = []
-    for fam, raw, name, n in itertools.product(FAMS, (True, False), ("A, B, B': best fixed plan", "C: top speed knows the friction", "C to F: all limits"), range(0, 21)):
+    for fam, raw, name, n in itertools.product(FAMS, (True, False), ("A, B, B': best fixed plan", "never lower on a better road", "C to F: all limits"), range(0, 21)):
         r = strategies(c, fam, budget=n, raw=raw, **SETS[name])
         rows.append(dict(rules="both sets" if raw else "P2-screened only", set=name, more_failures=n, **(r or dict(family=fam))))
     return pd.DataFrame(rows)
@@ -268,7 +268,7 @@ def fig_corners(s, path):
         ax.set_xlabel("share of the grip used in corners, %", fontsize=9, color=INK)
         ax.set_xlim(45, 93)
         style(ax)
-    axes[0].text(0.02, 0.97, "dotted: rear slip\n0.12 rad, SlipMPC's limit", fontsize=8.5, color=MUTED, transform=axes[0].transAxes, va="top")
+    axes[0].text(0.02, 0.97, "dotted: rear slip\n0.12 rad, SlipMPC's limit", fontsize=8.5, color=MUTED, transform=axes[0].transAxes, va="top", bbox=dict(fc="white", ec="none", pad=1.5))
     axes[0].set_ylabel("failed starts, of 100 (P2-screened)", fontsize=9, color=INK)
     h, n = axes[0].get_legend_handles_labels()
     h.append(plt.Line2D([], [], marker="o", ls="", mfc="white", mec=INK, mew=1.8, ms=7))
@@ -280,7 +280,7 @@ def fig_corners(s, path):
 
 def fig_frontier(f, path):
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.3), sharey=True)
-    look = {"C to F: all limits": ("all limits know the friction", "-", "o"), "C: top speed knows the friction": ("top speed knows it", "-", "^"), "A, B, B': best fixed plan": ("best fixed plan", "-", "s")}
+    look = {"C to F: all limits": ("friction known, any plans", "-", "o"), "never lower on a better road": ("never slower on a better road", "-", "^"), "A, B, B': best fixed plan": ("best fixed plan", "-", "s")}
     for ax, fam, tint in zip(axes, FAMS, (("#8f3412", ORANGE, "#f6b79c"), ("#12406f", BLUE, "#9cc3ee"))):
         for (s, (name, ls, mk)), col in zip(look.items(), tint):
             q = f[(f.family == fam) & (f["set"] == s) & (f.rules == "both sets")]
@@ -290,10 +290,10 @@ def fig_frontier(f, path):
         ax.xaxis.set_major_locator(MaxNLocator(integer=True))
         ax.set_title("SlipMPC" if fam == "SlipMPC" else "Residual, worst of three seeds", loc="left", fontsize=11, color=INK)
         ax.set_xlabel("additional failed starts accepted, of 400 in each P2 set", color=INK, fontsize=9)
-        ax.legend(frameon=False, fontsize=8.5, labelcolor=INK, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3, columnspacing=1.0, handletextpad=0.4)
         style(ax)
     axes[0].set_ylabel("faster than Phase I, % (flying laps)", color=INK)
-    fig.tight_layout()
+    fig.legend([plt.Line2D([], [], color=c, lw=1.6, marker=mk, ms=8, mec="white", mew=1.0) for (_, _, mk), c in zip(look.values(), ("#333333", "#7a7a7a", "#b9b9b9"))], [n for n, _, _ in look.values()], loc="lower center", ncol=3, frameon=False, fontsize=9, labelcolor=INK)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(path, dpi=160)
     plt.close(fig)
 
