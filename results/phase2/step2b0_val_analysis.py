@@ -69,6 +69,22 @@ def unsafe_runs(runs, extra=None) -> pd.DataFrame:
     return d.groupby(["runs", "plan", "controller", "track", "mu_scale", "fail_sector", "failure"], dropna=False).size().reset_index(name="failed")
 
 
+# Added after the verdict was known: V2 had asked for the gain at fast places near a wall only. Decides nothing.
+def by_room(p2: dict, starts: dict) -> pd.DataFrame:
+    """Failed raw starts by the room of both lines in the next 10 m, wherever the start is and however fast the car is there."""
+    out, need = [], a.room.spec()["line"]["room_m"] - 1e-9
+    for tracks, d in p2.items():
+        s = starts[tracks]
+        s = s.assign(near=np.select([s.room_old >= need, s.room_new >= need], ["no wall near", "wall near, new line has 35 cm"], "wall near on both lines"), speed=np.where(s.kind == "not faster", "not faster", "fast"))
+        m = score.p2_sets(d)["raw"].merge(s[["track", "scenario", "near", "speed", "room_old", "room_new"]], on=["track", "scenario"], validate="many_to_one").assign(family=lambda x: x.controller.map(a.family))
+        t = m[m.plan.isin([a.REF, a.TEN, a.NEW_TEN])].groupby(["family", "speed", "near", "plan"]).safe.agg(failed).unstack("plan")
+        n = s.groupby(["speed", "near"]).agg(starts=("scenario", "size"), room_old_cm=("room_old", lambda x: 100 * x.median()), room_new_cm=("room_new", lambda x: 100 * x.median()))
+        out.append(t.reset_index().merge(n.reset_index(), on=["speed", "near"]).assign(tracks=tracks))
+    d = pd.concat(out, ignore_index=True)
+    drop = d[a.TEN] - d[a.NEW_TEN]
+    return d.assign(drop=drop, share_of_drop=100 * drop / drop.groupby([d.tracks, d.family]).transform("sum"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default=str(HERE / "step2b0_val"))
@@ -84,6 +100,7 @@ def main():
              together=starts_together(sets), counts=counts(sets), pace=a.pace(runs), inputs=a.inputs(runs), tracking=a.car_and_line(runs), more_starts=a.more_starts(new / "laps_more_starts.csv.gz", ()),
              unsafe=unsafe_runs(runs, extra), screen=a.screened(new / "screen.csv.gz"), pushes=a.push_table(d), push_by_kind=pd.concat([a.push_table(d[d.kind == k]).assign(kind=k) for k in ("side", "yaw")]),
              push_kinds=a.push_kinds(d), push_endings=a.push_endings(d), push_room=a.push_room(d))
+    r["by_room"] = by_room(sets, {"development": pd.read_csv(HERE / "step2b0_tables/starts.csv"), "validation": starts})
     r["expectations"] = a.confirmed(v, each, r["by_place"], r["pushes"])
     out.mkdir(exist_ok=True)
     for k, x in r.items():

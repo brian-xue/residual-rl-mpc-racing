@@ -1,0 +1,7 @@
+plan,family,passes,fails,worst_gain,more_screened,more_raw
+v10_a4_b4,SlipMPC,False,"laps, P2-screened, P2-raw, flying-lap runs",6.86,9,11
+v10_a4_b4,residual,True,,6.976,3,6
+v10_a4_b4_r35,SlipMPC,False,laps,6.572,-4,-17
+v10_a4_b4_r35,residual,True,,6.668,-2,-14
+v14_a4_b4_r35,SlipMPC,False,"laps, P2-screened, P2-raw",12.12,29,22
+v14_a4_b4_r35,residual,False,P2-screened,12.36,7,-1

@@ -1,0 +1,5 @@
+expectation,value,shown,text
+V1,,True,the residual meets the rule at 10 m/s on the new line
+V2,61.29,False,% of the net drop in failed raw starts where the Phase I line is fast and near a wall; fewer per seed: 20/20/22
+V3,-9.201,True,"smallest improvement of any controller, points"
+V4,3,True,"more unsafe laps with SlipMPC than today, all friction levels together"

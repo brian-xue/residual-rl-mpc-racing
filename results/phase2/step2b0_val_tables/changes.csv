@@ -1,0 +1,65 @@
+comparison,kind,controller,runs,failed_ref,failed,new,saved
+"10 m/s on the new line, against Phase I",laps,slip-mpc,72,0,3,3,0
+"10 m/s on the new line, against Phase I",laps,slip-rl:0,72,0,0,0,0
+"10 m/s on the new line, against Phase I",laps,slip-rl:1,72,0,0,0,0
+"10 m/s on the new line, against Phase I",laps,slip-rl:2,72,0,0,0,0
+"10 m/s on the new line, against Phase I",P2-raw,slip-mpc,600,32,15,5,22
+"10 m/s on the new line, against Phase I",P2-raw,slip-rl:0,600,21,6,2,17
+"10 m/s on the new line, against Phase I",P2-raw,slip-rl:1,600,19,5,2,16
+"10 m/s on the new line, against Phase I",P2-raw,slip-rl:2,600,21,5,2,18
+"10 m/s on the new line, against Phase I",P2-screened,slip-mpc,600,21,17,7,11
+"10 m/s on the new line, against Phase I",P2-screened,slip-rl:0,600,9,6,2,5
+"10 m/s on the new line, against Phase I",P2-screened,slip-rl:1,600,7,5,2,4
+"10 m/s on the new line, against Phase I",P2-screened,slip-rl:2,600,9,5,2,6
+"10 m/s on the new line, against Phase I",flying-lap runs,slip-mpc,24,1,1,1,1
+"10 m/s on the new line, against Phase I",flying-lap runs,slip-rl:0,24,0,0,0,0
+"10 m/s on the new line, against Phase I",flying-lap runs,slip-rl:1,24,0,0,0,0
+"10 m/s on the new line, against Phase I",flying-lap runs,slip-rl:2,24,0,0,0,0
+"10 m/s on the Phase I line, against Phase I",laps,slip-mpc,72,0,6,6,0
+"10 m/s on the Phase I line, against Phase I",laps,slip-rl:0,72,0,0,0,0
+"10 m/s on the Phase I line, against Phase I",laps,slip-rl:1,72,0,0,0,0
+"10 m/s on the Phase I line, against Phase I",laps,slip-rl:2,72,0,0,0,0
+"10 m/s on the Phase I line, against Phase I",P2-raw,slip-mpc,600,32,43,13,2
+"10 m/s on the Phase I line, against Phase I",P2-raw,slip-rl:0,600,21,26,6,1
+"10 m/s on the Phase I line, against Phase I",P2-raw,slip-rl:1,600,19,25,6,0
+"10 m/s on the Phase I line, against Phase I",P2-raw,slip-rl:2,600,21,27,6,0
+"10 m/s on the Phase I line, against Phase I",P2-screened,slip-mpc,600,21,30,11,2
+"10 m/s on the Phase I line, against Phase I",P2-screened,slip-rl:0,600,9,11,3,1
+"10 m/s on the Phase I line, against Phase I",P2-screened,slip-rl:1,600,7,8,1,0
+"10 m/s on the Phase I line, against Phase I",P2-screened,slip-rl:2,600,9,12,3,0
+"10 m/s on the Phase I line, against Phase I",flying-lap runs,slip-mpc,24,1,2,1,0
+"10 m/s on the Phase I line, against Phase I",flying-lap runs,slip-rl:0,24,0,0,0,0
+"10 m/s on the Phase I line, against Phase I",flying-lap runs,slip-rl:1,24,0,0,0,0
+"10 m/s on the Phase I line, against Phase I",flying-lap runs,slip-rl:2,24,0,0,0,0
+"new line instead of the Phase I line, at 10 m/s",laps,slip-mpc,72,6,3,0,3
+"new line instead of the Phase I line, at 10 m/s",laps,slip-rl:0,72,0,0,0,0
+"new line instead of the Phase I line, at 10 m/s",laps,slip-rl:1,72,0,0,0,0
+"new line instead of the Phase I line, at 10 m/s",laps,slip-rl:2,72,0,0,0,0
+"new line instead of the Phase I line, at 10 m/s",P2-raw,slip-mpc,600,43,15,0,28
+"new line instead of the Phase I line, at 10 m/s",P2-raw,slip-rl:0,600,26,6,0,20
+"new line instead of the Phase I line, at 10 m/s",P2-raw,slip-rl:1,600,25,5,1,21
+"new line instead of the Phase I line, at 10 m/s",P2-raw,slip-rl:2,600,27,5,1,23
+"new line instead of the Phase I line, at 10 m/s",P2-screened,slip-mpc,600,30,17,0,13
+"new line instead of the Phase I line, at 10 m/s",P2-screened,slip-rl:0,600,11,6,0,5
+"new line instead of the Phase I line, at 10 m/s",P2-screened,slip-rl:1,600,8,5,1,4
+"new line instead of the Phase I line, at 10 m/s",P2-screened,slip-rl:2,600,12,5,1,8
+"new line instead of the Phase I line, at 10 m/s",flying-lap runs,slip-mpc,24,2,1,0,1
+"new line instead of the Phase I line, at 10 m/s",flying-lap runs,slip-rl:0,24,0,0,0,0
+"new line instead of the Phase I line, at 10 m/s",flying-lap runs,slip-rl:1,24,0,0,0,0
+"new line instead of the Phase I line, at 10 m/s",flying-lap runs,slip-rl:2,24,0,0,0,0
+"14 m/s on the new line, against Phase I",laps,slip-mpc,72,0,4,4,0
+"14 m/s on the new line, against Phase I",laps,slip-rl:0,72,0,0,0,0
+"14 m/s on the new line, against Phase I",laps,slip-rl:1,72,0,0,0,0
+"14 m/s on the new line, against Phase I",laps,slip-rl:2,72,0,0,0,0
+"14 m/s on the new line, against Phase I",P2-raw,slip-mpc,600,32,54,40,18
+"14 m/s on the new line, against Phase I",P2-raw,slip-rl:0,600,21,17,10,14
+"14 m/s on the new line, against Phase I",P2-raw,slip-rl:1,600,19,18,11,12
+"14 m/s on the new line, against Phase I",P2-raw,slip-rl:2,600,21,11,6,16
+"14 m/s on the new line, against Phase I",P2-screened,slip-mpc,600,21,50,40,11
+"14 m/s on the new line, against Phase I",P2-screened,slip-rl:0,600,9,14,10,5
+"14 m/s on the new line, against Phase I",P2-screened,slip-rl:1,600,7,14,11,4
+"14 m/s on the new line, against Phase I",P2-screened,slip-rl:2,600,9,8,5,6
+"14 m/s on the new line, against Phase I",flying-lap runs,slip-mpc,24,1,1,1,1
+"14 m/s on the new line, against Phase I",flying-lap runs,slip-rl:0,24,0,0,0,0
+"14 m/s on the new line, against Phase I",flying-lap runs,slip-rl:1,24,0,0,0,0
+"14 m/s on the new line, against Phase I",flying-lap runs,slip-rl:2,24,0,0,0,0

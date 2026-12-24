@@ -1,0 +1,7 @@
+family,where,runs,v8.4_a4_b4,v10_a4_b4,v10_a4_b4_r35,v14_a4_b4_r35,starts,drop_at_10,share_of_drop
+SlipMPC,"fast, no wall near",59,0,0,0,5,59,0,0
+SlipMPC,"fast, wall near",262,9,21,4,37,262,17,60.71
+SlipMPC,not faster,279,23,22,11,12,279,11,39.29
+residual,"fast, no wall near",177,0,1,1,6,59,0,0
+residual,"fast, wall near",786,27,41,3,28,262,38,61.29
+residual,not faster,837,34,36,12,12,279,24,38.71

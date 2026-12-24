@@ -1,0 +1,49 @@
+tracks,set,family,comparison,starts,failed_ref,failed,points,lo,hi
+development,raw,SlipMPC,"10 m/s on the new line, against Phase I",400,6,3.5,-2.5,-5,-0.2438
+development,raw,SlipMPC,"10 m/s on the Phase I line, against Phase I",400,6,11,5,2.75,7.25
+development,raw,SlipMPC,"8.4 m/s on the new line, against Phase I",400,6,1.75,-4.25,-6.25,-2.5
+development,raw,SlipMPC,"new line instead of the Phase I line, at 10 m/s",400,11,3.5,-7.5,-10,-5
+development,raw,SlipMPC,"10 instead of 8.4 m/s, on the new line",400,1.75,3.5,1.75,0.5,3.25
+development,raw,residual,"10 m/s on the new line, against Phase I",400,4.25,1.25,-3,-4.75,-1.333
+development,raw,residual,"10 m/s on the Phase I line, against Phase I",400,4.25,7.25,3,1.583,4.583
+development,raw,residual,"8.4 m/s on the new line, against Phase I",400,4.25,1,-3.25,-5,-1.75
+development,raw,residual,"new line instead of the Phase I line, at 10 m/s",400,7.25,1.25,-6,-8.25,-3.917
+development,raw,residual,"10 instead of 8.4 m/s, on the new line",400,1,1.25,0.25,0,0.75
+development,screened,SlipMPC,"10 m/s on the new line, against Phase I",400,2.25,2.5,0.25,-1.5,2
+development,screened,SlipMPC,"10 m/s on the Phase I line, against Phase I",400,2.25,5.75,3.5,1.5,5.5
+development,screened,SlipMPC,"8.4 m/s on the new line, against Phase I",400,2.25,1,-1.25,-2.5,-0.25
+development,screened,SlipMPC,"new line instead of the Phase I line, at 10 m/s",400,5.75,2.5,-3.25,-5,-1.75
+development,screened,SlipMPC,"10 instead of 8.4 m/s, on the new line",400,1,2.5,1.5,0.25,3
+development,screened,residual,"10 m/s on the new line, against Phase I",400,0.9167,0.5,-0.4167,-1.25,0.4167
+development,screened,residual,"10 m/s on the Phase I line, against Phase I",400,0.9167,2.083,1.167,0.3333,2.167
+development,screened,residual,"8.4 m/s on the new line, against Phase I",400,0.9167,0.25,-0.6667,-1.417,-0.1667
+development,screened,residual,"new line instead of the Phase I line, at 10 m/s",400,2.083,0.5,-1.583,-2.75,-0.5833
+development,screened,residual,"10 instead of 8.4 m/s, on the new line",400,0.25,0.5,0.25,0,0.75
+validation,raw,SlipMPC,"10 m/s on the new line, against Phase I",600,5.333,2.5,-2.833,-4.5,-1.167
+validation,raw,SlipMPC,"10 m/s on the Phase I line, against Phase I",600,5.333,7.167,1.833,0.6667,3.167
+validation,raw,SlipMPC,"new line instead of the Phase I line, at 10 m/s",600,7.167,2.5,-4.667,-6.333,-3
+validation,raw,SlipMPC,"14 m/s on the new line, against Phase I",600,5.333,9,3.667,1.333,6
+validation,raw,residual,"10 m/s on the new line, against Phase I",600,3.389,0.8889,-2.5,-3.833,-1.278
+validation,raw,residual,"10 m/s on the Phase I line, against Phase I",600,3.389,4.333,0.9444,0.3333,1.667
+validation,raw,residual,"new line instead of the Phase I line, at 10 m/s",600,4.333,0.8889,-3.444,-4.889,-2.111
+validation,raw,residual,"14 m/s on the new line, against Phase I",600,3.389,2.556,-0.8333,-2.167,0.5
+validation,screened,SlipMPC,"10 m/s on the new line, against Phase I",600,3.5,2.833,-0.6667,-2,0.6667
+validation,screened,SlipMPC,"10 m/s on the Phase I line, against Phase I",600,3.5,5,1.5,0.3333,2.667
+validation,screened,SlipMPC,"new line instead of the Phase I line, at 10 m/s",600,5,2.833,-2.167,-3.333,-1.167
+validation,screened,SlipMPC,"14 m/s on the new line, against Phase I",600,3.5,8.333,4.833,2.667,7.167
+validation,screened,residual,"10 m/s on the new line, against Phase I",600,1.389,0.8889,-0.5,-1.222,0.1667
+validation,screened,residual,"10 m/s on the Phase I line, against Phase I",600,1.389,1.722,0.3333,0.05556,0.6667
+validation,screened,residual,"new line instead of the Phase I line, at 10 m/s",600,1.722,0.8889,-0.8333,-1.556,-0.2222
+validation,screened,residual,"14 m/s on the new line, against Phase I",600,1.389,2,0.6111,-0.3333,1.556
+all ten tracks,raw,SlipMPC,"10 m/s on the new line, against Phase I",1000,5.6,2.9,-2.7,-4.1,-1.3
+all ten tracks,raw,SlipMPC,"10 m/s on the Phase I line, against Phase I",1000,5.6,8.7,3.1,1.9,4.3
+all ten tracks,raw,SlipMPC,"new line instead of the Phase I line, at 10 m/s",1000,8.7,2.9,-5.8,-7.202,-4.4
+all ten tracks,raw,residual,"10 m/s on the new line, against Phase I",1000,3.733,1.033,-2.7,-3.767,-1.7
+all ten tracks,raw,residual,"10 m/s on the Phase I line, against Phase I",1000,3.733,5.5,1.767,1.067,2.533
+all ten tracks,raw,residual,"new line instead of the Phase I line, at 10 m/s",1000,5.5,1.033,-4.467,-5.7,-3.267
+all ten tracks,screened,SlipMPC,"10 m/s on the new line, against Phase I",1000,3,2.7,-0.3,-1.3,0.8
+all ten tracks,screened,SlipMPC,"10 m/s on the Phase I line, against Phase I",1000,3,5.3,2.3,1.3,3.4
+all ten tracks,screened,SlipMPC,"new line instead of the Phase I line, at 10 m/s",1000,5.3,2.7,-2.6,-3.6,-1.7
+all ten tracks,screened,residual,"10 m/s on the new line, against Phase I",1000,1.2,0.7333,-0.4667,-1,0.03333
+all ten tracks,screened,residual,"10 m/s on the Phase I line, against Phase I",1000,1.2,1.867,0.6667,0.3,1.1
+all ten tracks,screened,residual,"new line instead of the Phase I line, at 10 m/s",1000,1.867,0.7333,-1.133,-1.733,-0.6

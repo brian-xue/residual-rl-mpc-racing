@@ -1,0 +1,15 @@
+runs,plan,controller,track,mu_scale,fail_sector,failure,failed
+extra laps,v10_a4_b4_r35,slip-mpc,Monza,0.6,S2,wall_collision,1
+extra laps,v10_a4_b4_r35,slip-mpc,Oschersleben,0.6,C1,spin,1
+extra laps,v10_a4_b4_r35,slip-mpc,Zandvoort,0.6,C4,off_track,1
+extra laps,v10_a4_b4_r35,slip-mpc,Zandvoort,0.6,C4,spin,14
+laps,v10_a4_b4,slip-mpc,Monza,0.6,S4,wall_collision,3
+laps,v10_a4_b4,slip-mpc,Zandvoort,0.6,C4,spin,3
+laps,v10_a4_b4_r35,slip-mpc,Zandvoort,0.6,C4,spin,3
+laps,v14_a4_b4_r35,slip-mpc,Monza,0.6,S3,wall_collision,1
+laps,v14_a4_b4_r35,slip-mpc,Zandvoort,0.6,C4,spin,3
+stints,v10_a4_b4,slip-mpc,Monza,0.6,S4,wall_collision,1
+stints,v10_a4_b4,slip-mpc,Zandvoort,0.6,C4,spin,1
+stints,v10_a4_b4_r35,slip-mpc,Zandvoort,0.6,C4,spin,1
+stints,v14_a4_b4_r35,slip-mpc,Zandvoort,0.6,C4,spin,1
+stints,v8.4_a4_b4,slip-mpc,Monza,0.6,S5,wall_collision,1

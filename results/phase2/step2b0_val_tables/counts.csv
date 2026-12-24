@@ -1,0 +1,17 @@
+controller,v8.4_a4_b4,v10_a4_b4,v14_a4_b4,v8.4_a4_b4_r35,v10_a4_b4_r35,tracks,set,starts,v14_a4_b4_r35
+slip-mpc,24,44,67,7,14,development,raw,400,
+slip-rl:0,16,25,40,4,5,development,raw,400,
+slip-rl:1,19,32,42,4,5,development,raw,400,
+slip-rl:2,16,30,40,4,5,development,raw,400,
+slip-mpc,9,23,42,4,10,development,screened,400,
+slip-rl:0,2,6,13,1,2,development,screened,400,
+slip-rl:1,4,10,15,1,2,development,screened,400,
+slip-rl:2,5,9,13,1,2,development,screened,400,
+slip-mpc,32,43,,,15,validation,raw,600,54
+slip-rl:0,21,26,,,6,validation,raw,600,17
+slip-rl:1,19,25,,,5,validation,raw,600,18
+slip-rl:2,21,27,,,5,validation,raw,600,11
+slip-mpc,21,30,,,17,validation,screened,600,50
+slip-rl:0,9,11,,,6,validation,screened,600,14
+slip-rl:1,7,8,,,5,validation,screened,600,14
+slip-rl:2,9,12,,,5,validation,screened,600,8

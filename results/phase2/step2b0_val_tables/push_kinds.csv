@@ -1,0 +1,9 @@
+family,kind,level,v8.4_a4_b4,v10_a4_b4,v10_a4_b4_r35
+SlipMPC,side,moderate,12.27,22.33,7.176
+SlipMPC,side,strong,23.61,40,14.81
+SlipMPC,yaw,moderate,28.24,46.05,26.85
+SlipMPC,yaw,strong,51.16,69.53,57.64
+residual,side,moderate,5.015,8.565,1.62
+residual,side,strong,19.21,26.85,4.552
+residual,yaw,moderate,9.799,31.33,20.6
+residual,yaw,strong,29.86,57.48,44.91
