@@ -1,0 +1,466 @@
+{
+ "name": "phase2-step2c0",
+ "created": "2026-12-24",
+ "git": {
+  "commit": "c2546e32793fe72c4c98c489ad383fe8cc80bedc",
+  "modified": true
+ },
+ "settings": {
+  "tracks": [
+   "Austin",
+   "Catalunya",
+   "Silverstone",
+   "Spielberg"
+  ],
+  "plans": [
+   "v8.4_a4_b4",
+   "v10_a4_b4",
+   "v12_a4_b4",
+   "v14_a4_b4"
+  ],
+  "places": [
+   "straight",
+   "approach"
+  ],
+  "line": "L1",
+  "audit_lines": [
+   "L0",
+   "L1"
+  ],
+  "wall_lines": [
+   "L0",
+   "L1",
+   "L2"
+  ],
+  "warning": {
+   "runs": 0.99,
+   "margin": 1.25
+  },
+  "subset": {
+   "per_stratum": 6,
+   "seed": 20261,
+   "neighbours": [
+    "other direction",
+    "moderate instead of strong",
+    "next higher friction",
+    "next lower speed"
+   ],
+   "tried": [
+    [
+     "Austin",
+     "C1",
+     "straight",
+     "slip-mpc",
+     10.0,
+     0.6,
+     "strong",
+     1
+    ],
+    [
+     "Austin",
+     "C1",
+     "straight",
+     "slip-rl:0",
+     10.0,
+     0.6,
+     "moderate",
+     1
+    ],
+    [
+     "Austin",
+     "C1",
+     "straight",
+     "slip-mpc",
+     10.0,
+     0.8,
+     "strong",
+     -1
+    ],
+    [
+     "Austin",
+     "C1",
+     "approach",
+     "slip-rl:0",
+     10.0,
+     0.8,
+     "strong",
+     1
+    ],
+    [
+     "Silverstone",
+     "C9",
+     "straight",
+     "slip-mpc",
+     8.4,
+     0.6,
+     "strong",
+     1
+    ],
+    [
+     "Silverstone",
+     "C9",
+     "straight",
+     "slip-mpc",
+     8.4,
+     0.6,
+     "strong",
+     -1
+    ],
+    [
+     "Austin",
+     "C3",
+     "straight",
+     "slip-mpc",
+     8.4,
+     0.8,
+     "strong",
+     1
+    ],
+    [
+     "Austin",
+     "C3",
+     "straight",
+     "slip-mpc",
+     8.4,
+     0.8,
+     "strong",
+     -1
+    ],
+    [
+     "Silverstone",
+     "C1",
+     "straight",
+     "slip-mpc",
+     10.0,
+     0.65,
+     "strong",
+     -1
+    ],
+    [
+     "Silverstone",
+     "C1",
+     "straight",
+     "slip-mpc",
+     10.0,
+     0.65,
+     "moderate",
+     -1
+    ],
+    [
+     "Silverstone",
+     "C5",
+     "approach",
+     "slip-mpc",
+     10.0,
+     1.0,
+     "strong",
+     -1
+    ],
+    [
+     "Silverstone",
+     "C5",
+     "approach",
+     "slip-mpc",
+     10.0,
+     1.0,
+     "strong",
+     1
+    ],
+    [
+     "Silverstone",
+     "C1",
+     "straight",
+     "slip-rl:0",
+     8.4,
+     0.65,
+     "strong",
+     1
+    ],
+    [
+     "Silverstone",
+     "C1",
+     "straight",
+     "slip-rl:0",
+     8.4,
+     0.65,
+     "strong",
+     -1
+    ],
+    [
+     "Spielberg",
+     "C6",
+     "approach",
+     "slip-rl:1",
+     10.0,
+     0.6,
+     "moderate",
+     1
+    ],
+    [
+     "Spielberg",
+     "C6",
+     "approach",
+     "slip-rl:1",
+     10.0,
+     0.6,
+     "moderate",
+     -1
+    ]
+   ]
+  },
+  "placebo": {
+   "n": 16,
+   "size": 0.02,
+   "intervals": 4,
+   "seed": 7
+  },
+  "pulse": {
+   "steer": [
+    0.1,
+    0.2,
+    0.3,
+    0.4189
+   ],
+   "against": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "straight": [
+    0,
+    2
+   ]
+  },
+  "brake": {
+   "accel": [
+    0.0,
+    -2.0,
+    -4.0,
+    -8.0
+   ],
+   "intervals": [
+    2,
+    4,
+    8,
+    16
+   ]
+  },
+  "throttle": {
+   "accel": [
+    4.0
+   ],
+   "intervals": [
+    4,
+    8
+   ]
+  },
+  "both": {
+   "steer": [
+    0.2,
+    0.3,
+    0.4189
+   ],
+   "straight": [
+    0
+   ],
+   "accel": [
+    -2.0,
+    -4.0,
+    -8.0
+   ]
+  },
+  "rule": {
+   "forms": [
+    {
+     "base": "own",
+     "g": 0.03
+    },
+    {
+     "base": "own",
+     "g": 0.06
+    },
+    {
+     "base": "own",
+     "g": 0.1
+    },
+    {
+     "base": "line",
+     "g": 0.0
+    },
+    {
+     "base": "line",
+     "g": 0.05
+    }
+   ],
+   "ahead": 0.05,
+   "accel": [
+    null,
+    -4.0
+   ],
+   "calm": [
+    0.5,
+    0.15
+   ],
+   "intervals": 80,
+   "delays": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "side_pushes_at": [
+    10.0
+   ]
+  },
+  "search": {
+   "samples": 300,
+   "elite": 30,
+   "rounds": 12,
+   "starts": 4,
+   "lengths": [
+    10,
+    16,
+    6
+   ],
+   "first": [
+    -4,
+    -2,
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+   ],
+   "steer_only": [
+    1,
+    2,
+    3
+   ],
+   "blind": {
+    "first": 2,
+    "assume": [
+     0.6,
+     1.0
+    ]
+   }
+  },
+  "map": {
+   "places": [
+    [
+     "Catalunya",
+     "C7"
+    ],
+    [
+     "Spielberg",
+     "C2"
+    ]
+   ],
+   "speeds": [
+    8.4,
+    14.0
+   ],
+   "mu_scale": [
+    0.6,
+    1.0
+   ],
+   "beta": [
+    -0.6,
+    0.6,
+    13
+   ],
+   "dr": [
+    -6.0,
+    6.0,
+    13
+   ],
+   "pilot": {
+    "places": 1,
+    "every": 2
+   }
+  },
+  "rules": {
+   "authority": 0.5,
+   "late": {
+    "interval": 4,
+    "share": 0.5
+   },
+   "brake_points": 5,
+   "limits": {
+    "instant": 0.5,
+    "angle": 0.1
+   },
+   "stability_points": 2,
+   "rule": {
+    "saved": 0.25,
+    "side_points": 2
+   },
+   "blind": 0.5,
+   "learned_points": 20,
+   "placebo": 0.5,
+   "map_points": 10
+  },
+  "examples": [
+   {
+    "family": "residual",
+    "speed": 10.0,
+    "failure": "wall_collision"
+   },
+   {
+    "family": "residual",
+    "speed": 10.0,
+    "failure": "spin"
+   },
+   {
+    "family": "SlipMPC",
+    "speed": 14.0,
+    "failure": "spin"
+   }
+  ]
+ },
+ "cases": {
+  "failed": 173,
+  "safe": 134
+ },
+ "sha256": {
+  "cases.csv": "0894d4aa8be7aacf5f2758bb0527e52b8fa3cf9bfbcaf1231e23504b97b1fd3d",
+  "strata.csv": "93613f89574b8bb0a95b8360500fc155b0118ba5ea2ce4dcc62964cb63d00a2f",
+  "pilot/recover.py": "568b6911f89990d31e92fa6d95cae028d25faa66be83f68628811b0aa11cb254",
+  "configs/phase2_step2c0.yaml": "b0486c458ade1bc920eb4f91e0ee85e078b6d97c4179342afe198e534c924470",
+  "results/phase2/step2c0_run.py": "f841932bc20392c82b5c95ad09746d7e31ce635e8e6bd13dae57a2fb7cfdaf29",
+  "pilot/families.py": "123a3472545b7182b8cacc7cd25d9b7af94488e3db70766317c9a8e3850b9980",
+  "pilot/fastmpc.py": "7d5b0a87d2880573aeaf0f493f4d1e7225edcb8ab19d26bf8bf17dfc2001821e",
+  "pilot/room.py": "0774958f5adbd893d70d421c1adac3fde3a4e01fa235de01c9b68402204f4ab3",
+  "configs/phase2_step15.yaml": "26a20a1fd3e34bfbfe167744c0c4830637577d00ae39e00d5c479920c8417767",
+  "configs/phase2.yaml": "ff4bfa6c495bfd7a50f9bf7d1b547e9588a202d7cd9e019db191ec39838970a6",
+  "configs/phase1.yaml": "b0f33d265c03e442ae85226edc63db7e82325c32a9f1ef26fa577d179f19899a",
+  "pilot/disturb.py": "4f4e42f27320f413b656faf38e4f88aae902d92583a33fb5d9813aade9b9b69d",
+  "pilot/bench.py": "78e1f4e6e7fccb4930d3165f770580b0b733b29075950f107abc2c4a75041a30",
+  "pilot/closedloop.py": "e81a0169b589b036cdf76c3242655b9b6fee23c7acd41493a6dfed0a243593df",
+  "pilot/control.py": "ae8f77d73d057c86f0cca2a4d757f88d105c60e79890cf8957e6810450949048",
+  "pilot/diagnostics.py": "2358b646bdc784a59bbb9d1ee301d2c963fe5a1508a2d5650114574b541223ba",
+  "pilot/mpc.py": "da12ed99f3571074a2e53a748b4776c89db0d05e06b53d80629ce583dcc5b860",
+  "pilot/reference.py": "b9f7a105d4e76f8e2d17378b3ec3625ec855cd3aafa5a2fa60ac2149911a8c25",
+  "pilot/residual_env.py": "e1f85d5e83235649c6fc837843874e52fdfd65079340fc6d9660525d9bfab828",
+  "pilot/runner.py": "c67d3fa6d2204262c2f0fbea50b8b2e429b779b3bdbe8f7dfd496830a5ced69b",
+  "pilot/tires.py": "817ca2577cb8d300f0eea929ebf3e3d458de2730804c84ba356e9d7c461a033d",
+  "pilot/trim.py": "ab19ef82cf482d7bba5238152ca1b49b85590d240762bd09849ae5a51fbed656",
+  "pilot_core/src/kernel.rs": "fef2dd38dd9693693f3c273ddc9230e5bdc64c92680295fa0ce47c1a30b5c959",
+  "uv.lock": "3f2781b0f203375f8495d5bb46924e67e584d5bd9a2ba568399ddec05735ee70",
+  "benchmarks/phase2_step2b1/manifest.json": "ab7295ad267ac17cf33cb8673ad6cf7f32fe1908ce75a3247efa580237599c5d"
+ },
+ "versions": {
+  "gymkhana": "1.2.0",
+  "gymnasium": "0.29.1",
+  "numpy": "2.4.6",
+  "osqp": "1.1.3",
+  "scipy": "1.17.1",
+  "shapely": "2.2.0",
+  "stable-baselines3": "2.9.2",
+  "torch": "2.15.0",
+  "pilot-core": "0.1.0"
+ }
+}

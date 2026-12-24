@@ -241,13 +241,13 @@ class Step2c0Frozen(unittest.TestCase):
     @unittest.skipUnless((run.OUT / "search.csv.gz").exists() and (run.OUT / "actions.csv.gz").exists(), "not driven yet")
     def test_every_case_was_driven(self):
         c = pd.read_csv(run.DIR / "cases.csv", keep_default_na=False)
-        n = {"limits": len(rc.RELAX), "actions": len(run.actions(1)), "rule": len(run.rules())}
+        n = {"limits": len(rc.RELAX) + 1, "actions": len(run.actions(1)), "rule": len(run.rules())}
         for name, each in n.items():
             d = pd.read_csv(run.OUT / f"{name}.csv.gz", low_memory=False)
             self.assertEqual(d.groupby("case").size().to_dict(), {k: each for k in c.case}, name)
         z = run.C["search"]
         d = pd.read_csv(run.OUT / "search.csv.gz")
-        self.assertEqual(d.groupby("case").size().to_dict(), {k: len(z["first"]) + len(z["steer_only"]) + 1 for k in c[c.role == "failed"].case})
+        self.assertEqual(d.groupby("case").size().to_dict(), {k: len(z["first"]) + len(z["steer_only"]) + 1 + len(z["blind"]["assume"]) for k in c[c.role == "failed"].case})
 
 
 if __name__ == "__main__":

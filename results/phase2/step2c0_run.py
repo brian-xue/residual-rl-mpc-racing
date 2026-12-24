@@ -163,7 +163,7 @@ def subset(workers):
 
 def changed_code() -> list[str]:
     m = json.loads((DIR / "manifest.json").read_text())
-    return [f for f, h in m["sha256"].items() if sha256(ROOT / f if "/" in f else DIR / f) != h]
+    return [f for f, h in m["sha256"].items() if sha256(DIR / f if f in ("cases.csv", "strata.csv") else ROOT / f) != h]
 
 
 def drawn(roles=("failed", "safe")) -> list[dict]:
