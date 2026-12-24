@@ -1,0 +1,26 @@
+# Phase II, step 2B-0: the line test (docs/phase2_step2b0.md, pilot/room.py).
+# Does more room to the walls let the 10 m/s plan keep Phase I robustness, and what does the room cost?
+# One more line per development track. Controllers, plans, starts, disturbances, timing gates and rules are those of configs/phase2.yaml.
+tracks: [Austin, Catalunya, Silverstone, Spielberg]
+plans: [v8.4_a4_b4, v10_a4_b4]     # driven on the new lines; step 1 has driven both on the Phase I lines
+suffix: r35                        # v10_a4_b4_r35: the 10 m/s plan on the new line
+
+line:                              # the Phase I line, moved sideways with the smallest possible change of curvature
+  room_m: 0.35                     # how far the car on the line could be moved to either side before it touches a wall, at least: wherever
+  fast_plan: v10_a4_b4             # this plan is above the top speed of Phase I, ...
+  ahead_m: 10.0                    # ... and on the 10 m after that. Elsewhere: never closer to a wall than the Phase I line, unless 35 cm remain
+  spare_m: 0.02                    # added in the calculation, because the line is smoothed afterwards
+  edge_m: 0.10                     # body to track edge, where the Phase I line does not go further out itself
+  pull: 1.0e-3                     # [1/m^4] weight of the shift against the change of curvature: how soon the line returns to the Phase I line
+
+# The answer is yes if the residual passes with all three seeds. SlipMPC is judged in the same way and reported.
+# Rules of step 1 against today's Phase I, which is the same controller with the Phase I plan on the Phase I line, plus:
+min_gain_percent: 3.0              # flying laps, worst controller of the family
+
+expectations:                      # docs/phase2_step2b0.md, protocol
+  max_slower_percent: 0.5          # R1: flying laps on the new line at 8.4 m/s
+  min_share_percent: 80.0          # R3: share of the avoided failures at starts where the Phase I line is fast and close to a wall
+  material_points: 1.0             # R4: smallest change of the failure share that counts, as in step 1.5
+
+more_starts: {per_track: 16, mu_scale: 0.6}   # undisturbed laps from evenly spaced places, as in step 1
+pushes: [moderate, strong]                    # of step 1.5, at its five fixed places and four friction levels

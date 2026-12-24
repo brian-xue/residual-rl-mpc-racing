@@ -1,4 +1,4 @@
-"""Tests of the Phase II benchmark (pilot.bench, pilot.score, pilot.line). About a minute; no policy file is needed:
+"""Tests of the Phase II benchmark (pilot.bench, pilot.score, pilot.line) and its experiments. A few minutes; no policy file is needed:
 
     uv run python -m unittest discover -s tests -k phase2
 """
@@ -13,7 +13,7 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
-from pilot import bench, disturb, line, oracle, score
+from pilot import bench, disturb, line, oracle, room, score
 from pilot.closedloop import LapSim, Scenario, Track
 from pilot.control import make_controller
 from pilot.disturb import Disturbance
@@ -439,6 +439,56 @@ class Phase2Friction(unittest.TestCase):
             e = r[n][:, None, None] - j[n, :, 0][:, None, None] * f - j[n, :, 1][:, None, None] * q
             want = np.log((np.exp(-0.5 * (e**2).sum(axis=0) - 0.5 * (f**2 + q**2) / sd**2)).sum() * (g[1] - g[0]) ** 2 / (2 * np.pi * sd**2))
             self.assertAlmostEqual(self.e.unknown_tires(c[n:n + 1], b[n:n + 1], a[n:n + 1])[0], want, places=4)
+
+
+class Phase2Room(unittest.TestCase):
+    """pilot.room: the Phase I line with more room to the walls, and nothing else that changes."""
+
+    def test_the_saved_line_comes_from_the_code_and_has_the_room(self):
+        old = bench.bench_track("Catalunya")
+        xy, m = room.move(old)
+        np.testing.assert_allclose(np.loadtxt(room.DIR / "Catalunya.csv", delimiter=","), xy, atol=1e-3)
+        self.assertLess(np.abs(m).max(), 0.4)
+        with mock.patch("builtins.print"):
+            self.assertTrue(room.check(["Catalunya"]))
+        a, b = room.fast_part(old), room.fast_part(room.new_track("Catalunya"))
+        self.assertGreater(0.02, abs(a.mean() - b.mean()))
+        self.assertTrue((np.minimum(*room.room(old))[a] < 0.35).mean() > 0.4)  # what the Phase I line has there
+
+    def test_only_the_line_changes(self):
+        old, before = bench.bench_track("Austin"), {k: d.copy() for k, d in bench.scenarios_of("Austin").items()}
+        with mock.patch.dict(bench._C):
+            room.register()
+            new, after = bench.bench_track("Austin"), bench.scenarios_of("Austin")
+            plan = bench.planned_track("Austin", "v10_a4_b4_r35")
+            self.assertEqual({k: v for k, v in new.cfg.items() if k != "reference"}, {k: v for k, v in old.cfg.items() if k != "reference"})
+            self.assertEqual({k: v for k, v in new.cfg["reference"].items() if k != "line_file"}, old.cfg["reference"])
+            self.assertEqual({k: plan.cfg["speed_plan"][k] for k in ("v_cap", "a_acc", "a_dec", "a_lat_cap")}, {**bench.plans()["v10_a4_b4"], "a_lat_cap": old.cfg["speed_plan"]["a_lat_cap"]})
+            for k in ("starts", "gates", "p2_draws"):
+                pd.testing.assert_frame_equal(before[k].drop(columns="s"), after[k].drop(columns="s"))  # places on the map, friction and offsets
+                xy = np.array([new.ref.pose_at(s)[:2] for s in after[k].s])
+                self.assertLess(np.hypot(*(xy - before[k][["x", "y"]].to_numpy()).T).max(), 0.45)
+            self.assertEqual(len(new.geo.wall_boxes), len(old.geo.wall_boxes))
+        self.assertIs(bench.bench_track("Austin"), old)
+
+    def test_with_the_phase1_line_it_is_the_benchmark(self):
+        jobs = [dict(kind=k, controller="slip-mpc", track="Austin", direction="forward", mu_scale=0.8, scenario=n) for k, n in (("laps", 1), ("p2", 2), ("p2", 6))]
+        want = [bench.simulate({**j, "plan": "v10_a4_b4"})[0] for j in jobs]
+        with mock.patch.dict(bench._C), mock.patch.object(room, "new_track", lambda name: bench.bench_track(name, line_file="")):
+            room.register()
+            got = [bench.simulate({**j, "plan": "v10_a4_b4_r35"})[0] for j in jobs]
+        for a, b in zip(want, got):
+            self.assertEqual((a["outcome"], a["failure"], a["fail_sector"]), (b["outcome"], b["failure"], b["fail_sector"]))
+            self.assertAlmostEqual(a["start_s"], b["start_s"], delta=0.06)  # draws snap to the points of the line, 10 cm apart
+            self.assertAlmostEqual(a["max_ey"], b["max_ey"], delta=0.002)
+        self.assertAlmostEqual(want[0]["lap_time_exact"], got[0]["lap_time_exact"], delta=0.002)
+
+    def test_places_are_found_again(self):
+        old = bench.bench_track("Austin")
+        d = pd.DataFrame(dict(s=[10.0, 200.0], x=old.ref.x[[100, 2000]], y=old.ref.y[[100, 2000]]))
+        self.assertAlmostEqual(room.on_line(old, d).s.iloc[1], old.ref.s[2000], places=6)
+        with self.assertRaisesRegex(ValueError, "more than"):
+            room.on_line(old, d.assign(x=d.x + 3.0))
 
 
 class Phase2Scores(unittest.TestCase):
