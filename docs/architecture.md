@@ -1,6 +1,6 @@
 # Architecture
 
-How the reusable Phase I code is put together, and why. For running it see [reproducing.md](reproducing.md).
+How the reusable Phase I code is put together, and why. For running it see [reproducing.md](reproducing.md). The packages of Phase III sit on top of it and have [their own page](console.md#how-it-is-built).
 
 ## Where things stood
 
@@ -42,6 +42,7 @@ flowchart LR
 | Baseline checks | [baseline.py](../pilot/baseline.py) |
 | Phase II [benchmark](phase2_benchmark.md): scenarios and gate timing, scores and selection rules, policy-input and sector diagnostics, generated lines | [bench.py](../pilot/bench.py), [score.py](../pilot/score.py), [diagnostics.py](../pilot/diagnostics.py), [line.py](../pilot/line.py) |
 | Phase II experiments: [pushes while driving](phase2_step15.md), [speed plans that know the friction](phase2_step2a0.md), [a line with more room](phase2_step2b0.md), [three lines at four top speeds](phase2_step2b1.md), [recovery after a push](phase2_step2c0.md) (diagnostics only), [steering planned anew while the car skids](phase2_step2c1.md) (an experiment, no recommended controller uses it), [the final evaluation](phase2_step5.md) and the selected configuration as a file | [disturb.py](../pilot/disturb.py), [oracle.py](../pilot/oracle.py), [room.py](../pilot/room.py), [families.py](../pilot/families.py) and [fastmpc.py](../pilot/fastmpc.py), [recover.py](../pilot/recover.py), [replan.py](../pilot/replan.py), [final.py](../pilot/final.py) |
+| Phase III: a run that can be stepped, looked into and branched, without a screen; the [debugging console](console.md) that shows it | [session/](../pilot/session/), [console/](../pilot/console/) |
 
 ## The controller interface
 
@@ -81,4 +82,5 @@ print(result.metrics["outcome"], result.metrics["lap_time"])
 - **`LapSim` got one optional argument** (`controller=`). Without it, every line runs as before, so the experiment scripts and the training environment are untouched.
 - **The policy still builds its input with the original code** (`pilot.residual_env.build_obs`). It gets a small view object with the attributes that code reads, instead of the simulator. This keeps the observation identical and hides the friction.
 - **The experiment runner stays as it was** and serves as the independent reference in the [baseline checks](reproducing.md#check-the-baseline).
+- **The session only watches.** [pilot/session/](../pilot/session/) drives the same `LapSim` one control step at a time and reads what the parts remember. It changes nothing, so a watched run is the same to the last bit. It does not know what shows it, so a game engine can take the place of the console.
 - **No framework.** Another planner, a learned controller, or keyboard input only needs the two methods above. Several cars on one track would need changes in `LapSim`, which simulates one car.

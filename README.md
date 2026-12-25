@@ -65,6 +65,12 @@ Then put both controllers on that same lap. The one with the correction finishes
 uv run --no-group rust python -m pilot.compare --track Austin --controllers slip-mpc slip-rl --mu-scale 0.6 --replay
 ```
 
+To look inside a run, step through it and try another decision, open the [debugging console](docs/console.md). It has saved failures to start with:
+
+```bash
+uv run --no-group rust python -m pilot.console
+```
+
 [docs/reproducing.md](docs/reproducing.md) covers the policies, telemetry, replays, the optional Rust core, the baseline checks and retraining.
 
 ## How it works
@@ -150,7 +156,7 @@ The faster setting of Phase II can be driven as an [experiment](docs/reproducing
 
 | Path | Contents |
 | --- | --- |
-| [pilot/](pilot/) | plant and tires, speed planner, controllers, lap simulation, telemetry and replay, RL environment, training |
+| [pilot/](pilot/) | plant and tires, speed planner, controllers, lap simulation, telemetry and replay, RL environment, training, and the [debugging console](docs/console.md) |
 | [pilot_core/](pilot_core/) | optional Rust core for the simulation loop and the kinematic MPC |
 | [configs/](configs/) | [phase1.yaml](configs/phase1.yaml), the recommended controller, and one YAML file per experiment family |
 | [baselines/](baselines/phase1/), [tests/](tests/) | the frozen baseline and its regression tests |
@@ -185,14 +191,15 @@ Details: [docs/performance_profile.md](docs/performance_profile.md).
 
 ## Roadmap
 
-Phases I and II are done. Phase III is a direction to explore, not a commitment.
+Phases I and II are done. Phase III has begun with a tool. The rest of it is a direction to explore, not a commitment.
 
 **Phase I: Robust racing under model mismatch (completed).** Stages 1 to 10 above.
 
 **Phase II: Faster and more consistent racing (completed).** The car already lapped within about 0.2% of its cautious plan's time, so faster laps had to come from a better plan. On the Phase I line, no plan above 8.4 m/s stayed as safe on the development tracks: most of the extra failures were cars that a disturbance pushed into a wall close to the line. On a line with at least 35 cm of room at every wall, the same car, MPC and network drove 12 m/s within all limits on ten tracks, about 10% faster. The [final test](docs/phase2_step5.md) confirmed the speed but not the safety, so the recommended controller has not changed. The [summary](docs/phase2_summary.md) has what worked, what did not, and what is still open.
 
-**Phase III: A small racing game and simulation engine (later).**
-- Build on the controller interface, telemetry and replay of Phase I to get a backend that runs in real time.
+**Phase III: A small racing game and simulation engine (started).**
+- Done: a [debugging console](docs/console.md). It shows what the MPC, the network and the car do at every moment, drives the saved failures of Phase II again, and can branch a run to try another decision. Its simulation side works without the page, so a game can build on it.
+- Later: a backend that runs in real time, on the controller interface, telemetry and replay of Phase I.
 - Human and autonomous driving, and controller-versus-controller races.
 - Richer visualization.
 - Possibly several cars on track, with overtaking.
@@ -204,6 +211,7 @@ Phases I and II are done. Phase III is a direction to explore, not a commitment.
 - [Phase II summary](docs/phase2_summary.md): how to drive faster, what it costs, and what did not work
 - [Reproducing](docs/reproducing.md): install, run, compare, record, check the baseline, retrain
 - [Architecture](docs/architecture.md): the parts, and how to add a controller
+- [Debugging console](docs/console.md): watch a controller, step through a failure, branch and compare
 - [Documentation index](docs/README.md): all experiment records by stage and topic, and a glossary of controller names
 - Former READMEs: [linear tires](docs/history/linear_tire_study.md), [Pacejka stage](docs/history/pacejka_stage.md)
 

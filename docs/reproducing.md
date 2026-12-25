@@ -64,6 +64,20 @@ uv run python -m pilot.compare --track Austin --controllers slip-mpc slip-rl --m
 
 With the default `--a-lat 8` a finished lap is reported as **not qualifying**. That is the rule of the experiments: a qualifying lap may be at most 5% slower than the *requested* plan, and the cap makes the driven plan about 11% slower than that on Austin. *Safe* is the relevant line then.
 
+## Step through a run
+
+The [debugging console](console.md) shows a run on a page in the browser: track, commands, telemetry, and what the controller remembers. It drives the saved failures of Phase II again and can branch a run at any moment, for example to switch the residual off.
+
+```bash
+uv run python -m pilot.console
+```
+
+This checks on your computer that the demo cases and their branches come out the same (about 10 s):
+
+```bash
+uv run python -m pilot.session
+```
+
 ## Get the policy
 
 The three policy files (about 0.5 MB each) are listed with their SHA-256 in [checkpoints.json](../baselines/phase1/checkpoints.json). They are files of the [v1.0.0 release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0). To download them into `checkpoints/`:
@@ -115,7 +129,7 @@ uv run python -m pilot.baseline check --full
 
 | Check | What it covers | Time |
 | --- | --- | --- |
-| unit tests (also in CI) | equality with the original experiment on a few Austin laps, resets, zero acceleration residual, equal starts, bad checkpoints, telemetry. For Phase II: starts, lines, pushes, the rules, and that the reports say what their tables say | about 3 min |
+| unit tests (also in CI) | equality with the original experiment on a few Austin laps, resets, zero acceleration residual, equal starts, bad checkpoints, telemetry. For Phase II: starts, lines, pushes, the rules, and that the reports say what their tables say. For Phase III: that a session is an ordinary run and a branch without a change is the same run | 3 to 4 min |
 | `check` | 8 laps on Austin, driven by the packaged code and by the original [common.py](../results/analysis/generalization/common.py) | about 25 s |
 | `check --full` | 352 laps: four tracks, seven conditions, three starts, all policies, plus disturbed starts | about 5 min on 8 cores |
 
@@ -187,4 +201,4 @@ The exact commands of each study are at the end of its report. Those for the uns
 
 On an Apple M4 under macOS, with the original local policies: every command above except the training commands and a download from a real address (that code was tested with local files). `pilot.sim_checks`, `pilot.kernel_check` and `pilot.eval_residual` with a committed checkpoint were run as well. The training commands were **not** rerun.
 
-The commands for the Phase II configuration and the analysis of its final evaluation were run on 25 December. From the published runs, the analysis gives the same 18 tables again. The evaluation itself was driven once and not repeated as a whole. 14 of its laps were, with the same results.
+The commands for the Phase II configuration and the analysis of its final evaluation were run on 25 December. From the published runs, the analysis gives the same 18 tables again. The evaluation itself was driven once and not repeated as a whole. 14 of its laps were, with the same results. For the debugging console, its 882 failed runs without a push were driven again on the same computer. They came out the same.

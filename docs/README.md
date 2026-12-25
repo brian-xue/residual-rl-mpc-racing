@@ -9,6 +9,7 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [reproducing.md](reproducing.md) | Install, run, compare, record, check the baseline, retrain; what a fresh clone lacks |
 | [architecture.md](architecture.md) | The parts of the code, the controller interface, design decisions |
 | [telemetry.md](telemetry.md) | The saved-lap format |
+| [console.md](console.md) | **The debugging console** (Phase III): watch a controller, step through a saved failure, try another decision, compare |
 | [phase2_summary.md](phase2_summary.md) | **Phase II as a whole:** the recommendation, what made the car faster, what did not work, lessons, open points |
 | [phase2_plan.md](phase2_plan.md) | Phase II plan: evaluation rules, steps, exploratory evidence |
 | [phase2_benchmark.md](phase2_benchmark.md) | The Phase II benchmark: scenarios, timing, scores, rules, checks |
