@@ -2,7 +2,7 @@
 
 **Status: complete, 25 December 2026.** Phase III built a tool, not a controller. No controller, tire law, policy, benchmark or saved result of Phases I and II was changed for it. Nothing was trained or tuned, and no game engine was begun. [Phase I stays the default](phase2_summary.md#recommendation).
 
-**In short:** a run of Phase I or II can be watched on a page in the browser, stepped, looked into, pushed, and driven again with another decision from any moment. All 5,684 failed runs of the final evaluation can be opened there. Each of them came out as it had been saved, to the last saved digit. How to use it is in the [guide](console.md).
+**In short:** a run of Phase I or II can be watched on a page in the browser, stepped, looked into, pushed, and driven again with another decision from any moment. All 5,684 failed runs of the final evaluation can be opened there. On the computer that had saved them, each came out the same to the last saved digit. How to use it is in the [guide](console.md).
 
 ```bash
 uv run python -m pilot.console
@@ -38,6 +38,25 @@ On an Apple M4, the computer that saved the results of Phase II:
 | Experiments with nested branches, a residual switched off, another seed and pushes, opened by another process | every run the same to the last bit |
 | One bit changed in one remembered number | noticed, with the moment |
 | Frozen files of Phases I and II | unchanged; the baseline, kernel and final-evaluation checks pass |
+| All tests | 198 passed, none skipped |
+
+In CI, on every push, one job works without the policy files, as in a fresh clone: 188 tests pass, and the 10 that need the files are skipped and listed. A second job downloads the files of the release, compares their SHA-256 and runs those 10 as well. There, a skipped test is a failure.
+
+### On another computer
+
+CI also drives every 50th saved failure, on GitHub's Mac:
+
+| 116 saved failures | Every digit | Within 1e-6 | Further away | Another ending | Largest difference |
+| --- | --- | --- | --- | --- | --- |
+| Apple M4, which saved them | 116 | 0 | 0 | 0 | 0 |
+| Apple M1 (virtual), GitHub's, with an older macOS | 7 | 104 | 5 | 0 | 5e-6 (sideslip after a push) |
+| The M4 with noise of one rounding error on the network's output, two draws | 7 and 7 | 103 and 90 | 6 and 19 | 0 and 0 | 2e-4 and 3e-5 |
+
+**The differences come in with the policy network.** Of the runs without it, 6 of 6 come out with every digit on GitHub's Mac, of those with it 1 of 110. The network computes in single precision, and another processor or another version of its libraries can round the last digit differently. The noise shows that one such rounding error is enough to explain the picture: a car that is about to spin makes it grow. The outputs of the network on the two computers were not compared directly.
+
+**The limit was raised because of this.** At first a number could be 1e-6 away. That was a guess from before a second computer had been tried, and the first CI run failed on it. Now a run is *as saved* if it ends in the same way and no number is further away than a thousandth, and the largest difference is always given. A limit just above the 5e-6 of GitHub's Mac would not do, because with the noise numbers moved by up to 2e-4. With four times the noise, 1 of 220 runs went past a thousandth as well (1.5e-3), and still ended in the same way.
+
+**What does not depend on the computer stays strict.** Branches without a change, experiments opened again, and a session against the ordinary runner have to be the same to the last bit. They are, on both Macs.
 
 ## The two demo failures
 
@@ -57,4 +76,5 @@ In SaoPaulo it helps to switch the residual off, if it is done early enough. Som
 - **An experiment file holds no telemetry and no policies,** only what is needed to drive the runs again and checksums. After a change of code, packages or computer it can say that a run is different, but not show the old one.
 - **Pushes are simple:** constant, at the centre of gravity, in steps of 50 ms. The form on the page describes one push; more take branches, Python or HTTP.
 - **The page** offers SlipMPC with or without the residual, compares two runs at a time, has no driving by hand, and was only tried in a Chromium browser. Own controllers work from Python.
+- **The saved numbers come out with every digit only on the computer that saved them.** On another one the runs end in the same way, with small differences ([above](#on-another-computer)). Only Macs were tried.
 - **It is a simulator.** The limits of the model are those of Phases I and II, and nothing here has run on a real car.

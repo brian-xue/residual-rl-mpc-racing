@@ -28,7 +28,7 @@ The page opens at `http://127.0.0.1:8230`. Ctrl-C in the terminal stops it. Ther
 
 ## A first tour
 
-1. Click **SaoPaulo reverse** on the left. The lap is driven again, which takes about 3 seconds. *Same as saved* in the header means that all 28 saved values came out the same. The playhead waits two seconds before the car spins.
+1. Click **SaoPaulo reverse** on the left. The lap is driven again, which takes about 3 seconds. *Same as saved* in the header means that all 28 saved values came out the same. On another computer than the one that saved them it says [*As saved, within 0.1%*](#is-it-really-the-same-run). The playhead waits two seconds before the car spins.
 2. Press **Space** to play, **←** and **→** for single steps. Everything on the page shows the same moment.
 3. Click at 3.95 s in one of the plots. Below the map, leave *RL residual off* and *to the end*, and press **Branch**.
 4. The branch is now shown, and the first run stays in gray. **Compare** says that both are the same up to 3.95 s, where they part, and how each of them ends.
@@ -158,7 +158,7 @@ A force to the left and a moment counter-clockwise are positive. The limits are 
 
 It does not hold the telemetry. That comes out again, and *Save run* writes it to a file of its own. Two runs with 1,000 control steps in total take about 20 kB.
 
-If a run is not the same any more, the console says from which moment on, and which packages or code have changed since. A file is only written again under its own name if nothing in it gets lost. Otherwise the new one gets a number. The same check without the page:
+If a run is not the same any more, the console says from which moment on, how far apart the ends are, and which packages or code have changed since. A file is only written again under its own name if nothing in it gets lost. Otherwise the new one gets a number. The same check without the page. Its exit code is 0 only if every run is the same to the last bit:
 
 ```bash
 uv run python -m pilot.session --experiment runs/console/NAME.experiment.json
@@ -182,7 +182,7 @@ Computing times are left out. They are the computer's, not the run's. OSQP keeps
 uv run python -m pilot.session
 ```
 
-It drives the four demo cases, compares them with their saved rows, branches each one at three moments without a change, and takes about 10 seconds. `--all laps p2 recovery stints` drives all failed laps, disturbed starts and flying laps instead (about 3 minutes), and `--all pushes` all failed pushes (about 10 minutes). `--every 50` takes every 50th of each kind. The exit code is 1 if anything differs.
+It drives the four demo cases, compares them with their saved rows, branches each one at three moments without a change, and takes about 10 seconds. `--all laps p2 recovery stints` drives all failed laps, disturbed starts and flying laps instead (about 3 minutes), and `--all pushes` all failed pushes (about 10 minutes). `--every 50` takes every 50th of each kind. The exit code is 1 if a run does not come out as saved, or if a branch without a change is not the same to the last bit.
 
 | Check, on an Apple M4, 25 December 2026 | Result |
 | --- | --- |
@@ -197,7 +197,15 @@ It drives the four demo cases, compares them with their saved rows, branches eac
 
 The saved rows hold about 30 numbers per run. Not compared are those that need a second run: the recovery against the undisturbed lap, and the lap times inside a flying-lap run.
 
-**On another computer** the last digits can differ, because another processor or library rounds differently. A run is then called *as saved, but for the last digits* if it ends in the same way and every number is within 1e-6 of its size, and *not the saved run* otherwise.
+**On another computer** nearly every run with the policy has other last digits. The network computes in single precision, and another processor or library can round it differently. A car that is about to spin makes such a difference grow. So there are three answers:
+
+| Shown | When |
+| --- | --- |
+| *Same as saved* | every digit is the same |
+| *As saved, within 0.1%* | it ends in the same way, and no number is further away than a thousandth of its size (of 1 for numbers below 1). The largest difference is always given |
+| *Not the saved run* | it ends in another way, or a number is further away. The largest differences are listed, saved → now |
+
+How large the differences are on a second computer, and where the limit comes from, is in the [summary](phase3_summary.md#on-another-computer). A branch and the run it comes from are driven on the same computer, so they have to be the same to the last bit everywhere.
 
 ## How it is built
 
@@ -313,14 +321,14 @@ For a client in another language. The server answers this computer only, and ref
 | `POST /api/experiments` | `{"file": "runs/console/NAME.experiment.json"}` | its runs, not driven yet. `advance` each of them, in this order, to its `saved` number of steps: there it is compared |
 | `GET /api/runs`, `GET` or `DELETE /api/runs/N` | | all runs, one run, remove it |
 
-A run has a `verdict` with `completed`, `safe` and `qualifying`, each true, false or null, and the reasons in words. `reproduced` and `checked` are null as soon as the run has gone on. A setup takes pushes as `"pushes": [{"force": 35, "at": 40, "steps": 2}]`, with `at` in control steps or `at_m` in metres.
+A run has a `verdict` with `completed`, `safe` and `qualifying`, each true, false or null, and the reasons in words. `reproduced` compares it with what was saved: `same` (every digit), `close` (as saved, within a thousandth) or neither, and `text` says how far apart they are. It is null as soon as the run has gone on, and so is `checked`, the answer of `verify`. A setup takes pushes as `"pushes": [{"force": 35, "at": 40, "steps": 2}]`, with `at` in control steps or `at_m` in metres.
 
 Frames come as columns: `columns` has one value per control step, `fine` one per physics step, `plan` the MPC's prediction and `flags` the limits of each control step. Numbers in frames are rounded to 6 digits after the point. Comparisons and saved files are made from the full numbers.
 
 ## Limitations
 
 - **A branch costs a rerun.** That is about 0.3 s at 6 s of driving and 2 s near the end of a lap. An experiment costs one for every run in it.
-- **"The same" has only been shown on the same kind of computer.** All saved failures were compared on the Mac that had saved the results, a sample also in CI ([result](phase3_summary.md#what-was-checked)). Branches are not affected, because both runs are driven on the same computer.
+- **The saved numbers only come out with every digit on the computer that saved them.** On a second Mac, in CI, a sample ended as saved, with small differences ([result](phase3_summary.md#on-another-computer)). Other systems than macOS were not tried. Branches are not affected, because both runs are driven on the same computer.
 - **The inside of the solver cannot be read completely.** A difference there would show in its next solution, and that is compared.
 - **A branch is one lap.** It shows what a decision does there, not whether a controller is better.
 - **Pushes are simple:** a constant force at the centre of gravity and a constant moment, in steps of 50 ms. The form describes one push; more are possible with branches, Python or HTTP.
