@@ -1,0 +1,1255 @@
+{
+ "name": "phase2-step5",
+ "created": "2026-12-24T23:12:04",
+ "git": {
+  "commit": "3ee18ec4ac6933cf7249776270f504a279c7c095",
+  "modified": true
+ },
+ "groups": {
+  "new": {
+   "tracks": [
+    "Montreal",
+    "Shanghai"
+   ],
+   "directions": [
+    "forward",
+    "reverse"
+   ],
+   "line": "generated"
+  },
+  "reverse": {
+   "tracks": [
+    "Budapest",
+    "Hockenheim",
+    "Melbourne",
+    "MexicoCity",
+    "MoscowRaceway",
+    "Nuerburgring",
+    "SaoPaulo",
+    "Sepang",
+    "Sochi",
+    "YasMarina"
+   ],
+   "directions": [
+    "reverse"
+   ],
+   "line": "supplied"
+  }
+ },
+ "cases": [
+  {
+   "group": "new",
+   "track": "Montreal",
+   "direction": "forward",
+   "generated": true
+  },
+  {
+   "group": "new",
+   "track": "Montreal",
+   "direction": "reverse",
+   "generated": true
+  },
+  {
+   "group": "new",
+   "track": "Shanghai",
+   "direction": "forward",
+   "generated": true
+  },
+  {
+   "group": "new",
+   "track": "Shanghai",
+   "direction": "reverse",
+   "generated": true
+  },
+  {
+   "group": "reverse",
+   "track": "Budapest",
+   "direction": "reverse",
+   "generated": false
+  },
+  {
+   "group": "reverse",
+   "track": "Hockenheim",
+   "direction": "reverse",
+   "generated": false
+  },
+  {
+   "group": "reverse",
+   "track": "Melbourne",
+   "direction": "reverse",
+   "generated": false
+  },
+  {
+   "group": "reverse",
+   "track": "MexicoCity",
+   "direction": "reverse",
+   "generated": false
+  },
+  {
+   "group": "reverse",
+   "track": "MoscowRaceway",
+   "direction": "reverse",
+   "generated": false
+  },
+  {
+   "group": "reverse",
+   "track": "Nuerburgring",
+   "direction": "reverse",
+   "generated": false
+  },
+  {
+   "group": "reverse",
+   "track": "SaoPaulo",
+   "direction": "reverse",
+   "generated": false
+  },
+  {
+   "group": "reverse",
+   "track": "Sepang",
+   "direction": "reverse",
+   "generated": false
+  },
+  {
+   "group": "reverse",
+   "track": "Sochi",
+   "direction": "reverse",
+   "generated": false
+  },
+  {
+   "group": "reverse",
+   "track": "YasMarina",
+   "direction": "reverse",
+   "generated": false
+  }
+ ],
+ "not_possible": [],
+ "lines": [
+  {
+   "track": "Montreal",
+   "generated": true,
+   "generator": {
+    "track": "Montreal",
+    "lam": 0.03,
+    "length_m": 275.8021756951086,
+    "plan_time_s": 37.73547417733256,
+    "closed": true,
+    "turns": -0.9999999999999993,
+    "kappa_max": 0.6560714939739086,
+    "kappa_step_max": 0.029450202916451618,
+    "off_track": 0,
+    "tires_off": 0,
+    "wall_contacts": 0,
+    "clearance_m": 0.08900443493348445
+   },
+   "shift_max_m": 0.3361184072631386,
+   "shift_mean_m": 0.09918830514881737,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 275.8021756951086,
+     "kappa_p50": 0.018801450695985385,
+     "kappa_p90": 0.12018620109834859,
+     "kappa_p99": 0.5521715669636493,
+     "kappa_max": 0.6560714939739086,
+     "turning_rad": 13.896806982223257,
+     "dkappa_rms": 0.039304573050807166,
+     "dkappa_p99": 0.2000544220328601,
+     "dkappa_max": 0.2931791799073995,
+     "bends": 17,
+     "room_min": 0.08,
+     "room_p5": 0.13,
+     "room_p25": 0.38,
+     "room_p50": 0.5,
+     "short_share": 0.18310369833212473,
+     "wall_share": 0.5536620739666425,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 37.73547417733256,
+     "time_v10": 34.73608096101316,
+     "time_v12": 32.795199071873355,
+     "time_v14": 31.819611234969727,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 275.9671058175482,
+     "kappa_p50": 0.02081591827244273,
+     "kappa_p90": 0.12376487485557904,
+     "kappa_p99": 0.5619088690303036,
+     "kappa_max": 0.6629158964243067,
+     "turning_rad": 14.325966747663937,
+     "dkappa_rms": 0.040079986576590426,
+     "dkappa_p99": 0.20178633222898673,
+     "dkappa_max": 0.2805268275710358,
+     "bends": 18,
+     "room_min": 0.37,
+     "room_p5": 0.38,
+     "room_p25": 0.42,
+     "room_p50": 0.5,
+     "short_share": 0.0,
+     "wall_share": 0.553623188405797,
+     "shift_mean": 0.09929346349025409,
+     "shift_max": 0.33525199329501243,
+     "time_v8.4": 37.95021667279053,
+     "time_v10": 34.98358805129978,
+     "time_v12": 33.04803830073645,
+     "time_v14": 32.07789194962001,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    }
+   }
+  },
+  {
+   "track": "Shanghai",
+   "generated": true,
+   "generator": {
+    "track": "Shanghai",
+    "lam": 0.003,
+    "length_m": 480.50786714644767,
+    "plan_time_s": 68.99032912520768,
+    "closed": true,
+    "turns": -1.0,
+    "kappa_max": 0.7689953363883498,
+    "kappa_step_max": 0.04507335531341716,
+    "off_track": 0,
+    "tires_off": 0,
+    "wall_contacts": 0,
+    "clearance_m": 0.2540584360681651
+   },
+   "shift_max_m": 0.13554628231474578,
+   "shift_mean_m": 0.01611088201902598,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 480.50786714644767,
+     "kappa_p50": 0.021095424153094258,
+     "kappa_p90": 0.18381379767297734,
+     "kappa_p99": 0.35825076133099026,
+     "kappa_max": 0.7689953363883498,
+     "turning_rad": 31.242284409604146,
+     "dkappa_rms": 0.03719859891361829,
+     "dkappa_p99": 0.15852240001910495,
+     "dkappa_max": 0.4483113381488566,
+     "bends": 10,
+     "room_min": 0.25,
+     "room_p5": 0.36,
+     "room_p25": 0.8200000000000001,
+     "room_p50": 1.07,
+     "short_share": 0.030593132154006244,
+     "wall_share": 0.5363163371488033,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 68.99032912520768,
+     "time_v10": 64.39707770260495,
+     "time_v12": 61.383227852675866,
+     "time_v14": 59.90566396213612,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 480.27240081195015,
+     "kappa_p50": 0.02096206975183849,
+     "kappa_p90": 0.18426927697579099,
+     "kappa_p99": 0.36591649722230135,
+     "kappa_max": 0.77437962506277,
+     "turning_rad": 31.180583314142964,
+     "dkappa_rms": 0.037099427777574974,
+     "dkappa_p99": 0.15835384665819485,
+     "dkappa_max": 0.43477565365602644,
+     "bends": 10,
+     "room_min": 0.37,
+     "room_p5": 0.42,
+     "room_p25": 0.835,
+     "room_p50": 1.07,
+     "short_share": 0.0,
+     "wall_share": 0.5369560691234645,
+     "shift_mean": 0.016379943187889746,
+     "shift_max": 0.1357237935887296,
+     "time_v8.4": 68.99304377625177,
+     "time_v10": 64.39906553637232,
+     "time_v12": 61.38390676173796,
+     "time_v14": 59.90735371549184,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    }
+   }
+  },
+  {
+   "track": "Budapest",
+   "generated": false,
+   "shift_max_m": 0.12794497664999835,
+   "shift_mean_m": 0.050360008217447884,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 390.69660635848254,
+     "kappa_p50": 0.044045101924712476,
+     "kappa_p90": 0.1664240960170298,
+     "kappa_p99": 0.30722259031138144,
+     "kappa_max": 0.351753801749,
+     "turning_rad": 24.907965247149082,
+     "dkappa_rms": 0.01752597673686527,
+     "dkappa_p99": 0.056255969821693314,
+     "dkappa_max": 0.06730924763390707,
+     "bends": 13,
+     "room_min": 0.26,
+     "room_p5": 0.27,
+     "room_p25": 0.31,
+     "room_p50": 1.5,
+     "short_share": 0.3145636037880727,
+     "wall_share": 0.48861018684412594,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 55.228728374306215,
+     "time_v10": 52.63485240842222,
+     "time_v12": 51.21008255307946,
+     "time_v14": 50.689200043343305,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 390.18785902572176,
+     "kappa_p50": 0.04317019638614043,
+     "kappa_p90": 0.16794293561732876,
+     "kappa_p99": 0.30999608885847624,
+     "kappa_max": 0.349666403582041,
+     "turning_rad": 24.906224855579367,
+     "dkappa_rms": 0.01769854313883717,
+     "dkappa_p99": 0.05607812064659259,
+     "dkappa_max": 0.06586961414484568,
+     "bends": 13,
+     "room_min": 0.37,
+     "room_p5": 0.37,
+     "room_p25": 0.39,
+     "room_p50": 1.5,
+     "short_share": 0.0,
+     "wall_share": 0.48923628908252176,
+     "shift_mean": 0.051068325210752205,
+     "shift_max": 0.12787534726945962,
+     "time_v8.4": 55.27381612544359,
+     "time_v10": 52.68673139988997,
+     "time_v12": 51.26201112005842,
+     "time_v14": 50.74185694849538,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    }
+   }
+  },
+  {
+   "track": "Hockenheim",
+   "generated": false,
+   "shift_max_m": 0.35872292119526084,
+   "shift_mean_m": 0.1725847711475332,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 350.9428516269112,
+     "kappa_p50": 0.0258591370371499,
+     "kappa_p90": 0.15780271491731,
+     "kappa_p99": 0.3823844969113917,
+     "kappa_max": 0.5822768357731121,
+     "turning_rad": 21.284059613000082,
+     "dkappa_rms": 0.02727018390036309,
+     "dkappa_p99": 0.12987894517454968,
+     "dkappa_max": 0.18737165327507474,
+     "bends": 12,
+     "room_min": 0.09000000000000001,
+     "room_p5": 0.1,
+     "room_p25": 0.12000000000000001,
+     "room_p50": 0.53,
+     "short_share": 0.4260473069250499,
+     "wall_share": 0.567683100598461,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 49.53385083058213,
+     "time_v10": 46.35932074111017,
+     "time_v12": 44.617682528503366,
+     "time_v14": 44.11342261326489,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 350.6237309898378,
+     "kappa_p50": 0.023735639517933324,
+     "kappa_p90": 0.16140076412709808,
+     "kappa_p99": 0.40903705764630754,
+     "kappa_max": 0.5970381031287654,
+     "turning_rad": 21.587392677605663,
+     "dkappa_rms": 0.028240603358001926,
+     "dkappa_p99": 0.13202156909251456,
+     "dkappa_max": 0.18640804569165315,
+     "bends": 12,
+     "room_min": 0.37,
+     "room_p5": 0.38,
+     "room_p25": 0.4,
+     "room_p50": 0.67,
+     "short_share": 0.0,
+     "wall_share": 0.5693097547062179,
+     "shift_mean": 0.1724268900998486,
+     "shift_max": 0.35849755382982806,
+     "time_v8.4": 49.80471028722333,
+     "time_v10": 46.677221058603735,
+     "time_v12": 44.96077801882734,
+     "time_v14": 44.49512889406088,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    }
+   }
+  },
+  {
+   "track": "Melbourne",
+   "generated": false,
+   "shift_max_m": 0.21360223356390315,
+   "shift_mean_m": 0.10179954350566293,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 464.6111037962112,
+     "kappa_p50": 0.02380194366747508,
+     "kappa_p90": 0.11544157255530149,
+     "kappa_p99": 0.23770420501539577,
+     "kappa_max": 0.2791674035174618,
+     "turning_rad": 20.738462643032175,
+     "dkappa_rms": 0.016271980047740723,
+     "dkappa_p99": 0.05071039475088252,
+     "dkappa_max": 0.06837963032773328,
+     "bends": 18,
+     "room_min": 0.16999999999999998,
+     "room_p5": 0.18,
+     "room_p25": 0.25,
+     "room_p50": 0.67,
+     "short_share": 0.36891950064571677,
+     "wall_share": 0.5721050365906156,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 61.18380453811083,
+     "time_v10": 56.40754841215943,
+     "time_v12": 53.61498670633105,
+     "time_v14": 52.52442675203966,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 463.7680313538158,
+     "kappa_p50": 0.02362978622446657,
+     "kappa_p90": 0.11906375822595756,
+     "kappa_p99": 0.24476171436549346,
+     "kappa_max": 0.2862475169087636,
+     "turning_rad": 20.877336498973186,
+     "dkappa_rms": 0.01706104595037248,
+     "dkappa_p99": 0.05239359217233225,
+     "dkappa_max": 0.06631232114825293,
+     "bends": 18,
+     "room_min": 0.37,
+     "room_p5": 0.38,
+     "room_p25": 0.41,
+     "room_p50": 0.76,
+     "short_share": 0.0,
+     "wall_share": 0.5746011211729194,
+     "shift_mean": 0.10217743553237699,
+     "shift_max": 0.2134023213519671,
+     "time_v8.4": 61.42006887249976,
+     "time_v10": 56.69642793359958,
+     "time_v12": 53.90788536091854,
+     "time_v14": 52.83702234499935,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    }
+   }
+  },
+  {
+   "track": "MexicoCity",
+   "generated": false,
+   "shift_max_m": 0.28168225183591505,
+   "shift_mean_m": 0.09580369154710258,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 347.5493322826773,
+     "kappa_p50": 0.023573346942324422,
+     "kappa_p90": 0.1658378903530637,
+     "kappa_p99": 0.34160717516418765,
+     "kappa_max": 0.4293016870390437,
+     "turning_rad": 19.877006945957863,
+     "dkappa_rms": 0.033732873125831085,
+     "dkappa_p99": 0.1660712849147874,
+     "dkappa_max": 0.1969330261215756,
+     "bends": 15,
+     "room_min": 0.12000000000000001,
+     "room_p5": 0.13,
+     "room_p25": 0.27,
+     "room_p50": 0.85,
+     "short_share": 0.34215827338129495,
+     "wall_share": 0.521726618705036,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 49.337700884889244,
+     "time_v10": 46.00418368513368,
+     "time_v12": 43.8143137907128,
+     "time_v14": 42.71630787938657,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 346.95763391371645,
+     "kappa_p50": 0.02063077094472897,
+     "kappa_p90": 0.1693583812286638,
+     "kappa_p99": 0.34966428235446156,
+     "kappa_max": 0.439361909581262,
+     "turning_rad": 19.77406238252918,
+     "dkappa_rms": 0.03456230215590935,
+     "dkappa_p99": 0.1690045435435008,
+     "dkappa_max": 0.19827386540498593,
+     "bends": 15,
+     "room_min": 0.37,
+     "room_p5": 0.37,
+     "room_p25": 0.38,
+     "room_p50": 0.87,
+     "short_share": 0.0,
+     "wall_share": 0.5236311239193083,
+     "shift_mean": 0.09604185405179161,
+     "shift_max": 0.28157355199146655,
+     "time_v8.4": 49.42328406569213,
+     "time_v10": 46.08840646157478,
+     "time_v12": 43.89441678636882,
+     "time_v14": 42.79349688470449,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    }
+   }
+  },
+  {
+   "track": "MoscowRaceway",
+   "generated": false,
+   "shift_max_m": 0.34707444009059224,
+   "shift_mean_m": 0.10033848016146533,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 308.85904421861613,
+     "kappa_p50": 0.047246851963867305,
+     "kappa_p90": 0.2268112186945226,
+     "kappa_p99": 0.36549869607607705,
+     "kappa_max": 0.40974041432641056,
+     "turning_rad": 25.08237387482204,
+     "dkappa_rms": 0.034249035826449316,
+     "dkappa_p99": 0.08757986735265613,
+     "dkappa_max": 0.10806329733350165,
+     "bends": 15,
+     "room_min": 0.09000000000000001,
+     "room_p5": 0.1,
+     "room_p25": 0.33,
+     "room_p50": 1.5,
+     "short_share": 0.25639365490449983,
+     "wall_share": 0.42861767562317904,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 48.17075905836825,
+     "time_v10": 46.2107551045931,
+     "time_v12": 45.092788457078825,
+     "time_v14": 44.58475525017196,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 308.0032256679248,
+     "kappa_p50": 0.04353505790698132,
+     "kappa_p90": 0.23454876452212237,
+     "kappa_p99": 0.3667440611310968,
+     "kappa_max": 0.41886636898733,
+     "turning_rad": 25.41281913699507,
+     "dkappa_rms": 0.036006734282205397,
+     "dkappa_p99": 0.09089897869192749,
+     "dkappa_max": 0.10853915385136301,
+     "bends": 15,
+     "room_min": 0.37,
+     "room_p5": 0.38,
+     "room_p25": 0.45,
+     "room_p50": 1.5,
+     "short_share": 0.0,
+     "wall_share": 0.43246753246753245,
+     "shift_mean": 0.10119544514461754,
+     "shift_max": 0.3469004004395967,
+     "time_v8.4": 48.44775083134664,
+     "time_v10": 46.50454174939172,
+     "time_v12": 45.39973982252322,
+     "time_v14": 44.8970955169814,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    }
+   }
+  },
+  {
+   "track": "Nuerburgring",
+   "generated": false,
+   "shift_max_m": 0.22476160589497474,
+   "shift_mean_m": 0.11190812929229711,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 433.7947514391953,
+     "kappa_p50": 0.025589121340885784,
+     "kappa_p90": 0.17137686803120306,
+     "kappa_p99": 0.3497443162755285,
+     "kappa_max": 0.4082816682419156,
+     "turning_rad": 26.308213687657798,
+     "dkappa_rms": 0.022245305133356656,
+     "dkappa_p99": 0.08788332600461718,
+     "dkappa_max": 0.10573424473702635,
+     "bends": 15,
+     "room_min": 0.16,
+     "room_p5": 0.16999999999999998,
+     "room_p25": 0.19999999999999998,
+     "room_p50": 0.88,
+     "short_share": 0.3727524204702628,
+     "wall_share": 0.5502535730751499,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 61.34235057115441,
+     "time_v10": 57.09388448285796,
+     "time_v12": 54.522355275312336,
+     "time_v14": 53.64830390485756,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 432.76220646306086,
+     "kappa_p50": 0.02397678485428841,
+     "kappa_p90": 0.1754191257271641,
+     "kappa_p99": 0.3554427859750174,
+     "kappa_max": 0.41328360074914644,
+     "turning_rad": 26.273981454311496,
+     "dkappa_rms": 0.022856162835686478,
+     "dkappa_p99": 0.09066544188412938,
+     "dkappa_max": 0.10649653058251095,
+     "bends": 16,
+     "room_min": 0.37,
+     "room_p5": 0.38,
+     "room_p25": 0.4,
+     "room_p50": 0.89,
+     "short_share": 0.0,
+     "wall_share": 0.5522181146025879,
+     "shift_mean": 0.11259630144008913,
+     "shift_max": 0.22513662823547237,
+     "time_v8.4": 61.42720300966388,
+     "time_v10": 57.206498897022456,
+     "time_v12": 54.63456345586227,
+     "time_v14": 53.77316595857312,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    }
+   }
+  },
+  {
+   "track": "SaoPaulo",
+   "generated": false,
+   "shift_max_m": 0.26387997846585814,
+   "shift_mean_m": 0.09745049530923527,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 334.25210263659045,
+     "kappa_p50": 0.04275489094700332,
+     "kappa_p90": 0.1643967185247118,
+     "kappa_p99": 0.35237433312885214,
+     "kappa_max": 0.3899312149571075,
+     "turning_rad": 23.22225902347353,
+     "dkappa_rms": 0.024559004538652538,
+     "dkappa_p99": 0.10318803260168567,
+     "dkappa_max": 0.1109865006186744,
+     "bends": 11,
+     "room_min": 0.11,
+     "room_p5": 0.12000000000000001,
+     "room_p25": 0.255,
+     "room_p50": 1.5,
+     "short_share": 0.26921926413401137,
+     "wall_share": 0.40263236613819925,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 47.7461589536688,
+     "time_v10": 44.91301911793664,
+     "time_v12": 43.13202528447018,
+     "time_v14": 42.385818058314,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 333.7527523979038,
+     "kappa_p50": 0.04226404716585163,
+     "kappa_p90": 0.16663110245449136,
+     "kappa_p99": 0.35230997396498764,
+     "kappa_max": 0.388438070266188,
+     "turning_rad": 23.21095893834961,
+     "dkappa_rms": 0.024618678611032136,
+     "dkappa_p99": 0.1028741789455977,
+     "dkappa_max": 0.10966792839981367,
+     "bends": 11,
+     "room_min": 0.37,
+     "room_p5": 0.37,
+     "room_p25": 0.43,
+     "room_p50": 1.5,
+     "short_share": 0.0,
+     "wall_share": 0.40443379269023366,
+     "shift_mean": 0.09753910677416178,
+     "shift_max": 0.2642057214132367,
+     "time_v8.4": 47.81560663471738,
+     "time_v10": 44.98345252612709,
+     "time_v12": 43.21810422134985,
+     "time_v14": 42.47120535203152,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    }
+   }
+  },
+  {
+   "track": "Sepang",
+   "generated": false,
+   "shift_max_m": 0.1750884588172089,
+   "shift_mean_m": 0.06111948095123822,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 473.2260014961496,
+     "kappa_p50": 0.0300117964525543,
+     "kappa_p90": 0.15551538407792959,
+     "kappa_p99": 0.3822496873722794,
+     "kappa_max": 0.4464724427752814,
+     "turning_rad": 28.576144192577,
+     "dkappa_rms": 0.024807051044239876,
+     "dkappa_p99": 0.11935434738548382,
+     "dkappa_max": 0.17020309969515102,
+     "bends": 13,
+     "room_min": 0.21,
+     "room_p5": 0.22,
+     "room_p25": 0.35,
+     "room_p50": 0.97,
+     "short_share": 0.24915469146238378,
+     "wall_share": 0.5232459847844463,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 66.4197513426868,
+     "time_v10": 62.40100604961097,
+     "time_v12": 60.06749956162012,
+     "time_v14": 59.04250812284299,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 472.6863612309428,
+     "kappa_p50": 0.028561748455126837,
+     "kappa_p90": 0.15749116827943258,
+     "kappa_p99": 0.38668021612280234,
+     "kappa_max": 0.446187982106975,
+     "turning_rad": 28.582735927474047,
+     "dkappa_rms": 0.025042543749402124,
+     "dkappa_p99": 0.12055355421868041,
+     "dkappa_max": 0.16781307962462272,
+     "bends": 13,
+     "room_min": 0.37,
+     "room_p5": 0.38,
+     "room_p25": 0.43,
+     "room_p50": 0.97,
+     "short_share": 0.0,
+     "wall_share": 0.524011000634652,
+     "shift_mean": 0.061255641357721435,
+     "shift_max": 0.17540873634065873,
+     "time_v8.4": 66.50026172085727,
+     "time_v10": 62.48623492098493,
+     "time_v12": 60.15629970064292,
+     "time_v14": 59.1334631905212,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    }
+   }
+  },
+  {
+   "track": "Sochi",
+   "generated": false,
+   "shift_max_m": 0.36779533687058513,
+   "shift_mean_m": 0.16414809956362797,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 453.9113611334634,
+     "kappa_p50": 0.029749492562939312,
+     "kappa_p90": 0.14009052657560417,
+     "kappa_p99": 0.22683392557225804,
+     "kappa_max": 0.25646843727684304,
+     "turning_rad": 24.418243148160535,
+     "dkappa_rms": 0.02096514952288967,
+     "dkappa_p99": 0.07739260408217313,
+     "dkappa_max": 0.09303903798232604,
+     "bends": 20,
+     "room_min": 0.09000000000000001,
+     "room_p5": 0.1,
+     "room_p25": 0.11,
+     "room_p50": 1.5,
+     "short_share": 0.364177131526768,
+     "wall_share": 0.4714694866710729,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 61.740774398677786,
+     "time_v10": 57.950263078033345,
+     "time_v12": 55.718958461236355,
+     "time_v14": 54.673602583495224,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 452.42259301302647,
+     "kappa_p50": 0.02921326868080027,
+     "kappa_p90": 0.15053003209439622,
+     "kappa_p99": 0.23956736833936312,
+     "kappa_max": 0.2586699852076237,
+     "turning_rad": 24.675349218616468,
+     "dkappa_rms": 0.02250341121027147,
+     "dkappa_p99": 0.07867072464961332,
+     "dkappa_max": 0.098800596581512,
+     "bends": 20,
+     "room_min": 0.37,
+     "room_p5": 0.38,
+     "room_p25": 0.41,
+     "room_p50": 1.5,
+     "short_share": 0.0,
+     "wall_share": 0.4761273209549072,
+     "shift_mean": 0.1646467619159735,
+     "shift_max": 0.3677711310997886,
+     "time_v8.4": 62.260018782188794,
+     "time_v10": 58.45377071444842,
+     "time_v12": 56.23378454030156,
+     "time_v14": 55.251648271413345,
+     "off_track": 0,
+     "tires_off": 0,
+     "wall_contacts": 0
+    }
+   }
+  },
+  {
+   "track": "YasMarina",
+   "generated": false,
+   "shift_max_m": 0.3548812606991053,
+   "shift_mean_m": 0.1458354459985758,
+   "no_room_at_s": [],
+   "geometry": {
+    "L0": {
+     "length_m": 383.1754992031196,
+     "kappa_p50": 0.029752061460142455,
+     "kappa_p90": 0.18596832101826438,
+     "kappa_p99": 0.3727092140940785,
+     "kappa_max": 0.6354777242290177,
+     "turning_rad": 25.934719016886014,
+     "dkappa_rms": 0.04004764411555879,
+     "dkappa_p99": 0.1722405812929356,
+     "dkappa_max": 0.23873520465592135,
+     "bends": 29,
+     "room_min": 0.09000000000000001,
+     "room_p5": 0.1,
+     "room_p25": 0.16999999999999998,
+     "room_p50": 0.59,
+     "short_share": 0.3562108559498956,
+     "wall_share": 0.5318371607515657,
+     "shift_mean": 0.0,
+     "shift_max": 0.0,
+     "time_v8.4": 56.09418356062869,
+     "time_v10": 53.29495359020679,
+     "time_v12": 51.643960486898806,
+     "time_v14": 50.9633607936089,
+     "off_track": 0,
+     "tires_off": 7,
+     "wall_contacts": 0
+    },
+    "L2": {
+     "length_m": 382.48191623355217,
+     "kappa_p50": 0.02871322392573864,
+     "kappa_p90": 0.19612291142097113,
+     "kappa_p99": 0.3825396428661062,
+     "kappa_max": 0.6414237551251906,
+     "turning_rad": 26.51032366976873,
+     "dkappa_rms": 0.04122564316910536,
+     "dkappa_p99": 0.1767673850943633,
+     "dkappa_max": 0.23654766703366367,
+     "bends": 26,
+     "room_min": 0.37,
+     "room_p5": 0.38,
+     "room_p25": 0.41,
+     "room_p50": 0.65,
+     "short_share": 0.0,
+     "wall_share": 0.5325490196078432,
+     "shift_mean": 0.14601986876378836,
+     "shift_max": 0.3547687070653596,
+     "time_v8.4": 56.458024822964056,
+     "time_v10": 53.60047214780192,
+     "time_v12": 51.92484244528775,
+     "time_v14": 51.17471213990727,
+     "off_track": 0,
+     "tires_off": 5,
+     "wall_contacts": 0
+    }
+   }
+  }
+ ],
+ "p2_rejected": {
+  "Montreal forward": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 3,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "Montreal reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 2,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "Shanghai forward": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "Shanghai reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 2,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "Budapest reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "Hockenheim reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 14,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 2,
+    "grip": 1,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "Melbourne reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 3,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 1,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "MexicoCity reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 9,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "MoscowRaceway reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 5,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "Nuerburgring reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 1,
+    "grip": 0,
+    "no_steady_state": 1,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "SaoPaulo reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 11,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "Sepang reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 2,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  },
+  "Sochi reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 14,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 1
+   }
+  },
+  "YasMarina reverse": {
+   "raw": {
+    "off_track": 0,
+    "near_wall": 9,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   },
+   "replacements": {
+    "off_track": 0,
+    "near_wall": 0,
+    "grip": 0,
+    "no_steady_state": 0,
+    "failed_screen": 0
+   }
+  }
+ },
+ "sha256": {
+  "Budapest_L2.csv": "8b903b0feb7196e481a484202a577f82d165f909bdee87a1ae33cbf59b3e92e0",
+  "Hockenheim_L2.csv": "bd584533040f73f978f9fac2ab09b2cf506025a8b06fe90131141c19e562651a",
+  "Melbourne_L2.csv": "cd5f34d951562514cdfe8b13ec135a8d4f4bfc67a7301d5e6fa17df9bbebde2b",
+  "MexicoCity_L2.csv": "392970208f6af7ec1ab3524b79c7fc1b04cb2e8a7abb320e84467968570cbfe0",
+  "Montreal_L0.csv": "f3423f61b16667b5bd5690f5d63c4ead7ec98ebcc5ee43cd87e8726b5ebbb929",
+  "Montreal_L2.csv": "ea0ba36c430ce008167fc9996e89fb19b50c60d1a5d94acc024b0e2d1289c210",
+  "MoscowRaceway_L2.csv": "90c11ff95359e5f478ad3dc7ab0bfa3002b6c5fae60d8f08db85e7b7e6c40bba",
+  "Nuerburgring_L2.csv": "ebd7484c3606a82dec926bdd1bdd7ac7c8ff079788c5d2b0affff22771fa6729",
+  "SaoPaulo_L2.csv": "8e9fb50b7720ec68d03025b8c646c50ca901ff893b98ef641faaf43c5f22478a",
+  "Sepang_L2.csv": "00b3f387df029bb6279e75ca28599b1e4584f946e408192abe881e05dcc4e515",
+  "Shanghai_L0.csv": "eb73679675e163209ca2496d13d00214dfe336ea6f277d042ace0835492a81f3",
+  "Shanghai_L2.csv": "c641ceaad34cb2073b1fed9d4a75d7c0433a2dfe817ff6cd7910b536ed3103f6",
+  "Sochi_L2.csv": "07b98b9121e700cebf142fd77066710029183c3c89c0ebd9e1cfe671bc954625",
+  "YasMarina_L2.csv": "5ec51f16c18d3dc0ca2b959353bedce7d99dce44d67301dca8ef72842cdc6bfc",
+  "gates.csv": "ab2268d80abf3ad563bd44a875e3fbd9015fd1295949ab79e17f8c46aff000f0",
+  "p2_draws.csv": "c5a7b2dcc726eb20331ae8fdaf0382a2d4b57f38f4132ac5c53096bac8299439",
+  "places.csv": "1895f29e48306759bd742a5bda8ec7fe1a6fe838df4d81de511a2a78a7654278",
+  "starts.csv": "437948b59dde008ed2235cb525cf7d50e92faaea0f8b3ddfc6752732b23a729a"
+ },
+ "maps": {
+  "Montreal": {
+   "Montreal_DonkeySim_waypoints.txt": "2d142ca200b39d55f99e945de18e5765bf71486178ee9d3167869b54cc210d79",
+   "Montreal_centerline.csv": "d24aa9a86c7ac93d140a067a19734d1e1cd4c3a6ec40264b5c28a3dda98d8608",
+   "Montreal_map.png": "22cf9b8b8a15fa7c20a0cdf1348957e763e89be12201fe17820c9bbdff889308",
+   "Montreal_map.yaml": "d9760286cef74ed9497e52d93ef7f52f8e7ca002db0084422e6b9bc1e2331565"
+  },
+  "Shanghai": {
+   "Shanghai_DonkeySim_waypoints.txt": "72ecbf50294e2f0ca173c478a988270ed1be88160b08dfa88134514664e35fb8",
+   "Shanghai_centerline.csv": "24bf4e88656937e84d11b66c8f06e6a0bb4a8de04674cc843fbfbcf316b61a9f",
+   "Shanghai_map.png": "e3f5cfed82160eca7401bbc91c7a44ac9b83bbb818e49b378e31ee1270055d43",
+   "Shanghai_map.yaml": "f2ba4aaa40a09cde424a239d255e0b63b2a2243ea17c024e0128865fc385b4ef"
+  },
+  "Budapest": {
+   "Budapest.png": "563d819bb68ee66236647f92ec68a2f7f60ecb90b92c9aab487be6f7840d04d6",
+   "Budapest_DonkeySim_waypoints.txt": "d6d300e7a0ccb54f2329c5906565d16a59270d8ef9d4c326d9fff7ab0ddad106",
+   "Budapest_centerline.csv": "759ff3fa6096a9de5354a177582889425f16c529dc350d3ec3817f3c8b1d14ad",
+   "Budapest_map.yaml": "e028ce57d014966b1d77c4f76a7f9578e7ecd276af1ba6d68c19f44ccddab6f8",
+   "Budapest_raceline.csv": "a0b2774651b261c108c9793983203686f9a7623bea0fe25fa1987d38ea13b195"
+  },
+  "Hockenheim": {
+   "Hockenheim_DonkeySim_waypoints.txt": "84cb114659f4691b6263014504b92da05e2f40a925465b4a6055f1716f826aad",
+   "Hockenheim_centerline.csv": "47c888fe26a5ffa01758b613c57e5eaf8d165b3507c2e9b277b0715031cc9ce9",
+   "Hockenheim_map.png": "39a31a54cd59b1c1b983d2c5a57c9324d08148bb554034be335db8efed66c9fa",
+   "Hockenheim_map.yaml": "1d883171b48cf65a04a5133a22274de5f54371a664a5ae1b699627cd8c732058",
+   "Hockenheim_raceline.csv": "a797ec0bec60fa913c18c8e4a1ec1391d4064d4519a03fe92c45849fc36fe561"
+  },
+  "Melbourne": {
+   "Melbourne_DonkeySim_waypoints.txt": "25c5bc0bc324d8ebe4c940a26c26c66937534adef3321d9fa1068ee02a8bcebc",
+   "Melbourne_centerline.csv": "7445a6921dbd468ecc687bd5d00d8520178fc248bfa45b09544aa349c5232197",
+   "Melbourne_map.png": "aea9221ae58b853b097cac0657b0311fe588219250a7500fd59a6de5a531a890",
+   "Melbourne_map.yaml": "51aa81fc65e6e129b36bed45842514f6075e3ab0d39e3033a107468f478b2a4f",
+   "Melbourne_raceline.csv": "c8b722710169b3c7d819d4aa25c7712619de53dd85d6fdc47b4f045b6d162006"
+  },
+  "MexicoCity": {
+   "MexicoCity_DonkeySim_waypoints.txt": "0ebbc229c84d35cbee7b3eb5375af872b32e635e361c3da4b7472940d2d2e863",
+   "MexicoCity_centerline.csv": "90af9b2f72ccf8481340ac5c1965bff4f8b2249fe182e947cf389c719566cf3b",
+   "MexicoCity_map.png": "b891887c5319774459aee5a2033c3134053e9e04d036a6198be0c292993bf857",
+   "MexicoCity_map.yaml": "00fce5da256231ed21dd490b9b9a35dcf115e6153313f71bbc70b34c94736e69",
+   "MexicoCity_raceline.csv": "7be224432e31aa3733b84bd6a2fa5750e955a4a7972934e0efde0d806e742118"
+  },
+  "MoscowRaceway": {
+   "MoscowRaceway.png": "af4c9818717b9f4066acd971fc65311c2794bc12f0fa5e1b742904e9bd634381",
+   "MoscowRaceway_DonkeySim_waypoints.txt": "8a392a8dfa3939260d3fcdaf1727d92279c051c6bb0add6e806caabc2d9e4da7",
+   "MoscowRaceway_centerline.csv": "d4db7d3419f17b86564ad447790be8d356f6c6f10235dd5abdc51bf990d959cd",
+   "MoscowRaceway_map.yaml": "38190a613cffdd0aaca23c90b57e5e82c0879130ee177229f51e7eabb254a104",
+   "MoscowRaceway_raceline.csv": "0dcbffc5677f42dcdc63ce6e1d8645aa4dca9d535e15da85c594b8d7b027f53a"
+  },
+  "Nuerburgring": {
+   "Nuerburgring_DonkeySim_waypoints.txt": "f1a39dfaab48d6071416c091985a95a94df0ed3ace8abe478cbace0fc62ab1f2",
+   "Nuerburgring_centerline.csv": "7b7c2f1d122d92e66fecb1d7510f70901b27cee9ad093bd946e5432590f5eeb2",
+   "Nuerburgring_map.png": "6f933ceb7718bae7649ecbe6c20359c1d881ba109c2a76cf378fccb9fec2215b",
+   "Nuerburgring_map.yaml": "fcd451ee80f8cd8581403869fb104f01e3f382602539dd1d986f694c59b43e32",
+   "Nuerburgring_raceline.csv": "c4a60b8ab2330c063046b08a39dc8563e61bc75322af66133e829e7784a3f007"
+  },
+  "SaoPaulo": {
+   "SaoPaulo_DonkeySim_waypoints.txt": "b7af7a616f5838463279194bb0e65f979afeb67a1e6faec37d1844673ad6d781",
+   "SaoPaulo_centerline.csv": "648d3dad6242690ccab34078995e85d5c2fb5362b8ab39975df47599b775ae83",
+   "SaoPaulo_map.png": "88e6ef4fdf95478699afa5a3e5206494a34716f7327b64444cd8579f5ee594c9",
+   "SaoPaulo_map.yaml": "bd0e2017983e315be9e0290bb383e329fc067260aca2b8d2524175e57f70e458",
+   "SaoPaulo_raceline.csv": "1dd52f1983e779ebc6aba52675b101e539fce367bf40f7ddfc30ed9a2263b335"
+  },
+  "Sepang": {
+   "Sepang_DonkeySim_waypoints.txt": "ee6acbf610ef0f946f74969e77c354fccc47472b6c21e3165aa8349eebb3b75e",
+   "Sepang_centerline.csv": "fe92a57c4f51c10a6e216ec1fbbe324df466b0304e7f37e0c695493c1a1d88dd",
+   "Sepang_map.png": "869e8896a6e43e9648929f7c731c92501f79f92a10d2b273d60b15fe52f37f0f",
+   "Sepang_map.yaml": "94840e988243ed5263544bc98f6c9ea99ccba299683c53fc8b2612a6b5001bd9",
+   "Sepang_raceline.csv": "9b8125d1a712dd40d71383e76e3e5cdab1ce823ebaa165cb97b77b85fc64bfe0"
+  },
+  "Sochi": {
+   "Sochi_DonkeySim_waypoints.txt": "d505f399aab236eff6ec0fa757959c1cfbf1b27802f3a0a1cac2b139a7a710d7",
+   "Sochi_centerline.csv": "af6af0333e42d60e7c033d772b028149da36fa2f760767fccd458b5b0d57b8e8",
+   "Sochi_map.png": "d4dea886ea0f036ef781026cd500e897c8cee8429192a1ce94d5defc1ee8c138",
+   "Sochi_map.yaml": "256a9648bdddc256bb5bcc22dffeb062de19555f1e2950f9654c70f0b0178558",
+   "Sochi_raceline.csv": "50f4384adccb577844eebd6e0f118a6c74f9531ba5d56836166067307d59aa7d"
+  },
+  "YasMarina": {
+   "YasMarina_DonkeySim_waypoints.txt": "c439b8fe0489bb93fe8be8808c2f72874a5dbb1150353eb9367d033a0aa23fbe",
+   "YasMarina_centerline.csv": "317f95f1400a74ac368640a5c54a394690186ca9a8488fad1be1845659ef0c75",
+   "YasMarina_map.png": "13c6019c61b0891e4a2068bd7b0b34d499415d1d002c29c0b31dbc7bae632969",
+   "YasMarina_map.yaml": "b2ca848ce94d55cfe6238d5e6c111c8892328096b6da3c91eaed978a749dfd82",
+   "YasMarina_raceline.csv": "73000bf917ae57dd5e6a378784160c4dcbbcf046f0f5c71a12a5fd3f6ac50212"
+  }
+ },
+ "versions": {
+  "gymkhana": "1.2.0",
+  "gymnasium": "0.29.1",
+  "numpy": "2.4.6",
+  "osqp": "1.1.3",
+  "scipy": "1.17.1",
+  "shapely": "2.2.0",
+  "stable-baselines3": "2.9.2",
+  "torch": "2.15.0",
+  "pilot-core": "0.1.0"
+ },
+ "protocol": "52d767e25643c04e6322500654128963308a1b0559ca98dac71f02dea84da631",
+ "changed_since_freeze": []
+}
