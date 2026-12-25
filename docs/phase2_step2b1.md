@@ -7,7 +7,7 @@
 - **Speed.** 12 m/s is the fastest speed within the rules. 14 m/s brings only 1.6% more and misses them on the validation tracks: one of three seeds has one (L1) or two (L2) failed disturbed starts too many.
 - **Line.** L2 costs at most 0.11 points of lap time and fails 20 fewer raw starts of 9,000 than L1. That is too few to be sure, and for pushes there is no difference. The big step was from L0 to L1.
 - **Room does turn crashes into recoveries:** of the wall hits that L2 avoids, 94% (disturbed starts) and 87% (side pushes) end safely. After a push that turns the car it is only 65%, the rest mostly spins.
-- **What is left is no longer mainly a wall problem.** By the rules, disturbed starts on slippery roads stop 14 m/s, and most of those cars run wide or spin. Outside the rules, yaw pushes get worse with every step in speed: 7 / 32 / 55 / 61% fail at 8.4 / 10 / 12 / 14 m/s, against 21% today. The line makes no difference to that.
+- **What is left is no longer mainly a wall problem.** By the rules, disturbed starts on slippery roads stop 14 m/s, and most of those cars run wide or spin. Outside the rules, yaw pushes get worse with every step in speed: 7 / 32 / 55 / 61% fail at 8.4 / 10 / 12 / 14 m/s, against 21% today. They get worse in this way on every line.
 - **SlipMPC alone** has no configuration that meets the rules on the validation tracks.
 
 Phase I stays the baseline. The final test tracks were not used.

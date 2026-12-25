@@ -1,4 +1,4 @@
-"""Do the reports of steps 1.5, 2A-0, 2A-1, 2B-0 and 2B-1 say what the generated tables say? Rebuilds the rows of their result tables and looks each one up.
+"""Do the reports of steps 1.5, 2A-0, 2A-1, 2B-0, 2B-1 and 2C-0 say what the generated tables say? Rebuilds the rows of their result tables and looks each one up.
 
     uv run python results/phase2/check_step2_reports.py            # check
     uv run python results/phase2/check_step2_reports.py --print    # show the rows, ready to paste
@@ -415,6 +415,163 @@ def step2b1_both_sets(rd, v, names, line_of):
         add("step2b1", "hypotheses", row(x.hypothesis, pretty(x.value), "yes" if x.shown else "no"))
 
 
+C0_Y = {"Y1": "The grip and the steering are enough", "Y2": "The time to act is short", "Y3": "Braking adds little", "Y4": "The controller lacks steering speed, not angle",
+        "Y5": "The line with room does not make the car less stable", "Y6": "A simple rule is not enough", "Y7": "The friction need not be known"}  # short forms of the protocol
+C0_G = (0.03, 0.06, 0.1, 0.0, 0.05)  # [s] gain of the five forms of the rule, configs/phase2_step2c0.yaml
+
+
+def step2c0():
+    have = lambda n: (HERE / f"step2c0_tables/{n}.csv").exists()  # noqa: E731
+    rd = lambda n: pd.read_csv(HERE / f"step2c0_tables/{n}.csv", keep_default_na=False, na_values=[""])  # noqa: E731
+    fams, names = ("SlipMPC", "residual"), {"SlipMPC": "SlipMPC", "residual": "Residual"}
+    ends = ("safe", "wall", "spin", "far from the line", "off track")
+    label = {"safe": "Safe", "wall": "Wall", "spin": "Spin", "far from the line": "Far from the line", "off track": "Off the track"}
+    if have("features"):
+        d = rd("features")
+        d = d[(d.line == "L1") & d.speed.notna()]
+        for how in ("safe", "failed"):
+            for fam in fams:
+                z = d[(d.family == fam) & (d.how == how)]
+                w = lambda k: (z[k] * z.runs).sum() / z.runs.sum()  # noqa: E731, B023
+                add("step2c0", "at the limit", row(f"{names[fam]}, {how}", f"{z.runs.sum():,.0f}", *[f"{w(k):.0f}%" for k in ("rear_full", "front_full", "steer_angle_limit", "steer_rate_limit", "mpc_slack", "swings_0", "swings_1")], f"{100 - w('swings_0') - w('swings_1'):.0f}%"))
+        for fam in fams:
+            z = d[(d.family == fam) & (d.how == "failed")].set_index("speed")
+            add("step2c0", "how it fails, by speed", row(names[fam], *[f"{z.swings_0[v]:.0f}%" for v in (8.4, 10.0, 12.0, 14.0)], *[f"{z.fail_t[v]:.2f} s" for v in (8.4, 10.0, 12.0, 14.0)]))
+    if have("timeline_all"):
+        d = rd("timeline_all").set_index(["family", "how", "k"])
+        for how in ("safe", "failed"):
+            for fam in fams:
+                add("step2c0", "yaw moment", row(f"{names[fam]}, {how}", *[f"{d.moment[fam, how, k]:.1f} / {d.moment_best[fam, how, k]:.1f}" for k in ((2, 3) if how == "safe" else (2, 3, 4, 5, 6))], *(("", "", "") if how == "safe" else ())))
+                add("step2c0", "what the MPC does not expect", row(f"{names[fam]}, {how}", *[pm(d.miss_tires[fam, how, k]) for k in (2, 3, 4, 5, 6)]))
+    if have("before"):
+        d = rd("before").set_index(["split", "value", "family"])
+        for v, t in (("straight", "Middle of the straight"), ("approach", "10 m before the corner")):
+            add("step2c0", "before the push", row(t, *[f"{d.failed['place', v, f]:.0f}%" for f in fams]))
+        for v, t in (("False", "Up to 25% of the rear grip in use when it comes"), ("True", "More than 25%")):
+            add("step2c0", "before the push", row(t, *[f"{d.failed['more than 25% of the rear grip in use', v, f]:.0f}%" for f in fams]))
+    if have("separation"):
+        d = rd("separation").pivot(index="signal", columns="k", values="percent")
+        for k, t in (("rotation", "Extra yaw rate"), ("sideslip", "Sideslip"), ("rear", "Slip angle, rear"), ("front", "Slip angle, front"), ("use_r", "Grip used, rear"), ("use_f", "Grip used, front"), ("slack_max", "Slack of the MPC"), ("counter", "Wheels against the rotation"), ("sideways", "Distance from the line"), ("clearance", "Distance to the wall")):
+            add("step2c0", "what tells first", row(t, *[f"{d.loc[k, i]:.0f}" for i in (1, 2, 3, 4, 5, 6)]))
+    if have("changes"):
+        d = rd("changes")
+        d = d[(d.kind == "yaw") & (d.a == "L0") & (d.b == "L1")]
+        for fam in fams:
+            m = d[d.family == fam].pivot_table(index="how_a", columns="how_b", values="runs", aggfunc="sum", fill_value=0).reindex(index=ends, columns=ends, fill_value=0).astype(int)
+            add("step2c0", f"endings, {names[fam]}", *[row(label[a], f"{m.loc[a].sum():,}", *[f"{m.loc[a, b]:,}" for b in ends]) for a in ends])
+        w = d[d.how_a == "wall"].pivot_table(index=["family", "speed"], columns="how_b", values="runs", aggfunc="sum", fill_value=0).reindex(columns=ends, fill_value=0)
+        for fam in fams:
+            for v in (8.4, 10.0, 12.0, 14.0):
+                x = w.loc[(fam, v)]
+                add("step2c0", "after a wall hit on L0", row(f"{names[fam]}, {v:g} m/s", f"{x.sum():.0f}", *[f"{100 * x[b] / x.sum():.0f}%" for b in ("safe", "wall", "spin")], f"{100 * (x['far from the line'] + x['off track']) / x.sum():.0f}%"))
+    if have("stability"):
+        d = rd("stability")
+        for q in d[(d.kind == "yaw") & (d.a == "L0") & (d.b == "L1")].itertuples():
+            who = names[q.family] + ("" if pd.isna(q.speed) else f", {q.speed:g} m/s")
+            add("step2c0", "spins with and without walls", row(who, f"{q.runs:,}", f"{q.spins_how_a:,} → {q.spins_how_b:,}", f"{pm(q.points_how)} [{pm(q.lo_how)}, {pm(q.hi_how)}]", f"{q.spins_open_a:,} → {q.spins_open_b:,}", f"{pm(q.points_open)} [{pm(q.lo_open)}, {pm(q.hi_open)}]", f"{q.of_these_open_spin} of {q.wall_to_spin}"))
+    if have("open"):
+        d = rd("open")
+        g = d[d.kind == "yaw"].groupby(["family", "line"])[["runs", "wall", "wall_to_safe", "wall_to_spin", "wall_to_far from the line", "wall_to_off track"]].sum()
+        for fam in fams:
+            for x in ("L0", "L1", "L2"):
+                q = g.loc[(fam, x)]
+                add("step2c0", "wall hits driven on without the wall", row(f"{names[fam]}, {x}", f"{q.wall:,.0f} of {q.runs:,.0f}", *[f"{100 * q[k] / q.wall:.0f}%" for k in ("wall_to_safe", "wall_to_spin")], f"{100 * (q['wall_to_far from the line'] + q['wall_to_off track']) / q.wall:.0f}%"))
+    est = rd("for_all")[lambda d: d.family == "all"].set_index("kind") if have("for_all") else None  # weighted: for all failed pushes on L1, not only the drawn ones
+    w = lambda k: f"{est.percent[k]:.0f}% [{est.lo[k]:.0f}, {est.hi[k]:.0f}]"  # noqa: E731
+    if have("together"):
+        d = rd("together").set_index(["family", "a", "b"])
+        for fam in fams:
+            for x, y in (("wall", "safe"), ("wall", "wall"), ("wall", "spin"), ("spin", "spin"), ("safe", "safe")):
+                q = d.loc[(fam, x, y)]
+                two = lambda c, n: f"{pm(q[c + '_a'], n).lstrip('+')} / {pm(q[c + '_b'], n).lstrip('+')}"  # noqa: B023, E731
+                add("step2c0", "the same push on both lines", row(f"{names[fam]}: {x} → {y}", f"{q.pushes:,.0f}", f"{q.both:.2f} s", f"{100 - q.parted:.0f}%", two("sideslip", 2), two("rotation", 1), two("use_r", 2)))
+    if have("limits"):
+        d = rd("limits").set_index(["limit", "family"])
+        text = dict(instant="No delay and no rate limit", delay="No steering delay (20 ms)", rate="No steering rate limit (3.2 rad/s)", friction="Full friction", walls="No walls", angle="0.8 instead of 0.42 rad of steering angle") | {"slip limits": "MPC slip limits scaled by the true friction"}
+        for k, t in text.items():
+            if (k, "all") in d.index:
+                x = d.loc[(k, "all")]
+                add("step2c0", "limits", row(t, f"{x['count']:.0f} ({x.percent:.0f}% [{x.lo:.0f}, {x.hi:.0f}])", w(f"no limit: {k}"), *[f"{100 * d['count'][k, f] / d.n[k, f]:.0f}%" for f in fams], f"{x.lost:.0f} of {x.neighbours:.0f}"))
+    if have("families") and have("search"):
+        d, s = rd("families").set_index(["kind", "family"]), rd("search")
+        s = s[s["assume"] == -1].set_index(["channels", "instant", "first", "family"])
+        for k, t in (("R0", "R0, tiny random changes"), ("R1", "R1, steering pulse"), ("R2", "R2, braking"), ("throttle", "Accelerating (extra)"), ("R3", "R3, pulse and braking")):
+            x = d.loc[(k, "all")]
+            add("step2c0", "interventions", row(t, f"{x.tries:.0f}", f"{x['count']:.0f} ({x.percent:.0f}% [{x.lo:.0f}, {x.hi:.0f}])", w(k), *[f"{d.percent[k, f]:.0f}%" for f in fams], f"{x.of_16:.0f}%"))
+        for ch, t in (("steer", "R4, search with steering"), ("both", "R4, search with both")):
+            x = s.loc[(ch, False, 1, "all")]
+            add("step2c0", "interventions", row(t, "search", f"{x['count']:.0f} ({x.percent:.0f}% [{x.lo:.0f}, {x.hi:.0f}])", w(f"search_{ch}"), *[f"{s.percent[ch, False, 1, f]:.0f}%" for f in fams], ""))
+        x = rd("unions")[lambda d: d.kind.isin(["steering", "anything"])].set_index(["kind", "family"])
+        for k, t in (("steering", "**Any of them with steering alone**"), ("anything", "**Any of them**")):
+            q = x.loc[(k, "all")]
+            add("step2c0", "interventions", row(t, "", f"{q['count']:.0f} ({q.percent:.0f}% [{q.lo:.0f}, {q.hi:.0f}])", w(k), *[f"{x.percent[k, f]:.0f}%" for f in fams], ""))
+        late = rd("delay") if have("delay") else pd.DataFrame(columns=["family", "first", "percent"])
+        late = late[late.family == "all"].set_index("first")
+        for k in (-4, -2, 0, 1, 2, 3, 4, 6, 8):
+            x = s.loc[("both", False, k, "all")]
+            st = f"{s.percent['steer', False, k, 'all']:.0f}%" if ("steer", False, k, "all") in s.index else ""
+            ru = f"{late.percent[k]:.0f}%" if k in late.index else ""
+            add("step2c0", "timing", row(f"{50 * k:g} ms".replace("-", "−"), f"{x['count']:.0f} ({x.percent:.0f}% [{x.lo:.0f}, {x.hi:.0f}])", *[f"{s.percent['both', False, k, f]:.0f}%" for f in fams], st, ru))
+        groups = [("8.4 m/s", "8.4 m/s"), ("10 m/s", "10 m/s"), ("12 m/s", "12 m/s"), ("14 m/s", "14 m/s"), ("friction 0.6", "Friction 0.6"), ("friction 0.65", "Friction 0.65"), ("friction 0.8", "Friction 0.8"), ("friction 1", "Friction 1.0")]
+        for g, t in groups:
+            add("step2c0", "search by group", row(t, f"{s.n['steer', False, 1, g]:.0f}", *[f"{s.percent[k + (g,)]:.0f}%" for k in (("steer", False, 1), ("both", False, 1), ("both", False, 2), ("both", False, 4), ("steer", True, 1))]))
+        z = rd("search")
+        z = z[(z.channels == "steer") & ~z.instant & (z["first"] == 2)].set_index(["assume", "family"])
+        for g, t in (("friction 0.6", "0.6"), ("friction 0.65", "0.65"), ("friction 0.8", "0.8"), ("friction 1", "1.0"), ("all", "All")):
+            add("step2c0", "what a car can know", row(t, f"{z.n[-1, g]:.0f}", *[f"{z.first_try[m, g]:.0f}" for m in (-1, 0.6, 1.0)]))
+    if (HERE / "step2c0/friction.csv.gz").exists():
+        d = pd.read_csv(HERE / "step2c0/friction.csv.gz")
+        t = d.pivot_table(index="mu_scale", columns="wrong_by", values="saved", aggfunc="mean", margins=True, margins_name="All")
+        for m in t.index:
+            add("step2c0", "friction wrong by a little", row(m if m == "All" else f"{m:g}" if m != 1 else "1.0", d[d.mu_scale == m].case.nunique() if m != "All" else d.case.nunique(), *[f"{100 * t.loc[m, x]:.0f}%" for x in (-0.05, -0.02, -0.01, 0.0, 0.01, 0.02, 0.05)]))
+    if have("skid"):
+        d = rd("skid")[lambda x: x.friction == "all"].set_index(["signals", "stiffness", "seen_until"])
+        for sig, st, t in (("exact signals", 1.0, "Exact signals"), ("small noise", 1.0, "Small noise"), ("small noise", 0.95, "Small noise, tires 5% stiffer than assumed"), ("small noise", 1.05, "Small noise, tires 5% softer than assumed"), ("medium noise", 1.0, "Medium noise")):
+            add("step2c0", "the skid tells the friction", row(t, *[f"{d[c][sig, st, u]:.3f}" if d[c][sig, st, u] else "0" for u in (0.15, 0.2) for c in ("median_abs", "p90_abs")]))
+    if have("braking"):
+        for q in rd("braking").sort_values("accel", ascending=False).itertuples():
+            add("step2c0", "braking with a pulse", row(f"{-q.accel:g} m/s²", f"{q.without:.1f}%", f"{q.with_:.1f}%", f"{pm(q.points)} [{pm(q.lo)}, {pm(q.hi)}]", f"{q.any_without} → {q.any_with} of {q.cases}"))
+    if have("edge"):
+        d = rd("edge").set_index(["bin", "road"])
+        for b in ("up to 3.5", "3.5 to 4", "4 to 4.5", "above 4.5"):
+            x, y = d.loc[(b, "slippery")], d.loc[(b, "good")]
+            add("step2c0", "edge", row(b[0].upper() + b[1:] + " rad/s", f"{x.runs + y.runs:,.0f}", f"{x.failed:.0f}%", f"{y.failed:.0f}%", f"{x.steering:.0f} of {x.drawn:.0f}", f"{y.steering:.0f} of {y.drawn:.0f}"))
+    if have("reasons"):
+        d = rd("reasons")
+        order = ["unstable: small random changes save it", "other steering would have done", "steering and braking would have done", "only with faster steering", "only at the push itself", "only before the push", "not found"]
+        for k in order:
+            z = d[d.reason == k]
+            add("step2c0", "reasons", row(k[0].upper() + k[1:], len(z), *[int((z.family == f).sum()) for f in fams], *[int((z.stratum_speed == v).sum()) for v in (8.4, 10.0, 12.0, 14.0)]))
+    if (HERE / "step2c0/rule.csv.gz").exists() and have("rule"):
+        d, z = pd.read_csv(HERE / "step2c0/rule.csv.gz", keep_default_na=False), rd("rule").drop_duplicates("rule").set_index("rule")
+        d["good"] = d.saved.where(d.role == "failed", d.failure == "").astype(bool)
+        mu = pd.read_csv(HERE.parents[1] / "benchmarks/phase2_step2c0/cases.csv", keep_default_na=False).set_index("case").mu_scale
+        for i, g in d.assign(mu=d.case.map(mu)).groupby("rule"):
+            f, n = g[g.role == "failed"], g[g.role == "safe"]
+            base = {"own": "the controller's steering", "line": "wheels where the car is moving"}[z.base[i]]
+            extra = {0.0: "", 0.03: ", + 0.03 s", 0.05: ", + 0.05 s", 0.06: ", + 0.06 s", 0.1: ", + 0.1 s"}[C0_G[i % 5]]
+            add("step2c0", "the settings of the rule", row(base[0].upper() + base[1:] + extra, "no" if pd.isna(z.accel[i]) else "yes", f"{f.good.sum()} ({100 * f.good.mean():.0f}%)", w(f"rule {i}"), *[f"{100 * f[f.mu == m].good.mean():.0f}%" for m in (0.6, 0.65, 0.8, 1.0)], f"{(~n.good).sum()} ({100 * (~n.good).mean():.0f}%)"))
+    if have("rule_all"):
+        d = rd("rule_all")
+        z = d[(d.family == "all") | (d.speed == "all")]
+        for q in pd.concat([z[(z.kind == k) & (z.braking == b)] for k in ("yaw", "side") for b in (False, True)]).itertuples():
+            who = "all" if q.family == "all" else names[q.family]
+            add("step2c0", "the rule on every push", row(f"{q.kind.capitalize()} pushes, {who}, {'with' if q.braking else 'without'} braking", f"{q.runs:,}", f"{q.failed_before:,} → {q.failed_with:,}", f"{pm(-q.removed, 0)}%", f"{q.saved:,}", f"{q.new:,}", f"{pm(q.points)} [{pm(q.lo)}, {pm(q.hi)}]"))
+        z = d[(d.kind == "yaw") & ~d.braking & (d.family != "all") & (d.speed != "all")].assign(speed=lambda x: x.speed.astype(float)).set_index(["family", "speed"])
+        y = rd("changes")[lambda x: (x.kind == "yaw") & (x.a == "L0") & (x.b == "L1") & (x.speed == 8.4)]  # L0 at 8.4 m/s: today's Phase I
+        today = {f: 100 * g[g.how_a != "safe"].runs.sum() / g.runs.sum() for f, g in y.groupby("family")}
+        for fam in fams:
+            add("step2c0", "the rule by speed", row(names[fam], *[f"{100 * z.failed_before[fam, v] / z.runs[fam, v]:.0f} → {100 * z.failed_with[fam, v] / z.runs[fam, v]:.0f}%" for v in (8.4, 10.0, 12.0, 14.0)], f"{today[fam]:.0f}%"))
+    if have("map_pilot"):
+        d = rd("map_pilot").set_index(["speed", "mu_scale", "who"])
+        for v in (8.4, 14.0):
+            for m in (0.6, 1.0):
+                add("step2c0", "map, pilot", row(f"{v:g} m/s, friction {m:.1f}", d.states[v, m, "slip-mpc"], *[f"{d.percent[v, m, w]:.0f}%" for w in ("slip-mpc", "slip-rl:0", "search, steer", "search, both")]))
+    if have("hypotheses"):
+        for q in rd("hypotheses").itertuples():
+            add("step2c0", "hypotheses", row(q.hypothesis, C0_Y[q.hypothesis], re.sub(r"(?<![\w.])-(?=\d)", "−", q.value.replace("->", "→")), "yes" if q.shown else "no"))
+
+
 def summary():
     z = pd.read_csv(HERE / "step2a0_tables/room_starts.csv")
     for p, v in ((TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
@@ -424,7 +581,8 @@ def summary():
 
 
 REPORTS = {"summary": ("phase2_decision_summary.md", summary), "step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1), "step2b0": ("phase2_step2b0.md", step2b0),
-           "step2b0_val": ("phase2_step2b0_val.md", step2b0_val), "step2b1": ("phase2_step2b1.md", step2b1)}
+           "step2b0_val": ("phase2_step2b0_val.md", step2b0_val), "step2b1": ("phase2_step2b1.md", step2b1),
+           "step2c0": ("phase2_step2c0.md", step2c0)}
 
 if __name__ == "__main__":
     bad = 0
