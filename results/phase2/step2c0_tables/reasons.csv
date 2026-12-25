@@ -1,0 +1,174 @@
+case,R0,R1,R2,R3,throttle,luck,search_steer,search_both,search_instant,steering,anything,at_push,foreseen,pair,family,stratum_speed,stratum_mu,track,corner,place,controller,speed,mu_scale,level,side,before,reason
+F001,False,True,False,False,False,0,True,False,True,True,True,True,True,1,SlipMPC,8.4,0.6,Austin,C7,approach,slip-mpc,8.4,0.6,strong,1,spin,other steering would have done
+F002,False,True,False,False,False,0,True,True,True,True,True,True,True,2,SlipMPC,8.4,0.6,Silverstone,C9,straight,slip-mpc,8.4,0.6,moderate,1,spin,other steering would have done
+F003,False,True,False,True,False,0,True,False,True,True,True,True,True,3,SlipMPC,8.4,0.6,Spielberg,C2,approach,slip-mpc,8.4,0.6,moderate,1,spin,other steering would have done
+F004,False,True,False,True,False,0,True,True,True,True,True,True,True,4,SlipMPC,8.4,0.6,Catalunya,C7,approach,slip-mpc,8.4,0.6,moderate,1,spin,other steering would have done
+F005,False,False,False,False,False,0,False,False,True,False,False,True,True,5,SlipMPC,8.4,0.6,Silverstone,C5,approach,slip-mpc,8.4,0.6,strong,-1,spin,only with faster steering
+F006,False,True,False,True,False,0,True,True,True,True,True,True,True,6,SlipMPC,8.4,0.6,Spielberg,C6,straight,slip-mpc,8.4,0.6,strong,1,wall_collision,other steering would have done
+F007,True,True,False,True,False,0.375,True,True,True,True,True,True,True,7,SlipMPC,8.4,0.65,Silverstone,C4,approach,slip-mpc,8.4,0.65,strong,-1,wall_collision,other steering would have done
+F008,True,True,False,True,False,0.5,True,True,True,True,True,True,True,8,SlipMPC,8.4,0.65,Spielberg,C6,straight,slip-mpc,8.4,0.65,strong,1,wall_collision,unstable: small random changes save it
+F009,False,True,False,True,False,0,True,True,True,True,True,True,True,9,SlipMPC,8.4,0.65,Catalunya,C3,approach,slip-mpc,8.4,0.65,strong,-1,spin,other steering would have done
+F010,True,True,False,True,False,0.375,True,True,True,True,True,True,True,10,SlipMPC,8.4,0.65,Catalunya,C1,approach,slip-mpc,8.4,0.65,strong,1,wall_collision,other steering would have done
+F011,False,True,False,False,False,0,True,True,True,True,True,True,True,11,SlipMPC,8.4,0.65,Spielberg,C4,approach,slip-mpc,8.4,0.65,strong,-1,wall_collision,other steering would have done
+F012,False,True,False,True,False,0,True,True,True,True,True,True,True,12,SlipMPC,8.4,0.65,Austin,C6,approach,slip-mpc,8.4,0.65,strong,1,spin,other steering would have done
+F013,True,True,False,False,True,0.125,True,True,True,True,True,True,True,13,SlipMPC,8.4,0.8,Silverstone,C5,approach,slip-mpc,8.4,0.8,strong,-1,tracking,other steering would have done
+F014,True,True,False,False,True,0.25,True,True,True,True,True,True,True,14,SlipMPC,8.4,0.8,Catalunya,C5,approach,slip-mpc,8.4,0.8,strong,1,tracking,other steering would have done
+F015,True,True,False,True,True,0.375,True,True,True,True,True,True,True,15,SlipMPC,8.4,0.8,Silverstone,C6,approach,slip-mpc,8.4,0.8,strong,1,tracking,other steering would have done
+F016,False,False,False,False,False,0,False,False,True,False,False,True,True,16,SlipMPC,10,0.6,Spielberg,C4,approach,slip-mpc,10,0.6,strong,1,spin,only with faster steering
+F017,False,False,False,False,False,0,False,False,True,False,False,True,True,17,SlipMPC,10,0.6,Silverstone,C4,approach,slip-mpc,10,0.6,strong,-1,wall_collision,only with faster steering
+F018,False,False,False,False,False,0,False,False,True,False,False,True,True,18,SlipMPC,10,0.6,Spielberg,C3,approach,slip-mpc,10,0.6,strong,-1,spin,only with faster steering
+F019,False,True,False,True,False,0,True,True,True,True,True,True,True,19,SlipMPC,10,0.6,Silverstone,C1,approach,slip-mpc,10,0.6,moderate,1,wall_collision,other steering would have done
+F020,False,True,False,True,False,0,True,True,True,True,True,True,True,20,SlipMPC,10,0.6,Austin,C7,straight,slip-mpc,10,0.6,strong,1,wall_collision,other steering would have done
+F021,False,False,False,False,False,0,False,False,True,False,False,True,True,21,SlipMPC,10,0.6,Catalunya,C3,straight,slip-mpc,10,0.6,strong,-1,spin,only with faster steering
+F022,False,True,False,True,False,0,True,False,True,True,True,True,True,22,SlipMPC,10,0.65,Spielberg,C2,approach,slip-mpc,10,0.65,moderate,-1,wall_collision,other steering would have done
+F023,False,True,False,True,False,0,True,True,True,True,True,True,True,23,SlipMPC,10,0.65,Silverstone,C9,straight,slip-mpc,10,0.65,strong,-1,tracking,other steering would have done
+F024,False,True,True,True,False,0,True,True,True,True,True,True,True,24,SlipMPC,10,0.65,Spielberg,C6,approach,slip-mpc,10,0.65,moderate,1,wall_collision,other steering would have done
+F025,False,True,False,False,False,0,True,False,True,True,True,True,True,25,SlipMPC,10,0.65,Spielberg,C1,approach,slip-mpc,10,0.65,strong,1,wall_collision,other steering would have done
+F026,False,False,False,False,False,0,False,False,True,False,False,False,True,26,SlipMPC,10,0.65,Catalunya,C6,straight,slip-mpc,10,0.65,strong,-1,spin,only with faster steering
+F027,False,False,False,False,False,0,False,False,True,False,False,True,True,27,SlipMPC,10,0.65,Austin,C6,approach,slip-mpc,10,0.65,strong,1,spin,only with faster steering
+F028,True,True,False,True,True,0.3125,True,True,True,True,True,True,True,28,SlipMPC,10,0.8,Silverstone,C4,straight,slip-mpc,10,0.8,strong,-1,wall_collision,other steering would have done
+F029,False,True,False,True,False,0,True,True,True,True,True,True,True,29,SlipMPC,10,0.8,Spielberg,C3,approach,slip-mpc,10,0.8,strong,1,wall_collision,other steering would have done
+F030,False,True,False,True,False,0,True,True,True,True,True,True,True,30,SlipMPC,10,0.8,Silverstone,C1,approach,slip-mpc,10,0.8,strong,1,wall_collision,other steering would have done
+F031,False,False,False,False,True,0,False,True,True,False,True,True,True,31,SlipMPC,10,0.8,Silverstone,C5,approach,slip-mpc,10,0.8,strong,-1,wall_collision,steering and braking would have done
+F032,True,True,True,True,False,0.125,True,True,True,True,True,True,True,32,SlipMPC,10,0.8,Catalunya,C7,approach,slip-mpc,10,0.8,strong,-1,wall_collision,other steering would have done
+F033,True,True,False,True,True,0.5,True,True,True,True,True,True,True,33,SlipMPC,10,0.8,Spielberg,C1,straight,slip-mpc,10,0.8,strong,1,wall_collision,unstable: small random changes save it
+F034,False,True,False,False,True,0,True,True,True,True,True,True,True,34,SlipMPC,10,1,Austin,C3,straight,slip-mpc,10,1,strong,1,tracking,other steering would have done
+F035,True,True,True,False,True,0.0625,True,True,True,True,True,True,True,35,SlipMPC,10,1,Catalunya,C5,approach,slip-mpc,10,1,strong,1,tracking,other steering would have done
+F036,False,False,False,False,False,0,False,False,True,False,False,False,False,36,SlipMPC,12,0.6,Spielberg,C3,approach,slip-mpc,12,0.6,moderate,1,spin,only with faster steering
+F037,False,False,False,False,False,0,False,False,True,False,False,False,False,37,SlipMPC,12,0.6,Spielberg,C2,approach,slip-mpc,12,0.6,strong,1,spin,only with faster steering
+F038,False,False,False,False,False,0,False,False,True,False,False,False,False,38,SlipMPC,12,0.6,Spielberg,C4,approach,slip-mpc,12,0.6,strong,1,spin,only with faster steering
+F039,False,False,False,False,False,0,False,False,True,False,False,False,False,39,SlipMPC,12,0.6,Catalunya,C6,straight,slip-mpc,12,0.6,moderate,-1,spin,only with faster steering
+F040,False,True,False,False,False,0,True,True,True,True,True,True,True,40,SlipMPC,12,0.6,Silverstone,C5,straight,slip-mpc,12,0.6,strong,1,wall_collision,other steering would have done
+F041,False,False,False,False,False,0,False,False,True,False,False,False,False,41,SlipMPC,12,0.6,Spielberg,C6,approach,slip-mpc,12,0.6,moderate,-1,spin,only with faster steering
+F042,False,False,False,False,False,0,False,False,True,False,False,True,True,42,SlipMPC,12,0.65,Austin,C7,approach,slip-mpc,12,0.65,strong,1,spin,only with faster steering
+F043,False,False,False,True,False,0,True,False,True,True,True,True,True,43,SlipMPC,12,0.65,Silverstone,C8,approach,slip-mpc,12,0.65,moderate,1,wall_collision,other steering would have done
+F044,False,False,False,False,False,0,False,False,True,False,False,True,False,44,SlipMPC,12,0.65,Spielberg,C3,approach,slip-mpc,12,0.65,moderate,1,wall_collision,only with faster steering
+F045,False,False,False,False,False,0,True,False,True,True,True,True,True,45,SlipMPC,12,0.65,Catalunya,C7,straight,slip-mpc,12,0.65,moderate,1,spin,other steering would have done
+F046,False,False,False,False,False,0,False,False,True,False,False,True,False,46,SlipMPC,12,0.65,Silverstone,C1,approach,slip-mpc,12,0.65,strong,1,spin,only with faster steering
+F047,True,True,False,True,True,0.4375,True,True,True,True,True,True,True,47,SlipMPC,12,0.65,Catalunya,C1,straight,slip-mpc,12,0.65,moderate,1,wall_collision,other steering would have done
+F048,False,False,False,False,False,0,False,True,True,False,True,True,True,48,SlipMPC,12,0.8,Silverstone,C6,approach,slip-mpc,12,0.8,moderate,1,spin,steering and braking would have done
+F049,False,False,False,True,False,0,True,False,True,True,True,True,True,49,SlipMPC,12,0.8,Austin,C7,approach,slip-mpc,12,0.8,strong,-1,wall_collision,other steering would have done
+F050,False,True,False,True,False,0,True,True,True,True,True,True,True,50,SlipMPC,12,0.8,Silverstone,C4,straight,slip-mpc,12,0.8,strong,-1,wall_collision,other steering would have done
+F051,False,False,False,True,False,0,True,False,True,True,True,True,True,51,SlipMPC,12,0.8,Spielberg,C1,approach,slip-mpc,12,0.8,strong,1,wall_collision,other steering would have done
+F052,False,False,False,False,False,0,True,True,True,True,True,True,True,52,SlipMPC,12,0.8,Silverstone,C5,straight,slip-mpc,12,0.8,strong,-1,wall_collision,other steering would have done
+F053,True,True,False,True,True,0.125,True,True,True,True,True,True,True,53,SlipMPC,12,0.8,Silverstone,C8,straight,slip-mpc,12,0.8,strong,-1,tracking,other steering would have done
+F054,False,False,True,True,True,0,True,True,True,True,True,True,True,54,SlipMPC,12,1,Silverstone,C6,approach,slip-mpc,12,1,moderate,1,tracking,other steering would have done
+F055,False,True,True,True,True,0,True,True,True,True,True,True,True,55,SlipMPC,12,1,Catalunya,C3,approach,slip-mpc,12,1,strong,-1,tracking,other steering would have done
+F056,False,True,True,True,True,0,True,True,True,True,True,True,True,56,SlipMPC,12,1,Catalunya,C7,approach,slip-mpc,12,1,strong,1,tracking,other steering would have done
+F057,False,False,False,True,True,0,True,True,True,True,True,True,True,57,SlipMPC,12,1,Austin,C6,straight,slip-mpc,12,1,strong,1,wall_collision,other steering would have done
+F058,False,False,True,False,True,0,True,True,True,True,True,True,True,58,SlipMPC,12,1,Silverstone,C5,approach,slip-mpc,12,1,strong,-1,spin,other steering would have done
+F059,False,False,True,False,True,0,False,True,True,False,True,True,True,59,SlipMPC,12,1,Catalunya,C6,straight,slip-mpc,12,1,strong,-1,tracking,steering and braking would have done
+F060,False,False,False,False,False,0,False,False,True,False,False,False,False,60,SlipMPC,14,0.6,Catalunya,C5,straight,slip-mpc,14,0.6,moderate,-1,spin,only with faster steering
+F061,False,False,False,False,False,0,False,False,True,False,False,True,True,61,SlipMPC,14,0.6,Austin,C6,approach,slip-mpc,14,0.6,moderate,-1,wall_collision,only with faster steering
+F062,False,False,False,False,False,0,False,False,True,False,False,False,False,62,SlipMPC,14,0.6,Catalunya,C3,straight,slip-mpc,14,0.6,strong,-1,spin,only with faster steering
+F063,False,False,False,False,False,0,False,False,True,False,False,False,False,63,SlipMPC,14,0.6,Spielberg,C4,straight,slip-mpc,14,0.6,moderate,-1,spin,only with faster steering
+F064,False,False,False,False,False,0,False,False,True,False,False,False,False,64,SlipMPC,14,0.6,Spielberg,C6,approach,slip-mpc,14,0.6,moderate,-1,spin,only with faster steering
+F065,False,False,False,False,False,0,False,False,False,False,False,False,False,65,SlipMPC,14,0.6,Austin,C1,approach,slip-mpc,14,0.6,strong,-1,spin,not found
+F066,False,False,False,False,False,0,True,True,True,True,True,True,False,66,SlipMPC,14,0.65,Catalunya,C1,approach,slip-mpc,14,0.65,moderate,1,wall_collision,other steering would have done
+F067,False,False,False,False,False,0,False,False,True,False,False,True,True,67,SlipMPC,14,0.65,Catalunya,C3,straight,slip-mpc,14,0.65,moderate,-1,wall_collision,only with faster steering
+F068,False,False,False,False,False,0,False,False,True,False,False,True,True,68,SlipMPC,14,0.65,Spielberg,C3,approach,slip-mpc,14,0.65,strong,-1,spin,only with faster steering
+F069,False,False,False,False,False,0,False,False,True,False,False,True,True,69,SlipMPC,14,0.65,Spielberg,C6,straight,slip-mpc,14,0.65,strong,-1,spin,only with faster steering
+F070,False,False,False,False,False,0,False,False,True,False,False,False,False,70,SlipMPC,14,0.65,Spielberg,C4,approach,slip-mpc,14,0.65,strong,-1,spin,only with faster steering
+F071,False,False,False,False,False,0,False,False,False,False,False,False,False,71,SlipMPC,14,0.65,Silverstone,C5,approach,slip-mpc,14,0.65,strong,-1,spin,not found
+F072,False,False,True,True,False,0,True,True,True,True,True,True,True,72,SlipMPC,14,0.8,Austin,C7,approach,slip-mpc,14,0.8,strong,1,spin,other steering would have done
+F073,False,True,False,False,False,0,True,True,True,True,True,True,True,73,SlipMPC,14,0.8,Spielberg,C6,straight,slip-mpc,14,0.8,strong,1,wall_collision,other steering would have done
+F074,False,False,True,True,False,0,True,True,True,True,True,True,True,74,SlipMPC,14,0.8,Silverstone,C9,approach,slip-mpc,14,0.8,moderate,1,spin,other steering would have done
+F075,False,False,False,False,False,0,True,False,True,True,True,True,True,75,SlipMPC,14,0.8,Catalunya,C7,straight,slip-mpc,14,0.8,strong,1,wall_collision,other steering would have done
+F076,False,False,False,False,False,0,False,True,True,False,True,True,True,76,SlipMPC,14,0.8,Silverstone,C1,approach,slip-mpc,14,0.8,strong,1,wall_collision,steering and braking would have done
+F077,True,True,True,True,False,0.125,True,True,True,True,True,True,True,77,SlipMPC,14,0.8,Catalunya,C1,approach,slip-mpc,14,0.8,moderate,1,wall_collision,other steering would have done
+F078,False,True,True,True,True,0,True,True,True,True,True,True,True,78,SlipMPC,14,1,Spielberg,C1,approach,slip-mpc,14,1,strong,1,wall_collision,other steering would have done
+F079,False,False,False,False,True,0,True,True,True,True,True,True,True,79,SlipMPC,14,1,Catalunya,C5,straight,slip-mpc,14,1,strong,1,tracking,other steering would have done
+F080,False,True,False,False,True,0,True,True,True,True,True,True,True,80,SlipMPC,14,1,Austin,C3,straight,slip-mpc,14,1,strong,1,tracking,other steering would have done
+F081,False,False,True,False,True,0,False,True,True,False,True,True,True,81,SlipMPC,14,1,Silverstone,C1,approach,slip-mpc,14,1,strong,1,wall_collision,steering and braking would have done
+F082,False,False,False,True,True,0,True,True,True,True,True,True,True,82,SlipMPC,14,1,Austin,C6,straight,slip-mpc,14,1,strong,1,wall_collision,other steering would have done
+F083,True,True,False,True,True,0.5,True,True,True,True,True,True,True,83,SlipMPC,14,1,Catalunya,C1,straight,slip-mpc,14,1,strong,-1,tracking,unstable: small random changes save it
+F084,False,False,False,False,False,0,False,False,True,False,False,True,True,84,residual,8.4,0.6,Spielberg,C4,straight,slip-rl:2,8.4,0.6,strong,-1,wall_collision,only with faster steering
+F085,False,False,False,False,False,0,True,True,True,True,True,True,True,85,residual,8.4,0.6,Silverstone,C9,straight,slip-rl:1,8.4,0.6,strong,1,wall_collision,other steering would have done
+F086,False,False,False,False,False,0,False,True,True,False,True,True,True,86,residual,8.4,0.6,Silverstone,C6,approach,slip-rl:1,8.4,0.6,strong,1,spin,steering and braking would have done
+F087,False,False,False,False,False,0,False,True,True,False,True,True,True,87,residual,8.4,0.6,Spielberg,C2,approach,slip-rl:0,8.4,0.6,strong,1,wall_collision,steering and braking would have done
+F088,True,True,False,True,False,0.0625,True,True,True,True,True,True,True,88,residual,8.4,0.6,Catalunya,C6,approach,slip-rl:0,8.4,0.6,strong,1,spin,other steering would have done
+F089,True,True,False,True,False,0.125,True,True,True,True,True,True,True,89,residual,8.4,0.6,Catalunya,C3,approach,slip-rl:1,8.4,0.6,strong,-1,spin,other steering would have done
+F090,True,True,False,False,True,0.375,True,True,True,True,True,True,True,90,residual,8.4,0.65,Catalunya,C6,approach,slip-rl:2,8.4,0.65,strong,-1,tracking,other steering would have done
+F091,False,True,False,True,False,0,True,True,True,True,True,True,True,91,residual,8.4,0.65,Austin,C3,approach,slip-rl:0,8.4,0.65,strong,1,spin,other steering would have done
+F092,False,False,False,False,False,0,False,True,True,False,True,True,True,92,residual,8.4,0.65,Silverstone,C5,approach,slip-rl:1,8.4,0.65,strong,-1,spin,steering and braking would have done
+F093,False,False,False,False,False,0,False,True,True,False,True,True,True,93,residual,8.4,0.65,Catalunya,C5,straight,slip-rl:1,8.4,0.65,strong,1,wall_collision,steering and braking would have done
+F094,True,True,False,False,False,0.0625,True,True,True,True,True,True,True,94,residual,8.4,0.65,Silverstone,C9,approach,slip-rl:1,8.4,0.65,strong,1,tracking,other steering would have done
+F095,False,True,False,False,False,0,True,True,True,True,True,True,True,95,residual,8.4,0.65,Catalunya,C3,straight,slip-rl:1,8.4,0.65,strong,-1,tracking,other steering would have done
+F096,True,True,True,True,True,0.4375,True,True,True,True,True,True,True,96,residual,8.4,0.8,Silverstone,C8,straight,slip-rl:0,8.4,0.8,strong,1,tracking,other steering would have done
+F097,True,True,True,True,True,0.4375,True,True,True,True,True,True,True,97,residual,8.4,0.8,Silverstone,C6,straight,slip-rl:0,8.4,0.8,strong,1,tracking,other steering would have done
+F098,True,True,False,False,True,0.3125,True,True,True,True,True,True,True,98,residual,8.4,0.8,Austin,C3,straight,slip-rl:2,8.4,0.8,strong,1,tracking,other steering would have done
+F099,True,True,True,True,True,0.4375,True,True,True,True,True,True,True,99,residual,8.4,0.8,Catalunya,C7,straight,slip-rl:0,8.4,0.8,strong,1,tracking,other steering would have done
+F100,True,True,True,True,True,0.25,True,True,True,True,True,True,True,100,residual,8.4,0.8,Spielberg,C2,straight,slip-rl:0,8.4,0.8,strong,1,tracking,other steering would have done
+F101,True,True,False,True,True,0.1875,True,True,True,True,True,True,True,101,residual,8.4,0.8,Austin,C3,approach,slip-rl:0,8.4,0.8,strong,1,tracking,other steering would have done
+F102,False,True,False,True,False,0,True,True,True,True,True,False,False,102,residual,10,0.6,Spielberg,C4,approach,slip-rl:1,10,0.6,strong,-1,wall_collision,other steering would have done
+F103,False,True,False,False,False,0,False,False,True,True,True,False,True,103,residual,10,0.6,Catalunya,C6,approach,slip-rl:0,10,0.6,strong,1,spin,other steering would have done
+F104,False,True,False,False,False,0,True,False,True,True,True,True,True,104,residual,10,0.6,Spielberg,C1,approach,slip-rl:0,10,0.6,strong,1,spin,other steering would have done
+F105,False,False,False,False,False,0,True,True,True,True,True,True,True,105,residual,10,0.6,Spielberg,C2,approach,slip-rl:2,10,0.6,strong,-1,wall_collision,other steering would have done
+F106,False,True,False,False,False,0,True,True,True,True,True,True,True,106,residual,10,0.6,Catalunya,C1,straight,slip-rl:1,10,0.6,strong,1,wall_collision,other steering would have done
+F107,False,False,False,False,False,0,True,False,True,True,True,True,True,107,residual,10,0.6,Austin,C7,approach,slip-rl:1,10,0.6,strong,1,wall_collision,other steering would have done
+F108,True,True,True,True,False,0.0625,True,True,True,True,True,True,True,108,residual,10,0.65,Spielberg,C2,approach,slip-rl:1,10,0.65,strong,-1,tracking,other steering would have done
+F109,False,True,False,False,False,0,True,True,True,True,True,True,True,109,residual,10,0.65,Silverstone,C4,approach,slip-rl:0,10,0.65,strong,-1,wall_collision,other steering would have done
+F110,False,False,True,False,False,0,True,True,True,True,True,True,True,110,residual,10,0.65,Austin,C1,approach,slip-rl:2,10,0.65,strong,1,spin,other steering would have done
+F111,False,False,False,False,False,0,False,False,True,False,False,True,True,111,residual,10,0.65,Austin,C6,straight,slip-rl:0,10,0.65,strong,1,wall_collision,only with faster steering
+F112,True,True,False,True,False,0.125,True,True,True,True,True,True,True,112,residual,10,0.65,Spielberg,C4,approach,slip-rl:1,10,0.65,strong,-1,wall_collision,other steering would have done
+F113,True,True,False,False,False,0.125,True,True,True,True,True,True,True,113,residual,10,0.65,Catalunya,C1,approach,slip-rl:0,10,0.65,strong,-1,tracking,other steering would have done
+F114,False,True,True,True,False,0,True,True,True,True,True,True,True,114,residual,10,0.8,Silverstone,C5,approach,slip-rl:0,10,0.8,moderate,1,wall_collision,other steering would have done
+F115,False,True,True,True,True,0,True,True,True,True,True,True,True,115,residual,10,0.8,Spielberg,C4,approach,slip-rl:0,10,0.8,strong,1,spin,other steering would have done
+F116,True,True,True,True,True,0.4375,True,True,True,True,True,True,True,116,residual,10,0.8,Spielberg,C3,straight,slip-rl:0,10,0.8,strong,1,tracking,other steering would have done
+F117,False,False,False,False,True,0,False,True,True,False,True,True,True,117,residual,10,0.8,Catalunya,C5,straight,slip-rl:2,10,0.8,strong,1,tracking,steering and braking would have done
+F118,True,True,False,False,True,0.125,True,True,True,True,True,True,True,118,residual,10,0.8,Catalunya,C3,straight,slip-rl:0,10,0.8,strong,-1,tracking,other steering would have done
+F119,True,True,True,True,True,0.125,True,True,True,True,True,True,True,119,residual,10,0.8,Silverstone,C8,approach,slip-rl:0,10,0.8,moderate,1,tracking,other steering would have done
+F120,True,True,True,True,True,0.4375,True,True,True,True,True,True,True,120,residual,10,1,Catalunya,C7,straight,slip-rl:0,10,1,strong,1,tracking,other steering would have done
+F121,True,True,True,True,True,0.3125,True,True,True,True,True,True,True,121,residual,10,1,Silverstone,C4,approach,slip-rl:0,10,1,strong,1,wall_collision,other steering would have done
+F122,True,True,True,True,True,0.1875,True,True,True,True,True,True,True,122,residual,10,1,Spielberg,C3,approach,slip-rl:0,10,1,strong,1,tracking,other steering would have done
+F123,False,True,True,True,True,0,True,True,True,True,True,True,True,123,residual,10,1,Spielberg,C6,approach,slip-rl:0,10,1,strong,1,spin,other steering would have done
+F124,True,True,True,True,True,0.4375,True,True,True,True,True,True,True,124,residual,10,1,Spielberg,C2,straight,slip-rl:0,10,1,strong,1,tracking,other steering would have done
+F125,True,True,True,True,True,0.4375,True,True,True,True,True,True,True,125,residual,10,1,Catalunya,C6,straight,slip-rl:0,10,1,strong,1,tracking,other steering would have done
+F126,False,False,False,False,False,0,False,False,True,False,False,True,True,126,residual,12,0.6,Silverstone,C5,straight,slip-rl:2,12,0.6,strong,-1,spin,only with faster steering
+F127,False,False,False,False,False,0,False,True,True,False,True,True,True,127,residual,12,0.6,Spielberg,C1,approach,slip-rl:2,12,0.6,strong,-1,spin,steering and braking would have done
+F128,False,False,False,False,False,0,True,True,True,True,True,True,True,128,residual,12,0.6,Spielberg,C3,straight,slip-rl:0,12,0.6,strong,-1,spin,other steering would have done
+F129,False,False,False,True,False,0,True,False,True,True,True,False,True,129,residual,12,0.6,Catalunya,C1,approach,slip-rl:1,12,0.6,moderate,1,wall_collision,other steering would have done
+F130,False,False,False,False,False,0,False,False,True,False,False,False,True,130,residual,12,0.6,Spielberg,C2,approach,slip-rl:1,12,0.6,strong,-1,spin,only with faster steering
+F131,False,False,False,False,False,0,False,False,False,False,False,False,True,131,residual,12,0.6,Silverstone,C4,approach,slip-rl:2,12,0.6,strong,1,spin,only before the push
+F132,False,False,False,True,False,0,False,True,True,False,True,False,True,132,residual,12,0.65,Silverstone,C8,approach,slip-rl:1,12,0.65,moderate,-1,spin,steering and braking would have done
+F133,False,False,True,True,False,0,True,True,True,True,True,True,True,133,residual,12,0.65,Spielberg,C3,approach,slip-rl:0,12,0.65,moderate,1,wall_collision,other steering would have done
+F134,False,False,False,False,False,0,False,False,False,False,False,False,True,134,residual,12,0.65,Catalunya,C5,approach,slip-rl:0,12,0.65,strong,1,spin,only before the push
+F135,True,True,False,True,False,0.125,True,False,True,True,True,True,True,135,residual,12,0.65,Catalunya,C3,approach,slip-rl:1,12,0.65,moderate,1,spin,other steering would have done
+F136,False,False,False,False,False,0,False,False,True,False,False,True,True,136,residual,12,0.65,Spielberg,C4,straight,slip-rl:1,12,0.65,strong,1,wall_collision,only with faster steering
+F137,False,False,False,False,False,0,False,False,True,False,False,True,True,137,residual,12,0.65,Austin,C6,approach,slip-rl:2,12,0.65,strong,1,spin,only with faster steering
+F138,False,False,True,True,False,0,True,True,True,True,True,True,True,138,residual,12,0.8,Silverstone,C9,approach,slip-rl:1,12,0.8,strong,1,wall_collision,other steering would have done
+F139,False,True,True,True,True,0,True,True,True,True,True,True,True,139,residual,12,0.8,Silverstone,C8,approach,slip-rl:0,12,0.8,moderate,1,spin,other steering would have done
+F140,False,True,True,True,True,0,True,True,True,True,True,True,True,140,residual,12,0.8,Spielberg,C6,approach,slip-rl:2,12,0.8,moderate,1,spin,other steering would have done
+F141,False,False,False,False,False,0,False,False,True,False,False,False,True,141,residual,12,0.8,Catalunya,C6,straight,slip-rl:1,12,0.8,strong,-1,spin,only with faster steering
+F142,True,False,True,True,True,0.125,True,True,True,True,True,True,True,142,residual,12,0.8,Austin,C7,approach,slip-rl:0,12,0.8,strong,-1,wall_collision,other steering would have done
+F143,False,True,False,True,False,0,True,True,True,True,True,True,True,143,residual,12,0.8,Silverstone,C4,straight,slip-rl:1,12,0.8,strong,-1,wall_collision,other steering would have done
+F144,False,True,True,True,True,0,True,True,True,True,True,True,True,144,residual,12,1,Austin,C1,approach,slip-rl:1,12,1,strong,-1,wall_collision,other steering would have done
+F145,True,True,True,True,True,0.3125,True,True,True,True,True,True,True,145,residual,12,1,Spielberg,C6,approach,slip-rl:0,12,1,strong,-1,wall_collision,other steering would have done
+F146,False,True,True,True,True,0,True,True,True,True,True,True,True,146,residual,12,1,Spielberg,C1,approach,slip-rl:0,12,1,moderate,1,spin,other steering would have done
+F147,False,True,True,True,True,0,True,True,True,True,True,True,True,147,residual,12,1,Austin,C6,approach,slip-rl:1,12,1,strong,-1,wall_collision,other steering would have done
+F148,False,True,True,True,True,0,True,False,True,True,True,True,True,148,residual,12,1,Catalunya,C6,approach,slip-rl:0,12,1,strong,-1,tracking,other steering would have done
+F149,False,True,True,True,True,0,True,True,True,True,True,True,True,149,residual,12,1,Catalunya,C1,approach,slip-rl:0,12,1,moderate,1,spin,other steering would have done
+F150,False,False,False,False,False,0,False,False,True,False,False,True,False,150,residual,14,0.6,Catalunya,C3,approach,slip-rl:2,14,0.6,strong,1,spin,only with faster steering
+F151,False,True,False,False,False,0,True,False,True,True,True,False,True,151,residual,14,0.6,Spielberg,C4,straight,slip-rl:0,14,0.6,moderate,1,spin,other steering would have done
+F152,False,False,False,False,False,0,False,False,True,False,False,True,True,152,residual,14,0.6,Silverstone,C5,straight,slip-rl:0,14,0.6,moderate,-1,wall_collision,only with faster steering
+F153,False,False,False,False,False,0,False,False,True,False,False,True,True,153,residual,14,0.6,Catalunya,C1,straight,slip-rl:0,14,0.6,strong,1,wall_collision,only with faster steering
+F154,False,False,False,False,False,0,True,False,True,True,True,True,True,154,residual,14,0.6,Spielberg,C3,straight,slip-rl:1,14,0.6,moderate,1,wall_collision,other steering would have done
+F155,False,False,False,False,False,0,False,False,True,False,False,True,True,155,residual,14,0.6,Silverstone,C8,straight,slip-rl:1,14,0.6,strong,1,wall_collision,only with faster steering
+F156,False,False,False,False,False,0,False,False,True,False,False,True,False,156,residual,14,0.65,Spielberg,C1,approach,slip-rl:0,14,0.65,strong,1,wall_collision,only with faster steering
+F157,False,False,False,False,False,0,False,False,False,False,False,False,False,157,residual,14,0.65,Catalunya,C5,approach,slip-rl:1,14,0.65,strong,1,spin,not found
+F158,False,False,False,False,False,0,False,False,False,False,False,True,False,158,residual,14,0.65,Silverstone,C6,approach,slip-rl:2,14,0.65,strong,1,spin,only at the push itself
+F159,False,True,False,True,False,0,False,True,True,True,True,True,True,159,residual,14,0.65,Catalunya,C7,straight,slip-rl:1,14,0.65,moderate,1,wall_collision,other steering would have done
+F160,False,False,False,False,False,0,True,True,True,True,True,True,True,160,residual,14,0.65,Silverstone,C1,straight,slip-rl:1,14,0.65,moderate,1,wall_collision,other steering would have done
+F161,False,False,False,False,False,0,False,True,True,False,True,True,True,161,residual,14,0.65,Silverstone,C4,straight,slip-rl:2,14,0.65,strong,-1,wall_collision,steering and braking would have done
+F162,False,False,False,False,False,0,False,True,True,False,True,True,True,162,residual,14,0.8,Silverstone,C1,approach,slip-rl:1,14,0.8,strong,1,wall_collision,steering and braking would have done
+F163,False,False,True,False,True,0,True,True,True,True,True,True,True,163,residual,14,0.8,Austin,C3,approach,slip-rl:1,14,0.8,strong,-1,tracking,other steering would have done
+F164,True,True,True,True,True,0.125,True,True,True,True,True,True,True,164,residual,14,0.8,Catalunya,C6,straight,slip-rl:2,14,0.8,strong,1,wall_collision,other steering would have done
+F165,True,True,False,True,True,0.25,True,True,True,True,True,True,True,165,residual,14,0.8,Spielberg,C3,approach,slip-rl:0,14,0.8,moderate,1,spin,other steering would have done
+F166,False,False,False,False,False,0,True,True,True,True,True,True,True,166,residual,14,0.8,Silverstone,C4,straight,slip-rl:0,14,0.8,strong,-1,wall_collision,other steering would have done
+F167,False,True,False,False,False,0,True,True,True,True,True,False,True,167,residual,14,0.8,Silverstone,C5,straight,slip-rl:0,14,0.8,strong,-1,spin,other steering would have done
+F168,False,True,False,True,True,0,True,True,True,True,True,True,True,168,residual,14,1,Catalunya,C1,approach,slip-rl:0,14,1,strong,1,spin,other steering would have done
+F169,True,True,True,True,True,0.1875,True,True,True,True,True,True,True,169,residual,14,1,Silverstone,C4,approach,slip-rl:0,14,1,strong,-1,wall_collision,other steering would have done
+F170,True,True,True,True,True,0.4375,True,True,True,True,True,True,True,170,residual,14,1,Catalunya,C6,approach,slip-rl:2,14,1,strong,1,tracking,other steering would have done
+F171,False,False,True,True,True,0,True,True,True,True,True,True,True,171,residual,14,1,Spielberg,C4,approach,slip-rl:2,14,1,strong,-1,wall_collision,other steering would have done
+F172,False,False,True,False,True,0,True,True,True,True,True,True,True,172,residual,14,1,Catalunya,C5,straight,slip-rl:1,14,1,strong,1,tracking,other steering would have done
+F173,False,True,True,True,True,0,True,True,True,True,True,True,True,173,residual,14,1,Spielberg,C1,approach,slip-rl:0,14,1,moderate,1,spin,other steering would have done

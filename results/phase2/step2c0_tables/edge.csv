@@ -1,0 +1,9 @@
+bin,road,runs,failed,drawn,steering
+up to 3.5,good,3354,6.857,21,21
+up to 3.5,slippery,2287,33.84,17,15
+3.5 to 4,good,1002,22.95,19,18
+3.5 to 4,slippery,1366,69.4,41,28
+4 to 4.5,good,645,70.7,32,29
+4 to 4.5,slippery,795,98.36,23,5
+above 4.5,good,119,100,5,1
+above 4.5,slippery,656,100,15,0

@@ -1,0 +1,733 @@
+kind,family,speed,how_a,how_b,runs,a,b
+side,SlipMPC,8.4,off track,safe,1,L0,L1
+side,SlipMPC,8.4,safe,safe,493,L0,L1
+side,SlipMPC,8.4,safe,wall,1,L0,L1
+side,SlipMPC,8.4,spin,safe,1,L0,L1
+side,SlipMPC,8.4,spin,spin,2,L0,L1
+side,SlipMPC,8.4,wall,safe,135,L0,L1
+side,SlipMPC,8.4,wall,spin,2,L0,L1
+side,SlipMPC,8.4,wall,wall,1,L0,L1
+side,SlipMPC,10,far from the line,far from the line,7,L0,L1
+side,SlipMPC,10,far from the line,safe,4,L0,L1
+side,SlipMPC,10,far from the line,spin,1,L0,L1
+side,SlipMPC,10,off track,off track,3,L0,L1
+side,SlipMPC,10,off track,spin,3,L0,L1
+side,SlipMPC,10,safe,safe,396,L0,L1
+side,SlipMPC,10,spin,off track,1,L0,L1
+side,SlipMPC,10,spin,spin,13,L0,L1
+side,SlipMPC,10,wall,far from the line,3,L0,L1
+side,SlipMPC,10,wall,off track,3,L0,L1
+side,SlipMPC,10,wall,safe,155,L0,L1
+side,SlipMPC,10,wall,spin,27,L0,L1
+side,SlipMPC,10,wall,wall,24,L0,L1
+side,SlipMPC,12,far from the line,far from the line,2,L0,L1
+side,SlipMPC,12,far from the line,safe,1,L0,L1
+side,SlipMPC,12,off track,far from the line,1,L0,L1
+side,SlipMPC,12,off track,off track,4,L0,L1
+side,SlipMPC,12,off track,safe,1,L0,L1
+side,SlipMPC,12,off track,spin,2,L0,L1
+side,SlipMPC,12,safe,far from the line,3,L0,L1
+side,SlipMPC,12,safe,off track,1,L0,L1
+side,SlipMPC,12,safe,safe,340,L0,L1
+side,SlipMPC,12,spin,off track,3,L0,L1
+side,SlipMPC,12,spin,spin,21,L0,L1
+side,SlipMPC,12,wall,far from the line,4,L0,L1
+side,SlipMPC,12,wall,off track,6,L0,L1
+side,SlipMPC,12,wall,safe,149,L0,L1
+side,SlipMPC,12,wall,spin,51,L0,L1
+side,SlipMPC,12,wall,wall,39,L0,L1
+side,SlipMPC,14,far from the line,far from the line,1,L0,L1
+side,SlipMPC,14,far from the line,off track,1,L0,L1
+side,SlipMPC,14,far from the line,safe,1,L0,L1
+side,SlipMPC,14,off track,far from the line,2,L0,L1
+side,SlipMPC,14,off track,off track,5,L0,L1
+side,SlipMPC,14,off track,spin,3,L0,L1
+side,SlipMPC,14,safe,far from the line,3,L0,L1
+side,SlipMPC,14,safe,safe,305,L0,L1
+side,SlipMPC,14,safe,wall,1,L0,L1
+side,SlipMPC,14,spin,off track,1,L0,L1
+side,SlipMPC,14,spin,spin,26,L0,L1
+side,SlipMPC,14,wall,far from the line,9,L0,L1
+side,SlipMPC,14,wall,off track,5,L0,L1
+side,SlipMPC,14,wall,safe,128,L0,L1
+side,SlipMPC,14,wall,spin,72,L0,L1
+side,SlipMPC,14,wall,wall,69,L0,L1
+side,residual,8.4,far from the line,far from the line,1,L0,L1
+side,residual,8.4,safe,safe,1634,L0,L1
+side,residual,8.4,wall,safe,285,L0,L1
+side,residual,10,far from the line,far from the line,12,L0,L1
+side,residual,10,far from the line,off track,1,L0,L1
+side,residual,10,off track,off track,3,L0,L1
+side,residual,10,off track,safe,2,L0,L1
+side,residual,10,safe,far from the line,2,L0,L1
+side,residual,10,safe,off track,2,L0,L1
+side,residual,10,safe,safe,1555,L0,L1
+side,residual,10,spin,spin,2,L0,L1
+side,residual,10,spin,wall,1,L0,L1
+side,residual,10,wall,far from the line,3,L0,L1
+side,residual,10,wall,off track,3,L0,L1
+side,residual,10,wall,safe,315,L0,L1
+side,residual,10,wall,spin,2,L0,L1
+side,residual,10,wall,wall,17,L0,L1
+side,residual,12,far from the line,far from the line,10,L0,L1
+side,residual,12,far from the line,safe,3,L0,L1
+side,residual,12,off track,off track,9,L0,L1
+side,residual,12,off track,wall,2,L0,L1
+side,residual,12,safe,far from the line,7,L0,L1
+side,residual,12,safe,off track,1,L0,L1
+side,residual,12,safe,safe,1480,L0,L1
+side,residual,12,safe,spin,3,L0,L1
+side,residual,12,safe,wall,2,L0,L1
+side,residual,12,spin,safe,2,L0,L1
+side,residual,12,spin,spin,8,L0,L1
+side,residual,12,spin,wall,1,L0,L1
+side,residual,12,wall,far from the line,8,L0,L1
+side,residual,12,wall,off track,4,L0,L1
+side,residual,12,wall,safe,320,L0,L1
+side,residual,12,wall,spin,20,L0,L1
+side,residual,12,wall,wall,40,L0,L1
+side,residual,14,far from the line,far from the line,13,L0,L1
+side,residual,14,far from the line,safe,7,L0,L1
+side,residual,14,off track,off track,11,L0,L1
+side,residual,14,off track,spin,3,L0,L1
+side,residual,14,off track,wall,1,L0,L1
+side,residual,14,safe,far from the line,4,L0,L1
+side,residual,14,safe,safe,1449,L0,L1
+side,residual,14,safe,spin,3,L0,L1
+side,residual,14,safe,wall,2,L0,L1
+side,residual,14,spin,safe,1,L0,L1
+side,residual,14,spin,spin,9,L0,L1
+side,residual,14,wall,far from the line,7,L0,L1
+side,residual,14,wall,off track,6,L0,L1
+side,residual,14,wall,safe,340,L0,L1
+side,residual,14,wall,spin,24,L0,L1
+side,residual,14,wall,wall,40,L0,L1
+yaw,SlipMPC,8.4,far from the line,far from the line,11,L0,L1
+yaw,SlipMPC,8.4,far from the line,safe,2,L0,L1
+yaw,SlipMPC,8.4,far from the line,spin,2,L0,L1
+yaw,SlipMPC,8.4,off track,off track,1,L0,L1
+yaw,SlipMPC,8.4,off track,safe,1,L0,L1
+yaw,SlipMPC,8.4,off track,spin,2,L0,L1
+yaw,SlipMPC,8.4,off track,wall,1,L0,L1
+yaw,SlipMPC,8.4,safe,safe,365,L0,L1
+yaw,SlipMPC,8.4,safe,spin,1,L0,L1
+yaw,SlipMPC,8.4,spin,spin,26,L0,L1
+yaw,SlipMPC,8.4,spin,wall,4,L0,L1
+yaw,SlipMPC,8.4,wall,far from the line,8,L0,L1
+yaw,SlipMPC,8.4,wall,safe,133,L0,L1
+yaw,SlipMPC,8.4,wall,spin,18,L0,L1
+yaw,SlipMPC,8.4,wall,wall,61,L0,L1
+yaw,SlipMPC,10,far from the line,far from the line,16,L0,L1
+yaw,SlipMPC,10,far from the line,spin,1,L0,L1
+yaw,SlipMPC,10,off track,off track,5,L0,L1
+yaw,SlipMPC,10,off track,spin,2,L0,L1
+yaw,SlipMPC,10,off track,wall,1,L0,L1
+yaw,SlipMPC,10,safe,far from the line,2,L0,L1
+yaw,SlipMPC,10,safe,off track,1,L0,L1
+yaw,SlipMPC,10,safe,safe,249,L0,L1
+yaw,SlipMPC,10,spin,off track,4,L0,L1
+yaw,SlipMPC,10,spin,spin,89,L0,L1
+yaw,SlipMPC,10,spin,wall,6,L0,L1
+yaw,SlipMPC,10,wall,far from the line,12,L0,L1
+yaw,SlipMPC,10,wall,off track,3,L0,L1
+yaw,SlipMPC,10,wall,safe,100,L0,L1
+yaw,SlipMPC,10,wall,spin,23,L0,L1
+yaw,SlipMPC,10,wall,wall,126,L0,L1
+yaw,SlipMPC,12,far from the line,far from the line,28,L0,L1
+yaw,SlipMPC,12,far from the line,off track,1,L0,L1
+yaw,SlipMPC,12,far from the line,safe,2,L0,L1
+yaw,SlipMPC,12,far from the line,spin,2,L0,L1
+yaw,SlipMPC,12,far from the line,wall,1,L0,L1
+yaw,SlipMPC,12,off track,far from the line,2,L0,L1
+yaw,SlipMPC,12,off track,off track,2,L0,L1
+yaw,SlipMPC,12,off track,spin,2,L0,L1
+yaw,SlipMPC,12,safe,far from the line,2,L0,L1
+yaw,SlipMPC,12,safe,safe,152,L0,L1
+yaw,SlipMPC,12,safe,wall,1,L0,L1
+yaw,SlipMPC,12,spin,spin,130,L0,L1
+yaw,SlipMPC,12,spin,wall,3,L0,L1
+yaw,SlipMPC,12,wall,far from the line,9,L0,L1
+yaw,SlipMPC,12,wall,off track,2,L0,L1
+yaw,SlipMPC,12,wall,safe,60,L0,L1
+yaw,SlipMPC,12,wall,spin,45,L0,L1
+yaw,SlipMPC,12,wall,wall,184,L0,L1
+yaw,SlipMPC,14,far from the line,far from the line,24,L0,L1
+yaw,SlipMPC,14,far from the line,off track,2,L0,L1
+yaw,SlipMPC,14,far from the line,safe,9,L0,L1
+yaw,SlipMPC,14,far from the line,spin,2,L0,L1
+yaw,SlipMPC,14,far from the line,wall,1,L0,L1
+yaw,SlipMPC,14,off track,far from the line,2,L0,L1
+yaw,SlipMPC,14,off track,off track,2,L0,L1
+yaw,SlipMPC,14,off track,spin,1,L0,L1
+yaw,SlipMPC,14,safe,far from the line,5,L0,L1
+yaw,SlipMPC,14,safe,safe,122,L0,L1
+yaw,SlipMPC,14,spin,spin,153,L0,L1
+yaw,SlipMPC,14,spin,wall,9,L0,L1
+yaw,SlipMPC,14,wall,far from the line,5,L0,L1
+yaw,SlipMPC,14,wall,off track,1,L0,L1
+yaw,SlipMPC,14,wall,safe,54,L0,L1
+yaw,SlipMPC,14,wall,spin,55,L0,L1
+yaw,SlipMPC,14,wall,wall,185,L0,L1
+yaw,residual,8.4,far from the line,far from the line,17,L0,L1
+yaw,residual,8.4,far from the line,safe,13,L0,L1
+yaw,residual,8.4,far from the line,spin,1,L0,L1
+yaw,residual,8.4,far from the line,wall,1,L0,L1
+yaw,residual,8.4,off track,off track,3,L0,L1
+yaw,residual,8.4,off track,spin,1,L0,L1
+yaw,residual,8.4,safe,far from the line,3,L0,L1
+yaw,residual,8.4,safe,safe,1483,L0,L1
+yaw,residual,8.4,safe,spin,1,L0,L1
+yaw,residual,8.4,spin,far from the line,2,L0,L1
+yaw,residual,8.4,spin,off track,2,L0,L1
+yaw,residual,8.4,spin,safe,1,L0,L1
+yaw,residual,8.4,spin,spin,33,L0,L1
+yaw,residual,8.4,spin,wall,2,L0,L1
+yaw,residual,8.4,wall,far from the line,11,L0,L1
+yaw,residual,8.4,wall,off track,2,L0,L1
+yaw,residual,8.4,wall,safe,297,L0,L1
+yaw,residual,8.4,wall,spin,7,L0,L1
+yaw,residual,8.4,wall,wall,40,L0,L1
+yaw,residual,10,far from the line,far from the line,51,L0,L1
+yaw,residual,10,far from the line,safe,20,L0,L1
+yaw,residual,10,far from the line,spin,5,L0,L1
+yaw,residual,10,off track,far from the line,3,L0,L1
+yaw,residual,10,off track,off track,8,L0,L1
+yaw,residual,10,off track,safe,3,L0,L1
+yaw,residual,10,off track,spin,3,L0,L1
+yaw,residual,10,off track,wall,3,L0,L1
+yaw,residual,10,safe,far from the line,16,L0,L1
+yaw,residual,10,safe,off track,4,L0,L1
+yaw,residual,10,safe,safe,1020,L0,L1
+yaw,residual,10,safe,spin,16,L0,L1
+yaw,residual,10,safe,wall,6,L0,L1
+yaw,residual,10,spin,far from the line,5,L0,L1
+yaw,residual,10,spin,off track,1,L0,L1
+yaw,residual,10,spin,safe,3,L0,L1
+yaw,residual,10,spin,spin,193,L0,L1
+yaw,residual,10,spin,wall,18,L0,L1
+yaw,residual,10,wall,far from the line,19,L0,L1
+yaw,residual,10,wall,off track,10,L0,L1
+yaw,residual,10,wall,safe,273,L0,L1
+yaw,residual,10,wall,spin,67,L0,L1
+yaw,residual,10,wall,wall,173,L0,L1
+yaw,residual,12,far from the line,far from the line,53,L0,L1
+yaw,residual,12,far from the line,off track,2,L0,L1
+yaw,residual,12,far from the line,safe,21,L0,L1
+yaw,residual,12,far from the line,spin,7,L0,L1
+yaw,residual,12,far from the line,wall,4,L0,L1
+yaw,residual,12,off track,far from the line,6,L0,L1
+yaw,residual,12,off track,off track,8,L0,L1
+yaw,residual,12,off track,safe,4,L0,L1
+yaw,residual,12,off track,spin,3,L0,L1
+yaw,residual,12,off track,wall,3,L0,L1
+yaw,residual,12,safe,far from the line,14,L0,L1
+yaw,residual,12,safe,off track,1,L0,L1
+yaw,residual,12,safe,safe,648,L0,L1
+yaw,residual,12,safe,spin,15,L0,L1
+yaw,residual,12,safe,wall,7,L0,L1
+yaw,residual,12,spin,far from the line,5,L0,L1
+yaw,residual,12,spin,off track,3,L0,L1
+yaw,residual,12,spin,safe,4,L0,L1
+yaw,residual,12,spin,spin,399,L0,L1
+yaw,residual,12,spin,wall,25,L0,L1
+yaw,residual,12,wall,far from the line,19,L0,L1
+yaw,residual,12,wall,off track,6,L0,L1
+yaw,residual,12,wall,safe,212,L0,L1
+yaw,residual,12,wall,spin,137,L0,L1
+yaw,residual,12,wall,wall,314,L0,L1
+yaw,residual,14,far from the line,far from the line,47,L0,L1
+yaw,residual,14,far from the line,off track,1,L0,L1
+yaw,residual,14,far from the line,safe,20,L0,L1
+yaw,residual,14,far from the line,spin,7,L0,L1
+yaw,residual,14,far from the line,wall,3,L0,L1
+yaw,residual,14,off track,far from the line,6,L0,L1
+yaw,residual,14,off track,off track,6,L0,L1
+yaw,residual,14,off track,safe,3,L0,L1
+yaw,residual,14,off track,spin,2,L0,L1
+yaw,residual,14,off track,wall,4,L0,L1
+yaw,residual,14,safe,far from the line,9,L0,L1
+yaw,residual,14,safe,off track,4,L0,L1
+yaw,residual,14,safe,safe,547,L0,L1
+yaw,residual,14,safe,spin,11,L0,L1
+yaw,residual,14,safe,wall,8,L0,L1
+yaw,residual,14,spin,far from the line,11,L0,L1
+yaw,residual,14,spin,off track,2,L0,L1
+yaw,residual,14,spin,safe,8,L0,L1
+yaw,residual,14,spin,spin,444,L0,L1
+yaw,residual,14,spin,wall,27,L0,L1
+yaw,residual,14,wall,far from the line,13,L0,L1
+yaw,residual,14,wall,off track,6,L0,L1
+yaw,residual,14,wall,safe,200,L0,L1
+yaw,residual,14,wall,spin,163,L0,L1
+yaw,residual,14,wall,wall,368,L0,L1
+side,SlipMPC,8.4,safe,safe,633,L1,L2
+side,SlipMPC,8.4,spin,spin,5,L1,L2
+side,SlipMPC,8.4,wall,wall,2,L1,L2
+side,SlipMPC,10,far from the line,far from the line,8,L1,L2
+side,SlipMPC,10,far from the line,spin,2,L1,L2
+side,SlipMPC,10,off track,off track,6,L1,L2
+side,SlipMPC,10,off track,spin,1,L1,L2
+side,SlipMPC,10,safe,far from the line,1,L1,L2
+side,SlipMPC,10,safe,safe,553,L1,L2
+side,SlipMPC,10,safe,spin,1,L1,L2
+side,SlipMPC,10,spin,off track,1,L1,L2
+side,SlipMPC,10,spin,spin,43,L1,L2
+side,SlipMPC,10,wall,far from the line,1,L1,L2
+side,SlipMPC,10,wall,safe,3,L1,L2
+side,SlipMPC,10,wall,spin,1,L1,L2
+side,SlipMPC,10,wall,wall,19,L1,L2
+side,SlipMPC,12,far from the line,far from the line,10,L1,L2
+side,SlipMPC,12,off track,off track,11,L1,L2
+side,SlipMPC,12,off track,wall,3,L1,L2
+side,SlipMPC,12,safe,far from the line,2,L1,L2
+side,SlipMPC,12,safe,safe,489,L1,L2
+side,SlipMPC,12,spin,spin,77,L1,L2
+side,SlipMPC,12,spin,wall,1,L1,L2
+side,SlipMPC,12,wall,safe,1,L1,L2
+side,SlipMPC,12,wall,spin,1,L1,L2
+side,SlipMPC,12,wall,wall,37,L1,L2
+side,SlipMPC,14,far from the line,far from the line,13,L1,L2
+side,SlipMPC,14,far from the line,off track,1,L1,L2
+side,SlipMPC,14,far from the line,spin,1,L1,L2
+side,SlipMPC,14,off track,off track,10,L1,L2
+side,SlipMPC,14,off track,spin,1,L1,L2
+side,SlipMPC,14,off track,wall,1,L1,L2
+side,SlipMPC,14,safe,safe,434,L1,L2
+side,SlipMPC,14,spin,spin,101,L1,L2
+side,SlipMPC,14,wall,safe,3,L1,L2
+side,SlipMPC,14,wall,spin,3,L1,L2
+side,SlipMPC,14,wall,wall,64,L1,L2
+side,residual,8.4,far from the line,far from the line,1,L1,L2
+side,residual,8.4,safe,safe,1919,L1,L2
+side,residual,10,far from the line,far from the line,14,L1,L2
+side,residual,10,far from the line,safe,2,L1,L2
+side,residual,10,far from the line,spin,1,L1,L2
+side,residual,10,off track,far from the line,1,L1,L2
+side,residual,10,off track,off track,8,L1,L2
+side,residual,10,safe,far from the line,1,L1,L2
+side,residual,10,safe,safe,1867,L1,L2
+side,residual,10,safe,spin,1,L1,L2
+side,residual,10,safe,wall,3,L1,L2
+side,residual,10,spin,spin,4,L1,L2
+side,residual,10,wall,wall,18,L1,L2
+side,residual,12,far from the line,far from the line,22,L1,L2
+side,residual,12,far from the line,off track,1,L1,L2
+side,residual,12,far from the line,safe,2,L1,L2
+side,residual,12,off track,off track,13,L1,L2
+side,residual,12,off track,spin,1,L1,L2
+side,residual,12,safe,safe,1803,L1,L2
+side,residual,12,safe,spin,1,L1,L2
+side,residual,12,safe,wall,1,L1,L2
+side,residual,12,spin,off track,2,L1,L2
+side,residual,12,spin,spin,29,L1,L2
+side,residual,12,wall,off track,1,L1,L2
+side,residual,12,wall,safe,1,L1,L2
+side,residual,12,wall,spin,1,L1,L2
+side,residual,12,wall,wall,42,L1,L2
+side,residual,14,far from the line,far from the line,22,L1,L2
+side,residual,14,far from the line,safe,2,L1,L2
+side,residual,14,off track,off track,15,L1,L2
+side,residual,14,off track,wall,2,L1,L2
+side,residual,14,safe,far from the line,1,L1,L2
+side,residual,14,safe,off track,1,L1,L2
+side,residual,14,safe,safe,1794,L1,L2
+side,residual,14,safe,wall,1,L1,L2
+side,residual,14,spin,spin,38,L1,L2
+side,residual,14,spin,wall,1,L1,L2
+side,residual,14,wall,wall,43,L1,L2
+yaw,SlipMPC,8.4,far from the line,far from the line,19,L1,L2
+yaw,SlipMPC,8.4,off track,off track,1,L1,L2
+yaw,SlipMPC,8.4,safe,safe,501,L1,L2
+yaw,SlipMPC,8.4,spin,spin,51,L1,L2
+yaw,SlipMPC,8.4,spin,wall,1,L1,L2
+yaw,SlipMPC,8.4,wall,safe,1,L1,L2
+yaw,SlipMPC,8.4,wall,wall,66,L1,L2
+yaw,SlipMPC,10,far from the line,far from the line,27,L1,L2
+yaw,SlipMPC,10,far from the line,safe,1,L1,L2
+yaw,SlipMPC,10,far from the line,spin,2,L1,L2
+yaw,SlipMPC,10,off track,far from the line,1,L1,L2
+yaw,SlipMPC,10,off track,off track,11,L1,L2
+yaw,SlipMPC,10,off track,wall,1,L1,L2
+yaw,SlipMPC,10,safe,safe,348,L1,L2
+yaw,SlipMPC,10,safe,wall,1,L1,L2
+yaw,SlipMPC,10,spin,spin,113,L1,L2
+yaw,SlipMPC,10,spin,wall,2,L1,L2
+yaw,SlipMPC,10,wall,off track,1,L1,L2
+yaw,SlipMPC,10,wall,safe,1,L1,L2
+yaw,SlipMPC,10,wall,spin,2,L1,L2
+yaw,SlipMPC,10,wall,wall,129,L1,L2
+yaw,SlipMPC,12,far from the line,far from the line,38,L1,L2
+yaw,SlipMPC,12,far from the line,safe,2,L1,L2
+yaw,SlipMPC,12,far from the line,wall,1,L1,L2
+yaw,SlipMPC,12,off track,off track,5,L1,L2
+yaw,SlipMPC,12,safe,far from the line,1,L1,L2
+yaw,SlipMPC,12,safe,safe,211,L1,L2
+yaw,SlipMPC,12,safe,spin,1,L1,L2
+yaw,SlipMPC,12,safe,wall,1,L1,L2
+yaw,SlipMPC,12,spin,off track,1,L1,L2
+yaw,SlipMPC,12,spin,spin,180,L1,L2
+yaw,SlipMPC,12,spin,wall,1,L1,L2
+yaw,SlipMPC,12,wall,safe,1,L1,L2
+yaw,SlipMPC,12,wall,spin,2,L1,L2
+yaw,SlipMPC,12,wall,wall,187,L1,L2
+yaw,SlipMPC,14,far from the line,far from the line,34,L1,L2
+yaw,SlipMPC,14,far from the line,safe,1,L1,L2
+yaw,SlipMPC,14,far from the line,wall,1,L1,L2
+yaw,SlipMPC,14,off track,off track,5,L1,L2
+yaw,SlipMPC,14,safe,far from the line,2,L1,L2
+yaw,SlipMPC,14,safe,safe,183,L1,L2
+yaw,SlipMPC,14,spin,spin,208,L1,L2
+yaw,SlipMPC,14,spin,wall,3,L1,L2
+yaw,SlipMPC,14,wall,safe,1,L1,L2
+yaw,SlipMPC,14,wall,spin,3,L1,L2
+yaw,SlipMPC,14,wall,wall,191,L1,L2
+yaw,residual,8.4,far from the line,far from the line,26,L1,L2
+yaw,residual,8.4,far from the line,off track,2,L1,L2
+yaw,residual,8.4,far from the line,safe,1,L1,L2
+yaw,residual,8.4,far from the line,spin,3,L1,L2
+yaw,residual,8.4,far from the line,wall,1,L1,L2
+yaw,residual,8.4,off track,off track,6,L1,L2
+yaw,residual,8.4,off track,spin,1,L1,L2
+yaw,residual,8.4,safe,far from the line,4,L1,L2
+yaw,residual,8.4,safe,safe,1786,L1,L2
+yaw,residual,8.4,safe,spin,2,L1,L2
+yaw,residual,8.4,safe,wall,2,L1,L2
+yaw,residual,8.4,spin,off track,1,L1,L2
+yaw,residual,8.4,spin,spin,41,L1,L2
+yaw,residual,8.4,spin,wall,1,L1,L2
+yaw,residual,8.4,wall,far from the line,1,L1,L2
+yaw,residual,8.4,wall,wall,42,L1,L2
+yaw,residual,10,far from the line,far from the line,87,L1,L2
+yaw,residual,10,far from the line,safe,4,L1,L2
+yaw,residual,10,far from the line,spin,2,L1,L2
+yaw,residual,10,far from the line,wall,1,L1,L2
+yaw,residual,10,off track,off track,19,L1,L2
+yaw,residual,10,off track,safe,1,L1,L2
+yaw,residual,10,off track,spin,1,L1,L2
+yaw,residual,10,off track,wall,2,L1,L2
+yaw,residual,10,safe,far from the line,1,L1,L2
+yaw,residual,10,safe,off track,1,L1,L2
+yaw,residual,10,safe,safe,1313,L1,L2
+yaw,residual,10,safe,spin,1,L1,L2
+yaw,residual,10,safe,wall,3,L1,L2
+yaw,residual,10,spin,off track,2,L1,L2
+yaw,residual,10,spin,safe,2,L1,L2
+yaw,residual,10,spin,spin,275,L1,L2
+yaw,residual,10,spin,wall,5,L1,L2
+yaw,residual,10,wall,far from the line,1,L1,L2
+yaw,residual,10,wall,off track,1,L1,L2
+yaw,residual,10,wall,safe,1,L1,L2
+yaw,residual,10,wall,spin,5,L1,L2
+yaw,residual,10,wall,wall,192,L1,L2
+yaw,residual,12,far from the line,far from the line,87,L1,L2
+yaw,residual,12,far from the line,safe,3,L1,L2
+yaw,residual,12,far from the line,spin,6,L1,L2
+yaw,residual,12,far from the line,wall,1,L1,L2
+yaw,residual,12,off track,far from the line,1,L1,L2
+yaw,residual,12,off track,off track,12,L1,L2
+yaw,residual,12,off track,safe,4,L1,L2
+yaw,residual,12,off track,spin,1,L1,L2
+yaw,residual,12,off track,wall,2,L1,L2
+yaw,residual,12,safe,far from the line,2,L1,L2
+yaw,residual,12,safe,off track,2,L1,L2
+yaw,residual,12,safe,safe,883,L1,L2
+yaw,residual,12,safe,spin,1,L1,L2
+yaw,residual,12,safe,wall,1,L1,L2
+yaw,residual,12,spin,far from the line,4,L1,L2
+yaw,residual,12,spin,off track,2,L1,L2
+yaw,residual,12,spin,spin,546,L1,L2
+yaw,residual,12,spin,wall,9,L1,L2
+yaw,residual,12,wall,far from the line,3,L1,L2
+yaw,residual,12,wall,off track,2,L1,L2
+yaw,residual,12,wall,safe,5,L1,L2
+yaw,residual,12,wall,spin,4,L1,L2
+yaw,residual,12,wall,wall,339,L1,L2
+yaw,residual,14,far from the line,far from the line,73,L1,L2
+yaw,residual,14,far from the line,off track,1,L1,L2
+yaw,residual,14,far from the line,safe,4,L1,L2
+yaw,residual,14,far from the line,spin,7,L1,L2
+yaw,residual,14,far from the line,wall,1,L1,L2
+yaw,residual,14,off track,far from the line,4,L1,L2
+yaw,residual,14,off track,off track,11,L1,L2
+yaw,residual,14,off track,safe,3,L1,L2
+yaw,residual,14,off track,spin,1,L1,L2
+yaw,residual,14,safe,far from the line,4,L1,L2
+yaw,residual,14,safe,off track,3,L1,L2
+yaw,residual,14,safe,safe,768,L1,L2
+yaw,residual,14,safe,spin,2,L1,L2
+yaw,residual,14,safe,wall,1,L1,L2
+yaw,residual,14,spin,far from the line,5,L1,L2
+yaw,residual,14,spin,off track,3,L1,L2
+yaw,residual,14,spin,safe,1,L1,L2
+yaw,residual,14,spin,spin,608,L1,L2
+yaw,residual,14,spin,wall,10,L1,L2
+yaw,residual,14,wall,off track,2,L1,L2
+yaw,residual,14,wall,safe,2,L1,L2
+yaw,residual,14,wall,spin,16,L1,L2
+yaw,residual,14,wall,wall,390,L1,L2
+side,SlipMPC,8.4,off track,safe,1,L0,L2
+side,SlipMPC,8.4,safe,safe,493,L0,L2
+side,SlipMPC,8.4,safe,wall,1,L0,L2
+side,SlipMPC,8.4,spin,safe,1,L0,L2
+side,SlipMPC,8.4,spin,spin,2,L0,L2
+side,SlipMPC,8.4,wall,safe,135,L0,L2
+side,SlipMPC,8.4,wall,spin,2,L0,L2
+side,SlipMPC,8.4,wall,wall,1,L0,L2
+side,SlipMPC,10,far from the line,far from the line,7,L0,L2
+side,SlipMPC,10,far from the line,safe,4,L0,L2
+side,SlipMPC,10,far from the line,spin,1,L0,L2
+side,SlipMPC,10,off track,off track,4,L0,L2
+side,SlipMPC,10,off track,spin,2,L0,L2
+side,SlipMPC,10,safe,far from the line,1,L0,L2
+side,SlipMPC,10,safe,safe,395,L0,L2
+side,SlipMPC,10,spin,spin,14,L0,L2
+side,SlipMPC,10,wall,far from the line,2,L0,L2
+side,SlipMPC,10,wall,off track,3,L0,L2
+side,SlipMPC,10,wall,safe,157,L0,L2
+side,SlipMPC,10,wall,spin,31,L0,L2
+side,SlipMPC,10,wall,wall,19,L0,L2
+side,SlipMPC,12,far from the line,far from the line,3,L0,L2
+side,SlipMPC,12,off track,far from the line,1,L0,L2
+side,SlipMPC,12,off track,off track,4,L0,L2
+side,SlipMPC,12,off track,safe,1,L0,L2
+side,SlipMPC,12,off track,spin,2,L0,L2
+side,SlipMPC,12,safe,far from the line,3,L0,L2
+side,SlipMPC,12,safe,off track,1,L0,L2
+side,SlipMPC,12,safe,safe,340,L0,L2
+side,SlipMPC,12,spin,off track,3,L0,L2
+side,SlipMPC,12,spin,spin,21,L0,L2
+side,SlipMPC,12,wall,far from the line,5,L0,L2
+side,SlipMPC,12,wall,off track,3,L0,L2
+side,SlipMPC,12,wall,safe,149,L0,L2
+side,SlipMPC,12,wall,spin,51,L0,L2
+side,SlipMPC,12,wall,wall,41,L0,L2
+side,SlipMPC,14,far from the line,far from the line,1,L0,L2
+side,SlipMPC,14,far from the line,off track,1,L0,L2
+side,SlipMPC,14,far from the line,safe,1,L0,L2
+side,SlipMPC,14,off track,far from the line,2,L0,L2
+side,SlipMPC,14,off track,off track,5,L0,L2
+side,SlipMPC,14,off track,spin,3,L0,L2
+side,SlipMPC,14,safe,far from the line,3,L0,L2
+side,SlipMPC,14,safe,safe,305,L0,L2
+side,SlipMPC,14,safe,wall,1,L0,L2
+side,SlipMPC,14,spin,off track,1,L0,L2
+side,SlipMPC,14,spin,spin,26,L0,L2
+side,SlipMPC,14,wall,far from the line,7,L0,L2
+side,SlipMPC,14,wall,off track,4,L0,L2
+side,SlipMPC,14,wall,safe,131,L0,L2
+side,SlipMPC,14,wall,spin,77,L0,L2
+side,SlipMPC,14,wall,wall,64,L0,L2
+side,residual,8.4,far from the line,far from the line,1,L0,L2
+side,residual,8.4,safe,safe,1634,L0,L2
+side,residual,8.4,wall,safe,285,L0,L2
+side,residual,10,far from the line,far from the line,11,L0,L2
+side,residual,10,far from the line,safe,2,L0,L2
+side,residual,10,off track,off track,3,L0,L2
+side,residual,10,off track,safe,2,L0,L2
+side,residual,10,safe,far from the line,2,L0,L2
+side,residual,10,safe,off track,2,L0,L2
+side,residual,10,safe,safe,1553,L0,L2
+side,residual,10,safe,spin,1,L0,L2
+side,residual,10,safe,wall,1,L0,L2
+side,residual,10,spin,spin,2,L0,L2
+side,residual,10,spin,wall,1,L0,L2
+side,residual,10,wall,far from the line,3,L0,L2
+side,residual,10,wall,off track,3,L0,L2
+side,residual,10,wall,safe,312,L0,L2
+side,residual,10,wall,spin,3,L0,L2
+side,residual,10,wall,wall,19,L0,L2
+side,residual,12,far from the line,far from the line,8,L0,L2
+side,residual,12,far from the line,safe,5,L0,L2
+side,residual,12,off track,off track,10,L0,L2
+side,residual,12,off track,wall,1,L0,L2
+side,residual,12,safe,far from the line,6,L0,L2
+side,residual,12,safe,off track,1,L0,L2
+side,residual,12,safe,safe,1480,L0,L2
+side,residual,12,safe,spin,4,L0,L2
+side,residual,12,safe,wall,2,L0,L2
+side,residual,12,spin,off track,2,L0,L2
+side,residual,12,spin,safe,2,L0,L2
+side,residual,12,spin,spin,6,L0,L2
+side,residual,12,spin,wall,1,L0,L2
+side,residual,12,wall,far from the line,8,L0,L2
+side,residual,12,wall,off track,4,L0,L2
+side,residual,12,wall,safe,319,L0,L2
+side,residual,12,wall,spin,22,L0,L2
+side,residual,12,wall,wall,39,L0,L2
+side,residual,14,far from the line,far from the line,11,L0,L2
+side,residual,14,far from the line,off track,1,L0,L2
+side,residual,14,far from the line,safe,8,L0,L2
+side,residual,14,off track,off track,11,L0,L2
+side,residual,14,off track,spin,3,L0,L2
+side,residual,14,off track,wall,1,L0,L2
+side,residual,14,safe,far from the line,5,L0,L2
+side,residual,14,safe,safe,1448,L0,L2
+side,residual,14,safe,spin,3,L0,L2
+side,residual,14,safe,wall,2,L0,L2
+side,residual,14,spin,safe,1,L0,L2
+side,residual,14,spin,spin,8,L0,L2
+side,residual,14,spin,wall,1,L0,L2
+side,residual,14,wall,far from the line,7,L0,L2
+side,residual,14,wall,off track,4,L0,L2
+side,residual,14,wall,safe,339,L0,L2
+side,residual,14,wall,spin,24,L0,L2
+side,residual,14,wall,wall,43,L0,L2
+yaw,SlipMPC,8.4,far from the line,far from the line,11,L0,L2
+yaw,SlipMPC,8.4,far from the line,safe,2,L0,L2
+yaw,SlipMPC,8.4,far from the line,spin,2,L0,L2
+yaw,SlipMPC,8.4,off track,off track,1,L0,L2
+yaw,SlipMPC,8.4,off track,safe,1,L0,L2
+yaw,SlipMPC,8.4,off track,spin,2,L0,L2
+yaw,SlipMPC,8.4,off track,wall,1,L0,L2
+yaw,SlipMPC,8.4,safe,safe,365,L0,L2
+yaw,SlipMPC,8.4,safe,wall,1,L0,L2
+yaw,SlipMPC,8.4,spin,spin,26,L0,L2
+yaw,SlipMPC,8.4,spin,wall,4,L0,L2
+yaw,SlipMPC,8.4,wall,far from the line,8,L0,L2
+yaw,SlipMPC,8.4,wall,safe,134,L0,L2
+yaw,SlipMPC,8.4,wall,spin,18,L0,L2
+yaw,SlipMPC,8.4,wall,wall,60,L0,L2
+yaw,SlipMPC,10,far from the line,far from the line,15,L0,L2
+yaw,SlipMPC,10,far from the line,spin,2,L0,L2
+yaw,SlipMPC,10,off track,off track,5,L0,L2
+yaw,SlipMPC,10,off track,spin,2,L0,L2
+yaw,SlipMPC,10,off track,wall,1,L0,L2
+yaw,SlipMPC,10,safe,far from the line,2,L0,L2
+yaw,SlipMPC,10,safe,off track,1,L0,L2
+yaw,SlipMPC,10,safe,safe,249,L0,L2
+yaw,SlipMPC,10,spin,off track,4,L0,L2
+yaw,SlipMPC,10,spin,spin,89,L0,L2
+yaw,SlipMPC,10,spin,wall,6,L0,L2
+yaw,SlipMPC,10,wall,far from the line,11,L0,L2
+yaw,SlipMPC,10,wall,off track,2,L0,L2
+yaw,SlipMPC,10,wall,safe,101,L0,L2
+yaw,SlipMPC,10,wall,spin,24,L0,L2
+yaw,SlipMPC,10,wall,wall,126,L0,L2
+yaw,SlipMPC,12,far from the line,far from the line,27,L0,L2
+yaw,SlipMPC,12,far from the line,off track,1,L0,L2
+yaw,SlipMPC,12,far from the line,safe,3,L0,L2
+yaw,SlipMPC,12,far from the line,spin,2,L0,L2
+yaw,SlipMPC,12,far from the line,wall,1,L0,L2
+yaw,SlipMPC,12,off track,far from the line,2,L0,L2
+yaw,SlipMPC,12,off track,off track,2,L0,L2
+yaw,SlipMPC,12,off track,spin,2,L0,L2
+yaw,SlipMPC,12,safe,far from the line,2,L0,L2
+yaw,SlipMPC,12,safe,safe,152,L0,L2
+yaw,SlipMPC,12,safe,wall,1,L0,L2
+yaw,SlipMPC,12,spin,spin,130,L0,L2
+yaw,SlipMPC,12,spin,wall,3,L0,L2
+yaw,SlipMPC,12,wall,far from the line,8,L0,L2
+yaw,SlipMPC,12,wall,off track,3,L0,L2
+yaw,SlipMPC,12,wall,safe,59,L0,L2
+yaw,SlipMPC,12,wall,spin,46,L0,L2
+yaw,SlipMPC,12,wall,wall,184,L0,L2
+yaw,SlipMPC,14,far from the line,far from the line,25,L0,L2
+yaw,SlipMPC,14,far from the line,off track,2,L0,L2
+yaw,SlipMPC,14,far from the line,safe,8,L0,L2
+yaw,SlipMPC,14,far from the line,spin,2,L0,L2
+yaw,SlipMPC,14,far from the line,wall,1,L0,L2
+yaw,SlipMPC,14,off track,far from the line,2,L0,L2
+yaw,SlipMPC,14,off track,off track,2,L0,L2
+yaw,SlipMPC,14,off track,spin,1,L0,L2
+yaw,SlipMPC,14,safe,far from the line,5,L0,L2
+yaw,SlipMPC,14,safe,safe,122,L0,L2
+yaw,SlipMPC,14,spin,spin,153,L0,L2
+yaw,SlipMPC,14,spin,wall,9,L0,L2
+yaw,SlipMPC,14,wall,far from the line,4,L0,L2
+yaw,SlipMPC,14,wall,off track,1,L0,L2
+yaw,SlipMPC,14,wall,safe,55,L0,L2
+yaw,SlipMPC,14,wall,spin,55,L0,L2
+yaw,SlipMPC,14,wall,wall,185,L0,L2
+yaw,residual,8.4,far from the line,far from the line,16,L0,L2
+yaw,residual,8.4,far from the line,safe,12,L0,L2
+yaw,residual,8.4,far from the line,spin,3,L0,L2
+yaw,residual,8.4,far from the line,wall,1,L0,L2
+yaw,residual,8.4,off track,off track,3,L0,L2
+yaw,residual,8.4,off track,spin,1,L0,L2
+yaw,residual,8.4,safe,far from the line,4,L0,L2
+yaw,residual,8.4,safe,safe,1480,L0,L2
+yaw,residual,8.4,safe,spin,2,L0,L2
+yaw,residual,8.4,safe,wall,1,L0,L2
+yaw,residual,8.4,spin,far from the line,1,L0,L2
+yaw,residual,8.4,spin,off track,4,L0,L2
+yaw,residual,8.4,spin,safe,1,L0,L2
+yaw,residual,8.4,spin,spin,32,L0,L2
+yaw,residual,8.4,spin,wall,2,L0,L2
+yaw,residual,8.4,wall,far from the line,10,L0,L2
+yaw,residual,8.4,wall,off track,2,L0,L2
+yaw,residual,8.4,wall,safe,294,L0,L2
+yaw,residual,8.4,wall,spin,9,L0,L2
+yaw,residual,8.4,wall,wall,42,L0,L2
+yaw,residual,10,far from the line,far from the line,50,L0,L2
+yaw,residual,10,far from the line,safe,21,L0,L2
+yaw,residual,10,far from the line,spin,4,L0,L2
+yaw,residual,10,far from the line,wall,1,L0,L2
+yaw,residual,10,off track,far from the line,3,L0,L2
+yaw,residual,10,off track,off track,6,L0,L2
+yaw,residual,10,off track,safe,3,L0,L2
+yaw,residual,10,off track,spin,5,L0,L2
+yaw,residual,10,off track,wall,3,L0,L2
+yaw,residual,10,safe,far from the line,14,L0,L2
+yaw,residual,10,safe,off track,3,L0,L2
+yaw,residual,10,safe,safe,1022,L0,L2
+yaw,residual,10,safe,spin,17,L0,L2
+yaw,residual,10,safe,wall,6,L0,L2
+yaw,residual,10,spin,far from the line,4,L0,L2
+yaw,residual,10,spin,off track,2,L0,L2
+yaw,residual,10,spin,safe,3,L0,L2
+yaw,residual,10,spin,spin,194,L0,L2
+yaw,residual,10,spin,wall,17,L0,L2
+yaw,residual,10,wall,far from the line,18,L0,L2
+yaw,residual,10,wall,off track,12,L0,L2
+yaw,residual,10,wall,safe,272,L0,L2
+yaw,residual,10,wall,spin,64,L0,L2
+yaw,residual,10,wall,wall,176,L0,L2
+yaw,residual,12,far from the line,far from the line,53,L0,L2
+yaw,residual,12,far from the line,off track,1,L0,L2
+yaw,residual,12,far from the line,safe,21,L0,L2
+yaw,residual,12,far from the line,spin,8,L0,L2
+yaw,residual,12,far from the line,wall,4,L0,L2
+yaw,residual,12,off track,far from the line,4,L0,L2
+yaw,residual,12,off track,off track,9,L0,L2
+yaw,residual,12,off track,safe,5,L0,L2
+yaw,residual,12,off track,spin,4,L0,L2
+yaw,residual,12,off track,wall,2,L0,L2
+yaw,residual,12,safe,far from the line,15,L0,L2
+yaw,residual,12,safe,off track,2,L0,L2
+yaw,residual,12,safe,safe,647,L0,L2
+yaw,residual,12,safe,spin,15,L0,L2
+yaw,residual,12,safe,wall,6,L0,L2
+yaw,residual,12,spin,far from the line,6,L0,L2
+yaw,residual,12,spin,off track,3,L0,L2
+yaw,residual,12,spin,safe,5,L0,L2
+yaw,residual,12,spin,spin,392,L0,L2
+yaw,residual,12,spin,wall,30,L0,L2
+yaw,residual,12,wall,far from the line,19,L0,L2
+yaw,residual,12,wall,off track,3,L0,L2
+yaw,residual,12,wall,safe,217,L0,L2
+yaw,residual,12,wall,spin,139,L0,L2
+yaw,residual,12,wall,wall,310,L0,L2
+yaw,residual,14,far from the line,far from the line,45,L0,L2
+yaw,residual,14,far from the line,safe,20,L0,L2
+yaw,residual,14,far from the line,spin,10,L0,L2
+yaw,residual,14,far from the line,wall,3,L0,L2
+yaw,residual,14,off track,far from the line,8,L0,L2
+yaw,residual,14,off track,off track,6,L0,L2
+yaw,residual,14,off track,safe,2,L0,L2
+yaw,residual,14,off track,spin,2,L0,L2
+yaw,residual,14,off track,wall,3,L0,L2
+yaw,residual,14,safe,far from the line,10,L0,L2
+yaw,residual,14,safe,off track,4,L0,L2
+yaw,residual,14,safe,safe,548,L0,L2
+yaw,residual,14,safe,spin,12,L0,L2
+yaw,residual,14,safe,wall,5,L0,L2
+yaw,residual,14,spin,far from the line,11,L0,L2
+yaw,residual,14,spin,off track,2,L0,L2
+yaw,residual,14,spin,safe,8,L0,L2
+yaw,residual,14,spin,spin,441,L0,L2
+yaw,residual,14,spin,wall,30,L0,L2
+yaw,residual,14,wall,far from the line,12,L0,L2
+yaw,residual,14,wall,off track,8,L0,L2
+yaw,residual,14,wall,safe,200,L0,L2
+yaw,residual,14,wall,spin,169,L0,L2
+yaw,residual,14,wall,wall,361,L0,L2

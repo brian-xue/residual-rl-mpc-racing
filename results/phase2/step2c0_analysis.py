@@ -16,6 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
 
 HERE = pathlib.Path(__file__).parent
 sys.path[:0] = [str(HERE)]
@@ -25,7 +26,7 @@ from step15_analysis import CASE, GRID, INK, MUTED, interval  # noqa: E402
 
 FIG, OUT = HERE.parents[1] / "docs/assets/phase2", HERE / "step2c0_tables"
 C, R = run.C, run.C["rules"]
-FAMS, BLUE, ORANGE, GREEN, GREY = ("SlipMPC", "residual"), "#2a78d6", "#eb6834", "#1f8a5b", "#8a8a84"
+FAMS, BLUE, ORANGE, SEARCH, GREY = ("SlipMPC", "residual"), "#2a78d6", "#eb6834", "#8c1d5b", "#8a8a84"
 AIDS = ["line", "speed", "track", "corner", "place", "controller", "mu_scale", "kind", "level", "side"]
 
 
@@ -117,7 +118,33 @@ def features(a: pd.DataFrame) -> pd.DataFrame:
     a = a.assign(how=np.where(a.failure == "", "safe", "failed"))
     f = lambda x: pd.Series(dict(runs=len(x), sideslip_max=x.beta_max.median(), rotation_max=x.max_dr.median(), rear_full=100 * (x.use_r >= 0.99).mean(), front_full=100 * (x.use_f >= 0.99).mean(), steer_angle_limit=100 * (x.angle_limited > 0).mean(), steer_rate_limit=100 * (x.rate_limited > 0).mean(),  # noqa: E731
                                  mpc_slack=100 * (x.slack > 0.01).mean(), residual_limit=100 * (x.residual_full > 0).mean(), lag=x["lag"].median(), swings_0=100 * (x.swings == 0).mean(), swings_1=100 * (x.swings == 1).mean(), swings_2_more=100 * (x.swings >= 2).mean(), fail_t=x.fail_t.median(), fail_m=x.fail_m.median()))
-    return pd.concat([a.groupby(["family", "speed", "how"]).apply(f, include_groups=False).reset_index(), a[a.failure != ""].groupby(["family", "failure"]).apply(f, include_groups=False).reset_index().rename(columns=dict(failure="how")).assign(speed=np.nan)], ignore_index=True)
+    return pd.concat([a.groupby(["family", "speed", "how"]).apply(f, include_groups=False).reset_index(), a.groupby(["family", "mu_scale", "how"]).apply(f, include_groups=False).reset_index(),
+                      a[a.failure != ""].groupby(["family", "failure"]).apply(f, include_groups=False).reset_index().rename(columns=dict(failure="how"))], ignore_index=True)
+
+
+def before(d: pd.DataFrame) -> pd.DataFrame:
+    """How often a push fails by where it comes and by the share of the rear grip that the car uses in the moment it comes, with the acceleration it asks for."""
+    z = d[d.k == 0].assign(bad=lambda x: x.failure != "", busy=lambda x: x.use_r > 0.25)
+    rows = [dict(split=name, value=v, family=fam, runs=len(g), failed=100 * g.bad.mean(), use_r_failed=g[g.bad].use_r.median(), use_r_safe=g[~g.bad].use_r.median(), accel_failed=g[g.bad].accel_cmd.median(), accel_safe=g[~g.bad].accel_cmd.median())
+            for name, by in (("place", "place"), ("more than 25% of the rear grip in use", "busy")) for (fam, v), g in z.groupby(["family", by])]
+    return pd.DataFrame(rows)
+
+
+def together(a: pd.DataFrame, b: pd.DataFrame, apart=(0.5, 0.05)) -> pd.DataFrame:
+    """The same pushes on two lines, by how they end on them: when the two runs part (yaw rate deviation by more than ``apart[0]`` rad/s or sideslip by more than
+    ``apart[1]`` rad), when the first of them is over, and the state of both in the last instant that both have. Signals reach to 0.6 s after the push begins."""
+    ids, cols = [x for x in AIDS if x != "line"], ["rotation", "sideslip", "use_r", "use_f", "counter"]
+    a, b = (aligned(x)[[*ids, "k", "failure", *cols]] for x in (a, b))
+    m = a[a.k >= 0].merge(b, on=[*ids, "k"], suffixes=("_a", "_b"))
+    m["apart"] = ((m.rotation_a - m.rotation_b).abs() > apart[0]) | ((m.sideslip_a - m.sideslip_b).abs() > apart[1])
+    how = lambda x: x.map(lambda f: "safe" if f == "" else {"wall_collision": "wall", "spin": "spin"}.get(f, "other"))  # noqa: E731
+    m = m.sort_values([*ids, "k"]).assign(a=how(m.failure_a), b=how(m.failure_b))
+    g = m.groupby(ids, sort=False)
+    last = g.last().assign(parts=g.apply(lambda x: 0.05 * x.k[x.apart].min() if x.apart.any() else np.nan, include_groups=False), both=0.05 * g.k.max())
+    last["family"] = np.where(last.index.get_level_values("controller") == "slip-mpc", "SlipMPC", "residual")
+    rows = [dict(family=f, a=x, b=y, pushes=len(z), parted=100 * z.parts.notna().mean(), parts=z.parts.median(), both=z.both.median(), **{f"{c}_{q}": z[f"{c}_{q}"].median() for c in cols for q in "ab"},
+                 rear_full_a=100 * (z.use_r_a >= 0.99).mean(), rear_full_b=100 * (z.use_r_b >= 0.99).mean()) for (f, x, y), z in last.groupby(["family", "a", "b"])]
+    return pd.DataFrame(rows).sort_values(["family", "pushes"], ascending=[True, False])
 
 
 # ------------------------------------------------------------------------------------------------ how a push ends on two lines, with and without walls
@@ -248,7 +275,7 @@ def by_case(act: pd.DataFrame, q: pd.DataFrame) -> pd.DataFrame:
     t["anything"] = t.steering | t.R2 | t.R3 | t.throttle | t.search_both
     t["at_push"] = z["both", False, 0]
     t["foreseen"] = pd.concat([z["both", False, k] for k in C["search"]["first"] if k < 0], axis=1).any(axis=1)
-    return with_cases(t.reset_index().drop(columns="R0"))
+    return with_cases(t.reset_index())
 
 
 def unions(c: pd.DataFrame) -> pd.DataFrame:
@@ -263,6 +290,29 @@ def reasons(c: pd.DataFrame) -> pd.DataFrame:
     for text, yes in reversed(rules):
         why[yes.astype(bool)] = text
     return c.assign(reason=why)
+
+
+def edge(sig: pd.DataFrame, c: pd.DataFrame) -> pd.DataFrame:
+    """ADDED AFTER THE RESULTS. By the yaw rate deviation at the end of the push: how many pushes fail, and how many of the drawn failed ones steering alone saves."""
+    q = aligned(sig)
+    q = q[q.k == 2].assign(bad=lambda x: x.failure != "", bin=lambda x: pd.cut(x.rotation, [-9, 3.5, 4.0, 4.5, 99], labels=["up to 3.5", "3.5 to 4", "4 to 4.5", "above 4.5"]), road=lambda x: np.where(x.mu_scale < 0.7, "slippery", "good"))
+    ids = ["speed", "track", "corner", "place", "controller", "mu_scale", "level", "side"]
+    z = cases().merge(q[[*ids, "bin", "road"]], on=ids).merge(c[["case", "steering"]], on="case")
+    return pd.DataFrame([dict(bin=b, road=r, runs=len(g), failed=100 * g.bad.mean(), drawn=int(((z.bin == b) & (z.road == r)).sum()), steering=int(z[(z.bin == b) & (z.road == r)].steering.sum())) for (b, r), g in q.groupby(["bin", "road"], observed=True)])
+
+
+def for_all(c: pd.DataFrame, others: dict, draws=4000) -> pd.DataFrame:
+    """ADDED AFTER THE RESULTS. The drawn cases weigh every family, speed and friction level alike; here each of these strata weighs as much as it has failed
+    pushes on the line. ``others``: more yes/no columns by case. Bootstrap interval over the drawn cases of each stratum."""
+    n = pd.read_csv(run.families.ROOT / "benchmarks/phase2_step2c0/strata.csv").set_index(["family", "speed", "mu_scale"]).failed
+    c, rng, rows = c.assign(**{k: c.case.map(v).astype(bool) for k, v in others.items()}), np.random.default_rng(1), []
+    for k in ("R0", "R1", "R2", "throttle", "R3", "search_steer", "search_both", "steering", "anything", "search_instant", *others):
+        for fam, g in [("all", c), *c.groupby("family")]:
+            h = [(n[i], z[k].to_numpy(float)) for i, z in g.groupby(["family", "stratum_speed", "stratum_mu"])]
+            w = sum(a for a, _ in h)
+            boot = sum(a * x[rng.integers(0, len(x), (draws, len(x)))].mean(axis=1) for a, x in h) / w
+            rows.append(dict(kind=k, family=fam, failed=w, percent=100 * sum(a * x.mean() for a, x in h) / w, lo=100 * np.quantile(boot, 0.025), hi=100 * np.quantile(boot, 0.975)))
+    return pd.DataFrame(rows)
 
 
 def rule_scores(d: pd.DataFrame) -> pd.DataFrame:
@@ -299,17 +349,17 @@ def hypotheses(t: dict) -> pd.DataFrame:
     out.append(dict(hypothesis="Y2", shown=z["count"] <= R["late"]["share"] * b["count"], value=f"from interval 1: {b['count']:.0f}, from interval {R['late']['interval']}: {z['count']:.0f} of {b.n:.0f}"))
     out.append(dict(hypothesis="Y3", shown=c.percent - a.percent < R["brake_points"], value=f"with braking or accelerating {c['count']:.0f}, steering alone {a['count']:.0f} of {c.n:.0f} ({c.percent - a.percent:+.1f} points)"))
     x = t["limits"][t["limits"].family == "all"].set_index("limit")
-    out.append(dict(hypothesis="Y4", shown=x.percent["instant"] >= 100 * R["limits"]["instant"] and x.percent["angle"] <= 100 * R["limits"]["angle"], value="; ".join(f"{k}: {x['count'][k]} of {x.n[k]} ({x.percent[k]:.0f}%)" for k in x.index)))
-    y = t["stability"][(t["stability"].a == "L0") & (t["stability"].b == "L1") & (t["stability"].kind == "yaw")]
-    out.append(dict(hypothesis="Y5", shown=bool((y.points_open < R["stability_points"]).all()), value="; ".join(f"{q.family}: {q.points_open:+.1f} [{q.lo_open:.1f}, {q.hi_open:.1f}] points without walls, {q.points_how:+.1f} as driven" for q in y.itertuples())))
+    out.append(dict(hypothesis="Y4", shown=x.percent["instant"] >= 100 * R["limits"]["instant"] and x.percent["angle"] <= 100 * R["limits"]["angle"], value=f"instant steering saves {x['count']['instant']} of {x.n['instant']} ({x.percent['instant']:.0f}%), a larger angle {x['count']['angle']}"))
+    y = t["stability"][(t["stability"].a == "L0") & (t["stability"].b == "L1") & (t["stability"].kind == "yaw") & t["stability"].speed.isna()]
+    out.append(dict(hypothesis="Y5", shown=bool((y.points_open < R["stability_points"]).all()), value="spins without walls, L1 against L0: " + ", ".join(f"{q.family} {q.points_open:+.1f} [{q.lo_open:+.1f}, {q.hi_open:+.1f}] points" for q in y.itertuples())))
     if "rule_all" in t:
         q = t["rule_all"][(t["rule_all"].family == "all")].set_index(["kind", "braking"])
         best = q.loc["yaw"].removed.idxmax()
         out.append(dict(hypothesis="Y6", shown=q.loc[("yaw", best)].removed < 100 * R["rule"]["saved"],
-                        value=f"{'with' if best else 'without'} braking: {q.loc[('yaw', best)].failed_before:.0f} -> {q.loc[('yaw', best)].failed_with:.0f} failed yaw pushes ({-q.loc[('yaw', best)].removed:+.0f}%), side pushes {q.loc[('side', best)].points:+.1f} points"))
+                        value=f"{'with' if best else 'without'} braking: {q.loc[('yaw', best)].failed_before:,.0f} -> {q.loc[('yaw', best)].failed_with:,.0f} failed yaw pushes ({-q.loc[('yaw', best)].removed:+.0f}%), side pushes {q.loc[('side', best)].points:+.1f} points"))
     k = C["search"]["blind"]["first"]
     u, v = s.loc[("steer", False, k, "all")], t["search"][(t["search"]["assume"] >= 0) & (t["search"].family == "all")].set_index("assume")
-    out.append(dict(hypothesis="Y7", shown=v.first_try.max() >= R["blind"] * u.first_try, value=f"from interval {k}, steering alone, first try: {u.first_try:.0f} of {u.n:.0f} with all knowledge; " + ", ".join(f"{q.first_try:.0f} believing friction {m:g}" for m, q in v.iterrows())))
+    out.append(dict(hypothesis="Y7", shown=v.first_try.max() >= R["blind"] * u.first_try, value=f"from interval {k}, steering alone, first try: {u.first_try:.0f} of {u.n:.0f} with all knowledge; " + ", ".join(f"{q.first_try:.0f} believing friction {m:.1f}" for m, q in v.iterrows())))
     return pd.DataFrame(out)
 
 
@@ -349,25 +399,28 @@ def fig_saved(t: dict, path):
     """Left: what each kind of intervention saves with hindsight. Right: how fast the chance goes."""
     fig, (l, r) = plt.subplots(1, 2, figsize=(10.4, 4.2), layout="constrained", width_ratios=[1.15, 1])
     f, s = t["families"][t["families"].family == "all"].set_index("kind"), t["search"][(t["search"].family == "all") & (t["search"]["assume"] == -1)].set_index(["channels", "instant", "first"])
-    bars = [("R0: tiny random changes", f.percent["R0"], GREY), ("R2: braking", f.percent["R2"], GREY), ("R1: steering pulse", f.percent["R1"], BLUE), ("R3: pulse and braking", f.percent["R3"], BLUE),
-            ("R4: search, steering", s.percent[("steer", False, 1)], GREEN), ("R4: search, both", s.percent[("both", False, 1)], GREEN)]
+    bars = [("R0: tiny random changes", f.percent["R0"], "#c4c3bd"), ("R1: steering pulse", f.percent["R1"], GREY), ("R2: braking", f.percent["R2"], GREY), ("R3: pulse and braking", f.percent["R3"], GREY),
+            ("R4: search, steering", s.percent[("steer", False, 1)], SEARCH), ("R4: search, both", s.percent[("both", False, 1)], SEARCH)]
     for i, (name, v, col) in enumerate(bars[::-1]):
         l.barh(i, v, color=col, height=0.62)
         l.text(v + 1.2, i, f"{v:.0f}%", va="center", fontsize=9, color=INK)
     l.set_yticks(range(len(bars)), [b[0] for b in bars[::-1]], fontsize=9.5, color=INK)
     l.set_xlim(0, 108)
     l.set_title("Failed yaw pushes that at least one try saves", loc="left", fontsize=10.5, color=INK)
+    l.set_xlabel(f"% of {f.n['R1']:.0f} failed pushes", fontsize=9, color=INK)
     for ax in (l, r):
         tidy(ax)
     l.grid(axis="y", visible=False)
     q = t["search"][(t["search"].family == "all") & (t["search"].channels == "both") & (t["search"]["assume"] == -1)].sort_values("first")
-    r.fill_between(1000 * q.t, q.lo, q.hi, color=GREEN, alpha=0.15, lw=0)
-    r.plot(1000 * q.t, q.percent, color=GREEN, lw=2, marker="o", ms=5, label="search, both channels")
+    r.fill_between(1000 * q.t, q.lo, q.hi, color=SEARCH, alpha=0.15, lw=0)
+    r.plot(1000 * q.t, q.percent, color=SEARCH, lw=2, marker="o", ms=5, label="search, both channels")
     if "delay" in t:
         d = t["delay"][t["delay"].family == "all"]
         r.plot(1000 * d.t, d.percent, color=INK, lw=2, marker="s", ms=5, label="one fixed rule")
     r.axvspan(0, 100, color="#efeeea", lw=0)
     r.axvline(50, color=MUTED, lw=1, ls=":")
+    r.text(56, 97, "first seen here", fontsize=8.5, color=INK)
+    r.set_ylabel("%", fontsize=9, color=INK)
     r.set_ylim(0, 104)
     r.set_xlabel("first changed command, after the push begins [ms]", fontsize=9, color=INK)
     r.set_title("... by when it begins", loc="left", fontsize=10.5, color=INK)
@@ -377,7 +430,7 @@ def fig_saved(t: dict, path):
 
 def fig_examples(d: pd.DataFrame, path):
     """Drawn cases as they were and with the found steering: path, yaw rate and front wheels."""
-    look = {"as it was": (ORANGE, "-"), "search, steering": (GREEN, "-"), "rule": (INK, "--"), "undisturbed": (GREY, ":")}
+    look = {"as it was": (ORANGE, "-"), "search, steering": (SEARCH, "-"), "rule": (INK, "--"), "undisturbed": (GREY, ":")}
     names = list(dict.fromkeys(d.case))
     c = cases().set_index("case")
     fig, axes = plt.subplots(4, len(names), figsize=(4.1 * len(names), 9.2), layout="constrained", squeeze=False)
@@ -387,14 +440,16 @@ def fig_examples(d: pd.DataFrame, path):
         rot = np.array([[math.cos(base.yaw), math.sin(base.yaw)], [-math.sin(base.yaw), math.cos(base.yaw)]])
         for run_, g in z.groupby("run", sort=False):
             col, ls = look[run_]
+            col = (ORANGE if q.controller == "slip-mpc" else BLUE) if run_ == "as it was" else col  # the colour of its controller
+            how = f": {b1.HOW[g.failure.iloc[0]] if g.failure.iloc[0] else 'safe'}" if run_ in ("as it was", "rule") else ""
             g = g[g.t.between(-0.05, 1.5)]
             xy = rot @ np.vstack([g.x - base.x, g.y - base.y])
-            axes[0, j].plot(xy[0], xy[1], color=col, ls=ls, lw=2, label=run_ if run_ != "as it was" else f"as it was: {b1.HOW[q.failure]}")
+            axes[0, j].plot(xy[0], xy[1], color=col, ls=ls, lw=2, label=run_ + how)
             for i, (s, k) in enumerate((("yaw_rate", 1.0), ("slip", 1.0), ("delta", 1.0)), 1):
                 axes[i, j].plot(g.t, k * g[s], color=col, ls=ls, lw=1.8)
         who = "SlipMPC" if q.controller == "slip-mpc" else f"residual s{q.controller[-1]}"
         axes[0, j].set_title(f"{q.track} {q.corner}, {q.place}, {who}\n{q.speed:g} m/s, friction {q.mu_scale:g}", loc="left", fontsize=10, color=INK)
-        axes[0, j].legend(frameon=False, fontsize=8)
+        axes[0, j].legend(facecolor="white", framealpha=0.85, edgecolor="none", fontsize=8)
         axes[0, j].set_xlabel("along the track [m]", fontsize=8.5, color=INK)
         axes[3, j].set_xlabel("time after the push begins [s]", fontsize=8.5, color=INK)
         for i in range(4):
@@ -407,24 +462,26 @@ def fig_examples(d: pd.DataFrame, path):
 
 
 def fig_map(d: pd.DataFrame, path):
-    """Recovered states per speed and friction level: columns SlipMPC, residual (seeds that recover), search."""
+    """States from which the car comes back, per speed and friction level. Columns: SlipMPC, residual (share of the seeds), the two searches."""
     combos = [(v, m) for v in sorted(d.speed.unique()) for m in sorted(d.mu_scale.unique())]
-    cols = [("SlipMPC", ["slip-mpc"]), ("Residual, share of seeds", [w for w in d.who.unique() if w.startswith("slip-rl")]), ("Search, steering", ["search, steer"]), ("Search, both", ["search, both"])]
-    fig, axes = plt.subplots(len(combos), len(cols), figsize=(10.6, 2.6 * len(combos)), sharex=True, sharey=True, layout="constrained")
+    seeds = [w for w in d.who.unique() if w.startswith("slip-rl")]
+    cols = [("SlipMPC", ["slip-mpc"], ORANGE), ("Residual, share of seeds" if len(seeds) > 1 else f"Residual, s{seeds[0][-1]}", seeds, BLUE),
+            ("Search, steering", ["search, steer"], SEARCH), ("Search, steering and acceleration", ["search, both"], SEARCH)]
+    fig, axes = plt.subplots(len(combos), len(cols), figsize=(10.6, 1.95 * len(combos) + 0.4), sharex=True, sharey=True, layout="constrained")
     for i, (v, m) in enumerate(combos):
-        for j, (title, who) in enumerate(cols):
+        for j, (title, who, col) in enumerate(cols):
             ax = axes[i, j]
             g = d[(d.speed == v) & (d.mu_scale == m) & d.who.isin(who)].groupby(["beta", "dr"]).good.mean().unstack()
-            im = ax.pcolormesh(g.columns, g.index, g.to_numpy(), cmap="Greens", vmin=0, vmax=1.15, shading="nearest", edgecolors="white", linewidth=0.6)
-            ax.tick_params(colors=MUTED, labelsize=8)
-            ax.text(0.03, 0.95, f"{100 * np.nanmean(g.to_numpy()):.0f}%", transform=ax.transAxes, va="top", fontsize=9.5, color=INK)
-            if i == 0:
-                ax.set_title(title, loc="left", fontsize=10, color=INK)
+            ax.pcolormesh(g.columns, g.index, g.to_numpy(), cmap=LinearSegmentedColormap.from_list("share", ["#efeeea", col]), vmin=0, vmax=1, shading="nearest", edgecolors="white", linewidth=1.5)
+            for side in ax.spines.values():
+                side.set_visible(False)
+            ax.tick_params(colors=MUTED, labelsize=8, length=0)
+            ax.set_xticks([-6, -4, -2, 0, 2, 4, 6])
+            ax.set_title((title + "\n" if i == 0 else "") + f"{(g.to_numpy()).sum():.3g} of {g.size}", loc="left", fontsize=9.5, color=INK)
             if j == 0:
                 ax.set_ylabel(f"{v:g} m/s, friction {m:g}\nsideslip [rad]", fontsize=9, color=INK)
             if i == len(combos) - 1:
                 ax.set_xlabel("extra yaw rate [rad/s]", fontsize=9, color=INK)
-    del im
     fig.savefig(path, dpi=150)
 
 
@@ -439,9 +496,13 @@ def main():
         t["features"] = pd.concat([features(d).assign(line=d.line.iloc[0]) for d in a], ignore_index=True)
     if sig:
         t["timeline"] = pd.concat([timeline(d).assign(line=x) for x, d in sig.items()], ignore_index=True)
+        t["timeline_all"] = timeline(sig[C["line"]], ("family", "how"))
         t["separation"] = separation(sig[C["line"]])
+        t["before"] = before(sig[C["line"]])
+        if "L0" in sig:
+            t["together"] = together(sig["L0"], sig["L1"])
         t["warnings"] = warnings_(sig[C["line"]], read(f"undisturbed_{C['line']}"))
-        fig_signals(timeline(sig[C["line"]], ("family", "how")), FIG / "step2c0_signals.png")
+        fig_signals(t["timeline_all"], FIG / "step2c0_signals.png")
     if all((run.OUT / f"walls_{x}.csv.gz").exists() for x in run.families.LINES):
         o = open_track(p)
         t["open"] = open_shares(o)
@@ -460,6 +521,11 @@ def main():
         if act is not None:
             c = by_case(act, q)
             t["unions"], t["reasons"] = unions(c), reasons(c)
+            if sig:
+                t["edge"] = edge(sig[C["line"]], c)
+            z, y = read("rule"), read("limits")
+            t["for_all"] = for_all(c, {**({f"rule {i}": g.set_index("case").good for i, g in z[z.role == "failed"].groupby("rule")} if z is not None else {}),
+                                       **({f"no limit: {i}": g.set_index("case").good for i, g in y[(y.role == "failed") & (y.limit != "none")].groupby("limit")} if y is not None else {})})
     if (d := read("rule")) is not None:
         t["rule"] = rule_scores(d)
     if (d := read("rule_delay")) is not None:
@@ -471,7 +537,7 @@ def main():
     for k in ("map_pilot", "map"):
         if (d := read(k)) is not None:
             t[k] = recovery_map(d)
-    if (d := read("map")) is not None:
+    if (d := next((x for k in ("map", "map_pilot") if (x := read(k)) is not None), None)) is not None:  # the full map if there is one
         fig_map(d, FIG / "step2c0_map.png")
     if "families" in t and "search" in t:
         fig_saved(t, FIG / "step2c0_saved.png")
