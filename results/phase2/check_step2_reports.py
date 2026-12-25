@@ -3,6 +3,8 @@
     uv run python results/phase2/check_step2_reports.py            # check
     uv run python results/phase2/check_step2_reports.py --print    # show the rows, ready to paste
     uv run python results/phase2/check_step2_reports.py step2a1    # only one report
+
+Also checks the summary of Phase II, its section in docs/results.md, and the numbers of the final test in the README.
 """
 
 import json
@@ -28,6 +30,12 @@ def add(report, table, *rows):
 def share(x):
     """Percent, without pretending that a few steps are none."""
     return "0" if x == 0 else "< 0.01%" if x < 0.01 else f"{x:.2g}%" if x < 1 else f"{x + 1e-9:.1f}%" if x < 10 else f"{x + 1e-9:.0f}%"
+
+
+def span(x):
+    """From the smallest to the largest, or one number if they look the same."""
+    lo, hi = f"{x.min():.1f}", f"{x.max():.1f}"
+    return f"{lo}%" if lo == hi else f"{lo} to {hi}%"
 
 
 def secs(x):
@@ -663,7 +671,7 @@ def summary():
 
 # ------------------------------------------------------------------------------------------------ step 5
 GROUP = {"new": "New geometry", "reverse": "New direction"}
-ARMS = {"reference": "Today's Phase I", "without_line": "12 m/s on L0", "slower": "10 m/s on L2", "candidate": "**12 m/s on L2**"}
+ARMS = {"reference": "today's Phase I", "without_line": "12 m/s on L0", "slower": "10 m/s on L2", "candidate": "**12 m/s on L2**"}
 WHO5 = {"slip-mpc": "SlipMPC", **{f"slip-rl:{i}": f"Residual s{i}" for i in range(3)}}
 slashes = lambda x, n=None: " / ".join(str(int(v)) if n is None else f"{v:.{n}f}" for v in x)  # noqa: E731
 
@@ -692,18 +700,17 @@ def step5(folder=HERE / "step5_tables", name="step5"):
     for (g, track, direction), x in t.groupby(["group", "track", "direction"]):
         z = {arm: x[x.arm == arm] for arm in ARMS}
         c, s = z["candidate"], z["slower"]
-        add(name, "by track", row(f"{track}{', reverse' if direction == 'reverse' and g == 'new' else ''}", f"{c.gain.min():.1f} to {c.gain.max():.1f}%", f"{c.seconds.mean():.1f} s", f"{s.gain.min():.1f} to {s.gain.max():.1f}%", f"{z['reference'].unsafe.sum()} → {c.unsafe.sum()}", f"{c.raw_ref.sum()} → {c.raw.sum()}", f"{c.screened_ref.sum()} → {c.screened.sum()}"))
+        add(name, "by track", row(f"{track}{', reverse' if direction == 'reverse' and g == 'new' else ''}", span(c.gain), f"{c.seconds.mean():.1f} s", span(s.gain), f"{z['reference'].unsafe.sum()} → {c.unsafe.sum()}", f"{c.raw_ref.sum()} → {c.raw.sum()}", f"{c.screened_ref.sum()} → {c.screened.sum()}"))
     f = rd("by_friction")
     f = f[f.group.isin(GROUP) & (f.controller != MPC)]
     for (g, mu), x in f[f.arm == "candidate"].groupby(["group", "mu_scale"]):
         n = x.starts.sum()
-        add(name, "by friction", row(f"{GROUP[g]}, friction {mu:g}" if mu < 1 else f"{GROUP[g]}, friction 1.0", f"{x.gain.min():.1f} to {x.gain.max():.1f}%", f"{x.raw_ref.sum()} → {x.raw.sum()} of {n:,}", f"{x.screened_ref.sum()} → {x.screened.sum()}"))
+        add(name, "by friction", row(f"{GROUP[g]}, friction {mu:g}" if mu < 1 else f"{GROUP[g]}, friction 1.0", span(x.gain), f"{x.raw_ref.sum()} → {x.raw.sum()} of {n:,}", f"{x.screened_ref.sum()} → {x.screened.sum()}"))
     c = rd("changes")
     c = c[c.group.isin(GROUP)]
-    for what, table in (("candidate against reference", "against today"), ("candidate against the same speed on L0", "the line"), ("SlipMPC against the residual, candidate", "the residual"), ("candidate against 10 m/s", "against 10 m/s"), ("10 m/s against reference", "10 m/s against today")):
-        for q in c[c.what == what].itertuples():
-            d = 0 if max(q.failed_a, q.failed_b) / q.runs > 0.2 else 1
-            add(name, table, row(f"{GROUP[q.group]}: {q.kind}", f"{q.runs:,}", f"{q.failed_a:,} → {q.failed_b:,}", f"{100 * q.failed_a / q.runs:.{d}f} → {100 * q.failed_b / q.runs:.{d}f}%", f"{q.new:,} / {q.saved:,}", f"{pm(q.points)} [{pm(q.lo)}, {pm(q.hi)}]"))
+    for q in c[c.what == "candidate against reference"].itertuples():
+        d = 0 if max(q.failed_a, q.failed_b) / q.runs > 0.2 else 1
+        add(name, "against today", row(f"{GROUP[q.group]}: {q.kind}", f"{q.runs:,}", f"{q.failed_a:,} → {q.failed_b:,}", f"{100 * q.failed_a / q.runs:.{d}f} → {100 * q.failed_b / q.runs:.{d}f}%", f"{q.new:,} / {q.saved:,}", f"{pm(q.points)} [{pm(q.lo)}, {pm(q.hi)}]"))
     for g in GROUP:
         y = c[(c.group == g) & (c.kind == "yaw pushes") & c.what.str.startswith("candidate against reference, ")]
         if len(y):
@@ -717,7 +724,7 @@ def step5(folder=HERE / "step5_tables", name="step5"):
     if (folder / "recovery.csv").exists():
         for q in rd("recovery").itertuples():
             if q.group in GROUP:
-                add(name, "recovery", row(f"{GROUP[q.group]}: {ARMS[q.arm].replace('**', '')}, s{q.controller[-1]}", q.runs, q.failed, q.not_recovered, f"{q.recovery_s_median:.2f} s", f"{q.time_lost_ms_mean:.0f} ms"))
+                add(name, "recovery", row(f"{GROUP[q.group]}: {ARMS[q.arm].replace('**', '')}, s{q.controller[-1]}", q.runs, q.no_reference, q.failed, q.not_recovered, f"{q.recovery_s_median:.2f} s", f"{q.time_lost_ms_mean:.0f} ms"))
     if (folder / "cost.csv").exists():
         z = rd("cost")
         for arm, who in ((x, y) for x in ("reference", "candidate") for y in (MPC, "slip-rl:2")):
@@ -726,16 +733,125 @@ def step5(folder=HERE / "step5_tables", name="step5"):
                 add(name, "computing time", row(f"{WHO5[who]}, {ARMS[arm].replace('**', '')}", q.laps.sum(), *[f"{x:.1f} ms" for x in (q["median"].max(), q.p99_worst.max(), q.slowest.max())]))
     for (g, arm), x in rd("stress").pipe(lambda d: d[d.group.isin(GROUP) & (d.controller != MPC) & d.arm.isin(["reference", "candidate"])]).groupby(["group", "arm"], sort=False):
         add(name, "friction 0.55", row(f"{GROUP[g]}: {ARMS[arm].replace('**', '')}", *[f"{q.unsafe} of {q.laps}" for q in x.itertuples()]))
+    if (folder / "causes_by_plan.csv").exists():
+        z = rd("causes_by_plan")
+        for g in GROUP:
+            for label, x in (("braking, planned faster than in Phase I", z[(z.group == g) & (z.plan == "faster, braking")]), ("everywhere else", z[(z.group == g) & (z.plan != "faster, braking")])):
+                add(name, "where starts fail", row(f"{GROUP[g]}: {label}", f"{x.runs.sum():,}", *[x[arm].sum() for arm in ("reference", "without_line", "candidate", "slower")]))
+        z = rd("causes_by_room")
+        for label, x in (("Less than a quarter", z[z.short_share < 0.25]), ("A quarter or more", z[z.short_share >= 0.25])):
+            add(name, "room", row(label, len(x), *[f"{x[f'{k}_reference'].sum()} → {x[f'{k}_candidate'].sum()} of {x[f'{k}_runs'].sum():,}" for k in ("raw", "screened")]))
+        rank = {arm: z.short_share.corr(z[f"raw_{arm}"], method="spearman") for arm in ("reference", "candidate")}
+        rate = z.groupby("group").apply(lambda x: pd.Series({arm: 100 * x[f"raw_{arm}"].sum() / x.raw_runs.sum() for arm in rank}), include_groups=False)
+        share = z.groupby("group").short_share.agg(["min", "max"]) * 100
+        add(name, "text", f"in {rate.candidate['used before']:.1f}% of the raw starts on the ten tracks used before, {rate.candidate['new']:.1f}% on the new geometries and {rate.candidate['reverse']:.1f}% in the new directions", f"{rate.reference['used before']:.1f}, {rate.reference['new']:.1f} and {rate.reference['reverse']:.1f}%",
+            f"(rank correlation {rank['reference']:.1f})", f"({rank['candidate']:.1f})", f"for {share['min']['used before']:.0f} to {share['max']['used before']:.0f}% of the lap", f"On Shanghai it is {share['min']['new']:.0f}%, on Montreal {share['max']['new']:.0f}%")
+        z = rd("causes_pushes")
+        for g in GROUP:
+            for kind in ("side", "yaw"):
+                x = z[(z.group == g) & (z.kind == kind)].sort_values("mu_scale")
+                add(name, "pushes by friction", row(f"{GROUP[g]}: {kind} pushes", *[f"{100 * r.reference / r.runs:.0f} → {100 * r.candidate / r.runs:.0f}%" for r in x.itertuples()]))
+        q = rd("causes_corners").set_index(["track", "arm"])
+        meters = lambda arm: sorted(q.brakes_m.xs(arm, level="arm").groupby("track").first())  # noqa: E731
+        slide = lambda t, arm, who: q.loc[(t, arm)].reset_index().set_index("controller").slide_deg[who]  # noqa: E731
+        lo, mid, hi = meters("reference"), meters("slower"), meters("candidate")
+        add(name, "text", f"{lo[0]:.0f} and {lo[1]:.0f} m before these corners", f"{hi[1]:.0f} m before both", f"{mid[0]:.0f} and {mid[1]:.0f} m",
+            *[f"{slide(t, 'candidate', 'slip-rl:1'):.0f}°, {slide(t, 'candidate', 'slip-rl:2'):.0f}° and {slide(t, 'candidate', MPC):.0f}°" for t in ("SaoPaulo", "YasMarina")])
+        if round(hi[0]) != round(hi[1]):
+            raise ValueError(hi)
     s = rd("sectors")
-    for g in GROUP:
-        x = s[(s.group == g) & (s.arm == "candidate") & (s.controller != MPC)]
-        if len(x):
-            add(name, "straights and corners", row(GROUP[g], f"{pm(x.straights.mean())}", f"{pm(x.corners.mean())}"))
+    s = -s[s.group.isin(GROUP) & (s.arm == "candidate") & (s.controller != MPC)].groupby("group").corners.mean()
+    good = f[(f.arm == "candidate") & (f.mu_scale >= 0.8)]
+    top = lambda kind, group, col: c[(c.what == "candidate against reference") & (c.kind == kind) & (c.group == group)][col].iloc[0]  # noqa: E731
+    pct = lambda col: " and ".join(f"{100 * top('yaw pushes', g, col) / top('yaw pushes', g, 'runs'):.0f}" for g in GROUP)  # noqa: E731
+    gain = [r[r.group == g].gain.mean() for g in GROUP]
+    lost, laps = r[r.controller == "slip-rl:0"].unsafe.sum(), r[r.controller == "slip-rl:0"].laps.sum()
+    if r[(r.controller != "slip-rl:0")].unsafe.sum():
+        raise ValueError("another seed has unsafe laps")
+    add(name, "text", f"The corners cost {s.min():.1f} to {s.max():.1f}% of the lap", f"fails in {good.raw.sum()} of {good.starts.sum():,} raw starts, and Phase I in {good.raw_ref.sum()}",
+        f"{gain[0]:.1f}% on the new geometries and {gain[1]:.1f}% in the new directions", f"in {lost} of its {laps} laps",
+        f"{top('P2-screened', 'new', 'failed_b')} failures instead of {top('P2-screened', 'new', 'failed_a')} in {top('P2-screened', 'new', 'runs'):,} screened starts", f"{top('P2-screened', 'reverse', 'failed_b')} instead of {top('P2-screened', 'reverse', 'failed_a')} in {top('P2-screened', 'reverse', 'runs'):,}",
+        f"{pct('failed_b')}% of them fail, instead of {pct('failed_a')}%", f"{top('P2-screened', 'new', 'new')} new failures in P2-screened and {'none' if top('P2-screened', 'new', 'saved') == 0 else top('P2-screened', 'new', 'saved')} saved")
+
+
+def phase2_summary():
+    """The numbers that the last summary takes from the steps, as they stand in its text."""
+    rd = lambda n: pd.read_csv(HERE / f"{n}.csv")  # noqa: E731
+    e = rd("step2b1_tables/controllers")
+    r, n = e[e.family == "residual"], {"dev": 400, "val": 600}
+    gain = r.groupby(["set", "line", "speed"]).gain.mean()
+    fails = lambda who, line, v: (lambda x: 100 * x.raw.sum() / x.set.map(n).sum())(e[(e.family == who) & (e.line == line) & (e.speed == v)])  # noqa: E731
+    cost = [gain[w, "L0", 12.0] - gain[w, "L2", 12.0] for w in n]
+    if f"{cost[0]:.1f}" != f"{cost[1]:.1f}":
+        raise ValueError(cost)
+    add("phase2_summary", "faster", f"{gain['dev', 'L0', 12.0]:.1f}% (development tracks) and {gain['val', 'L0', 12.0]:.1f}% (validation tracks)", f"{fails('residual', 'L0', 12.0):.1f} instead of {fails('residual', 'L0', 8.4):.1f}%",
+        f"down to {fails('residual', 'L2', 12.0):.1f}%", f"{cost[0]:.1f} points of lap time", f"fails in {fails('SlipMPC', 'L2', 12.0):.1f}% of the starts")
+    y = rd("step2b1_tables/frontier")
+    ten = y[(y.controller != MPC) & (y.speed == 10.0) & (y.line == "L2")].yaw.mean()
+    y = y[(y.controller != MPC) & (y.speed == 8.4)].groupby("line").yaw.mean()
+    add("phase2_summary", "faster", f"{ten:.0f}% of the pushes that turn the car fail, instead of {y['L0']:.0f}%")
+    add("phase2_summary", "faster", f"costs {-np.average([gain[w, 'L2', 8.4] for w in n], weights=[4, 6]):.1f}% lap time, and it brings the failed starts from {fails('residual', 'L0', 8.4):.1f} to {fails('residual', 'L2', 8.4):.1f}% and the failed yaw pushes from {y['L0']:.0f} to {y['L2']:.0f}%")
+    c = rd("step1_tables/dev_contributions")
+    c = c[c.change.str.contains("acceleration 4 to|braking 4 to")].gain
+    m = json.loads((HERE / "step2c1_tables/verdict.json").read_text())["errors"]
+    b, k = rd("step2c0_tables/braking").set_index("accel"), rd("step2a0_tables/best")
+    k = k[(k.rules == "all") & (k.family == "residual") & k.set.str.startswith("D:")].gain.item()
+    more = [gain[w, "L2", 14.0] - gain[w, "L2", 12.0] for w in n]
+    x = rd("step2b0_val_tables/expectations").set_index("expectation").value["V2"]
+    a = json.loads((HERE / "step2c1_tables/after.json").read_text())
+    add("phase2_summary", "did not work", f"{c.min():.1f} to {c.max():.1f}% each", f"{k:.1f}% on the development tracks", f"{np.average(more, weights=[4, 6]):.1f}% more, but one of three seeds",
+        f"{b.without[-8]:.0f}% without braking, {b.with_[-8]:.0f}% with 8 m/s²", f"Saves {m[0]['saved']} and {m[1]['saved']} of 173 failed pushes, but loses {m[0]['lost']} and {m[1]['lost']} of 134 safe ones",
+        f"Only {100 * (115 - min(z['saved'] for z in m)) / 173:.0f} points more", f"({x:.0f}% instead of 80%)")
+    if a["step2c0"] != 117:
+        raise ValueError(a["step2c0"])
+    if (HERE / "step5_tables/rules.csv").exists():
+        t, c = rd("step5_tables/rules"), rd("step5_tables/changes")
+        w, k, a = c[(c.what == "candidate against reference") & (c.kind == "yaw pushes")].set_index("group"), rd("step5_tables/causes_by_room"), rd("step5_tables/arms")
+        q, a = rd("step5_tables/questions").set_index(["question", "group"]).points, a[(a.arm == "slower") & (a.controller != MPC) & a.group.isin(GROUP)].gain
+        z, rate = rd("step5_tables/causes_by_plan"), lambda arm: 100 * k.groupby("group")[f"raw_{arm}"].sum() / k.groupby("group").raw_runs.sum()
+        half = z[z.plan == "faster, braking"].candidate.sum() / z.candidate.sum()
+        if not 0.45 < half < 0.55:
+            raise ValueError(half)
+        both = lambda x, n=0: " and ".join(f"{abs(x[g]):.{n}f}" for g in GROUP)  # noqa: E731
+        add("phase2_summary", "final", f"{both(100 * w.failed_b / w.runs)}%, instead of {both(100 * w.failed_a / w.runs)}% with Phase I", f"{a.min():.1f} to {a.max():.1f}% faster than Phase I", f"{both(q['the line helps'], 1)} points more of the starts fail", f"it is {both(q['the residual helps'], 1)} points more",
+            f"in {rate('candidate').min():.1f} to {rate('candidate').max():.1f}% of the raw starts everywhere", f"Phase I fails in {rate('reference')['used before']:.1f}% there", f"has more room and fails in {rate('reference')['new']:.1f}%")
+        for g, label in GROUP.items():
+            z = t[t.group == g]
+            add("phase2_summary", "final", row(label, span(z.gain), f"{z.unsafe_ref.sum()} → {z.unsafe.sum()} of {z.laps.sum()}", f"{z.screened_ref.sum()} → {z.screened.sum()} of {z.starts.sum():,}", f"{z.raw_ref.sum()} → {z.raw.sum()} of {z.starts.sum():,}", f"{z.failed_stints_ref.sum()} → {z.failed_stints.sum()} of {z.stints.sum()}"))
+
+
+def results_page():
+    """Section I of docs/results.md: the selected configuration on the tracks used for the choice and in the final test."""
+    rd = lambda n: pd.read_csv(HERE / f"{n}.csv")  # noqa: E731
+    e, k, t, w = rd("step2b1_tables/controllers"), rd("step5_tables/causes_by_room"), rd("step5_tables/rules"), rd("step5_tables/changes")
+    a = rd("step5_tables/arms")
+    e, a = e[(e.family == "residual") & (e.line == "L2")], a[(a.arm == "slower") & (a.controller != MPC)]
+    y = rd("step2b1_tables/frontier")
+    yaw = lambda line, v: y[(y.controller != MPC) & (y.line == line) & (y.speed == v)].yaw.mean()  # noqa: E731
+    w = w[(w.what == "candidate against reference") & (w.kind == "yaw pushes")].set_index("group")
+    fast, ten = e[e.speed == 12.0], e[e.speed == 10.0]
+    add("results", "Phase II", row("12 m/s: faster by", span(fast.gain), *[span(t[t.group == g].gain) for g in GROUP]),
+        row("12 m/s: failed starts, raw", *[f"{q.raw_reference.sum()} → {q.raw_candidate.sum()} of {q.raw_runs.sum():,}" for q in (k[k.group == g] for g in ("used before", *GROUP))]),
+        row("12 m/s: failed starts, screened", *[f"{q.screened_reference.sum()} → {q.screened_candidate.sum()} of {q.screened_runs.sum():,}" for q in (k[k.group == g] for g in ("used before", *GROUP))]),
+        row("12 m/s: failed yaw pushes", f"{yaw('L0', 8.4):.0f} → {yaw('L2', 12.0):.0f}%", *[f"{100 * w.failed_a[g] / w.runs[g]:.0f} → {100 * w.failed_b[g] / w.runs[g]:.0f}%" for g in GROUP]),
+        row("10 m/s: faster by", span(ten.gain), *[span(a[a.group == g].gain) for g in GROUP]))
+    add("results", "Phase II, unsafe laps", *[f"{t[t.group == g].unsafe_ref.sum()} → {t[t.group == g].unsafe.sum()} of {t[t.group == g].laps.sum()}" for g in GROUP])
+
+
+def readme():
+    """The numbers of the final test in the main README."""
+    t = pd.read_csv(HERE / "step5_tables/rules.csv")
+    new = t[t.group == "new"]
+    if t[t.unsafe > 0].controller.nunique() != 1:
+        raise ValueError("unsafe laps of more than one seed")
+    add("readme", "final test", f"{t.groupby('group').gain.mean().min():.0f}–{t.groupby('group').gain.mean().max():.0f}% faster than the recommended controller", f"Unsafe laps: {t.unsafe.sum()} of {t.laps.sum()}, all from one of three seeds, against {t.unsafe_ref.sum()}",
+        f"Failed disturbed starts on the two new maps: {new.screened.sum()} of {new.starts.sum():,}, against {new.screened_ref.sum()}")
 
 
 REPORTS = {"summary": ("phase2_decision_summary.md", summary), "step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1), "step2b0": ("phase2_step2b0.md", step2b0),
            "step2b0_val": ("phase2_step2b0_val.md", step2b0_val), "step2b1": ("phase2_step2b1.md", step2b1),
-           "step2c0": ("phase2_step2c0.md", step2c0), "step2c1": ("phase2_step2c1.md", step2c1), "summary3": ("phase2_decision_summary_3.md", summary3), "step5": ("phase2_step5.md", step5)}
+           "step2c0": ("phase2_step2c0.md", step2c0), "step2c1": ("phase2_step2c1.md", step2c1), "summary3": ("phase2_decision_summary_3.md", summary3), "step5": ("phase2_step5.md", step5),
+           "phase2_summary": ("phase2_summary.md", phase2_summary), "results": ("results.md", results_page), "readme": ("../README.md", readme)}
 
 if __name__ == "__main__":
     bad = 0
