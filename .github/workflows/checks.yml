@@ -4,8 +4,14 @@ name: checks
 # - kernel-equivalence: the Rust lap kernel (pilot_core) is bit-identical to the Python loop
 #   (python -m pilot.kernel_check) and the Rust unit tests pass (cargo test). Runs on macOS arm64, the platform
 #   the bit-identity was verified on (see pilot_core/README.md); other platforms may differ in libm.
+# - released-policies: the three Phase I policies of the release v1.0.0 are downloaded, their SHA-256 are compared, and everything that
+#   needs them is tested: the packaged controller, the saved failures of Phase II, branches, pushes and saved experiments. No skipped test
+#   is accepted there. On macOS arm64 too, because the results were saved there.
 # - install-without-rust: the project installs without a Rust toolchain (uv sync --no-group rust) and a
 #   `kernel: rust` lap falls back to the Python loop.
+#
+# The policy files are not in git. The first job runs without them, as in a fresh clone. tests/run.py lists the tests that were skipped, with the
+# reason, at the end of the log and in the summary of the job.
 
 on:
   push:
@@ -44,14 +50,48 @@ jobs:
       - name: Python vs Rust kernel equivalence
         run: uv run python -m pilot.kernel_check
 
-      - name: Phase I controllers against the original experiment (policy files are not in git, a stand-in is used)
-        run: uv run python -m unittest discover -s tests -v
+      - name: All tests, without the policy files (a stand-in is used; what needs the real ones is skipped and listed)
+        run: uv run python tests/run.py
 
       - name: Rust unit tests
         working-directory: pilot_core
         env:
           PYO3_PYTHON: ${{ github.workspace }}/.venv/bin/python
         run: cargo test
+
+  released-policies:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Cache Gym-Khana track maps (this job needs more of them than the others)
+        uses: actions/cache@v4
+        with:
+          path: ~/.gymkhana/maps
+          key: gymkhana-maps-v1.4.0-failures
+          restore-keys: gymkhana-maps-v1.4.0
+
+      - name: Install without the Rust core
+        run: uv sync --locked --no-group rust
+
+      - name: Download the Phase I policies of the release and compare their SHA-256
+        run: uv run --no-group rust python -m pilot.checkpoints --download https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/v1.0.0
+
+      - name: Tests with the real policies (a skipped test is a failure)
+        run: uv run --no-group rust python tests/run.py --no-skips -k test_phase1. -k test_phase3_policies
+
+      - name: The demo cases of the console, against their saved rows and branched without a change
+        run: uv run --no-group rust python -m pilot.session --workers 3
+
+      - name: A sample of all saved failures of Phase II, against their saved rows
+        run: uv run --no-group rust python -m pilot.session --all laps p2 recovery stints pushes --every 50 --workers 3
 
   install-without-rust:
     runs-on: ubuntu-latest

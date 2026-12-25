@@ -1,9 +1,9 @@
 """Tests of the debugging console, Phase III (pilot.session and pilot.console). Under a minute; no policy file is needed:
 
-    uv run python -m unittest discover -s tests -k phase3
+    uv run python tests/run.py -k phase3_console
 
-Everything that says "the same" here means the same to the last bit, on one computer. With the policy files the two failures that Phase II ended with
-are driven again too. ``uv run python -m pilot.session`` does that for every saved failure.
+Everything that says "the same" here means the same to the last bit, on one computer. What needs the real policies is in test_phase3_policies.py.
+``uv run python -m pilot.session`` drives every saved failure again.
 """
 
 import ast
@@ -26,13 +26,13 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
-from pilot import bench, checkpoints, telemetry
-from pilot.checkpoints import CheckpointError
-from pilot.closedloop import ROOT
+from pilot import bench, disturb, telemetry
+from pilot.closedloop import ROOT, qualifies
 from pilot.console import server
 from pilot.control import Command, SlipMPCController, SteeringResidualController, make_controller
 from pilot.runner import run as drive
-from pilot.session import Change, Session, Setup, branch, cases, compare, probe
+from pilot.session import Change, Push, Session, Setup, branch, cases, compare, experiment, probe, verdict
+from pilot.session.check import opened
 from pilot.session.core import FIELDS, FINE, TIMES, TIRES
 from pilot.session.setup import listen, start_of, track_of
 from pilot.tires import axle_forces
@@ -43,22 +43,42 @@ MONZA = Setup(track="Monza", direction="forward", line="L0", plan="v8.4_a4_b4", 
 CAR = ("t", "x", "y", "delta", "v", "yaw", "yaw_rate", "slip", "s", "e_y", "steer_rate")
 
 
-def have(*seeds):
-    try:
-        return all(checkpoints.find(s) for s in seeds)
-    except CheckpointError:
-        return False
-
-
 def car(run, first=0):
     """What the car did, at every physics step."""
     return np.concatenate([np.column_stack([f["fine"][c] for c in CAR]) for f in run.frames[first:]])
+
+
+class Follow:
+    """A controller of one's own, as a game engine or another planner would bring it: only name, reset and act. It may show its memory."""
+
+    name = "follow"
+
+    def __init__(self, cfg=None):
+        pass
+
+    def reset(self, ref, steer=0.0, accel=0.0):
+        self.ref, self.sum = ref, 0.0
+
+    def act(self, obs):
+        self.sum += obs.e_y
+        return Command(float(np.clip(-0.35 * obs.e_y - 0.9 * obs.e_psi + 0.33 * self.ref.line.kappa_at(obs.s + 0.6), -0.4, 0.4)), 2.0 * (obs.v_plan - obs.v), info=dict(delta_mpc=0.0, a_mpc=0.0))
+
+    def memory(self):
+        return {"sum": [self.sum]}
 
 
 def finished(setup, *changes, controller=None):
     s = Session(setup, changes, controller)
     s.advance()
     return s
+
+
+def branched(run, change):
+    """The branch, driven to its end. Before the change it has to be the run."""
+    b, before = branch(run, change)
+    assert before["identical"], before["first"]
+    b.advance()
+    return b
 
 
 class Base(unittest.TestCase):
@@ -124,28 +144,35 @@ class ASessionIsAnOrdinaryRun(Base):
         with tempfile.TemporaryDirectory() as tmp:
             s = finished(MOSCOW)
             f = s.save(pathlib.Path(tmp) / "lap")
-            again, tel = cases.open_lap(f)
-            self.assertEqual(again, dataclasses.replace(MOSCOW, start=0, start_s=s.start_s))  # recognized as the benchmark's config
+            again, changes, tel = cases.open_lap(f)
+            self.assertEqual((again, changes), (dataclasses.replace(MOSCOW, start=0, start_s=s.start_s), ()))  # recognized as the benchmark's config
             r = cases.same_as_lap(tel, finished(again))
-            self.assertTrue(r["same"], r["different"])
+            self.assertTrue(r["same"], r["text"])
             self.assertGreater(r["compared"], 2000)
-            other = finished(MOSCOW, Change(at=40, steer_add=0.01))
-            self.assertEqual(other.telemetry().meta["session"]["changes"][0]["at"], 40)
-            with self.assertRaisesRegex(ValueError, "branch"):
-                cases.open_lap(other.save(pathlib.Path(tmp) / "changed"))
+            self.assertFalse(cases.same_as_lap(tel, finished(again, Change(at=90, steer_add=1e-9)))["same"])
+            other = finished(MOSCOW, Change(at=40, steer_add=0.01), Change(at=50, steps=2, force=12.5))  # a branch of a branch, with a push
+            again, changes, tel = cases.open_lap(other.save(pathlib.Path(tmp) / "changed"))
+            self.assertEqual(changes, other.changes)
+            self.assertEqual(np.flatnonzero(tel.data.push_force).tolist(), [50, 51])
+            self.assertEqual(tel.meta["columns"]["push_force"]["unit"], "N")
+            r = cases.same_as_lap(tel, finished(again, *changes))
+            self.assertTrue(r["same"], r["text"])
+            self.assertNotIn("push_force", s.telemetry().data)
             cfg = copy.deepcopy(track_of(MONZA).cfg)
             cfg["mpc"]["r_du"] *= 2
             own = finished(Setup(config=cfg, controller="slip-mpc", mu_scale=0.8, start_s=100.0, duration=1.0))
-            again, tel = cases.open_lap(own.save(pathlib.Path(tmp) / "own"))
+            again, _, tel = cases.open_lap(own.save(pathlib.Path(tmp) / "own"))
             self.assertEqual((again.config, again.duration, again.place()["track"]), (cfg, 1.0, "Monza"))
             self.assertTrue(cases.same_as_lap(tel, finished(again))["same"])
             self.assertFalse(np.array_equal(car(own), car(finished(dataclasses.replace(MONZA, ey0=0.0, epsi0=0.0, dv0=0.0, start_s=100.0, duration=1.0)))))
+            mine = finished(MONZA, controller=Follow)
+            with self.assertRaisesRegex(ValueError, "follow"):
+                cases.open_lap(mine.save(pathlib.Path(tmp) / "mine"))
 
     def test_wrong_settings_are_refused(self):
-        for bad in (dict(track="Nowhere"), dict(plan="fast"), dict(controller="pid"), dict(mu_scale="x"), dict(mu_scale=9), dict(line="L1"), dict(start=3), dict(seed=9), dict(duration=0), dict(duration=0.02), dict(goal_m=-1), dict(what=1)):
+        for bad in (dict(track="Nowhere"), dict(plan="fast"), dict(controller="pid"), dict(mu_scale="x"), dict(mu_scale=9), dict(line="L1"), dict(start=3), dict(seed=9), dict(duration=0), dict(duration=0.02), dict(goal_m=-1), dict(what=1), dict(until_normal=True), dict(pushes=3), dict(pushes=[3]), dict(pushes=[dict(force=1.0)])):
             with self.subTest(bad), self.assertRaises(ValueError):
                 Setup.of(bad)
-
 
     def test_a_map_that_cannot_be_had(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch("pilot.session.setup.MAPS", pathlib.Path(tmp)), mock.patch("pilot.session.setup.Track", side_effect=ConnectionError("no network")):
@@ -172,7 +199,9 @@ class Branches(Base):
 
     def test_any_difference_is_found(self):
         """The last bit of one number anywhere is enough, and the place is named."""
-        a = finished(MONZA, controller=self.with_policy)
+        setup = dataclasses.replace(MONZA, pushes=(Push(force=5.0, at=3),))
+        a = finished(setup, controller=self.with_policy)
+        self.assertTrue(all(a.memory[7][g].size for g in probe.MEMORY))
         for g in a.memory[7]:
             b = copy.copy(a)
             b.memory = [dict(m) for m in a.memory]
@@ -194,7 +223,7 @@ class Branches(Base):
         b.memory = [{**m, "more": np.ones(1)} for m in a.memory]
         for x, y in ((a, b), (b, a)):  # something that only one of them remembers
             self.assertEqual((compare(x, y)["first"]["group"], compare(x, y)["first"]["name"]), ("memory: more", "how many"))
-        self.assertEqual(compare(a, finished(dataclasses.replace(MONZA, duration=1.0), controller=self.with_policy))["first"]["name"], "how many intervals")
+        self.assertEqual(compare(a, finished(dataclasses.replace(setup, duration=1.0), controller=self.with_policy))["first"]["name"], "how many intervals")
 
     def test_the_change_acts_where_it_should_and_nowhere_before(self):
         a = finished(MONZA, controller=self.with_policy)
@@ -255,33 +284,259 @@ class Branches(Base):
             branch(a, Change(at=41))
 
     def test_a_controller_of_your_own(self):
-        """What a game engine or another planner needs: only name, reset and act. It can be branched, and may show its memory."""
-
-        class Follow:
-            name = "follow"
-
-            def reset(self, ref, steer=0.0, accel=0.0):
-                self.ref, self.sum = ref, 0.0
-
-            def act(self, obs):
-                self.sum += obs.e_y
-                return Command(float(np.clip(-0.35 * obs.e_y - 0.9 * obs.e_psi + 0.33 * self.ref.line.kappa_at(obs.s + 0.6), -0.4, 0.4)), 2.0 * (obs.v_plan - obs.v), info=dict(delta_mpc=0.0, a_mpc=0.0))
-
-            def memory(self):
-                return {"sum": [self.sum]}
-
-        a = finished(MONZA, controller=lambda cfg: Follow())
+        """It can be driven, branched and pushed, and what it shows of its memory is compared too."""
+        a = finished(MONZA, controller=Follow)
         self.assertEqual((a.outcome, len(a.frames), a.frames[3]["plan"], a.memory[5]["solver"].size), ("running", 40, None, 0))
         self.assertLess(abs(a.end["e_y"]), 0.3)
         self.assertGreater(a.memory[9]["sum"][0], a.memory[1]["sum"][0])
-        meta = finished(dataclasses.replace(MONZA, duration=0.1, controller="slip-mpc"), controller=lambda cfg: Follow()).telemetry().meta
+        meta = finished(dataclasses.replace(MONZA, duration=0.1, controller="slip-mpc"), controller=Follow).telemetry().meta
         self.assertEqual((meta["controller"], meta["checkpoint"], meta["session"]["own_controller"]), ("follow", None, True))
         b, before = branch(a, Change(20))
         b.advance()
         self.assertTrue(before["identical"] and compare(a, b)["identical"])
-        self.assertFalse(np.array_equal(car(finished(MONZA, Change(20, steer_add=0.02), controller=lambda cfg: Follow())), car(a)))
+        self.assertFalse(np.array_equal(car(finished(MONZA, Change(20, steer_add=0.02), controller=Follow)), car(a)))
         with self.assertRaisesRegex(ValueError, "SlipMPC"):
             branch(a, Change(20, residual=0.0))
+        b, before = branch(a, Change(20, steps=2, force=8.0))
+        b.advance()
+        self.assertTrue(before["identical"])
+        self.assertSame(car(b), car(finished(dataclasses.replace(MONZA, pushes=(Push(force=8.0, at=20),)), controller=Follow)))
+
+
+class Verdicts(Base):
+    """Completed, safe and qualifying are three things, and the benchmarks' own functions decide about them."""
+
+    def test_against_the_benchmarks(self):
+        lap = dataclasses.replace(MONZA, mu_scale=1.0, ey0=0.0, epsi0=0.0, dv0=0.0, duration=None)
+        for setup, want, text in (
+            (lap, (True, True, True), "Completed and safe, 54.64 s"), (dataclasses.replace(lap, plan="v12_a4_b4"), (True, True, False), "Completed and safe, 44.60 s"),  # faster, but further behind its request
+            (MOSCOW, (False, False, False), "Spun at 4.70 s"), (dataclasses.replace(lap, goal_m=12.0), (True, True, None), None), (dataclasses.replace(lap, duration=1.0), (None, True, None), "Safe, stopped after 1.00 s, as set"),
+        ):
+            with self.subTest(text):
+                s = Session(setup)
+                self.assertEqual([s.verdict[k] for k in verdict.LEVELS], [None] * 3)
+                self.assertEqual((s.verdict["level"], s.verdict["text"]), ("note", "Not started"))
+                s.advance()
+                v, m = s.verdict, s.result().metrics
+                self.assertEqual(tuple(v[k] for k in verdict.LEVELS), want)
+                self.assertEqual(v["safe"], not bench.failure({**m, "outcome": m["outcome"] or "running"}))
+                if want[2] is not None:
+                    self.assertEqual((v["safe"], v["qualifying"]), (m["safe"], m["qualifying"]))
+                self.assertEqual(v["level"], "good" if v["safe"] else "critical")
+                self.assertIn(text or "Completed and safe", v["text"])
+                self.assertEqual(v["failed_at"] is None, v["safe"])
+
+    def test_a_completed_lap_that_is_not_safe(self):
+        """A saved lap that finished 81 cm from the line. It is never called a success: not by the core, not by the server, and not before its end."""
+        c = server.Console()
+        i = c.start(case="L0-laps-688")["id"]
+        seen = []
+        while not seen or not seen[-1]["over"]:
+            seen.append(c.advance(i)["state"]["verdict"])
+        v = seen[-1]
+        self.assertEqual([v[k] for k in verdict.LEVELS], [True, False, False])
+        self.assertEqual((v["level"], v["failure"], v["text"]), ("critical", "tracking", "Completed but unsafe: 0.81 m from the line, 0.5 m allowed"))
+        self.assertEqual([x["level"] for x in seen], ["note", "critical", "critical", "critical"])  # 20, 40, 60 and 69.6 s
+        self.assertTrue(20 < v["failed_at"] < 40)
+        self.assertTrue(c.describe(c.run(i))["reproduced"]["same"] or c.describe(c.run(i))["reproduced"]["close"])
+        run = c.run(i).session
+        self.assertEqual((run.outcome, run.result().metrics["safe"]), ("completed", False))
+
+    def test_the_rules_are_those_of_the_benchmark(self):
+        q = track_of(MONZA).cfg["qualifying"]
+        base = dict(outcome="completed", off_track_steps=0, solver_failures=0, max_ey=0.1, lap_time_ratio=1.0)
+        for change in ({}, dict(off_track_steps=1), dict(solver_failures=1), dict(max_ey=0.5), dict(max_ey=0.501), dict(outcome="spin"), dict(outcome="timeout"), dict(outcome="wall_collision", max_ey=2.0), dict(off_track_steps=2, max_ey=1.0), dict(outcome=None, max_ey=0.6)):
+            m = {**base, **change}
+            why = verdict.failure(m, q["max_abs_ey_m"])
+            self.assertEqual(why, bench.failure({**m, "outcome": m["outcome"] or "running"}), change)
+            self.assertEqual(not why and m["outcome"] == "completed", qualifies(m, q)[0], change)  # at this lap time
+            self.assertIn(why, ("", *verdict.WHY))
+
+
+class Pushes(Base):
+    """Forces from outside: those of Phase II, step 1.5, at any time and place."""
+
+    def test_as_in_phase_2(self):
+        """A pushed session is the run that ``pilot.runner.run`` drives with ``pilot.disturb``, with and without its stop rule, and with either kernel."""
+        base = dataclasses.replace(MONZA, ey0=0.0, epsi0=0.0, dv0=0.0, duration=4.0)
+        tk, s0, early = track_of(base), start_of(base, track_of(base)), 0
+        for make in (None, self.with_policy):
+            new = make or (lambda cfg: make_controller("slip-mpc", cfg))
+            twin = drive(tk, new(tk.cfg), bench.requested(tk), 0.8, s0, duration=5.0)
+            for push in (Push(force=20.0, at_m=5.0), Push(moment=-1.2, at_m=5.0), Push(force=-10.0, moment=0.5, steps=5, at_m=2.0)):
+                for stop in (False, True):
+                    with self.subTest(push.label(), stop=stop, policy=make is not None):
+                        s = finished(dataclasses.replace(base, pushes=(push,), until_normal=stop), controller=make)
+                        for kernel in ("python", "rust"):
+                            q, d = copy.copy(tk), disturb.Disturbance(push.at_m, push.force, push.moment, push.steps)
+                            q.cfg = {**tk.cfg, "kernel": kernel}
+                            want = drive(q, new(q.cfg), bench.requested(q), 0.8, s0, duration=4.0, disturb=d, stop=disturb._BackToNormal(twin.log, d) if stop else None)
+                            got, drop = s.result(), [c for c in TIMES if c in want.log]
+                            pd.testing.assert_frame_equal(got.log.drop(columns=drop), want.log.drop(columns=drop), check_exact=True)
+                            self.assertEqual(got.end, want.end)
+                            mine = s.pushes.own[0][1]
+                            self.assertEqual((mine.t, mine.s, mine.m, mine.before), (d.t, d.s, d.m, d.before))
+                        self.assertEqual(s.stopped, stop and not s.sim.done and len(s.frames) < 80)
+                        early += s.stopped
+                        self.assertEqual([f["k"] for f in s.frames if "pushed" in f["flags"]], [f["k"] for f in s.frames if f["push_force"] or f["push_moment"]])
+                        self.assertEqual(sum(bool(f["push_force"] or f["push_moment"]) for f in s.frames), push.steps)
+        self.assertGreaterEqual(early, 3)  # the rule did stop runs
+
+    def test_a_push_as_a_branch(self):
+        """The same as in the setup, and nothing else changes: the controller is not told, and not replaced."""
+        a = finished(MONZA, controller=self.with_policy)
+        for what in (dict(force=20.0), dict(moment=-1.2), dict(force=-5.0, moment=0.4)):
+            with self.subTest(what):
+                b, before = branch(a, Change(at=15, steps=3, **what))
+                b.advance()
+                self.assertTrue(before["identical"])
+                self.assertSame(car(b), car(finished(dataclasses.replace(MONZA, pushes=(Push(at=15, steps=3, **what),)), controller=self.with_policy)))
+                self.assertEqual(compare(a, b)["first"]["step"], 15)
+                self.assertEqual((a.frames[15]["delta_cmd"], a.controller.name), (b.frames[15]["delta_cmd"], b.controller.name))  # decided before it is felt
+
+    def test_with_the_pushes_of_the_setup(self):
+        pushed = dataclasses.replace(MONZA, pushes=(Push(force=20.0, at=10), Push(moment=0.8, at=20)))
+        a, free = finished(pushed), finished(MONZA)
+        self.assertEqual([(f["push_force"], f["push_moment"]) for f in a.frames[9:23]], [(0, 0), (20, 0), (20, 0), *[(0, 0)] * 8, (0, 0.8), (0, 0.8), (0, 0)])
+        self.assertSame(car(branched(a, Change(0, push=0.0))), car(free))
+        self.assertSame(car(branched(a, Change(10, steps=2, push=0.0))), car(finished(dataclasses.replace(MONZA, pushes=pushed.pushes[1:]))))
+        self.assertSame(car(branched(a, Change(5, push=1.0))), car(a))
+        self.assertEqual([f["push_force"] for f in branched(a, Change(0, push=-0.5)).frames[10:12]], [-10.0, -10.0])
+        self.assertEqual([f["push_force"] for f in branched(a, Change(11, steps=3, force=5.0)).frames[10:15]], [20.0, 25.0, 5.0, 5.0, 0.0])  # they add up
+        b = branched(a, Change(25, force=5.0))
+        self.assertEqual([f["push_force"] for f in branched(b, Change(27, steps=2, force=-3.0)).frames[24:31]], [0.0, 5.0, 5.0, -3.0, -3.0, 5.0, 5.0])  # of two changes the later one counts
+        half = finished(dataclasses.replace(MONZA, pushes=(Push(force=8.0, at=10), Push(force=12.0, at=10))))
+        np.testing.assert_allclose(car(half), car(finished(dataclasses.replace(MONZA, pushes=(Push(force=20.0, at=10),)))), atol=1e-9)
+
+    def test_a_branch_has_a_second_to_show_what_it_does(self):
+        """The stop rule of Phase II counts from the push. In a branch it counts from the change, or it would end the run before anything can happen."""
+        a = finished(dataclasses.replace(MONZA, ey0=0.0, epsi0=0.0, dv0=0.0, duration=6.0, pushes=(Push(force=3.0, at=5),), until_normal=True))
+        n = len(a.frames)
+        self.assertTrue(a.stopped)
+        self.assertLess(n, 60)
+        self.assertTrue(compare(a, branched(a, Change(at=n - 1)))["identical"])  # nothing was changed: it ends where it did
+        for change in (Change(at=n - 1, steps=2, force=2.0), Change(at=n - 1, steer_add=0.0), Change(at=n - 1, push=0.0)):
+            b = branched(a, change)
+            self.assertTrue(b.stopped)
+            self.assertGreaterEqual(len(b.frames), n - 1 + 21)
+        b = branched(a, Change(at=n - 1, steps=2, force=60.0))  # one that ends badly is not called safe because it was stopped too early
+        self.assertEqual((b.stopped, b.verdict["safe"], b.verdict["level"]), (False, False, "critical"))
+
+    def test_it_pushes_where_it_says(self):
+        """Newton: a force to the left for 0.1 s moves the car to the left, a moment turns it, by about as much as a free body."""
+        still = Setup(track="Monza", direction="forward", line="L0", plan="v8.4_a4_b4", controller="slip-mpc", duration=0.6)
+        a = finished(still)
+        for side in (1, -1):
+            b = finished(dataclasses.replace(still, pushes=(Push(force=side * 20.0, at=2),)))
+            self.assertGreater(side * (b.end["e_y"] - a.end["e_y"]), 0.005)
+            b = finished(dataclasses.replace(still, pushes=(Push(moment=side * 1.0, at=2, steps=1),)))
+            turned = b.frames[2]["fine"]["yaw_rate"][1] - a.frames[2]["fine"]["yaw_rate"][1]
+            self.assertAlmostEqual(turned, side * 1.0 / a.car["I"] * 0.01, delta=0.03)  # one physics step, before the tires answer
+
+    def test_impossible_pushes_are_refused(self):
+        for bad in (dict(at=1), dict(force=5.0), dict(force=5.0, at=1, at_m=2.0), dict(force=500.0, at=1), dict(moment=math.nan, at=1), dict(force="5", at=1), dict(force=5.0, at=-1), dict(force=5.0, at=1.5), dict(force=5.0, at=1, steps=0), dict(force=5.0, at_m=-1.0), dict(force=5.0, at_m=math.inf), dict(force=True, at=1), dict(force=5.0, at=1, x=1)):
+            with self.subTest(bad), self.assertRaises(ValueError):
+                Push.of(bad)
+        with self.assertRaises(ValueError):
+            Change(at=1, force=201.0)
+
+
+class Experiments(Base):
+    """A run with its branches in one file. Opened again, every run has to be the same to the last bit."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = pathlib.Path(tmp.name)
+
+    def family(self, setup=dataclasses.replace(MONZA, pushes=(Push(force=11.123456789012345, at_m=3.3333333333333335),)), controller=None):
+        """A run, two branches of it, a branch of the second, and one of that, which is saved after a few steps."""
+        a = finished(setup, controller=controller)
+        b, c = branched(a, Change(12, steer_add=0.012345678901234567)), branched(a, Change(12, push=0.0))
+        d = branched(c, Change(20, steps=4, accel_add=-1.1))
+        e = branch(d, Change(30, steps=2, moment=0.7))[0]
+        e.advance(4)
+        return [a, b, c, d, e]
+
+    def test_nested_branches_come_back(self):
+        runs = self.family()
+        f = experiment.save(self.tmp / "more" / "nested", [runs[i] for i in (4, 2, 0, 3, 1)], "nested")  # in any order
+        self.assertEqual(f.name, "nested.experiment.json")
+        x = experiment.load(f)
+        self.assertEqual((x.name, x.setup), ("nested", runs[0].setup))  # with every digit
+        self.assertEqual({r.session.changes: r.parent and x.runs[r.parent].session.changes for r in x.runs}, {r.changes: r.changes[:-1] if r.changes else None for r in runs} | {runs[1].changes: 0, runs[2].changes: 0})
+        done = x.drive()
+        self.assertTrue(all(r["same"] for r in done), done)
+        for r in x.runs:
+            old = next(o for o in runs if o.changes == r.session.changes)
+            self.assertTrue(compare(old, r.session)["identical"])
+            self.assertEqual((r.record["verdict"]["text"], r.steps), (old.verdict["text"], len(old.frames)))
+        last = next(r.session for r in x.runs if r.steps == 34)  # an ordinary run: it can go on
+        last.advance()
+        self.assertEqual(len(last.frames), 40)
+        with self.assertRaisesRegex(ValueError, "saved after 34 control steps"):
+            next(r for r in x.runs if r.steps == 34).reproduced()
+
+    def test_in_another_process(self):
+        f = experiment.save(self.tmp / "x", self.family()[:4], "x")
+        ask = lambda: subprocess.run([sys.executable, "-W", "ignore", "-m", "pilot.session", "--experiment", str(f)], cwd=ROOT, capture_output=True, text=True)  # noqa: E731
+        r = ask()
+        self.assertEqual((r.returncode, r.stdout.count("the same to the last bit")), (0, 4), r.stdout + r.stderr)
+        d = json.loads(f.read_text())
+        d["runs"][1]["changes"][0]["steer_add"] = 0.0123
+        f.write_text(json.dumps(d))
+        r = ask()
+        self.assertEqual((r.returncode, r.stdout.count("the same to the last bit"), r.stdout.count("different from 0.60 s on")), (1, 3, 1), r.stdout + r.stderr)
+
+    def test_any_difference_is_found(self):
+        a = finished(MONZA)
+        f = experiment.save(self.tmp / "x", [a], "x")
+        for change, first in ((lambda s: s.memory[7]["servo"].__setitem__(0, np.nextafter(s.memory[7]["servo"][0], 9.0)), 7), (lambda s: s.frames[9]["fine"]["yaw"].__setitem__(3, np.nextafter(s.frames[9]["fine"]["yaw"][3], 9.0)), 9),
+                              (lambda s: s.frames[11].__setitem__("delta_cmd", s.frames[11]["delta_cmd"] + 1e-15), 11), (lambda s: s.memory[40]["car"].__setitem__(2, np.nextafter(s.memory[40]["car"][2], 9.0)), 40)):
+            x = experiment.load(f).runs[0]
+            x.session.advance()
+            self.assertTrue(x.reproduced()["same"])
+            change(x.session)
+            r = x.reproduced()
+            self.assertEqual((r["same"], r["close"], r["first"]), (False, True, first))  # it still ends in the same way, place and moment
+        x = experiment.load(f).runs[0]
+        x.session = finished(MONZA, Change(30, steer_add=0.01))
+        r = x.reproduced()
+        self.assertEqual((r["same"], r["close"], r["first"]), (False, False, 30))
+
+    def test_controllers_and_configs_of_ones_own(self):
+        a = finished(dataclasses.replace(MONZA, duration=0.5), controller=Follow)
+        f = experiment.save(self.tmp / "own", [a, branched(a, Change(3, force=5.0))])
+        with self.assertRaisesRegex(ValueError, "controller=make"):
+            experiment.load(f)
+        self.assertTrue(all(r["same"] for r in experiment.load(f, controller=Follow).drive()))
+        cfg = copy.deepcopy(track_of(MONZA).cfg)
+        cfg["mpc"]["r_du"] *= 2
+        a = finished(Setup(config=cfg, controller="slip-mpc", mu_scale=0.8, start_s=100.0, duration=0.5))
+        x = experiment.load(experiment.save(self.tmp / "config", [a, branched(a, Change(3, speed=0.9))]))
+        self.assertEqual(x.setup.config, cfg)
+        self.assertTrue(all(r["same"] for r in x.drive()))
+
+    def test_what_is_refused(self):
+        a = finished(dataclasses.replace(MONZA, duration=0.2))
+        with self.assertRaisesRegex(ValueError, "same setup"):
+            experiment.save(self.tmp / "x", [a, finished(dataclasses.replace(MONZA, duration=0.3))])
+        with self.assertRaises(ValueError):
+            experiment.save(self.tmp / "x", [])
+        f = experiment.save(self.tmp / "x", [a, branched(a, Change(2, force=1.0))])
+        good = json.loads(f.read_text())
+        for change, words in ((dict(version=2), "version 2"), (dict(format="else"), "not an experiment"), (dict(policies={"0": "00"}), "another policy file"), (dict(setup=dict(track="Nowhere")), "Nowhere"), (dict(runs=[good["runs"][1]]), "not before it")):
+            with self.subTest(words), self.assertRaisesRegex(ValueError, words):
+                f.write_text(json.dumps({**good, **change}))
+                experiment.load(f)
+        for text in ("", "[]", "{", json.dumps({k: v for k, v in good.items() if k != "runs"})):
+            f.write_text(text)
+            with self.subTest(text[:9]), self.assertRaises(ValueError):
+                experiment.load(f)
+        with self.assertRaisesRegex(SystemExit, "error: .* is incomplete: no runs"):  # the command says it in one line
+            opened(f)
+        with self.assertRaises(ValueError):
+            experiment.load(self.tmp / "nothing.experiment.json")
 
 
 class WhatIsShown(Base):
@@ -387,7 +642,8 @@ class SavedFailures(Base):
 
     def test_the_catalog(self):
         t = cases.table()
-        self.assertEqual(t.groupby(["line", "kind"]).size().to_dict(), {("L0", "laps"): 124, ("L0", "p2"): 360, ("L0", "recovery"): 23, ("L0", "stints"): 4, ("L2", "laps"): 126, ("L2", "p2"): 220, ("L2", "recovery"): 19, ("L2", "stints"): 6})
+        self.assertEqual(t.groupby(["line", "kind"]).size().to_dict(), {("L0", "laps"): 124, ("L0", "p2"): 360, ("L0", "recovery"): 23, ("L0", "stints"): 4, ("L2", "laps"): 126, ("L2", "p2"): 220, ("L2", "recovery"): 19, ("L2", "stints"): 6,
+                                                                              ("L0", "pushes"): 1322, ("L2", "pushes"): 3480})  # 4,802 pushes, as docs/phase2_step5.md counts them
         self.assertTrue(t.case.is_unique)
         self.assertEqual(set(t.failure), set(cases.WHY) & set(t.failure))
         for name in ("saopaulo", "yasmarina"):
@@ -395,6 +651,8 @@ class SavedFailures(Base):
             self.assertEqual((r["direction"], r["controller"], r["mu_scale"], r["line"]), ("reverse", "slip-rl:0", 0.6, "L2"))
         with self.assertRaises(ValueError):
             cases.row_of("nothing")
+        self.assertEqual(cases.title(cases.row_of("pushed")), "SaoPaulo reverse: spun 1.37 s after a side force of +35 N (residual, seed 0)")
+        self.assertEqual(cases.title(cases.row_of("L0-laps-688")), "Shanghai reverse: too far from the line within 69.63 s (SlipMPC)")
 
     def test_a_disturbed_start(self):
         t = cases.table()
@@ -406,26 +664,6 @@ class SavedFailures(Base):
         self.assertEqual([d[k] for k in ("start_s", "ey0", "epsi0", "dv0", "duration")], [s.start_s, s.ey0, s.epsi0, s.dv0, 3.0])  # all digits
         r = finished(s)
         self.assertEqual((r.outcome, f"{r.end['t']:.2f}"), (row["outcome"], f"{row['time_s']:.2f}"))
-
-    @unittest.skipUnless(have(0, 1), "policy files are not on this computer")
-    def test_the_two_failures_of_phase_2(self):
-        for name, end in (("saopaulo", ("spin", 160)), ("yasmarina", ("wall_collision", 88))):
-            with self.subTest(name):
-                row = cases.row_of(name)
-                a = finished(cases.setup_of(row))
-                self.assertEqual((a.outcome, len(a.frames)), end)
-                r = cases.reproduced(row, a)
-                self.assertTrue(r["same"], r["different"])
-                b, before = branch(a, Change(len(a.frames) // 2))
-                b.advance()
-                self.assertTrue(before["identical"] and compare(a, b)["identical"])
-                self.assertGreater(a.memory[5]["policy memory"].size, 0)
-                other = dataclasses.replace(a.setup, seed=1, duration=2.0)
-                short = dataclasses.replace(a.setup, duration=2.0)
-                swapped = finished(short, Change(0, seed=1))
-                self.assertSame(car(swapped), car(finished(other)))
-                self.assertEqual((swapped.seed_at(0), finished(short, Change(9, seed=1, steps=3)).seed_at(12)), (1, 0))
-                self.assertSame(car(finished(dataclasses.replace(short, controller="slip-mpc"), Change(0, seed=0))), car(finished(short)))  # a residual where there was none
 
 
 class TheServer(Base):
@@ -457,7 +695,7 @@ class TheServer(Base):
     def test_a_whole_session_over_http(self):
         """What the page does: a saved failure, driven on in pieces, branched, compared, looked into, saved, removed."""
         o = self.good("GET", "/api/options")
-        self.assertEqual((len(o["tracks"]), [s["seed"] for s in o["seeds"]], len(o["demo"])), (22, [0, 1, 2], 3))
+        self.assertEqual((len(o["tracks"]), [s["seed"] for s in o["seeds"]], len(o["demo"])), (22, [0, 1, 2], len(cases.DEMO)))
         self.assertEqual(len(self.good("GET", "/api/cases")["cases"]), len(cases.table()))
         r = self.good("POST", "/api/runs", dict(case="moscow"))
         i = r["id"]
@@ -470,6 +708,7 @@ class TheServer(Base):
         want = finished(cases.setup_of(cases.row_of("moscow")))  # the same run without a server, from another thread
         self.assertEqual((rest["count"], rest["state"]["outcome"]), (len(want.frames) - 10, "spin"))
         self.assertEqual(rest["state"]["reproduced"]["different"], cases.reproduced(cases.row_of("moscow"), want)["different"])
+        self.assertEqual((first["state"]["verdict"]["level"], rest["state"]["verdict"]["level"], rest["state"]["verdict"]["text"]), ("note", "critical", "Spun at 4.70 s"))
         np.testing.assert_allclose(first["columns"]["delta_cmd"] + rest["columns"]["delta_cmd"], [f["delta_cmd"] for f in want.frames], atol=5.1e-7)
         np.testing.assert_allclose(first["fine"]["yaw_rate"] + rest["fine"]["yaw_rate"] + [rest["last"]["yaw_rate"]], np.r_[np.concatenate([f["fine"]["yaw_rate"][:-1] for f in want.frames]), want.end["yaw_rate"]], atol=5.1e-7)
         self.assertEqual(rest["flags"], [f["flags"] for f in want.frames[10:]])
@@ -489,10 +728,64 @@ class TheServer(Base):
         self.assertEqual(len(track["line"]["x"]), len(want.track.ref.x))
         saved = self.good("POST", f"/api/runs/{i}/save")
         self.assertEqual(saved["rows"], len(want.frames))
-        self.assertTrue(cases.same_as_lap(cases.open_lap(saved["file"])[1], want)["same"])
+        self.assertTrue(cases.same_as_lap(cases.open_lap(saved["file"])[2], want)["same"])
         self.assertEqual({x["id"] for x in self.good("GET", "/api/runs")["runs"]} & {i, b["id"], n["id"]}, {i, b["id"], n["id"]})
         self.good("DELETE", f"/api/runs/{n['id']}")
         self.assertEqual(self.ask("GET", f"/api/runs/{n['id']}")[0], 404)
+
+    def test_what_was_found_about_a_run_does_not_outlive_it(self):
+        """A check says something about the steps that had been driven. One step further it is gone, and it does not come back by itself."""
+        i = self.good("POST", "/api/runs", dict(setup=dataclasses.asdict(MONZA)))["id"]
+        state = lambda: self.good("GET", f"/api/runs/{i}")  # noqa: E731
+        self.good("POST", f"/api/runs/{i}/advance", dict(steps=10))
+        self.assertIsNone(state()["checked"])
+        r = self.good("POST", f"/api/runs/{i}/verify")
+        self.assertEqual((r["identical"], r["steps"], r["driven"]), (True, 10, 10))
+        self.assertEqual(state()["checked"], r)
+        self.assertEqual(self.good("POST", f"/api/runs/{i}/advance", dict(steps=0))["state"]["checked"], r)  # nothing was driven
+        self.assertIsNone(self.good("POST", f"/api/runs/{i}/advance", dict(steps=1))["state"]["checked"])
+        self.assertIsNone(state()["checked"])
+        self.good("POST", f"/api/runs/{i}/advance")
+        self.assertEqual((state()["done"], state()["checked"]), (True, None))
+        self.good("POST", f"/api/runs/{i}/verify")
+        self.assertEqual(state()["checked"]["steps"], 40)
+        self.assertEqual(self.console.run(i).session.verdict["level"], "good")
+
+    def test_experiments_over_http(self):
+        """Saved on the page and opened again: the family with its changes, driven to where it was, compared there, and driven on."""
+        setup = dict(dataclasses.asdict(MONZA), pushes=[dict(force=9.0, at=10)])
+        a = self.good("POST", "/api/runs", dict(setup=setup))["id"]
+        self.good("POST", f"/api/runs/{a}/advance")
+        b = self.good("POST", f"/api/runs/{a}/branch", dict(at=8, push=0))["id"]
+        self.good("POST", f"/api/runs/{b}/advance", dict(steps=10))
+        c = self.good("POST", f"/api/runs/{b}/branch", dict(at=15, steps=2, moment=-0.5))["id"]
+        self.good("POST", f"/api/runs/{c}/advance", dict(steps=5))
+        for bad in ({}, dict(name=" "), dict(name="x" * 81), dict(name=3), dict(what=1)):
+            self.assertEqual(self.ask("POST", f"/api/runs/{c}/experiment", bad)[0], 400, bad)
+        saved = self.good("POST", f"/api/runs/{c}/experiment", dict(name="First try, 9 N"))
+        self.assertEqual((pathlib.Path(saved["file"]).name, saved["runs"]), ("First-try-9-N.experiment.json", [a, b, c]))
+        self.assertEqual(self.good("POST", f"/api/runs/{a}/experiment", dict(name="First try, 9 N"))["file"], saved["file"])  # the same runs: the same file
+        self.good("DELETE", f"/api/runs/{c}")
+        other = self.good("POST", f"/api/runs/{a}/experiment", dict(name="First try, 9 N"))
+        self.assertEqual(pathlib.Path(other["file"]).name, "First-try-9-N-2.experiment.json")  # nothing that is in a file gets lost
+        listed = {x["file"]: x for x in self.good("GET", "/api/experiments")["experiments"]}
+        self.assertEqual((listed[saved["file"]]["runs"], listed[other["file"]]["runs"], listed[saved["file"]]["name"]), (3, 2, "First try, 9 N"))
+        x = self.good("POST", "/api/experiments", dict(file=saved["file"]))
+        ids = [r["id"] for r in x["runs"]]
+        self.assertEqual([(r["parent"], r["at"], r["saved"], r["steps"]) for r in x["runs"]], [(None, None, 40, 0), (ids[0], 8, 18, 0), (ids[1], 15, 20, 0)])
+        self.assertEqual(x["runs"][2]["changes"][1]["moment"], -0.5)
+        self.assertEqual(x["runs"][0]["setup"]["pushes"][0]["force"], 9.0)
+        for r in x["runs"]:
+            self.assertIsNone(r["reproduced"])
+            s = self.good("POST", f"/api/runs/{r['id']}/advance")["state"]  # asks for more, and stops where it was saved
+            self.assertEqual((s["steps"], s["reproduced"]["same"], s["same"] and s["same"]["identical"]), (r["saved"], True, r["parent"] and True), s["reproduced"])
+        s = self.good("POST", f"/api/runs/{ids[2]}/advance", dict(steps=1))["state"]
+        self.assertEqual((s["steps"], s["reproduced"]), (21, None))  # it is more than what was saved now
+        for bad in (dict(file="README.md"), dict(file="../../etc/hosts"), dict(file="runs/none.experiment.json"), {}):
+            self.assertEqual(self.ask("POST", "/api/experiments", bad)[0], 400, bad)
+        broken = pathlib.Path(self.console.save_to) / "broken.experiment.json"
+        broken.write_text("{}")
+        self.assertIn("not an experiment", next(e for e in self.good("GET", "/api/experiments")["experiments"] if e["file"].endswith("broken.experiment.json"))["error"])
 
     def test_the_outline_of_the_track(self):
         """Drawn as checked: the walls exactly, the white lines within 2 mm."""
@@ -552,22 +845,22 @@ class TheServer(Base):
         self.assertEqual({x for m in re.findall(r'limits: \[([^\]]*)\]', panels) for x in re.findall(r'"(\w+)"', m)} - set(limits), set())
         self.assertEqual(set(server.SCALARS) - set(FIELDS), set())  # every number has a unit and a meaning
         self.assertNotRegex("".join(js.values()), r"innerHTML|insertAdjacentHTML|https?://(?!www\.w3\.org)")
+        asked = {m for t in js.values() for m in re.findall(r"""["`](/api/[a-z]+(?:/\$\{[^}]+\}(?:/[a-z]+)?)?)""", t)}
+        self.assertGreater(len(asked), 8)
+        for path in asked:  # every address that the page asks for exists
+            self.assertTrue(any(re.fullmatch(r[1], re.sub(r"\$\{[^}]+\}", "1", path)) for r in server.ROUTES), path)
+        self.assertNotRegex("".join(js.values()), r"outcome\s*[!=]==?")  # whether a run was a success is not decided on the page: pilot.session.verdict does
 
 
 class TheGuide(unittest.TestCase):
     def test_its_examples_run(self):
-        """The Python code in docs/console.md, as it is written there."""
-        said = []
-        with tempfile.TemporaryDirectory() as tmp:
-            for code in re.findall(r"```python\n(.*?)```", (ROOT / "docs/console.md").read_text(), re.S):
-                if "saopaulo" in code and not have(0):
-                    continue
-                with contextlib.redirect_stdout(io.StringIO()) as out:
-                    exec(code.replace("runs/console/", f"{tmp}/"), {})
-                said.append(out.getvalue())
-        self.assertRegex(said[-1], r"(?m)^\[-?\d")  # the car at every physics step; before it Gym-Khana may say that it downloads a map
-        if have(0):
-            self.assertRegex(said[0], r"(?m)^spin 7\.98\ncompleted \{'step': 79, ")
+        """The Python code in docs/console.md, as it is written there. Those with a saved failure need a policy: test_phase3_policies.py."""
+        blocks = [c for c in re.findall(r"```python\n(.*?)```", (ROOT / "docs/console.md").read_text(), re.S) if "cases" not in c]
+        self.assertTrue(blocks)
+        for code in blocks:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                exec(code, {})
+            self.assertRegex(out.getvalue(), r"(?m)^\[-?\d")  # the car at every physics step; before it Gym-Khana may say that it downloads a map
 
 
 class Apart(unittest.TestCase):
