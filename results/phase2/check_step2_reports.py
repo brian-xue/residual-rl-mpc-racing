@@ -1,4 +1,4 @@
-"""Do the reports of steps 1.5, 2A-0, 2A-1, 2B-0, 2B-1, 2C-0 and 2C-1 say what the generated tables say? Rebuilds the rows of their result tables and looks each one up.
+"""Do the reports of steps 1.5, 2A-0, 2A-1, 2B-0, 2B-1, 2C-0, 2C-1 and 5 say what the generated tables say? Rebuilds the rows of their result tables and looks each one up.
 
     uv run python results/phase2/check_step2_reports.py            # check
     uv run python results/phase2/check_step2_reports.py --print    # show the rows, ready to paste
@@ -661,9 +661,81 @@ def summary():
             add("summary", "room", row(v, text, x.starts["residual"], *[f"{x.points[f]:+.1f} [{x.lo[f]:.1f}, {x.hi[f]:.1f}]" for f in ("SlipMPC", "residual")]))
 
 
+# ------------------------------------------------------------------------------------------------ step 5
+GROUP = {"new": "New geometry", "reverse": "New direction"}
+ARMS = {"reference": "Today's Phase I", "without_line": "12 m/s on L0", "slower": "10 m/s on L2", "candidate": "**12 m/s on L2**"}
+WHO5 = {"slip-mpc": "SlipMPC", **{f"slip-rl:{i}": f"Residual s{i}" for i in range(3)}}
+slashes = lambda x, n=None: " / ".join(str(int(v)) if n is None else f"{v:.{n}f}" for v in x)  # noqa: E731
+
+
+def step5(folder=HERE / "step5_tables", name="step5"):
+    if not (folder / "rules.csv").exists():
+        return
+    rd = lambda n: pd.read_csv(folder / f"{n}.csv", keep_default_na=False, na_values=[""])  # noqa: E731
+    yes = lambda x: "yes" if x else "**no**"  # noqa: E731
+    r = rd("rules")
+    for q in r[r.group.isin(GROUP)].itertuples():
+        ok = q.laps_ok and q.screened_ok and q.raw_ok and q.stints_ok and q.gain_ok
+        add(name, "rules", row(f"{GROUP[q.group]}, s{q.controller[-1]}", f"{q.unsafe} ({q.unsafe_ref}) of {q.laps}", f"{q.screened} ({q.screened_ref}) of {q.starts:,}", f"{q.raw} ({q.raw_ref}) of {q.starts:,}", f"{q.failed_stints} ({q.failed_stints_ref}) of {q.stints}", f"{q.gain:.1f}%", yes(ok)))
+    a = rd("arms")
+    a = a[a.group.isin(GROUP)]
+    for g in GROUP:
+        for arm, label in ARMS.items():
+            x = a[(a.group == g) & (a.arm == arm) & (a.controller != MPC)]
+            if len(x):
+                add(name, "arms", row(f"{GROUP[g]}: {label}", slashes(x.unsafe), slashes(x.screened), slashes(x.raw), slashes(x.failed_stints), "reference" if arm == "reference" else f"{slashes(x.gain, 1)}%"))
+        for arm in ("reference", "candidate"):
+            for q in a[(a.group == g) & (a.arm == arm) & (a.controller == MPC)].itertuples():
+                add(name, "SlipMPC alone", row(f"{GROUP[g]}: {ARMS[arm].replace('**', '')}", f"{q.unsafe} of {q.laps}", f"{q.screened} of {q.starts:,}", q.raw, f"{q.failed_stints} of {q.stints}", "reference" if arm == "reference" else f"{q.gain:.1f}%"))
+    t = rd("by_track")
+    t = t[t.group.isin(GROUP) & (t.controller != MPC)]
+    for (g, track, direction), x in t.groupby(["group", "track", "direction"]):
+        z = {arm: x[x.arm == arm] for arm in ARMS}
+        c, s = z["candidate"], z["slower"]
+        add(name, "by track", row(f"{track}{', reverse' if direction == 'reverse' and g == 'new' else ''}", f"{c.gain.min():.1f} to {c.gain.max():.1f}%", f"{c.seconds.mean():.1f} s", f"{s.gain.min():.1f} to {s.gain.max():.1f}%", f"{z['reference'].unsafe.sum()} → {c.unsafe.sum()}", f"{c.raw_ref.sum()} → {c.raw.sum()}", f"{c.screened_ref.sum()} → {c.screened.sum()}"))
+    f = rd("by_friction")
+    f = f[f.group.isin(GROUP) & (f.controller != MPC)]
+    for (g, mu), x in f[f.arm == "candidate"].groupby(["group", "mu_scale"]):
+        n = x.starts.sum()
+        add(name, "by friction", row(f"{GROUP[g]}, friction {mu:g}" if mu < 1 else f"{GROUP[g]}, friction 1.0", f"{x.gain.min():.1f} to {x.gain.max():.1f}%", f"{x.raw_ref.sum()} → {x.raw.sum()} of {n:,}", f"{x.screened_ref.sum()} → {x.screened.sum()}"))
+    c = rd("changes")
+    c = c[c.group.isin(GROUP)]
+    for what, table in (("candidate against reference", "against today"), ("candidate against the same speed on L0", "the line"), ("SlipMPC against the residual, candidate", "the residual"), ("candidate against 10 m/s", "against 10 m/s"), ("10 m/s against reference", "10 m/s against today")):
+        for q in c[c.what == what].itertuples():
+            d = 0 if max(q.failed_a, q.failed_b) / q.runs > 0.2 else 1
+            add(name, table, row(f"{GROUP[q.group]}: {q.kind}", f"{q.runs:,}", f"{q.failed_a:,} → {q.failed_b:,}", f"{100 * q.failed_a / q.runs:.{d}f} → {100 * q.failed_b / q.runs:.{d}f}%", f"{q.new:,} / {q.saved:,}", f"{pm(q.points)} [{pm(q.lo)}, {pm(q.hi)}]"))
+    for g in GROUP:
+        y = c[(c.group == g) & (c.kind == "yaw pushes") & c.what.str.startswith("candidate against reference, ")]
+        if len(y):
+            add(name, "yaw pushes by seed", row(GROUP[g], *[f"{100 * q.failed_a / q.runs:.0f} → {100 * q.failed_b / q.runs:.0f}%" for q in y.itertuples()]))
+    for q in rd("questions").itertuples():
+        if q.group in GROUP:
+            add(name, "questions", row(f"{GROUP[q.group]}: {q.question}", "yes" if q.shown else "no", f"{pm(q.points)} [{pm(q.lo)}, {pm(q.hi)}]"))
+    k = rd("consistency")
+    for (g, arm), x in k[k.group.isin(GROUP) & (k.controller != MPC)].groupby(["group", "arm"], sort=False):
+        add(name, "consistency", row(f"{GROUP[g]}: {ARMS[arm].replace('**', '')}", f"{slashes(x.sd_ms, 1)} ms", f"{x.sd_max_ms.max():.0f} ms", f"{x.worst_over_mean_ms.max():.0f} ms", f"{slashes(x.start_spread_ms, 0)} ms"))
+    if (folder / "recovery.csv").exists():
+        for q in rd("recovery").itertuples():
+            if q.group in GROUP:
+                add(name, "recovery", row(f"{GROUP[q.group]}: {ARMS[q.arm].replace('**', '')}, s{q.controller[-1]}", q.runs, q.failed, q.not_recovered, f"{q.recovery_s_median:.2f} s", f"{q.time_lost_ms_mean:.0f} ms"))
+    if (folder / "cost.csv").exists():
+        z = rd("cost")
+        for arm, who in ((x, y) for x in ("reference", "candidate") for y in (MPC, "slip-rl:2")):
+            q = z[(z.arm == arm) & (z.controller == who)]
+            if len(q):
+                add(name, "computing time", row(f"{WHO5[who]}, {ARMS[arm].replace('**', '')}", q.laps.sum(), *[f"{x:.1f} ms" for x in (q["median"].max(), q.p99_worst.max(), q.slowest.max())]))
+    for (g, arm), x in rd("stress").pipe(lambda d: d[d.group.isin(GROUP) & (d.controller != MPC) & d.arm.isin(["reference", "candidate"])]).groupby(["group", "arm"], sort=False):
+        add(name, "friction 0.55", row(f"{GROUP[g]}: {ARMS[arm].replace('**', '')}", *[f"{q.unsafe} of {q.laps}" for q in x.itertuples()]))
+    s = rd("sectors")
+    for g in GROUP:
+        x = s[(s.group == g) & (s.arm == "candidate") & (s.controller != MPC)]
+        if len(x):
+            add(name, "straights and corners", row(GROUP[g], f"{pm(x.straights.mean())}", f"{pm(x.corners.mean())}"))
+
+
 REPORTS = {"summary": ("phase2_decision_summary.md", summary), "step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1), "step2b0": ("phase2_step2b0.md", step2b0),
            "step2b0_val": ("phase2_step2b0_val.md", step2b0_val), "step2b1": ("phase2_step2b1.md", step2b1),
-           "step2c0": ("phase2_step2c0.md", step2c0), "step2c1": ("phase2_step2c1.md", step2c1), "summary3": ("phase2_decision_summary_3.md", summary3)}
+           "step2c0": ("phase2_step2c0.md", step2c0), "step2c1": ("phase2_step2c1.md", step2c1), "summary3": ("phase2_decision_summary_3.md", summary3), "step5": ("phase2_step5.md", step5)}
 
 if __name__ == "__main__":
     bad = 0
@@ -672,7 +744,7 @@ if __name__ == "__main__":
             continue
         build()
         text = (DOCS / doc).read_text().replace("**", "")
-        for table, rows in out[name].items():
+        for table, rows in out.get(name, {}).items():
             missing = [r for r in rows if r.replace("**", "") not in text]
             bad += len(missing)
             print(f"{name}, {table}: {len(rows) - len(missing)} of {len(rows)} rows found")
