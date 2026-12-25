@@ -43,7 +43,7 @@ export class Run {
   }
 
   state(s) {
-    Object.assign(this.d, { done: s.done, outcome: s.outcome, steps: s.steps, end: s.end, max_ey: s.max_ey, max_slip: s.max_slip, reproduced: s.reproduced });
+    for (const k of ["done", "outcome", "verdict", "steps", "end", "max_ey", "max_slip", "same", "reproduced", "checked"]) this.d[k] = s[k];
     this.done = s.done && this.n >= s.steps;
   }
 
@@ -65,6 +65,18 @@ export class Run {
 
   get tEnd() { return this.fine.t[this.fine.t.length - 1]; }
   get changed() { return this.d.changes.length > 0; }
+  // "reproduced" or "checked", if it is about the run as it is shown. A result for fewer steps says nothing about a run that has gone on.
+  found(name) { const r = this.d[name]; return r && r.driven === this.n ? r : null; }
+  get pushes() { // what acted on the car from outside: [{ from, to, force, moment }], in control intervals
+    const { push_force: F, push_moment: M } = this.col, all = this.pushed ??= [];
+    for (let k = this.asked ?? 0; k < this.n; k++) {
+      const last = all[all.length - 1];
+      if (!F[k] && !M[k]) continue;
+      if (last && last.to === k && last.force === F[k] && last.moment === M[k]) last.to = k + 1; else all.push({ from: k, to: k + 1, force: F[k], moment: M[k] });
+    }
+    this.asked = this.n;
+    return all;
+  }
   iAt(t) { return Math.max(Math.min(Math.floor(t / this.dt + 1e-4), this.fine.t.length - 1), 0); } // the physics step at or before t
   kAt(t) { return Math.max(Math.min(Math.floor(t / this.ts + 1e-4), this.n - 1), 0); } // the control interval that t is in
   step(t) { return Math.min(Math.floor(t / this.ts + 1e-4), this.n); } // the control instant at or before t; n is now

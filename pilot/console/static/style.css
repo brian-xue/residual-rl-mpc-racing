@@ -41,13 +41,17 @@ button[aria-pressed="true"] { background: var(--raise); border-color: var(--ink2
 #menu { display: none; }
 #badges { display: flex; gap: 6px; }
 .badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 5px; border: 1px solid var(--grid); border-radius: 9px; background: var(--surface); white-space: nowrap; }
+.levels { gap: 9px; } .levels > span { display: inline-flex; align-items: center; gap: 2px; cursor: help; } .levels > .none { color: var(--ink2); }
 .good > .icon, .icon.good { color: var(--good); } .critical > .icon, .icon.critical { color: var(--critical); } .warning > .icon, .icon.warning { color: var(--serious); } .note > .icon, .icon.note, .busy > .icon { color: var(--ink2); }
 
 #side { grid-area: side; overflow: auto; padding: 10px 12px 20px; border-right: 1px solid var(--grid); background: var(--surface); }
 #side section { margin-bottom: 16px; }
 #side h2 { margin-bottom: 6px; }
 .stack { display: grid; gap: 4px; margin-bottom: 4px; }
-.stack button, #all-cases { width: 100%; text-align: left; white-space: normal; }
+.stack button, #all-cases { width: 100%; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.stack .sub { color: var(--ink2); font-size: 12px; }
+#experiment { display: flex; gap: 4px; margin-bottom: 4px; } #experiment input { flex: 1; }
+input[type="checkbox"] { justify-self: start; margin: 3px 0; } .pair select[name="push_unit"] { flex: 0 0 48px; }
 #runs { list-style: none; display: grid; gap: 3px; }
 #runs li { display: grid; grid-template-columns: 1fr auto; border: 1px solid transparent; border-radius: 5px; }
 #runs li[aria-current="true"] { background: var(--raise); border-color: var(--axis); }
@@ -117,9 +121,9 @@ tr.differs td.n { font-weight: 600; } tr.group th { padding-top: 10px; }
 .speed { white-space: nowrap; } #clock { min-width: 168px; white-space: nowrap; }
 #overview { flex: 1; min-width: 80px; height: 30px; cursor: pointer; touch-action: none; }
 
-dialog { border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: inherit; padding: 14px 16px; max-width: min(1000px, 94vw); } dialog::backdrop { background: rgb(0 0 0 / .35); }
+dialog { border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: inherit; padding: 14px 16px; max-width: min(1120px, 94vw); } dialog::backdrop { background: rgb(0 0 0 / .35); }
 dialog > form { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } dialog h2 { font-size: 14px; }
-#cases[open] { display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); width: 1000px; height: 80vh; } #cases .scroll { overflow: auto; }
+#cases[open] { display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); width: 1120px; height: 80vh; } #cases .scroll { overflow: auto; }
 #filters { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 8px 0; align-items: center; } #filters label { display: flex; align-items: center; gap: 4px; margin: 0; }
 #case-table thead th { position: sticky; top: 0; background: var(--surface); } #case-table button { border: 0; background: none; padding: 0; text-decoration: underline; text-align: left; } #case-table tbody tr:hover { background: var(--raise); }
 kbd { font: inherit; border: 1px solid var(--axis); border-radius: 4px; padding: 0 5px; }
@@ -129,12 +133,13 @@ kbd { font: inherit; border: 1px solid var(--axis); border-radius: 4px; padding:
 
 @media (max-width: 1180px) {
   body { grid: "top top" auto "main plots" minmax(0, 1fr) "bar bar" auto / minmax(340px, 1fr) minmax(360px, 1.05fr); }
-  #menu { display: block; }
-  #side { position: fixed; z-index: 5; left: 0; top: 40px; bottom: 45px; width: 268px; box-shadow: 0 0 22px rgb(0 0 0 / .25); } #side:not(.open) { display: none; }
+  body { position: relative; } /* the panel lies on the area it names, below a header of any height */
+  #menu { display: block; } #top { flex-wrap: wrap; row-gap: 4px; } #top h1 { flex: 1 1 0; } #top .grow { display: none; } #badges:not(:empty) { order: 9; flex: 1 0 100%; flex-wrap: wrap; }
+  #side { grid-area: main; position: absolute; z-index: 5; inset: 0 auto 0 0; width: 268px; box-shadow: 0 0 22px rgb(0 0 0 / .25); } #side:not(.open) { display: none; }
   :root { --gutter: 124px; } #clock { min-width: 0; } .brand { display: none; }
 }
 @media (max-width: 760px) {
   body { height: auto; min-height: 100dvh; overflow: visible; grid: "top" auto "main" auto "plots" auto "bar" auto / minmax(0, 1fr); }
   #main { grid-template-rows: 340px auto auto auto; border: 0; } #plots { overflow: visible; } #plots .head { top: 0; }
-  #bar { position: sticky; bottom: 0; z-index: 4; flex-wrap: wrap; } #overview { order: 9; flex-basis: 100%; } #top { flex-wrap: wrap; }
+  #bar { position: sticky; bottom: 0; z-index: 4; flex-wrap: wrap; } #overview { order: 9; flex-basis: 100%; } #side { position: fixed; inset: 40px auto 45px 0; }
 }

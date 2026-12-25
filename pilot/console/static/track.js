@@ -1,13 +1,15 @@
 // The track from above: walls, line, what the MPC predicts, where the car was, is and goes next.
 
-import { clamp, color, h, key, sheet } from "./dom.js";
-import { Run } from "./store.js";
+import { clamp, color, full, h, key, sheet } from "./dom.js";
 
 const path = (rings, close = true) => {
   const p = new Path2D();
   for (const r of rings) { r.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y))); if (close) p.closePath(); }
   return p;
 };
+
+const signed = (x) => `${x > 0 ? "+" : ""}${full(Number(x.toPrecision(4)))}`;
+export const pushed = (f) => [f.force && `${signed(f.force)} N`, f.moment && `${signed(f.moment)} N m`].filter(Boolean).join(", ") || "none";
 
 export class TrackView {
   constructor(canvas, legend, app) {
@@ -81,10 +83,13 @@ export class TrackView {
       c.fillStyle = color.mpc;
       for (let i = 0; i < plan.x.length; i++) { c.beginPath(); c.arc(plan.x[i], plan.y[i], 2.4 * px, 0, 7); c.fill(); }
     }
+    const screen = () => c.setTransform(r, 0, 0, r, 0, 0);
+    for (const q of [other, run]) for (const f of q?.pushes ?? []) if (f.from * q.ts <= t + 1e-9) { world(); const at = q.pose(f.from * q.ts), end = this.push(c, f, at, px, q === other ? color.other : t < f.to * q.ts ? color.ink : color.ink2); screen(); this.say(c, pushed(f), end, w, ht, q === other); }
+    world();
     if (other) this.car(c, other, other.pose(t), px, color.other, t);
     this.car(c, run, now, px, color.ink, t);
-    c.setTransform(r, 0, 0, r, 0, 0);
-    for (const q of [other, run]) if (q?.done && t >= q.tEnd - 1e-9) this.outcome(c, q, z, w, ht);
+    screen();
+    for (const q of [other, run]) if (q?.d.verdict.failed_at != null && t >= Math.min(q.d.verdict.failed_at, q.tEnd) - 1e-6) this.broke(c, q, z, w, ht);
     this.ruler(c, z, ht);
     this.explain(other, plan);
   }
@@ -118,12 +123,28 @@ export class TrackView {
     c.restore();
   }
 
-  outcome(c, q, z, w, ht) {
-    if (q.d.outcome === "completed" || q.d.outcome === "running") return;
-    const e = q.d.end, x = w / 2 + (e.x - this.at[0]) * z, y = ht / 2 - (e.y - this.at[1]) * z, text = `${Run.flags[q.d.outcome]?.label ?? q.d.outcome}, ${e.t.toFixed(2)} s`;
+  // A force comes from its side and ends at the car, a moment goes around it. Drawn where the push began, and it stays there. Returns where words can go.
+  push(c, f, p, px, col) {
+    const big = Math.max(1, 40 * px), side = Math.sign(f.force), turn = Math.sign(f.moment), head = 0.16 * big;
+    c.save(); c.translate(p.x, p.y); c.rotate(p.yaw); c.strokeStyle = c.fillStyle = col; c.lineWidth = 3 * px;
+    const tip = (x, y, a) => { c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(head, 0); c.lineTo(-0.5 * head, 0.7 * head); c.lineTo(-0.5 * head, -0.7 * head); c.closePath(); c.fill(); c.restore(); };
+    if (side) { const y0 = -side * 0.16, y1 = -side * (0.16 + big * (0.35 + 0.5 * Math.min(Math.abs(f.force) / 55, 1.5))); c.beginPath(); c.moveTo(0, y1); c.lineTo(0, y0 - side * head); c.stroke(); tip(0, y0 - side * head, (side * Math.PI) / 2); }
+    if (turn) { const R = 0.45 * big, a = 1.1 + 0.9 * Math.min(Math.abs(f.moment) / 2.7, 1.5); c.beginPath(); c.arc(0, 0, R, -turn * a, turn * a, turn < 0); c.stroke(); tip(R * Math.cos(turn * a), R * Math.sin(turn * a), turn * (a + Math.PI / 2)); }
+    c.restore();
+    const away = side ? -side * (0.2 + 0.9 * big) : 0.75 * big;
+    return [p.x - away * Math.sin(p.yaw), p.y + away * Math.cos(p.yaw)];
+  }
+
+  say(c, text, [X, Y], w, ht, quiet, bold = false) {
+    const z = this.zoom, x = w / 2 + (X - this.at[0]) * z, y = ht / 2 - (Y - this.at[1]) * z;
+    c.font = `${bold ? 600 : 400} 12px system-ui`; c.textAlign = "left"; c.textBaseline = "middle"; c.lineJoin = "round";
+    c.lineWidth = 4; c.strokeStyle = color.surface; c.strokeText(text, x + 12, y - 12); c.fillStyle = quiet ? color.ink2 : color.ink; c.fillText(text, x + 12, y - 12);
+  }
+
+  broke(c, q, z, w, ht) { // where the first rule was broken, also if the run went on, or even finished
+    const { failure, failed_at: at } = q.d.verdict, p = q.pose(at), x = w / 2 + (p.x - this.at[0]) * z, y = ht / 2 - (p.y - this.at[1]) * z, why = this.app.options.why[failure];
     c.strokeStyle = color.critical; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x - 6, y - 6); c.lineTo(x + 6, y + 6); c.moveTo(x + 6, y - 6); c.lineTo(x - 6, y + 6); c.stroke();
-    c.font = "600 12px system-ui"; c.textAlign = "left"; c.textBaseline = "middle";
-    c.lineWidth = 4; c.strokeStyle = color.surface; c.strokeText(text, x + 12, y - 12); c.fillStyle = q === this.app.run ? color.ink : color.ink2; c.fillText(text, x + 12, y - 12);
+    this.say(c, `${why[0].toUpperCase()}${why.slice(1)}, ${at.toFixed(2)} s`, [p.x, p.y], w, ht, q !== this.app.run, true);
   }
 
   ruler(c, z) {

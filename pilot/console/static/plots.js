@@ -18,6 +18,8 @@ const PANELS = [
   { id: "use_rear", title: "Rear tire use", unit: "of grip", d: 2, lines: [["tire_use_rear", "car", "", 1]], limits: [1], range: [0, 1.05] },
   { id: "alpha_front", title: "Front slip angle", unit: "rad", d: 3, lines: [["alpha_front", "car", "", 1]], pred: "alpha_front", limits: ["alpha_front"], least: 0.05 },
   { id: "alpha_rear", title: "Rear slip angle", unit: "rad", d: 3, lines: [["alpha_rear", "car", "", 1]], pred: "alpha_rear", limits: ["alpha_rear"], least: 0.05 },
+  { id: "push_force", title: "Push, side force", unit: "N", d: 1, lines: [["push_force", "from outside", ""]], least: 20, push: true },
+  { id: "push_moment", title: "Push, yaw moment", unit: "N m", d: 2, lines: [["push_moment", "from outside", ""]], least: 1, push: true },
   { id: "time", title: "Computing time", unit: "ms", d: 1, lines: [["act_ms", "controller", ""], ["solve_ms", "MPC solver", "mpc"]], limits: ["interval_ms"], range: [0, 5] },
   { id: "iterations", title: "Solver iterations", unit: "", d: 0, lines: [["solver_iterations", "OSQP", "mpc"]], range: [0, 50], off: true },
   { id: "slack", title: "Planned over slip limit", unit: "rad", d: 4, lines: [["slack_max", "largest", "mpc"]], range: [0, 0.01], off: true },
@@ -55,15 +57,19 @@ export class Plots {
     p.rows = def.lines.map((l) => { const v = p.values[l.name] = h("span", { class: "val" }); return h("div", { class: "key" }, mark(l.role), h("span", {}, l.label), v); });
     p.area = h("div", { class: "area", role: "img", "aria-label": `${def.title} over time. The numbers are under "All numbers".` }, p.base, p.top);
     p.area.style.height = `${TALL}px`;
-    p.el = h("div", { class: "row panel", hidden: this.off.has(def.id) }, h("div", { class: "gutter" }, h("div", { class: "title" }, def.title, " ", h("span", { class: "unit" }, def.unit)), p.rows), p.area);
+    p.el = h("div", { class: "row panel", hidden: true }, h("div", { class: "gutter" }, h("div", { class: "title" }, def.title, " ", h("span", { class: "unit" }, def.unit)), p.rows), p.area);
     return p;
   }
 
   toggle(id, on) {
     if (on) this.off.delete(id); else this.off.add(id);
-    this.panels.find((p) => p.def.id === id).el.hidden = !on;
     try { localStorage.setItem("console.panels.off", JSON.stringify([...this.off])); } catch { /* only for this visit then */ }
     this.app.changed();
+  }
+
+  visible() { // the pushes only where there are some
+    const pushed = [this.app.run, this.app.other].some((r) => r?.d.pushed);
+    for (const { el, def } of this.panels) el.hidden = this.off.has(def.id) || (!!def.push && !pushed);
   }
 
   // ------------------------------------------------------------ time window
@@ -124,6 +130,7 @@ export class Plots {
   drawBase() {
     const { run, other } = this.app, [a, b] = this.window, w = this.w;
     for (const s of this.span) { const v = s.dataset.span; s.setAttribute("aria-pressed", String(v === "null" ? !this.win : !!this.win && Math.abs(b - a - Number(v)) < 1e-6)); }
+    this.visible();
     if (!w) return;
     const x = (t) => ((t - a) / (b - a)) * w, step = nice((b - a) / Math.max(w / 75, 2)), ticks = [];
     for (let t = Math.ceil(a / step - 1e-9) * step; t <= b + 1e-9; t += step) ticks.push(t);

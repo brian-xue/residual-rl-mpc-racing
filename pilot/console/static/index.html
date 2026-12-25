@@ -21,6 +21,7 @@
   <symbol id="i-critical" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
   <symbol id="i-warning" viewBox="0 0 16 16"><path d="M8 2.2l6.3 11.3H1.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.3v3.5M8 11.2v1.3" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-note" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4M8 4.5v1.5" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-none" viewBox="0 0 16 16"><path d="M4 8h8" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-busy" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.5" cy="8" r="1.4" fill="currentColor"/></symbol>
   <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.7"/></symbol>
   <symbol id="i-branch" viewBox="0 0 16 16"><path d="M4 2v12M4 10c0-3.5 7-2 7-6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="11" cy="3.5" r="1.7" fill="currentColor"/></symbol>
@@ -49,8 +50,16 @@
     <button id="all-cases">All saved failures…</button>
   </section>
   <section>
+    <h2>Experiments</h2>
+    <form id="experiment" autocomplete="off">
+      <input name="name" maxlength="80" placeholder="name" aria-label="Name of the experiment" required>
+      <button title="Writes the run that is shown, what it was branched from and all other branches to one file in runs/console/" disabled>Save with branches</button>
+    </form>
+    <div id="experiments" class="stack"></div>
+  </section>
+  <section>
     <h2>New run</h2>
-    <p id="own" class="quiet" hidden>The run that is shown comes from a saved lap with a config of its own, which this form cannot describe.</p>
+    <p id="own" class="quiet" hidden></p>
     <form id="setup" autocomplete="off">
       <label>Track <select name="track"></select></label>
       <label>Direction <select name="direction"></select></label>
@@ -60,7 +69,7 @@
       <label>Controller <select name="controller"></select></label>
       <label>RL seed <select name="seed"></select></label>
       <label>Start <select name="start"></select></label>
-      <details>
+      <details id="where">
         <summary>Start and length</summary>
         <label>Start at [m] <input name="start_s" type="number" min="0" step="any" placeholder="standard start"></label>
         <label>Lateral offset [m] <input name="ey0" type="number" min="-1" max="1" step="any" placeholder="0"></label>
@@ -68,6 +77,14 @@
         <label>Speed offset [m/s] <input name="dv0" type="number" min="-5" max="5" step="any" placeholder="0"></label>
         <label>Stop after [s] <input name="duration" type="number" min="0.05" step="any" placeholder="no limit"></label>
         <label>Drive [m] <input name="goal_m" type="number" min="1" step="any" placeholder="one lap"></label>
+      </details>
+      <details id="push">
+        <summary>Push from outside</summary>
+        <label>Side force [N] <input name="force" type="number" step="any" placeholder="0, left is +"></label>
+        <label>Yaw moment [N m] <input name="moment" type="number" step="any" placeholder="0, left turn is +"></label>
+        <label>Begins at <span class="pair"><input name="push_at" type="number" min="0" step="0.05" aria-label="Begin of the push" required><select name="push_unit" aria-label="Unit"><option value="s">s</option><option value="m">m</option></select></span></label>
+        <label>Lasts [s] <input name="push_for" type="number" min="0.05" step="0.05" value="0.1" required></label>
+        <label title="Ends the run when it has been back in the undisturbed run for 1 s, by the rule of Phase II, step 1.5">Stop when normal <input name="until_normal" type="checkbox"></label>
       </details>
       <button class="main">Start run</button>
     </form>
@@ -95,7 +112,7 @@
     <select name="what" aria-label="What to change"></select>
     <input name="value" type="number" step="any" aria-label="Value" hidden>
     <select name="seed" aria-label="Seed of the policy" hidden></select>
-    <select name="steps" aria-label="For how long"><option value="">to the end</option><option value="1">for 1 step</option><option value="4">for 0.2 s</option><option value="10">for 0.5 s</option><option value="20">for 1 s</option><option value="40">for 2 s</option></select>
+    <select name="steps" aria-label="For how long"><option value="">to the end</option><option value="1">for 1 step</option><option value="2">for 0.1 s</option><option value="4">for 0.2 s</option><option value="10">for 0.5 s</option><option value="20">for 1 s</option><option value="40">for 2 s</option></select>
     <button class="main" disabled>Branch</button>
   </form>
   <div id="tabs" role="tablist">
@@ -118,7 +135,7 @@
 
 <dialog id="cases">
   <form method="dialog"><h2>Failed runs of the final evaluation</h2><button aria-label="Close" class="plain" data-icon="critical"></button></form>
-  <p class="quiet">Every failed run that Phase II saved, except the pushes while driving. A click drives it again and compares it with the saved row.</p>
+  <p class="quiet">Every failed run that Phase II saved. A click drives it again and compares it with the saved row. For a push while driving, time and distance count from the push.</p>
   <div id="filters"></div>
   <div class="scroll"><table id="case-table"></table></div>
 </dialog>

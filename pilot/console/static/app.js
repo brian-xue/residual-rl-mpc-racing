@@ -1,7 +1,7 @@
 // The page: which run is shown, where the playhead is, and what is asked from the server. Drawing is in track.js and plots.js, words in panels.js.
 
 import { $, clamp, color, icon, num, quiet, readColors, sheet, toast } from "./dom.js";
-import { branchForm, caseList, header, Pane, runList, setupForm } from "./panels.js";
+import { branchForm, caseList, experiments, header, Pane, runList, setupForm } from "./panels.js";
 import { Plots } from "./plots.js";
 import { get, post, remove, Run } from "./store.js";
 import { TrackView } from "./track.js";
@@ -66,9 +66,23 @@ const app = {
       await this.select(r.id, { t: 0, other: null });
       if (what.setup) return;
       await drive(r, Infinity);
-      if (this.run === r) this.seek(r.d.outcome === "completed" ? 0 : r.tEnd - 2); // two seconds before it goes wrong
-      const rep = r.d.reproduced;
-      if (rep) toast(rep.same ? `Driven again: all ${rep.compared.toLocaleString("en-US")} saved values are the same.` : `This is not the saved run. Different: ${rep.different.join(", ")}`, rep.same ? 5000 : 15000);
+      const at = r.d.verdict.failed_at, rep = r.found("reproduced");
+      if (this.run === r) this.seek(at == null ? 0 : at - 2); // two seconds before the first rule is broken
+      if (rep) toast(rep.same || rep.close ? `Driven again: ${rep.text}.` : `This is not the saved run: ${rep.text}`, rep.same ? 5000 : 15000);
+    } catch (e) { toast(e.message, 9000); }
+  },
+
+  async open(file) { // a saved experiment. Every run is driven again to where it was saved, and compared there
+    try {
+      const x = await busy("Opening the experiment…", post("/api/experiments", { file })), runs = x.runs.map((d) => this.add(d));
+      await this.sync();
+      closeSide();
+      await this.select(runs[0].id, { t: 0, other: null });
+      for (const r of runs) await drive(r, r.d.saved * r.ts);
+      const n = runs.length, is = (what) => runs.filter((r) => r.d.reproduced?.[what]), bad = runs.filter((r) => !r.d.reproduced?.same && !r.d.reproduced?.close);
+      this.refresh();
+      if (is("same").length === n) toast(`${n === 1 ? "The run is" : `All ${n} runs are`} the same as saved, to the last bit.`, 7000);
+      else toast(`${bad.length ? `Not as saved: ${bad.map((r) => `run ${r.id}, ${r.d.reproduced?.text ?? "not driven"}`).join("; ")}.` : "The same runs as saved, but for the last digits."}${x.changed.length ? ` Changed since: ${x.changed.join(", ")}.` : ""}`, 20000);
     } catch (e) { toast(e.message, 9000); }
   },
 
@@ -95,7 +109,7 @@ const app = {
     this.refresh();
   },
 
-  refresh() { runList(this); header(this); this.choices(); buttons(); this.changed(); },
+  refresh() { runList(this); header(this); this.choices(); this.naming(); buttons(); this.changed(); },
 
   // ------------------------------------------------------------ time
   seek(t, drag = false) { if (!this.run) return; this.pause(); this.t = clamp(t, 0, this.run.tEnd); if (!drag) plots.keep(this.t); this.draw(); },
@@ -158,6 +172,8 @@ function overview() { // the whole run: what was reached or broken, the window o
     g.fillStyle = color[col];
     for (let k = 0; k < run.n; k++) if (worst(k) === level) g.fillRect(x(k * run.ts), y0, Math.max(x(run.ts), 1), y1 - y0);
   }
+  g.fillStyle = color.ink;
+  for (const { from } of run.pushes) { const q = x(from * run.ts); g.beginPath(); g.moveTo(q - 4, ht); g.lineTo(q + 4, ht); g.lineTo(q, ht - 7); g.closePath(); g.fill(); }
   if (other?.done) { g.fillStyle = color.ink2; g.fillRect(x(other.tEnd) - 1, 2, 2, ht - 4); }
   if (run.d.at != null) { g.strokeStyle = color.ink; g.setLineDash([2, 2]); g.beginPath(); g.moveTo(x(run.d.at * run.ts), 1); g.lineTo(x(run.d.at * run.ts), ht - 1); g.stroke(); g.setLineDash([]); }
   if (plots.win) { const [a, b] = plots.win; g.strokeStyle = color.ink; g.lineWidth = 1.5; g.strokeRect(x(a), 3, x(b) - x(a), ht - 6); }
@@ -208,7 +224,7 @@ function wire() {
   $("#closer").addEventListener("click", () => view.scale(1.4)); $("#wider").addEventListener("click", () => view.scale(1 / 1.4));
   $("#again").addEventListener("click", async () => {
     const r = app.run;
-    try { r.checked = await busy("Driving the whole run again…", post(`/api/runs/${r.id}/verify`)); pane.show("compare"); app.refresh(); } catch (e) { toast(e.message, 9000); }
+    try { r.d.checked = await busy("Driving the whole run again…", post(`/api/runs/${r.id}/verify`)); pane.show("compare"); app.refresh(); } catch (e) { toast(e.message, 9000); }
   });
   $("#save").addEventListener("click", async () => { try { const s = await post(`/api/runs/${app.run.id}/save`); toast(`Saved ${s.rows} control steps to ${s.file}`, 9000); } catch (e) { toast(e.message, 9000); } });
 
@@ -237,7 +253,7 @@ try {
   view = new TrackView($("#track"), $("#map-legend"), app);
   plots = new Plots($("#plots"), app);
   pane = new Pane(app);
-  wire(); setupForm(app); branchForm(app); caseList(app);
+  wire(); setupForm(app); branchForm(app); caseList(app); experiments(app);
   await app.sync();
   app.refresh();
   requestAnimationFrame(frame);

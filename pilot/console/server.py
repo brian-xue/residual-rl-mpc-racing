@@ -24,7 +24,7 @@ import shapely
 from .. import bench
 from ..checkpoints import CheckpointError
 from ..closedloop import ROOT
-from ..session import Change, Session, Setup, branch, cases, compare, probe
+from ..session import Change, Session, Setup, branch, cases, compare, experiment, probe
 from ..session.branch import RANGES
 from ..session.core import FIELDS, FINE, TIRES
 from ..session.setup import DIRECTIONS, LINES, available_seeds, has_map, lines_of, policy_inputs, seeds, tracks
@@ -36,7 +36,7 @@ AT_ONCE = 400  # control intervals per request: longer runs are asked for in pie
 FRAMES = 60_000  # control intervals of all runs together, about 13 kB each: more than that, and the oldest runs are dropped
 PLAN = ("t", "x", "y", "e_y", "v", "slip", "yaw_rate", "delta", "accel", "alpha_front", "alpha_rear", "slack")
 SCALARS = ("t", "s", "progress", "x", "y", "yaw", "v", "v_plan", "slip", "yaw_rate", "kappa", "delta", "e_y", "e_psi", "x_ref", "y_ref", "delta_mpc", "delta_policy", "delta_res", "delta_req", "delta_cmd", "a_mpc", "accel_cmd",
-           "accel_applied", "a_lat", "alpha_front", "alpha_rear", "tire_use_front", "tire_use_rear", "slide_front", "slide_rear", "tires_in", "slack_max", "slack_step", "solver_ok", "solver_iterations", "solver_primal", "solver_dual", "solve_ms", "act_ms")
+           "accel_applied", "a_lat", "alpha_front", "alpha_rear", "tire_use_front", "tire_use_rear", "slide_front", "slide_rear", "tires_in", "slack_max", "slack_step", "solver_ok", "solver_iterations", "solver_primal", "solver_dual", "solve_ms", "act_ms", "push_force", "push_moment")
 
 
 def plain(x, digits=DIGITS):
@@ -57,6 +57,12 @@ def plain(x, digits=DIGITS):
     return x
 
 
+def _short(f: pathlib.Path) -> str:
+    """A path as people write it: from the repository on, if it is in there."""
+    f = f.resolve()
+    return str(f.relative_to(ROOT) if f.is_relative_to(ROOT) else f)
+
+
 @functools.lru_cache(maxsize=8)
 def _outline(geo) -> dict:
     """The legal track within 2 mm and the walls as they are checked."""
@@ -74,9 +80,18 @@ class Run:
     at: int | None = None  # and the control interval of the branch
     change: str = ""
     same: dict | None = None  # the comparison with the parent before the branch
-    source: dict | None = None  # the saved case or lap it reproduces
-    reproduced: dict | None = field(default=None)
+    source: dict | None = None  # the saved case, lap or experiment it comes from
     lap: object = field(default=None, repr=False)  # the opened telemetry file
+    saved: experiment.Saved | None = field(default=None, repr=False)  # the record in the opened experiment
+    results: dict = field(default_factory=dict)  # "reproduced": against what was saved; "checked": against a second run. With the number of steps it holds for
+
+    def found(self, name: str, result: dict):
+        self.results[name] = dict(result, driven=len(self.session.frames))
+
+    def valid(self, name: str) -> dict | None:
+        """A result says something about the steps that had been driven then. Once the run has gone on, it says nothing about the run any more."""
+        r = self.results.get(name)
+        return r if r and r["driven"] == len(self.session.frames) else None
 
 
 class Console:
@@ -99,21 +114,44 @@ class Console:
 
     @staticmethod
     def _case(row: dict, name=None) -> dict:
-        return dict(id=name or row["case"], title=cases.title(row), **{k: row[k] for k in ("line", "kind", "plan", "controller", "track", "direction", "mu_scale", "scenario", "failure", "time_s", "progress_m", "fail_s", "fail_sector", "max_ey", "beta_max")})
+        push = row["kind"] == "pushes"
+        return dict(id=name or row["case"], title=cases.title(row), place=f"{row['corner']}, {row['place']}" if push else f"start {int(row['scenario'])}", push=cases.push_text(row) if push else None,
+                    **{k: row[k] for k in ("line", "kind", "plan", "controller", "track", "direction", "mu_scale", "failure", "time_s", "progress_m", "fail_s", "fail_sector", "max_ey", "beta_max")})
 
     def cases(self) -> dict:
         t = cases.table()
         return dict(cases=[self._case({k: plain(v, None) for k, v in r.items()}) for r in t.to_dict("records")])
 
+    def _files(self, pattern: str) -> list[pathlib.Path]:
+        """Files under runs/, and in the folder for new ones if that is elsewhere, newest first."""
+        found = {f.resolve() for d in (ROOT / "runs", self.save_to) for f in d.rglob(pattern)}
+        return sorted(found, key=lambda f: (-f.stat().st_mtime, f.name))
+
+    def _file(self, name: str) -> pathlib.Path:
+        f = (ROOT / name).resolve()
+        if not any(f.is_relative_to(d) for d in (ROOT, self.save_to.resolve())) or not f.is_file():
+            raise ValueError(f"no such file in the repository: {name}")
+        return f
+
     def laps(self) -> dict:
-        """Saved laps under runs/, newest first: a table with a metadata file next to it."""
-        found = [f for f in (ROOT / "runs").rglob("*.csv.gz") if f.with_name(f.name.removesuffix(".csv.gz") + ".json").is_file()]
-        return dict(laps=[str(f.relative_to(ROOT)) for f in sorted(found, key=lambda f: -f.stat().st_mtime)[:500]])
+        """Saved laps, newest first: a table with a metadata file next to it."""
+        return dict(laps=[_short(f) for f in self._files("*.csv.gz") if f.with_name(f.name.removesuffix(".csv.gz") + ".json").is_file()][:500])
+
+    def experiments(self) -> dict:
+        """Saved experiments, newest first. One that cannot be read says why."""
+        out = []
+        for f in self._files(f"*{experiment.SUFFIX}")[:200]:
+            try:
+                d = experiment.read(f)
+                out.append(dict(file=_short(f), name=d["name"], created=d["created"], runs=len(d["runs"]), about=Setup.of(d["setup"]).label()))
+            except (ValueError, TypeError) as e:
+                out.append(dict(file=_short(f), name=f.name, error=str(e)))
+        return dict(experiments=out)
 
     # ---------------------------------------------------------------- runs
-    def _add(self, session, name, parent=None, **kw) -> Run:
-        """The oldest runs make room for a new one, but never those it was branched from."""
-        family, p = set(), parent
+    def _add(self, session, name, parent=None, together=(), **kw) -> Run:
+        """The oldest runs make room for a new one, but never those it was branched from, nor those that are opened ``together`` with it."""
+        family, p = set(together), parent
         while p in self.runs:
             family.add(p)
             p = self.runs[p].parent
@@ -137,13 +175,12 @@ class Console:
         with self.lock:
             if case is not None:
                 row = cases.row_of(case)
-                r = self._add(Session(cases.setup_of(row)), cases.title(row), source=dict(kind="case", case=case, row=row, text=f"{cases.KINDS[row['kind']]}, saved as {row['case']}"))
+                r = self._add(Session(cases.setup_of(row)), cases.title(row), source=dict(kind="case", case=row["case"], row=row, text=f"{cases.KINDS[row['kind']]}, saved as {row['case']}"))
             elif lap is not None:
-                f = (ROOT / lap).resolve()
-                if not f.is_relative_to(ROOT) or not f.is_file():
-                    raise ValueError(f"no such file in the repository: {lap}")
-                s, tel = cases.open_lap(f)
-                r = self._add(Session(s), s.label(), source=dict(kind="lap", text=f"saved lap {f.relative_to(ROOT)}"), lap=tel)
+                f = self._file(lap)
+                s, changes, tel = cases.open_lap(f)
+                s = Session(s, changes)
+                r = self._add(s, ", ".join([s.setup.label(), *(c.label(s.sim.Ts) for c in changes)]), source=dict(kind="lap", text=f"saved lap {_short(f)}"), lap=tel)
             else:
                 s = Setup.of(setup)
                 r = self._add(Session(s), s.label())
@@ -155,11 +192,24 @@ class Console:
             raise ValueError(f"steps must be a whole number, got {steps!r}")
         with self.lock:
             r = self.run(i)
-            n = len(r.session.frames)
-            r.session.advance(AT_ONCE if steps is None else min(steps, AT_ONCE))
-            if r.session.done and r.source and r.reproduced is None and r.session.frames:
-                r.reproduced = cases.reproduced(r.source["row"], r.session) if r.source["kind"] == "case" else cases.same_as_lap(r.lap, r.session)
+            n, steps = len(r.session.frames), AT_ONCE if steps is None else min(steps, AT_ONCE)
+            if r.saved and n < r.saved.steps:
+                steps = min(steps, r.saved.steps - n)  # stop where it was saved, to compare there
+            r.session.advance(steps)
+            self._against_saved(r)
             return self.frames(i, n if first is None else first)
+
+    def _against_saved(self, r: Run):
+        """Is the run what was saved? Asked once, as soon as it can be answered."""
+        s = r.session
+        if "reproduced" in r.results or not r.source:
+            return
+        if r.saved and (s.done or len(s.frames) == r.saved.steps):
+            r.found("reproduced", r.saved.reproduced())
+            if r.parent in self.runs and r.same is None:
+                r.same = compare(self.run(r.parent).session, s, r.at)
+        elif not r.saved and s.done and s.frames:
+            r.found("reproduced", cases.reproduced(r.source["row"], s) if r.source["kind"] == "case" else cases.same_as_lap(r.lap, s))
 
     def branch(self, i: int, change: dict) -> dict:
         """The run again from its start, with another decision from ``change["at"]`` on. Everything before that is compared with the run."""
@@ -175,9 +225,9 @@ class Console:
             r = self.run(i)
             s = r.session.again()
             s.advance(len(r.session.frames))
-            out = compare(r.session, s)
+            r.found("checked", compare(r.session, s))
             s.close()
-            return plain(out, None)
+            return plain(r.results["checked"], None)
 
     def compare(self, i: int, other: int) -> dict:
         """Two runs, to the last bit: as a whole if both are over, otherwise as far as both have been driven. ``first`` is where they part."""
@@ -203,22 +253,56 @@ class Console:
             while (self.save_to / f"{name}-{n}.csv.gz").exists():
                 n += 1
             f = r.session.save(self.save_to / f"{name}-{n}")
-            return dict(file=str(f.relative_to(ROOT) if f.is_relative_to(ROOT) else f), rows=len(r.session.frames), interval_s=c["mpc"]["Ts"])
+            return dict(file=_short(f), rows=len(r.session.frames), interval_s=c["mpc"]["Ts"])
+
+    # ---------------------------------------------------------------- experiments: runs with their branches, in one file
+    def keep_experiment(self, i: int, name: str = "") -> dict:
+        """Saves every run here that has the setup of this one, so itself, what it was branched from and all other branches, to runs/console/.
+
+        Under a name that is taken, the file is written again if these runs hold everything that is in it. Otherwise the new one gets a number."""
+        name = name.strip() if isinstance(name, str) else ""
+        if not 0 < len(name) <= 80:
+            raise ValueError("give the experiment a name, up to 80 characters long")
+        with self.lock:
+            of, best = self.run(i).session, {}
+            for r in self.runs.values():
+                s = r.session
+                if s.setup == of.setup and (s.changes not in best or len(s.frames) > len(best[s.changes].session.frames)):  # the same run twice: the longer one
+                    best[s.changes] = r
+            runs, base, n = [r.session for r in best.values()], re.sub(r"[^\w.]+", "-", name).strip("-.") or "experiment", 1
+            while (f := self.save_to / f"{base}{'' if n == 1 else f'-{n}'}{experiment.SUFFIX}").exists() and not experiment.contained(f, runs):
+                n += 1
+            experiment.save(f, runs, name, next((r.source["case"] for r in best.values() if r.source and r.source.get("case")), None))
+            return dict(file=_short(f), name=name, runs=[r.id for r in best.values()])
+
+    def open_experiment(self, file: str) -> dict:
+        """The runs of a saved experiment, set up again but not driven. ``advance`` each of them, in this order, to its ``saved`` number of steps: there it
+        is compared with what was saved, and with the run it was branched from."""
+        with self.lock:
+            f = self._file(file)
+            x, ids = experiment.load(f), []
+            for r in x.runs:
+                s, first = r.session, not r.session.changes
+                words = r.record["label"] if not first else cases.title(cases.row_of(x.case)) if x.case else x.setup.label()
+                new = self._add(s, words, None if r.parent is None else ids[r.parent], ids, at=r.at, change="" if first else words, source=dict(kind="experiment", case=x.case, name=x.name, text=f"experiment “{x.name}”, {_short(f)}"), saved=r)
+                ids.append(new.id)
+                self._against_saved(new)  # one that was saved before its first step
+            return dict(file=_short(f), name=x.name, created=x.created, changed=x.changed, runs=[self.describe(self.runs[i]) for i in ids])
 
     # ---------------------------------------------------------------- what the page draws
     def describe(self, r: Run) -> dict:
         s, src = r.session, r.source
         setup = {k: v for k, v in s.setup.as_dict().items() if k != "config"} | s.setup.place() | dict(own_config=s.setup.config is not None or s.setup.a_lat is not None)  # with all digits: the same settings have to give the same run
         return dict(setup=setup, **plain(dict(
-            id=r.id, name=r.name, parent=r.parent, at=r.at, change=r.change, same=r.same, source=src and {k: v for k, v in src.items() if k != "row"}, label=s.setup.label(), changes=[c.as_dict() for c in s.changes],
+            id=r.id, name=r.name, parent=r.parent, at=r.at, change=r.change, source=src and {k: v for k, v in src.items() if k != "row"}, saved=r.saved and r.saved.steps, label=s.setup.label(), changes=[c.as_dict() for c in s.changes], pushed=bool(s.pushes),
             start_s=s.start_s, limits=s.limits, dt=s.sim.dt, ts=s.sim.Ts, physics_steps=s.sim.n_sub, length=s.track.ref.length, goal=s.sim.ref.length - s.sim.progress0, t_max=s.sim.t_max if s.setup.duration is None else s.setup.duration, **self._state(r),
         )))
 
     @staticmethod
     def _state(r: Run) -> dict:
         s = r.session
-        rep = r.reproduced and {k: v for k, v in r.reproduced.items() if k != "rows"} | dict(rows=r.reproduced["rows"][:40])
-        return dict(done=s.done, outcome=s.outcome, steps=len(s.frames), end=s.end, max_ey=float(s.sim.max_ey), max_slip=max((float(np.abs(f["fine"]["slip"]).max()) for f in s.frames), default=0.0), reproduced=rep)
+        return dict(done=s.done, outcome=s.outcome, verdict=s.verdict, steps=len(s.frames), end=s.end, max_ey=float(s.sim.max_ey), max_slip=max((float(np.abs(f["fine"]["slip"]).max()) for f in s.frames), default=0.0),
+                    same=r.same, reproduced=r.valid("reproduced"), checked=r.valid("checked"))
 
     def frames(self, i: int, first: int = 0) -> dict:
         """Frames ``first`` to now, as columns. ``fine``: every physics step, without repeating the end of an interval as the start of the next;
@@ -272,6 +356,9 @@ ROUTES = [  # (method, path, Console method, how to call it)
     ("POST", r"/api/runs/(\d+)/verify", lambda c, m, q, b: c.verify(int(m[1]))),
     ("GET", r"/api/runs/(\d+)/compare", lambda c, m, q, b: c.compare(int(m[1]), int(q.get("with", ["0"])[0]))),
     ("POST", r"/api/runs/(\d+)/save", lambda c, m, q, b: c.save(int(m[1]))),
+    ("POST", r"/api/runs/(\d+)/experiment", lambda c, m, q, b: c.keep_experiment(int(m[1]), **_only(b, "name"))),
+    ("GET", r"/api/experiments", lambda c, m, q, b: c.experiments()),
+    ("POST", r"/api/experiments", lambda c, m, q, b: c.open_experiment(**_only(b, "file"))),
 ]
 
 
