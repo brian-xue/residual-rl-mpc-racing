@@ -56,7 +56,11 @@ def fig_result(t: pd.DataFrame, path):
         c = z[z.arm == "candidate"]
         ref, new = int(c.raw_ref.sum()), int(c.raw.sum())
         b.plot([ref, new], [h, h], color=GRID, lw=3, zorder=1)
-        b.plot(ref, h, "o", color=GRAY, ms=7.5, mec="white", mew=0.8, zorder=3)
+        b.plot(ref, h, "o", color=GRAY, ms=12 if ref == new else 7.5, mec="white", mew=0.8, zorder=3)  # a ring where both are the same
+        if c.unsafe.sum():
+            who = ", ".join(f"seed {q.controller[-1]}: {q.unsafe} of {q.laps} unsafe" for q in c[c.unsafe > 0].itertuples())
+            a.annotate(who, (0.01, h), xycoords=("axes fraction", "data"), ha="left", va="center", fontsize=9, color=INK)
+            a.plot(c[c.unsafe > 0].gain, [h] * int((c.unsafe > 0).sum()), "X", color=ORANGE, ms=9, mec="white", mew=0.8, zorder=5)
         b.plot(new, h, "o", color=BLUE, ms=7.5, mec="white", mew=0.8, zorder=3)
     a.set_yticks(list(y.values()), [f"{r[1]}{', reverse' if r[2] == 'reverse' and r[0] == 'new' else ''}" for r in y], color=INK)
     for g, name in GROUPS.items():
@@ -68,7 +72,8 @@ def fig_result(t: pd.DataFrame, path):
     a.set_xlabel("flying laps faster than today's Phase I, %", fontsize=9.5, color=INK)
     b.set_xlabel(f"failed disturbed starts (P2-raw), of {100 * len(an.RL)}", fontsize=9.5, color=INK)
     dot = lambda c: plt.Line2D([], [], color=c, marker="o", ls="", ms=7.5, mec="white")  # noqa: E731
-    a.legend([dot(BLUE), dot(PALE), plt.Rectangle((0, 0), 1, 1, color=GRID), plt.Line2D([], [], color=MUTED, lw=1, ls=":")], ["12 m/s, one dot per seed", "10 m/s", "12 m/s on the ten tracks used before", "required: 5%"], loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=9)
+    cross = plt.Line2D([], [], color=ORANGE, marker="X", ls="", ms=8.5, mec="white")
+    a.legend([dot(BLUE), dot(PALE), cross, plt.Rectangle((0, 0), 1, 1, color=GRID), plt.Line2D([], [], color=MUTED, lw=1, ls=":")], ["12 m/s, one dot per seed", "10 m/s", "12 m/s, seed with unsafe laps", "12 m/s on the ten tracks used before", "required: 5%"], loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=2, frameon=False, fontsize=9)
     b.legend([dot(GRAY), dot(BLUE)], ["today's Phase I", "12 m/s on L2"], loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=9)
     for ax in axes:
         clean(ax)
@@ -80,7 +85,9 @@ def fig_result(t: pd.DataFrame, path):
 def fig_maps(runs: dict, m: dict, folder, path, names=None):
     """The new tracks: how much faster the selected plan is, and where disturbed starts fail."""
     names = names or [x["track"] for x in m["lines"] if x["generated"]]
-    fig, axes = plt.subplots(1, len(names), figsize=(6.2 * len(names), 5.8), layout="constrained", squeeze=False)
+    size = [np.ptp(np.c_[t.x, t.y], axis=0) for t in (final.track_on(folder, n, "L2", "forward", next(x["generated"] for x in m["lines"] if x["track"] == n)).ref for n in names)]
+    wide = [max(0.45, w / h) for w, h in size]  # every map as high as the figure
+    fig, axes = plt.subplots(1, len(names), figsize=(5.3 * sum(wide) + 2.2, 6.0), layout="constrained", squeeze=False, width_ratios=wide)
     d = score.p2_sets(runs["p2"])["raw"]
     for ax, name in zip(axes[0], names):
         gen = next(x["generated"] for x in m["lines"] if x["track"] == name)
@@ -102,7 +109,7 @@ def fig_maps(runs: dict, m: dict, folder, path, names=None):
         ax.autoscale_view()
         ax.set_axis_off()
         ax.set_title(name, loc="left", fontsize=11, color=INK)
-    bar = fig.colorbar(lc, ax=axes[0].tolist(), shrink=0.5, pad=0.01, aspect=18)
+    bar = fig.colorbar(lc, ax=axes[0].tolist(), shrink=0.55, pad=0.03, aspect=18)
     bar.set_label("planned speed above today's Phase I, m/s", fontsize=9, color=INK)
     bar.outline.set_visible(False)
     bar.ax.tick_params(colors=MUTED, labelsize=8.5, length=0)
