@@ -1,0 +1,224 @@
+{
+ "name": "phase2-step5",
+ "created": "2026-12-24T23:10:49",
+ "git": {
+  "commit": "8c4d036bbab341f96579621adcd3eebb42c37a1f",
+  "modified": true
+ },
+ "settings": {
+  "groups": {
+   "new": {
+    "tracks": [
+     "Montreal",
+     "Shanghai"
+    ],
+    "directions": [
+     "forward",
+     "reverse"
+    ],
+    "line": "generated"
+   },
+   "reverse": {
+    "tracks": [
+     "Budapest",
+     "Hockenheim",
+     "Melbourne",
+     "MexicoCity",
+     "MoscowRaceway",
+     "Nuerburgring",
+     "SaoPaulo",
+     "Sepang",
+     "Sochi",
+     "YasMarina"
+    ],
+    "directions": [
+     "reverse"
+    ],
+    "line": "supplied"
+   }
+  },
+  "rehearsal": {
+   "new": {
+    "tracks": [
+     "Silverstone"
+    ],
+    "directions": [
+     "forward",
+     "reverse"
+    ],
+    "line": "generated"
+   },
+   "reverse": {
+    "tracks": [
+     "Monza"
+    ],
+    "directions": [
+     "reverse"
+    ],
+    "line": "supplied"
+   },
+   "known": {
+    "tracks": [
+     "Spielberg"
+    ],
+    "directions": [
+     "forward"
+    ],
+    "line": "supplied"
+   }
+  },
+  "arms": {
+   "reference": {
+    "line": "L0",
+    "plan": "v8.4_a4_b4",
+    "slip-rl": [
+     "laps",
+     "p2",
+     "stints",
+     "recovery",
+     "pushes"
+    ],
+    "slip-mpc": [
+     "laps",
+     "p2",
+     "stints"
+    ]
+   },
+   "candidate": {
+    "line": "L2",
+    "plan": "v12_a4_b4",
+    "slip-rl": [
+     "laps",
+     "p2",
+     "stints",
+     "recovery",
+     "pushes"
+    ],
+    "slip-mpc": [
+     "laps",
+     "p2",
+     "stints"
+    ]
+   },
+   "slower": {
+    "line": "L2",
+    "plan": "v10_a4_b4",
+    "slip-rl": [
+     "laps",
+     "p2",
+     "stints"
+    ]
+   },
+   "without_line": {
+    "line": "L0",
+    "plan": "v12_a4_b4",
+    "slip-rl": [
+     "laps",
+     "p2",
+     "stints"
+    ]
+   }
+  },
+  "judged": [
+   "slip-rl:0",
+   "slip-rl:1",
+   "slip-rl:2"
+  ],
+  "pushes": {
+   "levels": [
+    "moderate",
+    "strong"
+   ],
+   "places": [
+    "straight",
+    "approach"
+   ]
+  },
+  "cost": {
+   "controllers": [
+    "slip-mpc",
+    "slip-rl:2"
+   ],
+   "mu_scale": 0.8
+  },
+  "rules": {
+   "max_increase_points": 1.0,
+   "min_gain_percent": 5.0,
+   "max_sd_rise_ms": 10.0,
+   "yaw_points": 1.0,
+   "bootstrap": 10000
+  },
+  "maps": {
+   "source": "https://github.com/TeoIlie/F1TENTH_Racetracks/releases/download/v1.4.0",
+   "sha256": {
+    "Montreal.tar.xz": "a051bffbc768ec41a43d7da31a563e5138be4d7c6ecbd05919efa0fe6616fb10",
+    "Shanghai.tar.xz": "150bb48de9da0aa09c878021e4f7ac32733e368d67960c75b4b5b9a3d01398bc"
+   }
+  }
+ },
+ "protocol_sha256": "222cf8fb58e3569fd70c1e2c48af22a367766a6ef83f77c589facfc4156a81f4",
+ "sha256": {
+  "pilot/final.py": "deb6d92de6f7c46a5f1ef180c6318883029edb91a1eda240e953d77d0476a45c",
+  "results/phase2/step5_analysis.py": "6f80f40e88bf8acc316b84d64686f719fba60c13d0f26385449d402ec86f8795",
+  "pilot/families.py": "123a3472545b7182b8cacc7cd25d9b7af94488e3db70766317c9a8e3850b9980",
+  "pilot/fastmpc.py": "7d5b0a87d2880573aeaf0f493f4d1e7225edcb8ab19d26bf8bf17dfc2001821e",
+  "pilot/room.py": "0774958f5adbd893d70d421c1adac3fde3a4e01fa235de01c9b68402204f4ab3",
+  "pilot/bench.py": "78e1f4e6e7fccb4930d3165f770580b0b733b29075950f107abc2c4a75041a30",
+  "pilot/score.py": "1faa8c4ccfd9e87d9282cbd63a4341bbfca920698ca64354d4092b1e6d3b81b4",
+  "pilot/diagnostics.py": "2358b646bdc784a59bbb9d1ee301d2c963fe5a1508a2d5650114574b541223ba",
+  "pilot/line.py": "c036887a99728f833c439264869cefe9aba9fd17a7965e13e318966bb78ef46e",
+  "pilot/closedloop.py": "e81a0169b589b036cdf76c3242655b9b6fee23c7acd41493a6dfed0a243593df",
+  "pilot/control.py": "ae8f77d73d057c86f0cca2a4d757f88d105c60e79890cf8957e6810450949048",
+  "pilot/runner.py": "c67d3fa6d2204262c2f0fbea50b8b2e429b779b3bdbe8f7dfd496830a5ced69b",
+  "pilot/mpc.py": "da12ed99f3571074a2e53a748b4776c89db0d05e06b53d80629ce583dcc5b860",
+  "pilot/reference.py": "b9f7a105d4e76f8e2d17378b3ec3625ec855cd3aafa5a2fa60ac2149911a8c25",
+  "pilot/residual_env.py": "e1f85d5e83235649c6fc837843874e52fdfd65079340fc6d9660525d9bfab828",
+  "pilot/tires.py": "817ca2577cb8d300f0eea929ebf3e3d458de2730804c84ba356e9d7c461a033d",
+  "pilot/trim.py": "ab19ef82cf482d7bba5238152ca1b49b85590d240762bd09849ae5a51fbed656",
+  "pilot_core/src/kernel.rs": "fef2dd38dd9693693f3c273ddc9230e5bdc64c92680295fa0ce47c1a30b5c959",
+  "uv.lock": "3f2781b0f203375f8495d5bb46924e67e584d5bd9a2ba568399ddec05735ee70",
+  "configs/phase2_step15.yaml": "26a20a1fd3e34bfbfe167744c0c4830637577d00ae39e00d5c479920c8417767",
+  "configs/phase2.yaml": "ff4bfa6c495bfd7a50f9bf7d1b547e9588a202d7cd9e019db191ec39838970a6",
+  "configs/phase1.yaml": "b0f33d265c03e442ae85226edc63db7e82325c32a9f1ef26fa577d179f19899a",
+  "pilot/disturb.py": "4f4e42f27320f413b656faf38e4f88aae902d92583a33fb5d9813aade9b9b69d",
+  "pilot/geometry.py": "ec4545fae238c2af073eed3205b992a44dc3d3393089b4a1fcebd9f8c59d5804",
+  "pilot/sim.py": "698e61cbd02973ed13d477c39659eab976a620b7baf79c25e30b88003c725fe4",
+  "pilot/kernel.py": "c5f0a0b8434d41232768f23f6d54092ea1c8f5ffa0d5a6d29f5df248463e4b9f",
+  "pilot/checkpoints.py": "1eaae5119d531b0c5e17eb2315f03b37e1d89bacdb473f9b42c75515c9f0ce82",
+  "pilot/telemetry.py": "f8a6b18834b52dd584d00e335002df490e2659eda22687604794f35f74593e84",
+  "configs/phase2_step2b1.yaml": "f5459531e5f93bdb1fab215b668aaede39dc7687dbe0967f632c407f98f81a2f",
+  "benchmarks/phase2_v2/manifest.json": "6bcafab901808cc688abb500936f6ebc09dddfa1e25b1f195c5aec0495a14b79",
+  "benchmarks/phase2_step15/manifest.json": "fbe64fdd0349172d8b79e6f986be0d2289d1228ea0663070737b38b14e4691dc",
+  "benchmarks/phase2_step2b1/manifest.json": "ab7295ad267ac17cf33cb8673ad6cf7f32fe1908ce75a3247efa580237599c5d",
+  "configs/phase2_step5.yaml": "432935634d2f37c52b98ddce0351bca786aa7de3854cd6f9288a72f1350d66af"
+ },
+ "checkpoints": [
+  {
+   "seed": 0,
+   "asset": "arm-r-seed0.zip",
+   "sha256": "1ea34b2a1c3a4a52481f02eafead6e64d5e118c862d3d2c9182f06b6198b9f97"
+  },
+  {
+   "seed": 1,
+   "asset": "arm-r-seed1.zip",
+   "sha256": "d109b7701aca57931e1a95f1494fbea6eec087875d2b2281d53978a3af0259c8"
+  },
+  {
+   "seed": 2,
+   "asset": "arm-r-seed2.zip",
+   "sha256": "3c24fff969057582cab815636ab0564906e550b645d83770bd0e979b0bd8d61c"
+  }
+ ],
+ "versions": {
+  "gymkhana": "1.2.0",
+  "gymnasium": "0.29.1",
+  "numpy": "2.4.6",
+  "osqp": "1.1.3",
+  "scipy": "1.17.1",
+  "shapely": "2.2.0",
+  "stable-baselines3": "2.9.2",
+  "torch": "2.15.0",
+  "pilot-core": "0.1.0"
+ },
+ "final_tracks": "not opened yet"
+}
