@@ -1,0 +1,17 @@
+group,kind,mu_scale,runs,reference,candidate
+new,side,0.6,432,16,83
+new,side,0.65,432,12,38
+new,side,0.8,432,12,2
+new,side,1.0,432,11,2
+new,yaw,0.6,432,103,375
+new,yaw,0.65,432,53,328
+new,yaw,0.8,432,22,188
+new,yaw,1.0,432,11,79
+reverse,side,0.6,1000,113,152
+reverse,side,0.65,1008,104,77
+reverse,side,0.8,1008,84,15
+reverse,side,1.0,1008,67,7
+reverse,yaw,0.6,1000,320,827
+reverse,yaw,0.65,1008,228,734
+reverse,yaw,0.8,1008,106,431
+reverse,yaw,1.0,1008,55,129
