@@ -1,0 +1,285 @@
+case,pair,role,family,stratum_speed,stratum_mu,differs,track,corner,place,controller,speed,mu_scale,level,side,failure
+F001,1,failed,SlipMPC,8.4,0.6,,Catalunya,C1,approach,slip-mpc,8.4,0.6,strong,1,wall_collision
+S001,1,safe,SlipMPC,8.4,0.6,moderate instead of strong,Catalunya,C1,approach,slip-mpc,8.4,0.6,moderate,1,
+F002,2,failed,SlipMPC,8.4,0.6,,Silverstone,C8,straight,slip-mpc,8.4,0.6,strong,-1,tracking
+S002,2,safe,SlipMPC,8.4,0.6,moderate instead of strong,Silverstone,C8,straight,slip-mpc,8.4,0.6,moderate,-1,
+F003,3,failed,SlipMPC,8.4,0.6,,Austin,C1,straight,slip-mpc,8.4,0.6,strong,1,tracking
+S003,3,safe,SlipMPC,8.4,0.6,moderate instead of strong,Austin,C1,straight,slip-mpc,8.4,0.6,moderate,1,
+F004,4,failed,SlipMPC,8.4,0.6,,Spielberg,C1,straight,slip-mpc,8.4,0.6,strong,1,wall_collision
+S004,4,safe,SlipMPC,8.4,0.6,moderate instead of strong,Spielberg,C1,straight,slip-mpc,8.4,0.6,moderate,1,
+F005,5,failed,SlipMPC,8.4,0.6,,Spielberg,C2,approach,slip-mpc,8.4,0.6,moderate,-1,spin
+S005,5,safe,SlipMPC,8.4,0.6,next higher friction,Spielberg,C2,approach,slip-mpc,8.4,0.65,moderate,-1,
+F006,6,failed,SlipMPC,8.4,0.6,,Catalunya,C5,straight,slip-mpc,8.4,0.6,strong,1,wall_collision
+S006,6,safe,SlipMPC,8.4,0.6,other direction,Catalunya,C5,straight,slip-mpc,8.4,0.6,strong,-1,
+F007,7,failed,SlipMPC,8.4,0.65,,Catalunya,C1,straight,slip-mpc,8.4,0.65,strong,1,wall_collision
+S007,7,safe,SlipMPC,8.4,0.65,other direction,Catalunya,C1,straight,slip-mpc,8.4,0.65,strong,-1,
+F008,8,failed,SlipMPC,8.4,0.65,,Catalunya,C3,straight,slip-mpc,8.4,0.65,strong,-1,wall_collision
+S008,8,safe,SlipMPC,8.4,0.65,other direction,Catalunya,C3,straight,slip-mpc,8.4,0.65,strong,1,
+F009,9,failed,SlipMPC,8.4,0.65,,Catalunya,C5,straight,slip-mpc,8.4,0.65,strong,1,wall_collision
+S009,9,safe,SlipMPC,8.4,0.65,other direction,Catalunya,C5,straight,slip-mpc,8.4,0.65,strong,-1,
+F010,10,failed,SlipMPC,8.4,0.65,,Catalunya,C7,approach,slip-mpc,8.4,0.65,strong,1,spin
+S010,10,safe,SlipMPC,8.4,0.65,other direction,Catalunya,C7,approach,slip-mpc,8.4,0.65,strong,-1,
+F011,11,failed,SlipMPC,8.4,0.65,,Silverstone,C1,straight,slip-mpc,8.4,0.65,strong,1,wall_collision
+S011,11,safe,SlipMPC,8.4,0.65,other direction,Silverstone,C1,straight,slip-mpc,8.4,0.65,strong,-1,
+F012,12,failed,SlipMPC,8.4,0.65,,Silverstone,C6,approach,slip-mpc,8.4,0.65,strong,1,spin
+S012,12,safe,SlipMPC,8.4,0.65,other direction,Silverstone,C6,approach,slip-mpc,8.4,0.65,strong,-1,
+F013,13,failed,SlipMPC,10.0,0.6,,Silverstone,C9,approach,slip-mpc,10.0,0.6,strong,-1,wall_collision
+F014,14,failed,SlipMPC,10.0,0.6,,Austin,C6,approach,slip-mpc,10.0,0.6,moderate,-1,wall_collision
+F015,15,failed,SlipMPC,10.0,0.6,,Spielberg,C6,approach,slip-mpc,10.0,0.6,strong,-1,spin
+F016,16,failed,SlipMPC,10.0,0.6,,Silverstone,C5,approach,slip-mpc,10.0,0.6,strong,-1,spin
+S016,16,safe,SlipMPC,10.0,0.6,other direction,Silverstone,C5,approach,slip-mpc,10.0,0.6,strong,1,
+F017,17,failed,SlipMPC,10.0,0.6,,Catalunya,C5,straight,slip-mpc,10.0,0.6,strong,1,spin
+F018,18,failed,SlipMPC,10.0,0.6,,Austin,C1,approach,slip-mpc,10.0,0.6,strong,1,spin
+F019,19,failed,SlipMPC,10.0,0.65,,Spielberg,C4,straight,slip-mpc,10.0,0.65,moderate,1,tracking
+S019,19,safe,SlipMPC,10.0,0.65,next higher friction,Spielberg,C4,straight,slip-mpc,10.0,0.8,moderate,1,
+F020,20,failed,SlipMPC,10.0,0.65,,Austin,C6,approach,slip-mpc,10.0,0.65,moderate,1,spin
+S020,20,safe,SlipMPC,10.0,0.65,next higher friction,Austin,C6,approach,slip-mpc,10.0,0.8,moderate,1,
+F021,21,failed,SlipMPC,10.0,0.65,,Spielberg,C6,straight,slip-mpc,10.0,0.65,strong,-1,tracking
+S021,21,safe,SlipMPC,10.0,0.65,moderate instead of strong,Spielberg,C6,straight,slip-mpc,10.0,0.65,moderate,-1,
+F022,22,failed,SlipMPC,10.0,0.65,,Silverstone,C8,straight,slip-mpc,10.0,0.65,strong,1,wall_collision
+S022,22,safe,SlipMPC,10.0,0.65,moderate instead of strong,Silverstone,C8,straight,slip-mpc,10.0,0.65,moderate,1,
+F023,23,failed,SlipMPC,10.0,0.65,,Silverstone,C5,approach,slip-mpc,10.0,0.65,strong,-1,spin
+S023,23,safe,SlipMPC,10.0,0.65,other direction,Silverstone,C5,approach,slip-mpc,10.0,0.65,strong,1,
+F024,24,failed,SlipMPC,10.0,0.65,,Silverstone,C6,approach,slip-mpc,10.0,0.65,strong,-1,tracking
+S024,24,safe,SlipMPC,10.0,0.65,moderate instead of strong,Silverstone,C6,approach,slip-mpc,10.0,0.65,moderate,-1,
+F025,25,failed,SlipMPC,10.0,0.8,,Austin,C3,straight,slip-mpc,10.0,0.8,strong,1,spin
+S025,25,safe,SlipMPC,10.0,0.8,other direction,Austin,C3,straight,slip-mpc,10.0,0.8,strong,-1,
+F026,26,failed,SlipMPC,10.0,0.8,,Catalunya,C3,straight,slip-mpc,10.0,0.8,strong,-1,spin
+S026,26,safe,SlipMPC,10.0,0.8,other direction,Catalunya,C3,straight,slip-mpc,10.0,0.8,strong,1,
+F027,27,failed,SlipMPC,10.0,0.8,,Spielberg,C4,straight,slip-mpc,10.0,0.8,strong,-1,wall_collision
+S027,27,safe,SlipMPC,10.0,0.8,other direction,Spielberg,C4,straight,slip-mpc,10.0,0.8,strong,1,
+F028,28,failed,SlipMPC,10.0,0.8,,Spielberg,C6,approach,slip-mpc,10.0,0.8,strong,1,wall_collision
+S028,28,safe,SlipMPC,10.0,0.8,other direction,Spielberg,C6,approach,slip-mpc,10.0,0.8,strong,-1,
+F029,29,failed,SlipMPC,10.0,0.8,,Catalunya,C5,approach,slip-mpc,10.0,0.8,moderate,1,off_track
+S029,29,safe,SlipMPC,10.0,0.8,other direction,Catalunya,C5,approach,slip-mpc,10.0,0.8,moderate,-1,
+F030,30,failed,SlipMPC,10.0,0.8,,Austin,C6,approach,slip-mpc,10.0,0.8,strong,-1,wall_collision
+S030,30,safe,SlipMPC,10.0,0.8,moderate instead of strong,Austin,C6,approach,slip-mpc,10.0,0.8,moderate,-1,
+F031,31,failed,SlipMPC,12.0,0.6,,Spielberg,C6,approach,slip-mpc,12.0,0.6,strong,1,spin
+F032,32,failed,SlipMPC,12.0,0.6,,Silverstone,C5,approach,slip-mpc,12.0,0.6,strong,1,wall_collision
+S032,32,safe,SlipMPC,12.0,0.6,moderate instead of strong,Silverstone,C5,approach,slip-mpc,12.0,0.6,moderate,1,
+F033,33,failed,SlipMPC,12.0,0.6,,Spielberg,C4,approach,slip-mpc,12.0,0.6,strong,-1,spin
+F034,34,failed,SlipMPC,12.0,0.6,,Catalunya,C5,straight,slip-mpc,12.0,0.6,strong,-1,wall_collision
+F035,35,failed,SlipMPC,12.0,0.6,,Spielberg,C2,straight,slip-mpc,12.0,0.6,strong,-1,wall_collision
+S035,35,safe,SlipMPC,12.0,0.6,moderate instead of strong,Spielberg,C2,straight,slip-mpc,12.0,0.6,moderate,-1,
+F036,36,failed,SlipMPC,12.0,0.6,,Silverstone,C6,approach,slip-mpc,12.0,0.6,moderate,1,spin
+F037,37,failed,SlipMPC,12.0,0.65,,Silverstone,C1,approach,slip-mpc,12.0,0.65,strong,-1,spin
+F038,38,failed,SlipMPC,12.0,0.65,,Spielberg,C1,approach,slip-mpc,12.0,0.65,moderate,-1,spin
+S038,38,safe,SlipMPC,12.0,0.65,next higher friction,Spielberg,C1,approach,slip-mpc,12.0,0.8,moderate,-1,
+F039,39,failed,SlipMPC,12.0,0.65,,Silverstone,C8,straight,slip-mpc,12.0,0.65,strong,1,wall_collision
+F040,40,failed,SlipMPC,12.0,0.65,,Catalunya,C5,straight,slip-mpc,12.0,0.65,strong,1,spin
+F041,41,failed,SlipMPC,12.0,0.65,,Spielberg,C4,approach,slip-mpc,12.0,0.65,strong,-1,spin
+F042,42,failed,SlipMPC,12.0,0.65,,Spielberg,C6,approach,slip-mpc,12.0,0.65,moderate,-1,spin
+S042,42,safe,SlipMPC,12.0,0.65,next higher friction,Spielberg,C6,approach,slip-mpc,12.0,0.8,moderate,-1,
+F043,43,failed,SlipMPC,12.0,0.8,,Spielberg,C1,straight,slip-mpc,12.0,0.8,strong,-1,tracking
+S043,43,safe,SlipMPC,12.0,0.8,moderate instead of strong,Spielberg,C1,straight,slip-mpc,12.0,0.8,moderate,-1,
+F044,44,failed,SlipMPC,12.0,0.8,,Catalunya,C3,straight,slip-mpc,12.0,0.8,moderate,-1,tracking
+S044,44,safe,SlipMPC,12.0,0.8,other direction,Catalunya,C3,straight,slip-mpc,12.0,0.8,moderate,1,
+F045,45,failed,SlipMPC,12.0,0.8,,Catalunya,C1,approach,slip-mpc,12.0,0.8,strong,1,wall_collision
+F046,46,failed,SlipMPC,12.0,0.8,,Austin,C1,straight,slip-mpc,12.0,0.8,strong,1,tracking
+S046,46,safe,SlipMPC,12.0,0.8,moderate instead of strong,Austin,C1,straight,slip-mpc,12.0,0.8,moderate,1,
+F047,47,failed,SlipMPC,12.0,0.8,,Catalunya,C5,straight,slip-mpc,12.0,0.8,moderate,1,wall_collision
+S047,47,safe,SlipMPC,12.0,0.8,other direction,Catalunya,C5,straight,slip-mpc,12.0,0.8,moderate,-1,
+F048,48,failed,SlipMPC,12.0,0.8,,Silverstone,C9,approach,slip-mpc,12.0,0.8,strong,-1,wall_collision
+S048,48,safe,SlipMPC,12.0,0.8,moderate instead of strong,Silverstone,C9,approach,slip-mpc,12.0,0.8,moderate,-1,
+F049,49,failed,SlipMPC,12.0,1.0,,Spielberg,C1,approach,slip-mpc,12.0,1.0,strong,1,wall_collision
+S049,49,safe,SlipMPC,12.0,1.0,moderate instead of strong,Spielberg,C1,approach,slip-mpc,12.0,1.0,moderate,1,
+F050,50,failed,SlipMPC,12.0,1.0,,Catalunya,C5,straight,slip-mpc,12.0,1.0,strong,1,tracking
+S050,50,safe,SlipMPC,12.0,1.0,other direction,Catalunya,C5,straight,slip-mpc,12.0,1.0,strong,-1,
+F051,51,failed,SlipMPC,12.0,1.0,,Silverstone,C9,approach,slip-mpc,12.0,1.0,strong,1,wall_collision
+S051,51,safe,SlipMPC,12.0,1.0,other direction,Silverstone,C9,approach,slip-mpc,12.0,1.0,strong,-1,
+F052,52,failed,SlipMPC,12.0,1.0,,Austin,C7,straight,slip-mpc,12.0,1.0,strong,-1,wall_collision
+S052,52,safe,SlipMPC,12.0,1.0,other direction,Austin,C7,straight,slip-mpc,12.0,1.0,strong,1,
+F053,53,failed,SlipMPC,12.0,1.0,,Spielberg,C6,approach,slip-mpc,12.0,1.0,strong,1,wall_collision
+S053,53,safe,SlipMPC,12.0,1.0,moderate instead of strong,Spielberg,C6,approach,slip-mpc,12.0,1.0,moderate,1,
+F054,54,failed,SlipMPC,12.0,1.0,,Austin,C1,approach,slip-mpc,12.0,1.0,strong,1,tracking
+S054,54,safe,SlipMPC,12.0,1.0,moderate instead of strong,Austin,C1,approach,slip-mpc,12.0,1.0,moderate,1,
+F055,55,failed,SlipMPC,14.0,0.6,,Catalunya,C5,straight,slip-mpc,14.0,0.6,strong,-1,wall_collision
+F056,56,failed,SlipMPC,14.0,0.6,,Catalunya,C3,approach,slip-mpc,14.0,0.6,moderate,1,wall_collision
+F057,57,failed,SlipMPC,14.0,0.6,,Austin,C6,straight,slip-mpc,14.0,0.6,strong,1,spin
+F058,58,failed,SlipMPC,14.0,0.6,,Spielberg,C3,straight,slip-mpc,14.0,0.6,moderate,-1,wall_collision
+F059,59,failed,SlipMPC,14.0,0.6,,Silverstone,C6,approach,slip-mpc,14.0,0.6,strong,-1,spin
+F060,60,failed,SlipMPC,14.0,0.6,,Silverstone,C5,straight,slip-mpc,14.0,0.6,strong,-1,spin
+F061,61,failed,SlipMPC,14.0,0.65,,Catalunya,C3,approach,slip-mpc,14.0,0.65,moderate,-1,spin
+S061,61,safe,SlipMPC,14.0,0.65,next higher friction,Catalunya,C3,approach,slip-mpc,14.0,0.8,moderate,-1,
+F062,62,failed,SlipMPC,14.0,0.65,,Spielberg,C2,approach,slip-mpc,14.0,0.65,moderate,-1,spin
+S062,62,safe,SlipMPC,14.0,0.65,next higher friction,Spielberg,C2,approach,slip-mpc,14.0,0.8,moderate,-1,
+F063,63,failed,SlipMPC,14.0,0.65,,Austin,C6,straight,slip-mpc,14.0,0.65,strong,-1,wall_collision
+F064,64,failed,SlipMPC,14.0,0.65,,Austin,C3,straight,slip-mpc,14.0,0.65,moderate,-1,tracking
+S064,64,safe,SlipMPC,14.0,0.65,next higher friction,Austin,C3,straight,slip-mpc,14.0,0.8,moderate,-1,
+F065,65,failed,SlipMPC,14.0,0.65,,Silverstone,C5,straight,slip-mpc,14.0,0.65,strong,1,wall_collision
+S065,65,safe,SlipMPC,14.0,0.65,moderate instead of strong,Silverstone,C5,straight,slip-mpc,14.0,0.65,moderate,1,
+F066,66,failed,SlipMPC,14.0,0.65,,Catalunya,C6,straight,slip-mpc,14.0,0.65,strong,-1,spin
+S066,66,safe,SlipMPC,14.0,0.65,other direction,Catalunya,C6,straight,slip-mpc,14.0,0.65,strong,1,
+F067,67,failed,SlipMPC,14.0,0.8,,Catalunya,C3,straight,slip-mpc,14.0,0.8,strong,-1,wall_collision
+S067,67,safe,SlipMPC,14.0,0.8,other direction,Catalunya,C3,straight,slip-mpc,14.0,0.8,strong,1,
+F068,68,failed,SlipMPC,14.0,0.8,,Spielberg,C3,approach,slip-mpc,14.0,0.8,moderate,1,wall_collision
+S068,68,safe,SlipMPC,14.0,0.8,other direction,Spielberg,C3,approach,slip-mpc,14.0,0.8,moderate,-1,
+F069,69,failed,SlipMPC,14.0,0.8,,Silverstone,C8,straight,slip-mpc,14.0,0.8,strong,1,wall_collision
+S069,69,safe,SlipMPC,14.0,0.8,moderate instead of strong,Silverstone,C8,straight,slip-mpc,14.0,0.8,moderate,1,
+F070,70,failed,SlipMPC,14.0,0.8,,Silverstone,C4,approach,slip-mpc,14.0,0.8,strong,1,spin
+F071,71,failed,SlipMPC,14.0,0.8,,Spielberg,C1,straight,slip-mpc,14.0,0.8,strong,1,wall_collision
+S071,71,safe,SlipMPC,14.0,0.8,moderate instead of strong,Spielberg,C1,straight,slip-mpc,14.0,0.8,moderate,1,
+F072,72,failed,SlipMPC,14.0,0.8,,Austin,C3,straight,slip-mpc,14.0,0.8,moderate,1,spin
+S072,72,safe,SlipMPC,14.0,0.8,other direction,Austin,C3,straight,slip-mpc,14.0,0.8,moderate,-1,
+F073,73,failed,SlipMPC,14.0,1.0,,Spielberg,C2,approach,slip-mpc,14.0,1.0,strong,1,wall_collision
+S073,73,safe,SlipMPC,14.0,1.0,other direction,Spielberg,C2,approach,slip-mpc,14.0,1.0,strong,-1,
+F074,74,failed,SlipMPC,14.0,1.0,,Catalunya,C7,approach,slip-mpc,14.0,1.0,strong,1,tracking
+S074,74,safe,SlipMPC,14.0,1.0,moderate instead of strong,Catalunya,C7,approach,slip-mpc,14.0,1.0,moderate,1,
+F075,75,failed,SlipMPC,14.0,1.0,,Silverstone,C4,approach,slip-mpc,14.0,1.0,strong,-1,wall_collision
+S075,75,safe,SlipMPC,14.0,1.0,moderate instead of strong,Silverstone,C4,approach,slip-mpc,14.0,1.0,moderate,-1,
+F076,76,failed,SlipMPC,14.0,1.0,,Catalunya,C5,approach,slip-mpc,14.0,1.0,strong,1,wall_collision
+S076,76,safe,SlipMPC,14.0,1.0,other direction,Catalunya,C5,approach,slip-mpc,14.0,1.0,strong,-1,
+F077,77,failed,SlipMPC,14.0,1.0,,Catalunya,C1,approach,slip-mpc,14.0,1.0,strong,-1,tracking
+S077,77,safe,SlipMPC,14.0,1.0,moderate instead of strong,Catalunya,C1,approach,slip-mpc,14.0,1.0,moderate,-1,
+F078,78,failed,SlipMPC,14.0,1.0,,Spielberg,C3,straight,slip-mpc,14.0,1.0,strong,1,wall_collision
+S078,78,safe,SlipMPC,14.0,1.0,moderate instead of strong,Spielberg,C3,straight,slip-mpc,14.0,1.0,moderate,1,
+F079,79,failed,residual,8.4,0.6,,Austin,C1,straight,slip-rl:1,8.4,0.6,strong,-1,wall_collision
+S079,79,safe,residual,8.4,0.6,other direction,Austin,C1,straight,slip-rl:1,8.4,0.6,strong,1,
+F080,80,failed,residual,8.4,0.6,,Catalunya,C6,straight,slip-rl:0,8.4,0.6,strong,-1,spin
+S080,80,safe,residual,8.4,0.6,moderate instead of strong,Catalunya,C6,straight,slip-rl:0,8.4,0.6,moderate,-1,
+F081,81,failed,residual,8.4,0.6,,Silverstone,C4,straight,slip-rl:1,8.4,0.6,strong,-1,wall_collision
+S081,81,safe,residual,8.4,0.6,other direction,Silverstone,C4,straight,slip-rl:1,8.4,0.6,strong,1,
+F082,82,failed,residual,8.4,0.6,,Spielberg,C4,straight,slip-rl:2,8.4,0.6,moderate,-1,wall_collision
+S082,82,safe,residual,8.4,0.6,other direction,Spielberg,C4,straight,slip-rl:2,8.4,0.6,moderate,1,
+F083,83,failed,residual,8.4,0.6,,Silverstone,C6,approach,slip-rl:0,8.4,0.6,strong,1,spin
+S083,83,safe,residual,8.4,0.6,other direction,Silverstone,C6,approach,slip-rl:0,8.4,0.6,strong,-1,
+F084,84,failed,residual,8.4,0.6,,Austin,C3,straight,slip-rl:2,8.4,0.6,strong,1,spin
+S084,84,safe,residual,8.4,0.6,other direction,Austin,C3,straight,slip-rl:2,8.4,0.6,strong,-1,
+F085,85,failed,residual,8.4,0.65,,Catalunya,C5,approach,slip-rl:1,8.4,0.65,strong,1,spin
+S085,85,safe,residual,8.4,0.65,other direction,Catalunya,C5,approach,slip-rl:1,8.4,0.65,strong,-1,
+F086,86,failed,residual,8.4,0.65,,Silverstone,C5,approach,slip-rl:2,8.4,0.65,strong,-1,wall_collision
+S086,86,safe,residual,8.4,0.65,other direction,Silverstone,C5,approach,slip-rl:2,8.4,0.65,strong,1,
+F087,87,failed,residual,8.4,0.65,,Austin,C3,approach,slip-rl:1,8.4,0.65,strong,1,tracking
+S087,87,safe,residual,8.4,0.65,other direction,Austin,C3,approach,slip-rl:1,8.4,0.65,strong,-1,
+F088,88,failed,residual,8.4,0.65,,Silverstone,C6,approach,slip-rl:1,8.4,0.65,strong,1,spin
+S088,88,safe,residual,8.4,0.65,other direction,Silverstone,C6,approach,slip-rl:1,8.4,0.65,strong,-1,
+F089,89,failed,residual,8.4,0.65,,Catalunya,C6,straight,slip-rl:0,8.4,0.65,strong,1,tracking
+S089,89,safe,residual,8.4,0.65,moderate instead of strong,Catalunya,C6,straight,slip-rl:0,8.4,0.65,moderate,1,
+F090,90,failed,residual,8.4,0.65,,Austin,C7,straight,slip-rl:0,8.4,0.65,strong,1,wall_collision
+S090,90,safe,residual,8.4,0.65,other direction,Austin,C7,straight,slip-rl:0,8.4,0.65,strong,-1,
+F091,91,failed,residual,10.0,0.6,,Silverstone,C1,approach,slip-rl:2,10.0,0.6,moderate,-1,spin
+S091,91,safe,residual,10.0,0.6,next lower speed,Silverstone,C1,approach,slip-rl:2,8.4,0.6,moderate,-1,
+F092,92,failed,residual,10.0,0.6,,Austin,C6,approach,slip-rl:1,10.0,0.6,strong,-1,spin
+F093,93,failed,residual,10.0,0.6,,Catalunya,C7,approach,slip-rl:2,10.0,0.6,strong,1,spin
+S093,93,safe,residual,10.0,0.6,next lower speed,Catalunya,C7,approach,slip-rl:2,8.4,0.6,strong,1,
+F094,94,failed,residual,10.0,0.6,,Spielberg,C6,approach,slip-rl:1,10.0,0.6,strong,-1,wall_collision
+S094,94,safe,residual,10.0,0.6,next lower speed,Spielberg,C6,approach,slip-rl:1,8.4,0.6,strong,-1,
+F095,95,failed,residual,10.0,0.6,,Catalunya,C3,approach,slip-rl:2,10.0,0.6,strong,-1,spin
+S095,95,safe,residual,10.0,0.6,next lower speed,Catalunya,C3,approach,slip-rl:2,8.4,0.6,strong,-1,
+F096,96,failed,residual,10.0,0.6,,Catalunya,C1,straight,slip-rl:1,10.0,0.6,strong,-1,tracking
+S096,96,safe,residual,10.0,0.6,moderate instead of strong,Catalunya,C1,straight,slip-rl:1,10.0,0.6,moderate,-1,
+F097,97,failed,residual,10.0,0.65,,Austin,C3,approach,slip-rl:2,10.0,0.65,strong,-1,spin
+S097,97,safe,residual,10.0,0.65,moderate instead of strong,Austin,C3,approach,slip-rl:2,10.0,0.65,moderate,-1,
+F098,98,failed,residual,10.0,0.65,,Catalunya,C7,straight,slip-rl:0,10.0,0.65,moderate,1,wall_collision
+S098,98,safe,residual,10.0,0.65,other direction,Catalunya,C7,straight,slip-rl:0,10.0,0.65,moderate,-1,
+F099,99,failed,residual,10.0,0.65,,Catalunya,C5,approach,slip-rl:1,10.0,0.65,moderate,-1,spin
+S099,99,safe,residual,10.0,0.65,next higher friction,Catalunya,C5,approach,slip-rl:1,10.0,0.8,moderate,-1,
+F100,100,failed,residual,10.0,0.65,,Catalunya,C1,straight,slip-rl:0,10.0,0.65,moderate,1,tracking
+S100,100,safe,residual,10.0,0.65,other direction,Catalunya,C1,straight,slip-rl:0,10.0,0.65,moderate,-1,
+F101,101,failed,residual,10.0,0.65,,Spielberg,C4,straight,slip-rl:0,10.0,0.65,strong,1,tracking
+S101,101,safe,residual,10.0,0.65,next higher friction,Spielberg,C4,straight,slip-rl:0,10.0,0.8,strong,1,
+F102,102,failed,residual,10.0,0.65,,Spielberg,C2,straight,slip-rl:0,10.0,0.65,moderate,1,tracking
+S102,102,safe,residual,10.0,0.65,other direction,Spielberg,C2,straight,slip-rl:0,10.0,0.65,moderate,-1,
+F103,103,failed,residual,10.0,0.8,,Catalunya,C3,approach,slip-rl:2,10.0,0.8,strong,-1,spin
+S103,103,safe,residual,10.0,0.8,other direction,Catalunya,C3,approach,slip-rl:2,10.0,0.8,strong,1,
+F104,104,failed,residual,10.0,0.8,,Spielberg,C1,straight,slip-rl:0,10.0,0.8,strong,1,tracking
+S104,104,safe,residual,10.0,0.8,other direction,Spielberg,C1,straight,slip-rl:0,10.0,0.8,strong,-1,
+F105,105,failed,residual,10.0,0.8,,Silverstone,C1,approach,slip-rl:0,10.0,0.8,moderate,1,spin
+S105,105,safe,residual,10.0,0.8,other direction,Silverstone,C1,approach,slip-rl:0,10.0,0.8,moderate,-1,
+F106,106,failed,residual,10.0,0.8,,Catalunya,C5,approach,slip-rl:2,10.0,0.8,strong,1,off_track
+S106,106,safe,residual,10.0,0.8,other direction,Catalunya,C5,approach,slip-rl:2,10.0,0.8,strong,-1,
+F107,107,failed,residual,10.0,0.8,,Catalunya,C6,approach,slip-rl:0,10.0,0.8,strong,-1,off_track
+S107,107,safe,residual,10.0,0.8,moderate instead of strong,Catalunya,C6,approach,slip-rl:0,10.0,0.8,moderate,-1,
+F108,108,failed,residual,10.0,0.8,,Silverstone,C5,approach,slip-rl:0,10.0,0.8,strong,1,spin
+S108,108,safe,residual,10.0,0.8,next lower speed,Silverstone,C5,approach,slip-rl:0,8.4,0.8,strong,1,
+F109,109,failed,residual,10.0,1.0,,Silverstone,C1,approach,slip-rl:2,10.0,1.0,moderate,-1,off_track
+S109,109,safe,residual,10.0,1.0,other direction,Silverstone,C1,approach,slip-rl:2,10.0,1.0,moderate,1,
+F110,110,failed,residual,10.0,1.0,,Catalunya,C1,straight,slip-rl:0,10.0,1.0,strong,1,tracking
+S110,110,safe,residual,10.0,1.0,other direction,Catalunya,C1,straight,slip-rl:0,10.0,1.0,strong,-1,
+F111,111,failed,residual,10.0,1.0,,Silverstone,C8,straight,slip-rl:0,10.0,1.0,strong,1,tracking
+S111,111,safe,residual,10.0,1.0,other direction,Silverstone,C8,straight,slip-rl:0,10.0,1.0,strong,-1,
+F112,112,failed,residual,10.0,1.0,,Spielberg,C1,straight,slip-rl:0,10.0,1.0,strong,1,tracking
+S112,112,safe,residual,10.0,1.0,other direction,Spielberg,C1,straight,slip-rl:0,10.0,1.0,strong,-1,
+F113,113,failed,residual,10.0,1.0,,Silverstone,C6,straight,slip-rl:0,10.0,1.0,strong,1,tracking
+S113,113,safe,residual,10.0,1.0,other direction,Silverstone,C6,straight,slip-rl:0,10.0,1.0,strong,-1,
+F114,114,failed,residual,10.0,1.0,,Silverstone,C5,approach,slip-rl:0,10.0,1.0,strong,1,off_track
+S114,114,safe,residual,10.0,1.0,other direction,Silverstone,C5,approach,slip-rl:0,10.0,1.0,strong,-1,
+F115,115,failed,residual,12.0,0.6,,Catalunya,C7,approach,slip-rl:1,12.0,0.6,strong,1,spin
+F116,116,failed,residual,12.0,0.6,,Austin,C1,approach,slip-rl:0,12.0,0.6,strong,-1,spin
+F117,117,failed,residual,12.0,0.6,,Silverstone,C9,approach,slip-rl:0,12.0,0.6,strong,-1,wall_collision
+F118,118,failed,residual,12.0,0.6,,Catalunya,C6,straight,slip-rl:1,12.0,0.6,moderate,1,wall_collision
+F119,119,failed,residual,12.0,0.6,,Silverstone,C5,straight,slip-rl:0,12.0,0.6,moderate,1,spin
+F120,120,failed,residual,12.0,0.6,,Austin,C6,straight,slip-rl:1,12.0,0.6,moderate,1,spin
+S120,120,safe,residual,12.0,0.6,other direction,Austin,C6,straight,slip-rl:1,12.0,0.6,moderate,-1,
+F121,121,failed,residual,12.0,0.65,,Spielberg,C6,approach,slip-rl:0,12.0,0.65,strong,1,wall_collision
+F122,122,failed,residual,12.0,0.65,,Silverstone,C5,approach,slip-rl:2,12.0,0.65,moderate,1,spin
+S122,122,safe,residual,12.0,0.65,next higher friction,Silverstone,C5,approach,slip-rl:2,12.0,0.8,moderate,1,
+F123,123,failed,residual,12.0,0.65,,Silverstone,C8,straight,slip-rl:0,12.0,0.65,strong,1,wall_collision
+S123,123,safe,residual,12.0,0.65,next higher friction,Silverstone,C8,straight,slip-rl:0,12.0,0.8,strong,1,
+F124,124,failed,residual,12.0,0.65,,Catalunya,C6,approach,slip-rl:1,12.0,0.65,moderate,-1,spin
+S124,124,safe,residual,12.0,0.65,next lower speed,Catalunya,C6,approach,slip-rl:1,10.0,0.65,moderate,-1,
+F125,125,failed,residual,12.0,0.65,,Austin,C7,approach,slip-rl:0,12.0,0.65,strong,-1,spin
+F126,126,failed,residual,12.0,0.65,,Catalunya,C5,straight,slip-rl:2,12.0,0.65,moderate,1,spin
+S126,126,safe,residual,12.0,0.65,next higher friction,Catalunya,C5,straight,slip-rl:2,12.0,0.8,moderate,1,
+F127,127,failed,residual,12.0,0.8,,Spielberg,C1,approach,slip-rl:1,12.0,0.8,strong,-1,spin
+S127,127,safe,residual,12.0,0.8,moderate instead of strong,Spielberg,C1,approach,slip-rl:1,12.0,0.8,moderate,-1,
+F128,128,failed,residual,12.0,0.8,,Catalunya,C7,approach,slip-rl:0,12.0,0.8,strong,-1,wall_collision
+S128,128,safe,residual,12.0,0.8,moderate instead of strong,Catalunya,C7,approach,slip-rl:0,12.0,0.8,moderate,-1,
+F129,129,failed,residual,12.0,0.8,,Silverstone,C6,approach,slip-rl:1,12.0,0.8,strong,1,spin
+S129,129,safe,residual,12.0,0.8,other direction,Silverstone,C6,approach,slip-rl:1,12.0,0.8,strong,-1,
+F130,130,failed,residual,12.0,0.8,,Austin,C7,straight,slip-rl:1,12.0,0.8,strong,-1,wall_collision
+S130,130,safe,residual,12.0,0.8,other direction,Austin,C7,straight,slip-rl:1,12.0,0.8,strong,1,
+F131,131,failed,residual,12.0,0.8,,Spielberg,C6,straight,slip-rl:0,12.0,0.8,moderate,1,tracking
+S131,131,safe,residual,12.0,0.8,other direction,Spielberg,C6,straight,slip-rl:0,12.0,0.8,moderate,-1,
+F132,132,failed,residual,12.0,0.8,,Austin,C1,straight,slip-rl:1,12.0,0.8,strong,-1,wall_collision
+S132,132,safe,residual,12.0,0.8,other direction,Austin,C1,straight,slip-rl:1,12.0,0.8,strong,1,
+F133,133,failed,residual,12.0,1.0,,Catalunya,C1,straight,slip-rl:0,12.0,1.0,moderate,1,tracking
+S133,133,safe,residual,12.0,1.0,other direction,Catalunya,C1,straight,slip-rl:0,12.0,1.0,moderate,-1,
+F134,134,failed,residual,12.0,1.0,,Silverstone,C1,approach,slip-rl:2,12.0,1.0,strong,-1,off_track
+S134,134,safe,residual,12.0,1.0,next lower speed,Silverstone,C1,approach,slip-rl:2,10.0,1.0,strong,-1,
+F135,135,failed,residual,12.0,1.0,,Spielberg,C6,approach,slip-rl:0,12.0,1.0,strong,1,wall_collision
+F136,136,failed,residual,12.0,1.0,,Catalunya,C5,approach,slip-rl:0,12.0,1.0,strong,1,tracking
+S136,136,safe,residual,12.0,1.0,other direction,Catalunya,C5,approach,slip-rl:0,12.0,1.0,strong,-1,
+F137,137,failed,residual,12.0,1.0,,Catalunya,C6,straight,slip-rl:1,12.0,1.0,strong,-1,tracking
+S137,137,safe,residual,12.0,1.0,other direction,Catalunya,C6,straight,slip-rl:1,12.0,1.0,strong,1,
+F138,138,failed,residual,12.0,1.0,,Silverstone,C8,straight,slip-rl:0,12.0,1.0,moderate,1,tracking
+S138,138,safe,residual,12.0,1.0,other direction,Silverstone,C8,straight,slip-rl:0,12.0,1.0,moderate,-1,
+F139,139,failed,residual,14.0,0.6,,Silverstone,C8,straight,slip-rl:0,14.0,0.6,strong,1,wall_collision
+F140,140,failed,residual,14.0,0.6,,Silverstone,C1,straight,slip-rl:0,14.0,0.6,strong,1,wall_collision
+F141,141,failed,residual,14.0,0.6,,Catalunya,C5,straight,slip-rl:2,14.0,0.6,moderate,1,spin
+F142,142,failed,residual,14.0,0.6,,Catalunya,C3,approach,slip-rl:1,14.0,0.6,moderate,-1,spin
+F143,143,failed,residual,14.0,0.6,,Catalunya,C7,approach,slip-rl:2,14.0,0.6,strong,1,spin
+F144,144,failed,residual,14.0,0.6,,Austin,C7,straight,slip-rl:2,14.0,0.6,strong,-1,wall_collision
+F145,145,failed,residual,14.0,0.65,,Catalunya,C1,approach,slip-rl:1,14.0,0.65,strong,-1,spin
+F146,146,failed,residual,14.0,0.65,,Silverstone,C6,approach,slip-rl:2,14.0,0.65,strong,-1,spin
+F147,147,failed,residual,14.0,0.65,,Austin,C7,straight,slip-rl:1,14.0,0.65,strong,1,wall_collision
+S147,147,safe,residual,14.0,0.65,moderate instead of strong,Austin,C7,straight,slip-rl:1,14.0,0.65,moderate,1,
+F148,148,failed,residual,14.0,0.65,,Spielberg,C1,approach,slip-rl:1,14.0,0.65,moderate,-1,wall_collision
+S148,148,safe,residual,14.0,0.65,next higher friction,Spielberg,C1,approach,slip-rl:1,14.0,0.8,moderate,-1,
+F149,149,failed,residual,14.0,0.65,,Silverstone,C1,approach,slip-rl:1,14.0,0.65,strong,-1,spin
+S149,149,safe,residual,14.0,0.65,moderate instead of strong,Silverstone,C1,approach,slip-rl:1,14.0,0.65,moderate,-1,
+F150,150,failed,residual,14.0,0.65,,Spielberg,C4,approach,slip-rl:1,14.0,0.65,strong,-1,wall_collision
+F151,151,failed,residual,14.0,0.8,,Silverstone,C4,approach,slip-rl:0,14.0,0.8,strong,-1,wall_collision
+S151,151,safe,residual,14.0,0.8,moderate instead of strong,Silverstone,C4,approach,slip-rl:0,14.0,0.8,moderate,-1,
+F152,152,failed,residual,14.0,0.8,,Catalunya,C7,approach,slip-rl:1,14.0,0.8,strong,-1,wall_collision
+S152,152,safe,residual,14.0,0.8,moderate instead of strong,Catalunya,C7,approach,slip-rl:1,14.0,0.8,moderate,-1,
+F153,153,failed,residual,14.0,0.8,,Spielberg,C3,approach,slip-rl:1,14.0,0.8,strong,1,wall_collision
+S153,153,safe,residual,14.0,0.8,moderate instead of strong,Spielberg,C3,approach,slip-rl:1,14.0,0.8,moderate,1,
+F154,154,failed,residual,14.0,0.8,,Austin,C1,approach,slip-rl:2,14.0,0.8,strong,-1,wall_collision
+S154,154,safe,residual,14.0,0.8,moderate instead of strong,Austin,C1,approach,slip-rl:2,14.0,0.8,moderate,-1,
+F155,155,failed,residual,14.0,0.8,,Spielberg,C6,straight,slip-rl:1,14.0,0.8,strong,-1,tracking
+S155,155,safe,residual,14.0,0.8,other direction,Spielberg,C6,straight,slip-rl:1,14.0,0.8,strong,1,
+F156,156,failed,residual,14.0,0.8,,Silverstone,C6,straight,slip-rl:0,14.0,0.8,strong,-1,spin
+S156,156,safe,residual,14.0,0.8,other direction,Silverstone,C6,straight,slip-rl:0,14.0,0.8,strong,1,
+F157,157,failed,residual,14.0,1.0,,Austin,C6,straight,slip-rl:0,14.0,1.0,strong,1,tracking
+S157,157,safe,residual,14.0,1.0,other direction,Austin,C6,straight,slip-rl:0,14.0,1.0,strong,-1,
+F158,158,failed,residual,14.0,1.0,,Spielberg,C3,approach,slip-rl:0,14.0,1.0,moderate,1,spin
+S158,158,safe,residual,14.0,1.0,other direction,Spielberg,C3,approach,slip-rl:0,14.0,1.0,moderate,-1,
+F159,159,failed,residual,14.0,1.0,,Spielberg,C4,approach,slip-rl:0,14.0,1.0,moderate,1,spin
+S159,159,safe,residual,14.0,1.0,other direction,Spielberg,C4,approach,slip-rl:0,14.0,1.0,moderate,-1,
+F160,160,failed,residual,14.0,1.0,,Catalunya,C6,approach,slip-rl:1,14.0,1.0,strong,-1,tracking
+S160,160,safe,residual,14.0,1.0,other direction,Catalunya,C6,approach,slip-rl:1,14.0,1.0,strong,1,
+F161,161,failed,residual,14.0,1.0,,Spielberg,C1,approach,slip-rl:0,14.0,1.0,strong,1,spin
+S161,161,safe,residual,14.0,1.0,other direction,Spielberg,C1,approach,slip-rl:0,14.0,1.0,strong,-1,
+F162,162,failed,residual,14.0,1.0,,Silverstone,C5,approach,slip-rl:0,14.0,1.0,strong,-1,off_track
+S162,162,safe,residual,14.0,1.0,moderate instead of strong,Silverstone,C5,approach,slip-rl:0,14.0,1.0,moderate,-1,

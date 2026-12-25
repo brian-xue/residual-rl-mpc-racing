@@ -1,4 +1,4 @@
-"""Do the reports of steps 1.5, 2A-0, 2A-1, 2B-0, 2B-1 and 2C-0 say what the generated tables say? Rebuilds the rows of their result tables and looks each one up.
+"""Do the reports of steps 1.5, 2A-0, 2A-1, 2B-0, 2B-1, 2C-0 and 2C-1 say what the generated tables say? Rebuilds the rows of their result tables and looks each one up.
 
     uv run python results/phase2/check_step2_reports.py            # check
     uv run python results/phase2/check_step2_reports.py --print    # show the rows, ready to paste
@@ -572,6 +572,66 @@ def step2c0():
             add("step2c0", "hypotheses", row(q.hypothesis, C0_Y[q.hypothesis], re.sub(r"(?<![\w.])-(?=\d)", "−", q.value.replace("->", "→")), "yes" if q.shown else "no"))
 
 
+# ------------------------------------------------------------------------------------------------ step 2C-1
+def step2c1():
+    rd = lambda n: pd.read_csv(HERE / f"step2c1_tables/{n}.csv", keep_default_na=False, na_values=[""])  # noqa: E731
+    have = lambda n: (HERE / f"step2c1_tables/{n}.csv").exists()  # noqa: E731
+    err = {"-0.05": "0.05 too low", "-0.02": "0.02 too low", "0": "right", "+0.02": "0.02 too high", "+0.05": "0.05 too high"}
+    main = [f"every 50 ms, {e}" for e in err]
+    d = pd.read_csv(HERE / "step2c1/tuning.csv.gz", keep_default_na=False, dtype={"error": str})
+    d["good"] = d.saved.astype(bool).where(d.role == "failed", d.failure == "")
+    for arm, g in d.groupby("arm", sort=False):
+        n = {(r, e): q for (r, e), q in g.groupby(["role", "error"]).good}
+        add("step2c1", "designs", row(arm, *[n["failed", e].sum() for e in ("-0.05", "+0.05")], *[(~n["safe", e]).sum() for e in ("-0.05", "+0.05")]))
+    if not have("scores"):
+        return
+    t, w = rd("scores").set_index("arm"), rd("weighted")[lambda x: x.family == "all"].set_index("arm")
+    names = {"fixed rule": "Fixed rule of step 2C-0", "search": "Search of step 2C-0 (privileged)", **{a: f"New plan every 50 ms, friction {err[a.split(', ')[1]]}" for a in main},
+             **{f"every {ms} ms, {e}": f"Every {ms} ms, friction {err[e]}" for ms in (100, 200) for e in ("-0.05", "0", "+0.05")}, **{f"one belief, always {m}": f"No estimate, always {m}" for m in ("0.6", "0.8", "1")}}
+    for a, name in names.items():
+        q, z = t.loc[a], w.loc[a]
+        add("step2c1", "arms", row(name, f"{q.saved} ({q.percent:.0f}% [{q.lo:.0f}, {q.hi:.0f}])", f"{z.percent:.0f}% [{z.lo:.0f}, {z.hi:.0f}]", "" if pd.isna(q.lost) else f"{q.lost:.0f}"))
+    for e in ("-0.05", "+0.05"):
+        q = t.loc[f"every 50 ms, {e}"]
+        add("step2c1", "criterion", row(f"0.05 too {'low' if e[0] == '-' else 'high'}", f"{q.saved} of {q.failed}", f"{q.lost:.0f} of {q.safe}", "yes" if q.saved >= 94 and q.lost <= 6 else "no"))
+    show = ["fixed rule", "every 50 ms, -0.05", "every 50 ms, 0", "every 50 ms, +0.05", "search"]
+    who = {"slip-mpc": "SlipMPC", **{f"slip-rl:{i}": f"Residual s{i}" for i in range(3)}}
+    for table, keys, label in (("speed", ["stratum_speed"], lambda k: f"{k[0]:g} m/s"), ("friction", ["stratum_mu"], lambda k: f"Friction {k[0]:g}" if k[0] < 1 else "Friction 1.0"), ("controller", ["controller"], lambda k: who[k[0]]),
+                               ("family_speed", ["family", "stratum_speed"], lambda k: f"{'Residual' if k[0] == 'residual' else k[0]}, {k[1]:g} m/s")):
+        for k, g in rd(f"by_{table}").groupby(keys):
+            g = g.set_index("arm")
+            add("step2c1", f"saved and lost by {table}", row(label(k), g.failed["fixed rule"], *[g.saved[a] for a in show], f"{g.safe['fixed rule']}", *[f"{g.lost[a]:.0f}" for a in show[:-1]]))
+    for q in rd("pairs").itertuples():
+        if q.other in ("fixed rule", "search") and q.arm in show:
+            add("step2c1", "pairs", row(f"{err[q.arm.split(', ')[1]].capitalize()}, against the {q.other}", q.both, q.only_arm, q.only_other, q.neither))
+    d = rd("left_over").pivot_table(index=["role", "end"], columns="error", values="runs", fill_value=0).astype(int)
+    d.columns = [str(c) for c in d.columns]
+    ends = {"spin": "Spin", "wall_collision": "Wall", "tracking": "Far from the line", "off_track": "Off the track", "solver": "MPC without a solution", "timeout": "Timeout", "safe, not back to normal": "Safe, but not back to normal"}
+    for (role, end), q in d.iterrows():
+        add("step2c1", f"endings, {role}", row(ends[end], *[q.get(e, 0) for e in err]))
+    d = rd("whole_laps").set_index(["role", "error"])
+    for role, name in (("failed", "Saved cars"), ("safe", "Neighbours that are still safe")):
+        add("step2c1", "to the end of the lap", row(name, *[f"{d.finish[role, e]:.0f} of {d.cars[role, e]}" for e in err]))
+    if have("laps"):
+        for q in rd("laps").itertuples():
+            add("step2c1", "normal laps", row(f"{'Residual' if q.family == 'residual' else q.family}, {err[q.error]}", q.laps, q.acts, f"{q.failed_without} → {q.failed}", q.new, q.rescued))
+    if have("seconds"):
+        for q in rd("seconds").itertuples():
+            add("step2c1", "computing time", row(q.what.capitalize(), f"{q.steps:,}", *[f"{x:.1f} ms" for x in (q.median, q.p95, q.p99, q.largest)]))
+    if have("every"):
+        for q in rd("every").sort_values(["kind", "speed", "error"], ascending=[False, True, False]).itertuples():
+            add("step2c1", "every push", row(f"{q.kind.capitalize()} pushes, {q.speed:g} m/s, friction {err[q.error]}", f"{q.pushes:,}", f"{q.before:,} → {q.now:,}", f"{q.before_percent:.0f} → {q.now_percent:.0f}%" if q.kind == "yaw" else f"{q.before_percent:.1f} → {q.now_percent:.1f}%", f"{q.saved:,}", f"{q.new:,}",
+                                                       f"{pm(q.points)} [{pm(q.lo)}, {pm(q.hi)}]"))
+        z = rd("every_phase1")
+        for (kind, v, c), g in z.groupby(["kind", "speed", "controller"]):
+            g = g.set_index("error")
+            add("step2c1", "against Phase I", row(f"{kind.capitalize()} pushes, {v:g} m/s, {who[c].lower()}", f"{g.before.iloc[0]:.1f}%", f"{g.now['-0.05']:.1f}%", f"{g.now['+0.05']:.1f}%", f"{g.phase1.iloc[0]:.1f}%", "yes" if (g.met.astype(str) == "True").all() else "no"))
+        for (kind, v), g in rd("every_friction").groupby(["kind", "speed"]):
+            g = g.set_index(["error", "mu_scale"])
+            if kind == "yaw":
+                add("step2c1", "every push by friction", row(f"{v:g} m/s", *[f"{g.before['-0.05', m]:.0f} → {g.now['-0.05', m]:.0f} / {g.now['+0.05', m]:.0f}%" for m in (0.6, 0.65, 0.8, 1.0)]))
+
+
 def summary():
     z = pd.read_csv(HERE / "step2a0_tables/room_starts.csv")
     for p, v in ((TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
@@ -582,7 +642,7 @@ def summary():
 
 REPORTS = {"summary": ("phase2_decision_summary.md", summary), "step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1), "step2b0": ("phase2_step2b0.md", step2b0),
            "step2b0_val": ("phase2_step2b0_val.md", step2b0_val), "step2b1": ("phase2_step2b1.md", step2b1),
-           "step2c0": ("phase2_step2c0.md", step2c0)}
+           "step2c0": ("phase2_step2c0.md", step2c0), "step2c1": ("phase2_step2c1.md", step2c1)}
 
 if __name__ == "__main__":
     bad = 0

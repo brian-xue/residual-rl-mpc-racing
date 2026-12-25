@@ -1,0 +1,227 @@
+{
+ "name": "phase2-step2c1",
+ "created": "2026-12-24",
+ "git": {
+  "commit": "a5e7b0eb94c41eaae83cd77607e0b7b70cd1a794",
+  "modified": true
+ },
+ "settings": {
+  "line": "L1",
+  "tracks": [
+   "Austin",
+   "Catalunya",
+   "Silverstone",
+   "Spielberg"
+  ],
+  "planner": {
+   "trigger": 1.6401124999999999,
+   "calm": [
+    0.5,
+    0.15
+   ],
+   "intervals": 7,
+   "hold": 1,
+   "margin": [
+    0.0
+   ],
+   "weights": [
+    40.0,
+    20.0,
+    0.3,
+    10.0,
+    0.05,
+    20.0,
+    10000.0,
+    20.0
+   ],
+   "samples": 150,
+   "elite": 15,
+   "rounds": 5,
+   "spread": 0.15,
+   "least": 0.01,
+   "seed": 0
+  },
+  "errors": [
+   0.0,
+   -0.02,
+   0.02,
+   -0.05,
+   0.05
+  ],
+  "slower": {
+   "hold": [
+    2,
+    4
+   ],
+   "errors": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  "one_belief": [
+   0.6,
+   0.8,
+   1.0
+  ],
+  "rules": {
+   "errors": [
+    -0.05,
+    0.05
+   ],
+   "failed": 173,
+   "saved_at_least": 94,
+   "safe": 134,
+   "lost_at_most": 6,
+   "learned_points": 20,
+   "phase1_points": 1
+  },
+  "compare": {
+   "rule": 3,
+   "first": 1
+  },
+  "every": {
+   "family": "residual",
+   "speeds": [
+    10.0,
+    12.0
+   ],
+   "kinds": [
+    "yaw",
+    "side"
+   ],
+   "errors": [
+    -0.05,
+    0.05
+   ]
+  },
+  "seconds": {
+   "every_nth": 8,
+   "error": 0.05
+  },
+  "examples": [
+   {
+    "family": "residual",
+    "speed": 10.0,
+    "saved": true
+   },
+   {
+    "family": "residual",
+    "speed": 12.0,
+    "saved": true
+   },
+   {
+    "family": "residual",
+    "speed": 12.0,
+    "saved": false
+   }
+  ],
+  "tuning": {
+   "seed": 20262,
+   "errors": [
+    -0.05,
+    0.05
+   ],
+   "first": {
+    "intervals": 10
+   },
+   "designs": {
+    "first design, 0.5 s ahead": {},
+    "two frictions, 0.05 below and above": {
+     "margin": [
+      -0.05,
+      0.05
+     ],
+     "samples": 100,
+     "elite": 10
+    },
+    "three frictions": {
+     "margin": [
+      -0.05,
+      0.0,
+      0.05
+     ],
+     "samples": 100,
+     "elite": 10
+    },
+    "0.7 s ahead": {
+     "intervals": 14
+    },
+    "0.35 s ahead": {
+     "intervals": 7
+    },
+    "five times the computing": {
+     "samples": 400,
+     "elite": 40,
+     "rounds": 10
+    },
+    "calmer before handing back": {
+     "calm": [
+      0.3,
+      0.08
+     ]
+    },
+    "0.25 s ahead": {
+     "intervals": 5
+    },
+    "0.3 s ahead": {
+     "intervals": 6
+    },
+    "0.35 s ahead, three frictions": {
+     "intervals": 7,
+     "margin": [
+      -0.05,
+      0.0,
+      0.05
+     ],
+     "samples": 100,
+     "elite": 10
+    }
+   }
+  }
+ },
+ "cases": "benchmarks/phase2_step2c0/cases.csv",
+ "sha256": {
+  "pilot/replan.py": "c0ac4db4123256f5068d5fe0b982d8c1fb4ffbcd3398b401e34ca460e4d20987",
+  "configs/phase2_step2c1.yaml": "eaadc0105d5fe5da842688c13bc2c3c46f898de815c6eb13ffc50233ff086a7d",
+  "results/phase2/step2c1_run.py": "eaa9ed8c9698470f0ce1e9165d9124549390054fc014114c65e2d7093b55f77e",
+  "benchmarks/phase2_step2c1/tuning_cases.csv": "1c2eb8cea6d4d00e1009b60b84bf2eceaab7dd97c1f033db9599adff4e2832a4",
+  "benchmarks/phase2_step2c0/manifest.json": "d7ade7cd28776b9c3bc26119a16ea4e68048a0bdcedaf98e9d882e1eedbd35c5",
+  "benchmarks/phase2_step2c0/cases.csv": "0894d4aa8be7aacf5f2758bb0527e52b8fa3cf9bfbcaf1231e23504b97b1fd3d",
+  "benchmarks/phase2_step2c0/strata.csv": "93613f89574b8bb0a95b8360500fc155b0118ba5ea2ce4dcc62964cb63d00a2f",
+  "pilot/recover.py": "568b6911f89990d31e92fa6d95cae028d25faa66be83f68628811b0aa11cb254",
+  "configs/phase2_step2c0.yaml": "b0486c458ade1bc920eb4f91e0ee85e078b6d97c4179342afe198e534c924470",
+  "results/phase2/step2c0_run.py": "f841932bc20392c82b5c95ad09746d7e31ce635e8e6bd13dae57a2fb7cfdaf29",
+  "pilot/families.py": "123a3472545b7182b8cacc7cd25d9b7af94488e3db70766317c9a8e3850b9980",
+  "pilot/fastmpc.py": "7d5b0a87d2880573aeaf0f493f4d1e7225edcb8ab19d26bf8bf17dfc2001821e",
+  "pilot/room.py": "0774958f5adbd893d70d421c1adac3fde3a4e01fa235de01c9b68402204f4ab3",
+  "configs/phase2_step15.yaml": "26a20a1fd3e34bfbfe167744c0c4830637577d00ae39e00d5c479920c8417767",
+  "configs/phase2.yaml": "ff4bfa6c495bfd7a50f9bf7d1b547e9588a202d7cd9e019db191ec39838970a6",
+  "configs/phase1.yaml": "b0f33d265c03e442ae85226edc63db7e82325c32a9f1ef26fa577d179f19899a",
+  "pilot/disturb.py": "4f4e42f27320f413b656faf38e4f88aae902d92583a33fb5d9813aade9b9b69d",
+  "pilot/bench.py": "78e1f4e6e7fccb4930d3165f770580b0b733b29075950f107abc2c4a75041a30",
+  "pilot/closedloop.py": "e81a0169b589b036cdf76c3242655b9b6fee23c7acd41493a6dfed0a243593df",
+  "pilot/control.py": "ae8f77d73d057c86f0cca2a4d757f88d105c60e79890cf8957e6810450949048",
+  "pilot/diagnostics.py": "2358b646bdc784a59bbb9d1ee301d2c963fe5a1508a2d5650114574b541223ba",
+  "pilot/mpc.py": "da12ed99f3571074a2e53a748b4776c89db0d05e06b53d80629ce583dcc5b860",
+  "pilot/reference.py": "b9f7a105d4e76f8e2d17378b3ec3625ec855cd3aafa5a2fa60ac2149911a8c25",
+  "pilot/residual_env.py": "e1f85d5e83235649c6fc837843874e52fdfd65079340fc6d9660525d9bfab828",
+  "pilot/runner.py": "c67d3fa6d2204262c2f0fbea50b8b2e429b779b3bdbe8f7dfd496830a5ced69b",
+  "pilot/tires.py": "817ca2577cb8d300f0eea929ebf3e3d458de2730804c84ba356e9d7c461a033d",
+  "pilot/trim.py": "ab19ef82cf482d7bba5238152ca1b49b85590d240762bd09849ae5a51fbed656",
+  "pilot_core/src/kernel.rs": "fef2dd38dd9693693f3c273ddc9230e5bdc64c92680295fa0ce47c1a30b5c959",
+  "uv.lock": "3f2781b0f203375f8495d5bb46924e67e584d5bd9a2ba568399ddec05735ee70",
+  "benchmarks/phase2_step2b1/manifest.json": "ab7295ad267ac17cf33cb8673ad6cf7f32fe1908ce75a3247efa580237599c5d"
+ },
+ "versions": {
+  "gymkhana": "1.2.0",
+  "gymnasium": "0.29.1",
+  "numpy": "2.4.6",
+  "osqp": "1.1.3",
+  "scipy": "1.17.1",
+  "shapely": "2.2.0",
+  "stable-baselines3": "2.9.2",
+  "torch": "2.15.0",
+  "pilot-core": "0.1.0"
+ }
+}
