@@ -18,6 +18,9 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [phase2_decision_summary.md](phase2_decision_summary.md) | What steps 1 to 2A-1 say together, and what to do next |
 | [phase2_step2b0.md](phase2_step2b0.md) | Phase II, step 2B-0: a line with more room to the walls. 10 m/s meets the rules on the development tracks |
 | [phase2_step2b0_val.md](phase2_step2b0_val.md) | The same line rule on the validation tracks. The rules are met again; hits that turn the car are the open problem |
+| [phase2_step2b1.md](phase2_step2b1.md) | Phase II, step 2B-1: three lines and four top speeds. With the residual, 12 m/s on a line with room meets every rule |
+| [phase2_step2c0.md](phase2_step2c0.md) | Phase II, step 2C-0: what limits recovery from a push that turns the car, and what could have saved it |
+| [phase2_decision_summary_2.md](phase2_decision_summary_2.md) | What steps 2B-1 and 2C-0 say together, and what to do next |
 | [releases/v1.0.0.md](releases/v1.0.0.md) | Notes of the Phase I release |
 
 ## Experiment records by stage

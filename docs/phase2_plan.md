@@ -1,7 +1,7 @@
 # Phase II — Faster and more consistent laps
 
 **Revised proposal · 23 December 2026**  
-**Current scope:** Steps 0 and 1. Stop after the validation report and recommend the next experiment. Steps 2–5 are options for later work. *(Added on 24 December: steps 1.5, 2A-0 and 2A-1 followed on request, see the [decision summary](phase2_decision_summary.md), and then a first small test of another line, [step 2B-0](phase2_step2b0.md), repeated on the [validation tracks](phase2_step2b0_val.md). Closed-loop adaptation, the rest of step 2B, steps 3 to 5 and the final test tracks are untouched.)* The exploratory numbers in the appendix informed the design. No formal Phase II result is claimed here.
+**Current scope:** Steps 0 and 1. Stop after the validation report and recommend the next experiment. Steps 2–5 are options for later work. *(Added on 24 December: steps 1.5, 2A-0 and 2A-1 followed on request, see the [decision summary](phase2_decision_summary.md), and then a first small test of another line, [step 2B-0](phase2_step2b0.md), repeated on the [validation tracks](phase2_step2b0_val.md). After these came [three lines at four top speeds](phase2_step2b1.md) and a study of [recovery after a push](phase2_step2c0.md), with a [second summary](phase2_decision_summary_2.md). Closed-loop adaptation, the rest of step 2B, steps 3 to 5 and the final test tracks are untouched.)* The exploratory numbers in the appendix informed the design. No formal Phase II result is claimed here.
 
 **Goal.** Beat the frozen Phase I controller on lap time across μ/μ₀ = 0.6–1.0 while preserving safety and measuring consistency. The main question is whether the learned steering correction lets the car safely use a faster speed profile than SlipMPC alone.
 
