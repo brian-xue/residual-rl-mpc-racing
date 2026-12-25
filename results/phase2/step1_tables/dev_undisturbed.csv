@@ -1,0 +1,9 @@
+plan,controller,laps,unsafe,unsafe_0.6,where
+v8.4_a4_b4,slip-mpc,85,2,2,"Austin from 58 m, Austin from 80 m"
+v8.4_a4_b4,slip-rl:0,85,0,0,
+v8.4_a4_b4,slip-rl:1,85,0,0,
+v8.4_a4_b4,slip-rl:2,85,0,0,
+v10_a4_b4,slip-mpc,85,4,4,"Austin from 259 m, Austin from 367 m, Austin from 58 m, Austin from 80 m"
+v10_a4_b4,slip-rl:0,85,1,1,Silverstone from 141 m
+v10_a4_b4,slip-rl:1,85,0,0,
+v10_a4_b4,slip-rl:2,85,0,0,

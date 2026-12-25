@@ -1,0 +1,21 @@
+family,speed,near,v10_a4_b4,v10_a4_b4_r35,v8.4_a4_b4,starts,room_old_cm,room_new_cm,tracks,drop,share_of_drop
+SlipMPC,fast,no wall near,4,3,1,44,150,150,development,1,3.333
+SlipMPC,fast,"wall near, new line has 35 cm",28,4,12,158,10,37,development,24,80
+SlipMPC,not faster,no wall near,1,1,0,104,150,150,development,0,0
+SlipMPC,not faster,wall near on both lines,5,4,5,41,10,15,development,1,3.333
+SlipMPC,not faster,"wall near, new line has 35 cm",6,2,6,53,10,37,development,4,13.33
+residual,fast,no wall near,1,0,0,44,150,150,development,1,1.389
+residual,fast,"wall near, new line has 35 cm",66,3,30,158,10,37,development,63,87.5
+residual,not faster,no wall near,0,0,0,104,150,150,development,0,0
+residual,not faster,wall near on both lines,12,12,13,41,10,15,development,0,0
+residual,not faster,"wall near, new line has 35 cm",8,0,8,53,10,37,development,8,11.11
+SlipMPC,fast,no wall near,0,0,0,59,53,59,validation,0,0
+SlipMPC,fast,"wall near, new line has 35 cm",21,4,9,262,13,37,validation,17,60.71
+SlipMPC,not faster,no wall near,6,6,6,151,150,150,validation,0,0
+SlipMPC,not faster,wall near on both lines,8,4,9,70,10,26,validation,4,14.29
+SlipMPC,not faster,"wall near, new line has 35 cm",8,1,8,58,14,37,validation,7,25
+residual,fast,no wall near,1,1,0,59,53,59,validation,0,0
+residual,fast,"wall near, new line has 35 cm",41,3,27,262,13,37,validation,38,61.29
+residual,not faster,no wall near,9,7,7,151,150,150,validation,2,3.226
+residual,not faster,wall near on both lines,13,4,13,70,10,26,validation,9,14.52
+residual,not faster,"wall near, new line has 35 cm",14,1,14,58,14,37,validation,13,20.97

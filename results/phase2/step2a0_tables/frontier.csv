@@ -1,0 +1,253 @@
+rules,set,more_failures,family,gain,plan_0.6,plan_0.65,plan_0.8,plan_1,gain_0.6,gain_0.65,gain_0.8,gain_1,d_screened,d_raw,d_stints
+both sets,"A, B, B': best fixed plan",0,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",1,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",2,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",3,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",4,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",5,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",6,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",7,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",8,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",9,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",10,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",11,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",12,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",13,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+both sets,"A, B, B': best fixed plan",14,SlipMPC,3.041,f0.70_v10,f0.70_v10,f0.70_v10,f0.70_v10,3.615,2.875,2.843,2.83,+6,+14,-1
+both sets,"A, B, B': best fixed plan",15,SlipMPC,3.041,f0.70_v10,f0.70_v10,f0.70_v10,f0.70_v10,3.615,2.875,2.843,2.83,+6,+14,-1
+both sets,"A, B, B': best fixed plan",16,SlipMPC,3.041,f0.70_v10,f0.70_v10,f0.70_v10,f0.70_v10,3.615,2.875,2.843,2.83,+6,+14,-1
+both sets,"A, B, B': best fixed plan",17,SlipMPC,4.881,f0.75_v10,f0.75_v10,f0.75_v10,f0.75_v10,5.382,4.728,4.709,4.705,+10,+17,-1
+both sets,"A, B, B': best fixed plan",18,SlipMPC,4.881,f0.75_v10,f0.75_v10,f0.75_v10,f0.75_v10,5.382,4.728,4.709,4.705,+10,+17,-1
+both sets,"A, B, B': best fixed plan",19,SlipMPC,4.881,f0.75_v10,f0.75_v10,f0.75_v10,f0.75_v10,5.382,4.728,4.709,4.705,+10,+17,-1
+both sets,"A, B, B': best fixed plan",20,SlipMPC,6.514,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.927,6.372,6.376,6.381,+14,+20,+0
+both sets,never lower on a better road,0,SlipMPC,1.191,v8.4_a4_b4,v8.4_a4_b4,c0.65_v8.4,c0.56_v8.4,0,0,1.66,3.104,+0,+0,+0
+both sets,never lower on a better road,1,SlipMPC,1.272,v8.4_a4_b4,c0.75_v8.4,c0.65_v8.4,c0.56_v8.4,0,0.3249,1.66,3.104,+1,+1,+0
+both sets,never lower on a better road,2,SlipMPC,1.484,v8.4_a4_b4,v8.4_a4_b4,c0.65_v8.4,c0.60_v8.4,0,0,1.66,4.276,+2,+2,+0
+both sets,never lower on a better road,3,SlipMPC,2.826,c0.75_v8.4,c0.70_v8.4,v10_a4_b4,c0.50_v10,-1.301,-1.174,6.376,7.403,-1,+3,-1
+both sets,never lower on a better road,4,SlipMPC,3.445,v8.4_a4_b4,v8.4_a4_b4,v10_a4_b4,c0.50_v10,0,0,6.376,7.403,+0,+4,+0
+both sets,never lower on a better road,5,SlipMPC,3.684,v8.4_a4_b4,v8.4_a4_b4,v10_a4_b4,c0.52_v10,0,0,6.376,8.358,+1,+5,+0
+both sets,never lower on a better road,6,SlipMPC,4.174,v8.4_a4_b4,v8.4_a4_b4,c0.65_v10,c0.52_v10,0,0,8.339,8.358,+2,+6,+0
+both sets,never lower on a better road,7,SlipMPC,5.143,c0.75_v8.4,c0.70_v8.4,v12_a4_b4,c0.50_v14,-1.301,-1.174,10.15,12.9,+0,+7,-1
+both sets,never lower on a better road,8,SlipMPC,5.762,v8.4_a4_b4,v8.4_a4_b4,v12_a4_b4,c0.50_v14,0,0,10.15,12.9,+1,+8,+0
+both sets,never lower on a better road,9,SlipMPC,6.036,v8.4_a4_b4,v8.4_a4_b4,v12_a4_b4,c0.52_v14,0,0,10.15,14,+2,+9,+0
+both sets,never lower on a better road,10,SlipMPC,6.416,v8.4_a4_b4,v8.4_a4_b4,v12_a4_b4,c0.55_v14,0,0,10.15,15.52,+3,+10,+0
+both sets,never lower on a better road,11,SlipMPC,6.432,v8.4_a4_b4,v8.4_a4_b4,v14_a4_b4,c0.52_v14,0,0,11.73,14,+4,+11,+0
+both sets,never lower on a better road,12,SlipMPC,6.993,v8.4_a4_b4,v8.4_a4_b4,c0.65_v14,c0.52_v14,0,0,13.97,14,+5,+12,+0
+both sets,never lower on a better road,13,SlipMPC,7.373,v8.4_a4_b4,v8.4_a4_b4,c0.65_v14,c0.55_v14,0,0,13.97,15.52,+6,+13,+0
+both sets,never lower on a better road,14,SlipMPC,7.629,v8.4_a4_b4,v10_a4_b4,v12_a4_b4,c0.52_v14,0,6.372,10.15,14,+5,+14,+0
+both sets,never lower on a better road,15,SlipMPC,8.009,v8.4_a4_b4,v10_a4_b4,v12_a4_b4,c0.55_v14,0,6.372,10.15,15.52,+6,+15,+0
+both sets,never lower on a better road,16,SlipMPC,8.025,v8.4_a4_b4,v10_a4_b4,v14_a4_b4,c0.52_v14,0,6.372,11.73,14,+7,+16,+0
+both sets,never lower on a better road,17,SlipMPC,8.586,v8.4_a4_b4,v10_a4_b4,c0.65_v14,c0.52_v14,0,6.372,13.97,14,+8,+17,+0
+both sets,never lower on a better road,18,SlipMPC,8.966,v8.4_a4_b4,v10_a4_b4,c0.65_v14,c0.55_v14,0,6.372,13.97,15.52,+9,+18,+0
+both sets,never lower on a better road,19,SlipMPC,9.062,v8.4_a4_b4,c0.75_v10,c0.65_v14,c0.55_v14,0,6.753,13.97,15.52,+10,+19,+0
+both sets,never lower on a better road,20,SlipMPC,9.062,v8.4_a4_b4,c0.75_v10,c0.65_v14,c0.55_v14,0,6.753,13.97,15.52,+10,+19,+0
+both sets,C to F: all limits,0,SlipMPC,3.019,v8.4_a4_b4,c0.70_v8.4,v12_a4_b4,c0.56_v8.4,0,-1.174,10.15,3.104,-1,+0,+0
+both sets,C to F: all limits,1,SlipMPC,3.312,v8.4_a4_b4,v8.4_a4_b4,v12_a4_b4,c0.56_v8.4,0,0,10.15,3.104,+0,+1,+0
+both sets,C to F: all limits,2,SlipMPC,3.415,v8.4_a4_b4,c0.70_v8.4,v14_a4_b4,c0.56_v8.4,0,-1.174,11.73,3.104,+1,+2,+0
+both sets,C to F: all limits,3,SlipMPC,4.094,v8.4_a4_b4,c0.70_v8.4,v12_a4_b4,c0.50_v10,0,-1.174,10.15,7.403,-1,+3,+0
+both sets,C to F: all limits,4,SlipMPC,4.709,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.56_v8.4,0,5.586,10.15,3.104,+1,+4,+0
+both sets,C to F: all limits,5,SlipMPC,4.709,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.56_v8.4,0,5.586,10.15,3.104,+1,+4,+0
+both sets,C to F: all limits,6,SlipMPC,5.105,v8.4_a4_b4,c0.70_v10_x,v14_a4_b4,c0.56_v8.4,0,5.586,11.73,3.104,+3,+6,+0
+both sets,C to F: all limits,7,SlipMPC,5.784,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.50_v10,0,5.586,10.15,7.403,+1,+7,+0
+both sets,C to F: all limits,8,SlipMPC,6.022,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.52_v10,0,5.586,10.15,8.358,+2,+8,+0
+both sets,C to F: all limits,9,SlipMPC,6.349,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.55_v10,0,5.586,10.15,9.665,+3,+9,+0
+both sets,C to F: all limits,10,SlipMPC,6.741,v8.4_a4_b4,c0.70_v10_x,c0.65_v14,c0.50_v10,0,5.586,13.97,7.403,+4,+10,+0
+both sets,C to F: all limits,11,SlipMPC,7.158,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.50_v14,0,5.586,10.15,12.9,+2,+11,+0
+both sets,C to F: all limits,12,SlipMPC,7.432,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.52_v14,0,5.586,10.15,14,+3,+12,+0
+both sets,C to F: all limits,13,SlipMPC,7.813,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.55_v14,0,5.586,10.15,15.52,+4,+13,+0
+both sets,C to F: all limits,14,SlipMPC,8.115,v8.4_a4_b4,c0.70_v10_x,c0.65_v14,c0.50_v14,0,5.586,13.97,12.9,+5,+14,+0
+both sets,C to F: all limits,15,SlipMPC,8.389,v8.4_a4_b4,c0.70_v10_x,c0.65_v14,c0.52_v14,0,5.586,13.97,14,+6,+15,+0
+both sets,C to F: all limits,16,SlipMPC,8.77,v8.4_a4_b4,c0.70_v10_x,c0.65_v14,c0.55_v14,0,5.586,13.97,15.52,+7,+16,+0
+both sets,C to F: all limits,17,SlipMPC,8.77,v8.4_a4_b4,c0.70_v10_x,c0.65_v14,c0.55_v14,0,5.586,13.97,15.52,+7,+16,+0
+both sets,C to F: all limits,18,SlipMPC,8.966,v8.4_a4_b4,v10_a4_b4,c0.65_v14,c0.55_v14,0,6.372,13.97,15.52,+9,+18,+0
+both sets,C to F: all limits,19,SlipMPC,9.199,v8.4_a4_b4,c0.75_v10_x,c0.65_v14,c0.55_v14,0,7.303,13.97,15.52,+11,+19,+0
+both sets,C to F: all limits,20,SlipMPC,9.259,v8.4_a4_b4,c0.70_v10_x,c0.70_v14,c0.55_v14,0,5.586,15.93,15.52,+12,+20,+0
+P2-screened only,"A, B, B': best fixed plan",0,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+P2-screened only,"A, B, B': best fixed plan",1,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+P2-screened only,"A, B, B': best fixed plan",2,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+P2-screened only,"A, B, B': best fixed plan",3,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+P2-screened only,"A, B, B': best fixed plan",4,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+P2-screened only,"A, B, B': best fixed plan",5,SlipMPC,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0,+0,+0
+P2-screened only,"A, B, B': best fixed plan",6,SlipMPC,3.041,f0.70_v10,f0.70_v10,f0.70_v10,f0.70_v10,3.615,2.875,2.843,2.83,+6,+14,-1
+P2-screened only,"A, B, B': best fixed plan",7,SlipMPC,3.041,f0.70_v10,f0.70_v10,f0.70_v10,f0.70_v10,3.615,2.875,2.843,2.83,+6,+14,-1
+P2-screened only,"A, B, B': best fixed plan",8,SlipMPC,3.041,f0.70_v10,f0.70_v10,f0.70_v10,f0.70_v10,3.615,2.875,2.843,2.83,+6,+14,-1
+P2-screened only,"A, B, B': best fixed plan",9,SlipMPC,3.041,f0.70_v10,f0.70_v10,f0.70_v10,f0.70_v10,3.615,2.875,2.843,2.83,+6,+14,-1
+P2-screened only,"A, B, B': best fixed plan",10,SlipMPC,4.881,f0.75_v10,f0.75_v10,f0.75_v10,f0.75_v10,5.382,4.728,4.709,4.705,+10,+17,-1
+P2-screened only,"A, B, B': best fixed plan",11,SlipMPC,4.881,f0.75_v10,f0.75_v10,f0.75_v10,f0.75_v10,5.382,4.728,4.709,4.705,+10,+17,-1
+P2-screened only,"A, B, B': best fixed plan",12,SlipMPC,4.881,f0.75_v10,f0.75_v10,f0.75_v10,f0.75_v10,5.382,4.728,4.709,4.705,+10,+17,-1
+P2-screened only,"A, B, B': best fixed plan",13,SlipMPC,4.881,f0.75_v10,f0.75_v10,f0.75_v10,f0.75_v10,5.382,4.728,4.709,4.705,+10,+17,-1
+P2-screened only,"A, B, B': best fixed plan",14,SlipMPC,6.514,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.927,6.372,6.376,6.381,+14,+20,+0
+P2-screened only,"A, B, B': best fixed plan",15,SlipMPC,6.514,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.927,6.372,6.376,6.381,+14,+20,+0
+P2-screened only,"A, B, B': best fixed plan",16,SlipMPC,6.514,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.927,6.372,6.376,6.381,+14,+20,+0
+P2-screened only,"A, B, B': best fixed plan",17,SlipMPC,6.514,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.927,6.372,6.376,6.381,+14,+20,+0
+P2-screened only,"A, B, B': best fixed plan",18,SlipMPC,6.514,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.927,6.372,6.376,6.381,+14,+20,+0
+P2-screened only,"A, B, B': best fixed plan",19,SlipMPC,6.514,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.927,6.372,6.376,6.381,+14,+20,+0
+P2-screened only,"A, B, B': best fixed plan",20,SlipMPC,6.514,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.927,6.372,6.376,6.381,+14,+20,+0
+P2-screened only,never lower on a better road,0,SlipMPC,5.143,c0.75_v8.4,c0.70_v8.4,v12_a4_b4,c0.50_v14,-1.301,-1.174,10.15,12.9,+0,+7,-1
+P2-screened only,never lower on a better road,1,SlipMPC,5.762,v8.4_a4_b4,v8.4_a4_b4,v12_a4_b4,c0.50_v14,0,0,10.15,12.9,+1,+8,+0
+P2-screened only,never lower on a better road,2,SlipMPC,6.036,v8.4_a4_b4,v8.4_a4_b4,v12_a4_b4,c0.52_v14,0,0,10.15,14,+2,+9,+0
+P2-screened only,never lower on a better road,3,SlipMPC,6.69,c0.75_v8.4,c0.70_v10,v12_a4_b4,c0.50_v14,-1.301,5.015,10.15,12.9,+3,+12,-1
+P2-screened only,never lower on a better road,4,SlipMPC,7.355,v8.4_a4_b4,v10_a4_b4,v12_a4_b4,c0.50_v14,0,6.372,10.15,12.9,+4,+13,+0
+P2-screened only,never lower on a better road,5,SlipMPC,7.629,v8.4_a4_b4,v10_a4_b4,v12_a4_b4,c0.52_v14,0,6.372,10.15,14,+5,+14,+0
+P2-screened only,never lower on a better road,6,SlipMPC,8.009,v8.4_a4_b4,v10_a4_b4,v12_a4_b4,c0.55_v14,0,6.372,10.15,15.52,+6,+15,+0
+P2-screened only,never lower on a better road,7,SlipMPC,8.025,v8.4_a4_b4,v10_a4_b4,v14_a4_b4,c0.52_v14,0,6.372,11.73,14,+7,+16,+0
+P2-screened only,never lower on a better road,8,SlipMPC,8.586,v8.4_a4_b4,v10_a4_b4,c0.65_v14,c0.52_v14,0,6.372,13.97,14,+8,+17,+0
+P2-screened only,never lower on a better road,9,SlipMPC,8.966,v8.4_a4_b4,v10_a4_b4,c0.65_v14,c0.55_v14,0,6.372,13.97,15.52,+9,+18,+0
+P2-screened only,never lower on a better road,10,SlipMPC,9.062,v8.4_a4_b4,c0.75_v10,c0.65_v14,c0.55_v14,0,6.753,13.97,15.52,+10,+19,+0
+P2-screened only,never lower on a better road,11,SlipMPC,9.062,v8.4_a4_b4,c0.75_v10,c0.65_v14,c0.55_v14,0,6.753,13.97,15.52,+10,+19,+0
+P2-screened only,never lower on a better road,12,SlipMPC,9.062,v8.4_a4_b4,c0.75_v10,c0.65_v14,c0.55_v14,0,6.753,13.97,15.52,+10,+19,+0
+P2-screened only,never lower on a better road,13,SlipMPC,9.087,v8.4_a4_b4,v14_a4_b4,v14_a4_b4,c0.50_v14,0,11.72,11.73,12.9,+13,+21,+0
+P2-screened only,never lower on a better road,14,SlipMPC,9.361,v8.4_a4_b4,v14_a4_b4,v14_a4_b4,c0.52_v14,0,11.72,11.73,14,+14,+22,+0
+P2-screened only,never lower on a better road,15,SlipMPC,9.923,v8.4_a4_b4,v14_a4_b4,c0.65_v14,c0.52_v14,0,11.72,13.97,14,+15,+23,+0
+P2-screened only,never lower on a better road,16,SlipMPC,10.3,v8.4_a4_b4,v14_a4_b4,c0.65_v14,c0.55_v14,0,11.72,13.97,15.52,+16,+24,+0
+P2-screened only,never lower on a better road,17,SlipMPC,10.3,v8.4_a4_b4,v14_a4_b4,c0.65_v14,c0.55_v14,0,11.72,13.97,15.52,+16,+24,+0
+P2-screened only,never lower on a better road,18,SlipMPC,10.3,v8.4_a4_b4,v14_a4_b4,c0.65_v14,c0.55_v14,0,11.72,13.97,15.52,+16,+24,+0
+P2-screened only,never lower on a better road,19,SlipMPC,10.41,v8.4_a4_b4,c0.75_v14,c0.65_v14,c0.55_v14,0,12.15,13.97,15.52,+19,+27,+0
+P2-screened only,never lower on a better road,20,SlipMPC,10.7,v10_a4_b4,v10_a4_b4,c0.65_v14,c0.55_v14,6.927,6.372,13.97,15.52,+20,+29,+0
+P2-screened only,C to F: all limits,0,SlipMPC,5.468,v8.4_a4_b4,c0.70_v8.4,v12_a4_b4,c0.50_v14,0,-1.174,10.15,12.9,+0,+7,+0
+P2-screened only,C to F: all limits,1,SlipMPC,5.784,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.50_v10,0,5.586,10.15,7.403,+1,+7,+0
+P2-screened only,C to F: all limits,2,SlipMPC,7.158,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.50_v14,0,5.586,10.15,12.9,+2,+11,+0
+P2-screened only,C to F: all limits,3,SlipMPC,7.432,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.52_v14,0,5.586,10.15,14,+3,+12,+0
+P2-screened only,C to F: all limits,4,SlipMPC,7.813,v8.4_a4_b4,c0.70_v10_x,v12_a4_b4,c0.55_v14,0,5.586,10.15,15.52,+4,+13,+0
+P2-screened only,C to F: all limits,5,SlipMPC,8.115,v8.4_a4_b4,c0.70_v10_x,c0.65_v14,c0.50_v14,0,5.586,13.97,12.9,+5,+14,+0
+P2-screened only,C to F: all limits,6,SlipMPC,8.389,v8.4_a4_b4,c0.70_v10_x,c0.65_v14,c0.52_v14,0,5.586,13.97,14,+6,+15,+0
+P2-screened only,C to F: all limits,7,SlipMPC,8.77,v8.4_a4_b4,c0.70_v10_x,c0.65_v14,c0.55_v14,0,5.586,13.97,15.52,+7,+16,+0
+P2-screened only,C to F: all limits,8,SlipMPC,8.77,v8.4_a4_b4,c0.70_v10_x,c0.65_v14,c0.55_v14,0,5.586,13.97,15.52,+7,+16,+0
+P2-screened only,C to F: all limits,9,SlipMPC,8.966,v8.4_a4_b4,v10_a4_b4,c0.65_v14,c0.55_v14,0,6.372,13.97,15.52,+9,+18,+0
+P2-screened only,C to F: all limits,10,SlipMPC,9.062,v8.4_a4_b4,c0.75_v10,c0.65_v14,c0.55_v14,0,6.753,13.97,15.52,+10,+19,+0
+P2-screened only,C to F: all limits,11,SlipMPC,9.199,v8.4_a4_b4,c0.75_v10_x,c0.65_v14,c0.55_v14,0,7.303,13.97,15.52,+11,+19,+0
+P2-screened only,C to F: all limits,12,SlipMPC,9.259,v8.4_a4_b4,c0.70_v10_x,c0.70_v14,c0.55_v14,0,5.586,15.93,15.52,+12,+20,+0
+P2-screened only,C to F: all limits,13,SlipMPC,9.346,v8.4_a4_b4,v14_a4_b4,v12_a4_b4,c0.55_v14,0,11.72,10.15,15.52,+13,+21,+0
+P2-screened only,C to F: all limits,14,SlipMPC,9.673,c0.70_v10,c0.70_v10_x,c0.65_v14,c0.55_v14,3.615,5.586,13.97,15.52,+14,+24,-1
+P2-screened only,C to F: all limits,15,SlipMPC,9.923,v8.4_a4_b4,v14_a4_b4,c0.65_v14,c0.52_v14,0,11.72,13.97,14,+15,+23,+0
+P2-screened only,C to F: all limits,16,SlipMPC,10.3,v8.4_a4_b4,v14_a4_b4,c0.65_v14,c0.55_v14,0,11.72,13.97,15.52,+16,+24,+0
+P2-screened only,C to F: all limits,17,SlipMPC,10.3,v8.4_a4_b4,v14_a4_b4,c0.65_v14,c0.55_v14,0,11.72,13.97,15.52,+16,+24,+0
+P2-screened only,C to F: all limits,18,SlipMPC,10.5,v10_a4_b4,c0.70_v10_x,c0.65_v14,c0.55_v14,6.927,5.586,13.97,15.52,+18,+27,+0
+P2-screened only,C to F: all limits,19,SlipMPC,10.5,v10_a4_b4,c0.70_v10_x,c0.65_v14,c0.55_v14,6.927,5.586,13.97,15.52,+18,+27,+0
+P2-screened only,C to F: all limits,20,SlipMPC,10.7,v10_a4_b4,v10_a4_b4,c0.65_v14,c0.55_v14,6.927,6.372,13.97,15.52,+20,+29,+0
+both sets,"A, B, B': best fixed plan",0,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,"A, B, B': best fixed plan",1,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,"A, B, B': best fixed plan",2,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,"A, B, B': best fixed plan",3,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,"A, B, B': best fixed plan",4,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,"A, B, B': best fixed plan",5,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,"A, B, B': best fixed plan",6,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,"A, B, B': best fixed plan",7,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,"A, B, B': best fixed plan",8,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,"A, B, B': best fixed plan",9,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,"A, B, B': best fixed plan",10,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,"A, B, B': best fixed plan",11,residual,2.837,f0.70_v10,f0.70_v10,f0.70_v10,f0.70_v10,2.866,2.848,2.823,2.81,+1/+0/-1,+8/+10/+11,+0/+0/+0
+both sets,"A, B, B': best fixed plan",12,residual,4.719,f0.75_v10,f0.75_v10,f0.75_v10,f0.75_v10,4.731,4.723,4.713,4.708,+2/+2/+2,+9/+11/+12,+0/+0/+0
+both sets,"A, B, B': best fixed plan",13,residual,4.719,f0.75_v10,f0.75_v10,f0.75_v10,f0.75_v10,4.731,4.723,4.713,4.708,+2/+2/+2,+9/+11/+12,+0/+0/+0
+both sets,"A, B, B': best fixed plan",14,residual,6.38,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.368,6.378,6.385,6.39,+4/+6/+4,+9/+13/+14,+0/+0/+0
+both sets,"A, B, B': best fixed plan",15,residual,6.38,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.368,6.378,6.385,6.39,+4/+6/+4,+9/+13/+14,+0/+0/+0
+both sets,"A, B, B': best fixed plan",16,residual,6.38,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.368,6.378,6.385,6.39,+4/+6/+4,+9/+13/+14,+0/+0/+0
+both sets,"A, B, B': best fixed plan",17,residual,6.38,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.368,6.378,6.385,6.39,+4/+6/+4,+9/+13/+14,+0/+0/+0
+both sets,"A, B, B': best fixed plan",18,residual,6.38,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.368,6.378,6.385,6.39,+4/+6/+4,+9/+13/+14,+0/+0/+0
+both sets,"A, B, B': best fixed plan",19,residual,6.38,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.368,6.378,6.385,6.39,+4/+6/+4,+9/+13/+14,+0/+0/+0
+both sets,"A, B, B': best fixed plan",20,residual,6.38,v10_a4_b4,v10_a4_b4,v10_a4_b4,v10_a4_b4,6.368,6.378,6.385,6.39,+4/+6/+4,+9/+13/+14,+0/+0/+0
+both sets,never lower on a better road,0,residual,1.18,v8.4_a4_b4,v8.4_a4_b4,c0.65_v8.4,c0.56_v8.4,0,0,1.658,3.062,+0/+0/+0,+0/+0/+0,+0/+0/+0
+both sets,never lower on a better road,1,residual,1.784,v8.4_a4_b4,c0.75_v8.4,c0.65_v8.4,c0.65_v8.4,0,0.3257,1.658,5.15,+1/+0/+1,+1/+0/+1,+0/+0/+0
+both sets,never lower on a better road,2,residual,2.099,v8.4_a4_b4,c0.80_v8.4,c0.65_v8.4,c0.65_v8.4,0,1.588,1.658,5.15,+1/+1/+2,+1/+1/+2,+0/+0/+0
+both sets,never lower on a better road,3,residual,2.36,v8.4_a4_b4,c0.75_v8.4,c0.75_v8.4,c0.65_v8.4,0,0.3257,3.963,5.15,+1/+3/+2,+1/+2/+2,+0/+0/+0
+both sets,never lower on a better road,4,residual,2.675,v8.4_a4_b4,c0.80_v8.4,c0.75_v8.4,c0.65_v8.4,0,1.588,3.963,5.15,+1/+4/+3,+1/+3/+3,+0/+0/+0
+both sets,never lower on a better road,5,residual,2.675,v8.4_a4_b4,c0.80_v8.4,c0.75_v8.4,c0.65_v8.4,0,1.588,3.963,5.15,+1/+4/+3,+1/+3/+3,+0/+0/+0
+both sets,never lower on a better road,6,residual,2.675,v8.4_a4_b4,c0.80_v8.4,c0.75_v8.4,c0.65_v8.4,0,1.588,3.963,5.15,+1/+4/+3,+1/+3/+3,+0/+0/+0
+both sets,never lower on a better road,7,residual,3.359,c0.75_v8.4,c0.70_v8.4,v10_a4_b4,c0.55_v10,-1.434,-1.193,6.385,9.628,+0/+0/+0,+5/+5/+7,+0/+0/+0
+both sets,never lower on a better road,8,residual,4.003,v8.4_a4_b4,v8.4_a4_b4,v10_a4_b4,c0.55_v10,0,0,6.385,9.628,+0/+1/+2,+5/+6/+8,+0/+0/+0
+both sets,never lower on a better road,9,residual,4.57,v8.4_a4_b4,c0.75_v8.4,c0.65_v10,c0.55_v10,0,0.3257,8.323,9.628,+1/+2/+3,+6/+7/+9,+0/+0/+0
+both sets,never lower on a better road,10,residual,4.908,c0.75_v8.4,c0.70_v10,v10_a4_b4,c0.55_v10,-1.434,5.015,6.385,9.628,+1/+1/+0,+7/+8/+10,+0/+0/+0
+both sets,never lower on a better road,11,residual,5.598,v8.4_a4_b4,v10_a4_b4,v10_a4_b4,c0.55_v10,0,6.378,6.385,9.628,+1/+2/+2,+7/+9/+11,+0/+0/+0
+both sets,never lower on a better road,12,residual,6.178,v8.4_a4_b4,c0.75_v10,c0.65_v10,c0.55_v10,0,6.758,8.323,9.628,+2/+4/+3,+8/+11/+12,+0/+0/+0
+both sets,never lower on a better road,13,residual,6.445,c0.75_v10,c0.70_v10,v10_a4_b4,c0.55_v10,4.731,5.015,6.385,9.628,+2/+4/+3,+9/+13/+13,+0/+0/+0
+both sets,never lower on a better road,14,residual,7.19,v10_a4_b4,v10_a4_b4,v10_a4_b4,c0.55_v10,6.368,6.378,6.385,9.628,+4/+7/+4,+9/+14/+14,+0/+0/+0
+both sets,never lower on a better road,15,residual,7.674,v10_a4_b4,v10_a4_b4,c0.65_v10,c0.55_v10,6.368,6.378,8.323,9.628,+4/+8/+5,+9/+15/+15,+0/+0/+0
+both sets,never lower on a better road,16,residual,8.635,c0.75_v8.4,c0.70_v14,v14_a4_b4,c0.52_v14,-1.434,10.2,11.75,14,+2/+4/+1,+13/+14/+16,+0/+0/+0
+both sets,never lower on a better road,17,residual,9.371,v8.4_a4_b4,v14_a4_b4,v14_a4_b4,c0.52_v14,0,11.73,11.75,14,+2/+4/+3,+13/+14/+17,+0/+0/+0
+both sets,never lower on a better road,18,residual,10.03,v8.4_a4_b4,c0.75_v14,c0.65_v14,c0.52_v14,0,12.17,13.97,14,+3/+7/+4,+14/+17/+18,+0/+0/+0
+both sets,never lower on a better road,19,residual,10.41,v8.4_a4_b4,c0.75_v14,c0.65_v14,c0.55_v14,0,12.17,13.97,15.49,+4/+8/+5,+15/+17/+19,+0/+0/+0
+both sets,never lower on a better road,20,residual,10.96,v10_a4_b4,v14_a4_b4,v14_a4_b4,c0.52_v14,6.368,11.73,11.75,14,+5/+9/+5,+15/+19/+20,+0/+0/+0
+both sets,C to F: all limits,0,residual,1.409,v8.4_a4_b4,c0.70_v8.4,c0.65_v8.4,c0.65_v8.4,0,-1.193,1.658,5.15,+0/-1/+0,+0/-1/+0,+0/+0/+0
+both sets,C to F: all limits,1,residual,2.59,v8.4_a4_b4,c0.70_v8.4,v10_a4_b4,c0.65_v8.4,0,-1.193,6.385,5.15,+0/-1/+0,+1/+1/+1,+0/+0/+0
+both sets,C to F: all limits,2,residual,3.964,v8.4_a4_b4,c0.70_v8.4,c0.65_v14,c0.56_v8.4,0,-1.193,13.97,3.062,+0/+0/+0,+2/+2/+2,+0/+0/+0
+both sets,C to F: all limits,3,residual,4.486,v8.4_a4_b4,c0.70_v8.4,c0.65_v14,c0.65_v8.4,0,-1.193,13.97,5.15,+0/+0/+1,+2/+2/+3,+0/+0/+0
+both sets,C to F: all limits,4,residual,4.958,v8.4_a4_b4,c0.70_v8.4,c0.70_v14,c0.65_v8.4,0,-1.193,15.86,5.15,+0/+3/+2,+2/+4/+3,+0/+0/+0
+both sets,C to F: all limits,5,residual,5.62,v8.4_a4_b4,c0.70_v10_x,v14_a4_b4,c0.65_v8.4,0,5.585,11.75,5.15,+1/+1/+0,+4/+5/+5,+0/+0/+0
+both sets,C to F: all limits,6,residual,6.773,v8.4_a4_b4,c0.70_v14,v14_a4_b4,c0.65_v8.4,0,10.2,11.75,5.15,+2/+2/+1,+6/+6/+6,+0/+0/+0
+both sets,C to F: all limits,7,residual,7.328,v8.4_a4_b4,c0.70_v14,c0.65_v14,c0.65_v8.4,0,10.2,13.97,5.15,+2/+3/+2,+6/+7/+7,+0/+0/+0
+both sets,C to F: all limits,8,residual,7.713,v8.4_a4_b4,v14_a4_b4,c0.65_v14,c0.65_v8.4,0,11.73,13.97,5.15,+2/+3/+3,+6/+7/+8,+0/+0/+0
+both sets,C to F: all limits,9,residual,8.185,v8.4_a4_b4,v14_a4_b4,c0.70_v14,c0.65_v8.4,0,11.73,15.86,5.15,+2/+6/+4,+6/+9/+8,+0/+0/+0
+both sets,C to F: all limits,10,residual,8.185,v8.4_a4_b4,v14_a4_b4,c0.70_v14,c0.65_v8.4,0,11.73,15.86,5.15,+2/+6/+4,+6/+9/+8,+0/+0/+0
+both sets,C to F: all limits,11,residual,8.75,v10_a4_b4,v14_a4_b4,v14_a4_b4,c0.65_v8.4,6.368,11.73,11.75,5.15,+5/+7/+4,+8/+11/+10,+0/+0/+0
+both sets,C to F: all limits,12,residual,9.305,v10_a4_b4,v14_a4_b4,c0.65_v14,c0.65_v8.4,6.368,11.73,13.97,5.15,+5/+8/+5,+8/+12/+11,+0/+0/+0
+both sets,C to F: all limits,13,residual,9.305,v10_a4_b4,v14_a4_b4,c0.65_v14,c0.65_v8.4,6.368,11.73,13.97,5.15,+5/+8/+5,+8/+12/+11,+0/+0/+0
+both sets,C to F: all limits,14,residual,9.777,v10_a4_b4,v14_a4_b4,c0.70_v14,c0.65_v8.4,6.368,11.73,15.86,5.15,+5/+11/+6,+8/+14/+11,+0/+0/+0
+both sets,C to F: all limits,15,residual,9.777,v10_a4_b4,v14_a4_b4,c0.70_v14,c0.65_v8.4,6.368,11.73,15.86,5.15,+5/+11/+6,+8/+14/+11,+0/+0/+0
+both sets,C to F: all limits,16,residual,10.04,v10_a4_b4,c0.70_v14,c0.65_v14,c0.55_v10,6.368,10.2,13.97,9.628,+5/+9/+5,+12/+16/+16,+0/+0/+0
+both sets,C to F: all limits,17,residual,10.42,v10_a4_b4,v14_a4_b4,c0.65_v14,c0.55_v10,6.368,11.73,13.97,9.628,+5/+9/+6,+12/+16/+17,+0/+0/+0
+both sets,C to F: all limits,18,residual,10.94,v10_a4_b4,c0.70_v14,c0.70_v14,c0.60_v10,6.368,10.2,15.86,11.36,+5/+12/+8,+12/+18/+18,+0/+0/+0
+both sets,C to F: all limits,19,residual,11.33,v10_a4_b4,v14_a4_b4,c0.70_v14,c0.60_v10,6.368,11.73,15.86,11.36,+5/+12/+9,+12/+18/+19,+0/+0/+0
+both sets,C to F: all limits,20,residual,11.44,v10_a4_b4,c0.75_v14,c0.70_v14,c0.60_v10,6.368,12.17,15.86,11.36,+6/+14/+9,+13/+20/+19,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",0,residual,0,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,v8.4_a4_b4,0,0,0,0,+0/+0/+0,+0/+0/+0,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",1,residual,2.837,f0.70_v10,f0.70_v10,f0.70_v10,f0.70_v10,2.866,2.848,2.823,2.81,+1/+0/-1,+8/+10/+11,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",2,residual,4.719,f0.75_v10,f0.75_v10,f0.75_v10,f0.75_v10,4.731,4.723,4.713,4.708,+2/+2/+2,+9/+11/+12,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",3,residual,4.719,f0.75_v10,f0.75_v10,f0.75_v10,f0.75_v10,4.731,4.723,4.713,4.708,+2/+2/+2,+9/+11/+12,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",4,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",5,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",6,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",7,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",8,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",9,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",10,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",11,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",12,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",13,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",14,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",15,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",16,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",17,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",18,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",19,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,"A, B, B': best fixed plan",20,residual,7.762,f0.70_v14,f0.70_v14,f0.70_v14,f0.70_v14,7.787,7.771,7.75,7.739,+4/+3/+3,+18/+17/+21,+0/+0/+0
+P2-screened only,never lower on a better road,0,residual,5.229,c0.75_v8.4,c0.70_v8.4,v14_a4_b4,v14_a4_b4,-1.434,-1.193,11.75,11.75,+0/+0/+0,+9/+8/+12,+0/+0/+0
+P2-screened only,never lower on a better road,1,residual,6.779,c0.75_v8.4,c0.70_v10,v14_a4_b4,v14_a4_b4,-1.434,5.015,11.75,11.75,+1/+1/+0,+11/+11/+15,+0/+0/+0
+P2-screened only,never lower on a better road,2,residual,7.856,c0.70_v10,c0.70_v10,v14_a4_b4,v14_a4_b4,2.866,5.015,11.75,11.75,+2/+2/+1,+13/+15/+18,+0/+0/+0
+P2-screened only,never lower on a better road,3,residual,8.809,v8.4_a4_b4,v14_a4_b4,v14_a4_b4,v14_a4_b4,0,11.73,11.75,11.75,+2/+3/+3,+13/+13/+17,+0/+0/+0
+P2-screened only,never lower on a better road,4,residual,9.534,c0.70_v10,v14_a4_b4,v14_a4_b4,v14_a4_b4,2.866,11.73,11.75,11.75,+3/+4/+3,+15/+17/+20,+0/+0/+0
+P2-screened only,never lower on a better road,5,residual,10.1,c0.70_v10,v14_a4_b4,v14_a4_b4,c0.52_v14,2.866,11.73,11.75,14,+3/+5/+3,+15/+18/+20,+0/+0/+0
+P2-screened only,never lower on a better road,6,residual,10.65,c0.70_v10,v14_a4_b4,c0.65_v14,c0.52_v14,2.866,11.73,13.97,14,+3/+6/+4,+15/+19/+21,+0/+0/+0
+P2-screened only,never lower on a better road,7,residual,11.02,c0.70_v10,v14_a4_b4,c0.65_v14,c0.55_v14,2.866,11.73,13.97,15.49,+4/+7/+5,+16/+19/+22,+0/+0/+0
+P2-screened only,never lower on a better road,8,residual,11.33,c0.70_v14,v14_a4_b4,v14_a4_b4,c0.52_v14,7.787,11.73,11.75,14,+6/+8/+5,+21/+22/+23,+0/+0/+0
+P2-screened only,never lower on a better road,9,residual,11.88,c0.70_v14,v14_a4_b4,c0.65_v14,c0.52_v14,7.787,11.73,13.97,14,+6/+9/+6,+21/+23/+24,+0/+0/+0
+P2-screened only,never lower on a better road,10,residual,12.25,c0.70_v14,v14_a4_b4,c0.65_v14,c0.55_v14,7.787,11.73,13.97,15.49,+7/+10/+7,+22/+23/+25,+0/+0/+0
+P2-screened only,never lower on a better road,11,residual,12.25,c0.70_v14,v14_a4_b4,c0.65_v14,c0.55_v14,7.787,11.73,13.97,15.49,+7/+10/+7,+22/+23/+25,+0/+0/+0
+P2-screened only,never lower on a better road,12,residual,12.36,c0.70_v14,c0.75_v14,c0.65_v14,c0.55_v14,7.787,12.17,13.97,15.49,+8/+12/+7,+23/+25/+25,+0/+0/+0
+P2-screened only,never lower on a better road,13,residual,12.36,c0.70_v14,c0.75_v14,c0.65_v14,c0.55_v14,7.787,12.17,13.97,15.49,+8/+12/+7,+23/+25/+25,+0/+0/+0
+P2-screened only,never lower on a better road,14,residual,12.36,c0.70_v14,c0.75_v14,c0.65_v14,c0.55_v14,7.787,12.17,13.97,15.49,+8/+12/+7,+23/+25/+25,+0/+0/+0
+P2-screened only,never lower on a better road,15,residual,12.36,c0.70_v14,c0.75_v14,c0.65_v14,c0.55_v14,7.787,12.17,13.97,15.49,+8/+12/+7,+23/+25/+25,+0/+0/+0
+P2-screened only,never lower on a better road,16,residual,12.36,c0.70_v14,c0.75_v14,c0.65_v14,c0.55_v14,7.787,12.17,13.97,15.49,+8/+12/+7,+23/+25/+25,+0/+0/+0
+P2-screened only,never lower on a better road,17,residual,12.36,c0.70_v14,c0.75_v14,c0.65_v14,c0.55_v14,7.787,12.17,13.97,15.49,+8/+12/+7,+23/+25/+25,+0/+0/+0
+P2-screened only,never lower on a better road,18,residual,12.36,c0.70_v14,c0.75_v14,c0.65_v14,c0.55_v14,7.787,12.17,13.97,15.49,+8/+12/+7,+23/+25/+25,+0/+0/+0
+P2-screened only,never lower on a better road,19,residual,12.36,c0.70_v14,c0.75_v14,c0.65_v14,c0.55_v14,7.787,12.17,13.97,15.49,+8/+12/+7,+23/+25/+25,+0/+0/+0
+P2-screened only,never lower on a better road,20,residual,12.36,c0.70_v14,c0.75_v14,c0.65_v14,c0.55_v14,7.787,12.17,13.97,15.49,+8/+12/+7,+23/+25/+25,+0/+0/+0
+P2-screened only,C to F: all limits,0,residual,5.229,c0.75_v8.4,c0.70_v8.4,v14_a4_b4,v14_a4_b4,-1.434,-1.193,11.75,11.75,+0/+0/+0,+9/+8/+12,+0/+0/+0
+P2-screened only,C to F: all limits,1,residual,7.131,v8.4_a4_b4,c0.70_v10,v14_a4_b4,v14_a4_b4,0,5.015,11.75,11.75,+1/+1/+1,+11/+11/+15,+0/+0/+0
+P2-screened only,C to F: all limits,2,residual,7.856,c0.70_v10,c0.70_v10,v14_a4_b4,v14_a4_b4,2.866,5.015,11.75,11.75,+2/+2/+1,+13/+15/+18,+0/+0/+0
+P2-screened only,C to F: all limits,3,residual,8.809,v8.4_a4_b4,v14_a4_b4,v14_a4_b4,v14_a4_b4,0,11.73,11.75,11.75,+2/+3/+3,+13/+13/+17,+0/+0/+0
+P2-screened only,C to F: all limits,4,residual,9.534,c0.70_v10,v14_a4_b4,v14_a4_b4,v14_a4_b4,2.866,11.73,11.75,11.75,+3/+4/+3,+15/+17/+20,+0/+0/+0
+P2-screened only,C to F: all limits,5,residual,10.1,c0.70_v10,v14_a4_b4,v14_a4_b4,c0.52_v14,2.866,11.73,11.75,14,+3/+5/+3,+15/+18/+20,+0/+0/+0
+P2-screened only,C to F: all limits,6,residual,10.65,c0.70_v10,v14_a4_b4,c0.65_v14,c0.52_v14,2.866,11.73,13.97,14,+3/+6/+4,+15/+19/+21,+0/+0/+0
+P2-screened only,C to F: all limits,7,residual,11.02,c0.70_v10,v14_a4_b4,c0.65_v14,c0.55_v14,2.866,11.73,13.97,15.49,+4/+7/+5,+16/+19/+22,+0/+0/+0
+P2-screened only,C to F: all limits,8,residual,11.33,c0.70_v14,v14_a4_b4,v14_a4_b4,c0.52_v14,7.787,11.73,11.75,14,+6/+8/+5,+21/+22/+23,+0/+0/+0
+P2-screened only,C to F: all limits,9,residual,11.88,c0.70_v14,v14_a4_b4,c0.65_v14,c0.52_v14,7.787,11.73,13.97,14,+6/+9/+6,+21/+23/+24,+0/+0/+0
+P2-screened only,C to F: all limits,10,residual,12.25,c0.70_v14,v14_a4_b4,c0.65_v14,c0.55_v14,7.787,11.73,13.97,15.49,+7/+10/+7,+22/+23/+25,+0/+0/+0
+P2-screened only,C to F: all limits,11,residual,12.25,c0.70_v14,v14_a4_b4,c0.65_v14,c0.55_v14,7.787,11.73,13.97,15.49,+7/+10/+7,+22/+23/+25,+0/+0/+0
+P2-screened only,C to F: all limits,12,residual,12.36,c0.70_v14,c0.75_v14,c0.65_v14,c0.55_v14,7.787,12.17,13.97,15.49,+8/+12/+7,+23/+25/+25,+0/+0/+0
+P2-screened only,C to F: all limits,13,residual,12.72,c0.70_v14,v14_a4_b4,c0.70_v14,c0.55_v14,7.787,11.73,15.86,15.49,+7/+13/+8,+22/+25/+25,+0/+0/+0
+P2-screened only,C to F: all limits,14,residual,12.72,c0.70_v14,v14_a4_b4,c0.70_v14,c0.55_v14,7.787,11.73,15.86,15.49,+7/+13/+8,+22/+25/+25,+0/+0/+0
+P2-screened only,C to F: all limits,15,residual,12.83,c0.70_v14,c0.75_v14,c0.70_v14,c0.55_v14,7.787,12.17,15.86,15.49,+8/+15/+8,+23/+27/+25,+0/+0/+0
+P2-screened only,C to F: all limits,16,residual,12.83,c0.70_v14,c0.75_v14,c0.70_v14,c0.55_v14,7.787,12.17,15.86,15.49,+8/+15/+8,+23/+27/+25,+0/+0/+0
+P2-screened only,C to F: all limits,17,residual,12.83,c0.70_v14,c0.75_v14,c0.70_v14,c0.55_v14,7.787,12.17,15.86,15.49,+8/+15/+8,+23/+27/+25,+0/+0/+0
+P2-screened only,C to F: all limits,18,residual,12.83,c0.70_v14,c0.75_v14,c0.70_v14,c0.55_v14,7.787,12.17,15.86,15.49,+8/+15/+8,+23/+27/+25,+0/+0/+0
+P2-screened only,C to F: all limits,19,residual,12.83,c0.70_v14,c0.75_v14,c0.70_v14,c0.55_v14,7.787,12.17,15.86,15.49,+8/+15/+8,+23/+27/+25,+0/+0/+0
+P2-screened only,C to F: all limits,20,residual,12.83,c0.70_v14,c0.75_v14,c0.70_v14,c0.55_v14,7.787,12.17,15.86,15.49,+8/+15/+8,+23/+27/+25,+0/+0/+0

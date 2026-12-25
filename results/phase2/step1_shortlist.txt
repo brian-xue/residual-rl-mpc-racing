@@ -1,0 +1,48 @@
+Shortlist for validation, frozen before any validation run of step 1.
+
+Output of pilot.score.select_text(runs, "v8.4_a4_b4", "dev") on these folders of results/phase2 together:
+step1_dev, step1_dev_stints, step1_dev_stints_v10, step1_dev_stints_v14, step1_dev_recovery
+
+Result: no plan qualifies in either family, and there is no trade-off candidate. The four 8.4 m/s plans keep the residual's
+safety but gain less than 1%. Every faster plan fails the laps or P2-screened.
+v10_a4_b4 is driven on the validation tracks as a description only (docs/phase2_benchmark.md) and cannot be selected.
+
+SlipMPC: failure counts per seed; gain = flying laps, worst seed, against the same controller on v8.4_a4_b4
+            plan            status  worst_gain  mean_gain  lap_gain unsafe screened raw failed_stints  cells  sd_flag common common_without_raw
+      v8.4_a4_b4         reference        0.00       0.00      0.00      3        9  24             1 15of16    False  False              False
+   v8.4_a4_b4.94        fails laps        0.46       0.46      0.46      6       10  25             2 14of16    False  False              False
+   v8.4_a4.94_b4        fails laps        0.44       0.44      0.44      6       18  30             2 14of16    False  False              False
+v8.4_a4.94_b4.94        fails laps        0.92       0.92      0.92      7       19  31             2 14of16    False  False              False
+       v10_a4_b4 fails P2-screened        6.49       6.49      6.49      3       23  44             1 15of16    False  False              False
+    v10_a4_b4.94        fails laps         NaN        NaN      7.13      7       27  48             -   0of0    False  False              False
+    v10_a4.94_b4        fails laps         NaN        NaN      7.08      7       34  55             -   0of0    False  False              False
+ v10_a4.94_b4.94        fails laps         NaN        NaN      7.70      9       36  57             -   0of0    False  False              False
+       v12_a4_b4 fails P2-screened         NaN        NaN     10.32      3       32  58             -   0of0    False  False              False
+    v12_a4_b4.94        fails laps         NaN        NaN     11.00     11       45  71             -   0of0    False  False              False
+    v12_a4.94_b4        fails laps         NaN        NaN     11.23      9       48  73             -   0of0    False  False              False
+ v12_a4.94_b4.94        fails laps         NaN        NaN     11.92      9       58  83             -   0of0    False  False              False
+       v14_a4_b4 fails P2-screened       11.93      11.93     11.93      3       42  67             1 15of16    False  False              False
+    v14_a4_b4.94        fails laps         NaN        NaN     12.91     12       58  83             -   0of0    False  False              False
+    v14_a4.94_b4        fails laps         NaN        NaN     13.05      9       64  87             -   0of0    False  False              False
+ v14_a4.94_b4.94        fails laps       13.88      13.88     13.89      9       76  99             3 13of16    False  False              False
+shortlist for validation: none
+
+residual: failure counts per seed; gain = flying laps, worst seed, against the same controller on v8.4_a4_b4
+            plan            status  worst_gain  mean_gain  lap_gain unsafe screened      raw failed_stints                cells  sd_flag
+      v8.4_a4_b4         reference        0.00       0.00      0.00  0/0/0    2/4/5 16/19/16         0/0/0 16of16/16of16/16of16    False
+   v8.4_a4_b4.94    gain too small        0.44       0.45      0.44  0/0/0    3/5/5 17/20/16         0/0/0 16of16/16of16/16of16    False
+   v8.4_a4.94_b4    gain too small        0.45       0.45      0.45  0/0/0    4/7/6 18/22/17         0/0/0 16of16/16of16/16of16    False
+v8.4_a4.94_b4.94    gain too small        0.90       0.91      0.89  0/0/0    6/7/6 20/22/17         0/0/0 16of16/16of16/16of16    False
+       v10_a4_b4 fails P2-screened        6.38       6.39      6.38  0/0/0   6/10/9 25/32/30         0/0/0 16of16/16of16/16of16    False
+    v10_a4_b4.94        fails laps         NaN        NaN      7.03  8/0/0  8/14/11 28/36/32         -/-/-       0of0/0of0/0of0    False
+    v10_a4.94_b4        fails laps         NaN        NaN      7.04  2/0/0  9/13/11 28/35/32         -/-/-       0of0/0of0/0of0    False
+ v10_a4.94_b4.94        fails laps         NaN        NaN      7.67  9/0/0 10/18/13 30/40/34         -/-/-       0of0/0of0/0of0    False
+       v12_a4_b4 fails P2-screened         NaN        NaN     10.15  0/0/0 11/14/12 36/40/38         -/-/-       0of0/0of0/0of0    False
+    v12_a4_b4.94        fails laps         NaN        NaN     11.06  6/0/0 16/24/14 41/50/41         -/-/-       0of0/0of0/0of0    False
+    v12_a4.94_b4 fails P2-screened         NaN        NaN     11.03  0/0/0 16/22/17 42/48/43         -/-/-       0of0/0of0/0of0    False
+ v12_a4.94_b4.94        fails laps         NaN        NaN     11.98  6/0/0 19/31/19 45/57/46         -/-/-       0of0/0of0/0of0    False
+       v14_a4_b4 fails P2-screened         NaN      11.75     11.74  0/0/0 13/15/13 40/42/40         -/-/0     0of0/0of0/16of16    False
+    v14_a4_b4.94        fails laps         NaN        NaN     12.81  2/3/0 18/29/15 45/56/43         -/-/-       0of0/0of0/0of0    False
+    v14_a4.94_b4 fails P2-screened         NaN        NaN     12.79  0/0/0 19/23/19 46/50/46         -/-/-       0of0/0of0/0of0    False
+ v14_a4.94_b4.94        fails laps         NaN      14.03     13.92  3/3/0 22/37/22 49/64/49         -/-/0     0of0/0of0/16of16    False
+shortlist for validation: none

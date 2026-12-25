@@ -1,0 +1,7 @@
+group,plan,candidate,reference,slower,without_line,runs
+new,"faster, braking",11,2,7,11,159
+new,"faster, not braking",6,3,1,14,594
+new,not faster,5,9,5,14,447
+reverse,"faster, braking",28,6,17,39,468
+reverse,"faster, not braking",8,10,1,49,1053
+reverse,not faster,16,64,16,65,1479

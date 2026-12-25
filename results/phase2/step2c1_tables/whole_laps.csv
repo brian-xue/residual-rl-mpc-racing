@@ -1,0 +1,11 @@
+role,error,cars,finish
+failed,+0.02,111,109
+failed,+0.05,112,111
+failed,-0.02,115,114
+failed,-0.05,108,107
+failed,0,115,114
+safe,+0.02,132,131
+safe,+0.05,126,125
+safe,-0.02,133,132
+safe,-0.05,127,126
+safe,0,130,129

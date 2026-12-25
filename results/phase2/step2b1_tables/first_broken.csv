@@ -1,0 +1,13 @@
+set,line,family,fastest_within,first_broken_at,first_broken,spare_screened,spare_raw
+dev,L0,SlipMPC,,10,"P2-screened, P2-raw",,
+dev,L0,residual,,10,"P2-screened, P2-raw",,
+dev,L1,SlipMPC,10,12,P2-screened,3,14
+dev,L1,residual,14,,,1,10
+dev,L2,SlipMPC,10,12,P2-screened,4,17
+dev,L2,residual,14,,,2,11
+val,L0,SlipMPC,,10,"unsafe laps, P2-screened, P2-raw, flying-lap runs",,
+val,L0,residual,10,12,"P2-screened, P2-raw",3,0
+val,L1,SlipMPC,,8.4,unsafe laps,,
+val,L1,residual,12,14,P2-screened,4,15
+val,L2,SlipMPC,,8.4,unsafe laps,,
+val,L2,residual,12,14,P2-screened,3,14

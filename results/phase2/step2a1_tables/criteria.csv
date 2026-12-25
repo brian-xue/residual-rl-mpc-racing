@@ -1,0 +1,43 @@
+case,estimator,screening,no_long_errors,used,early,all,dangerous_06,dangerous_065,long_laps_06,long_laps_065,useful_08,useful_10,reach_s_08,reach_s_10,reaching_08,reaching_10
+exact,constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+exact,innovation,True,True,False,False,False,0,0,0,0,0,6.968,inf,6.2,0,100
+exact,network,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+exact,classifier,True,True,False,True,False,0,0,0,0,18.08,43.49,6.575,4.125,100,100
+exact,window,True,True,False,False,False,0,0,0,0,2.761,52.22,18.5,3.925,62.5,100
+exact,lap,True,True,True,True,True,0,0,0,0,88.11,93.74,7,3.925,100,100
+exact,"lap, tires",True,True,True,True,True,0,0,0,0,87.4,93.51,7.55,4.25,100,100
+noise low,constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+noise low,innovation,True,False,False,False,False,0.1938,0.05148,4.167,0,0.03435,8.272,inf,5.75,29.17,100
+noise low,network,True,True,False,False,False,0.001997,0,0,0,0,0,inf,inf,0,0
+noise low,classifier,True,False,False,True,False,0.03396,0.09342,0,2.083,28.71,48.33,4.4,4,100,100
+noise low,window,True,True,False,False,False,0.001997,0,0,0,0.0458,9.337,inf,6.425,10.42,100
+noise low,lap,True,True,True,False,False,0,0,0,0,55.58,90.21,22.43,6.275,100,100
+noise low,"lap, tires",True,True,True,False,False,0,0,0,0,65.09,90.16,19.9,5.875,100,100
+noise medium,constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+noise medium,innovation,False,False,False,True,False,26.42,24.47,100,100,25.27,31.56,1.35,1.575,100,100
+noise medium,network,False,False,False,False,False,16.69,3.672,97.92,87.5,0.7061,0.6262,24.12,30.17,75,70.83
+noise medium,classifier,False,False,False,True,False,32.47,34.32,100,100,46.55,60.85,1.25,1.15,100,100
+noise medium,window,True,False,False,False,False,0.06592,0.07626,4.167,4.167,0.01527,0.03245,inf,inf,2.083,14.58
+noise medium,lap,False,False,False,False,False,2.187,0,2.083,0,40.22,67.92,26.52,12.55,93.75,97.92
+noise medium,"lap, tires",False,False,True,False,False,2.187,0.1239,2.083,2.083,50.88,70.71,25.1,12.7,97.92,97.92
+tires 5% softer,constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+tires 5% softer,innovation,True,False,False,False,False,0.1318,0.02479,6.25,0,0.01527,0.819,inf,15.32,12.5,97.92
+tires 5% softer,network,True,True,False,False,False,0.001997,0,0,0,0,0,inf,inf,0,0
+tires 5% softer,classifier,True,False,False,True,False,0.02397,0.04194,0,2.083,3.259,39.63,6.525,4.1,100,100
+tires 5% softer,window,True,True,False,False,False,0.001997,0,0,0,0.04962,8.119,inf,6.525,14.58,100
+tires 5% softer,lap,True,True,False,False,False,0,0,0,0,38.16,89.44,28.55,6.45,95.83,100
+tires 5% softer,"lap, tires",True,True,True,False,False,0.001997,0,0,0,60.69,89.83,21.9,5.95,100,100
+tires 5% stiffer,constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+tires 5% stiffer,innovation,True,False,False,False,False,0.4295,0.1125,4.167,0,0.4523,30.67,15.75,4.35,89.58,100
+tires 5% stiffer,network,True,True,False,False,False,0.001997,0,0,0,0,0,inf,inf,0,0
+tires 5% stiffer,classifier,True,True,False,True,False,0.0779,0.3222,0,0,43.92,52.91,4.175,3.95,100,100
+tires 5% stiffer,window,True,True,False,False,False,0,0,0,0,0.1393,10.5,inf,6.525,33.33,100
+tires 5% stiffer,lap,True,True,True,False,False,0,0,0,0,67.24,90.63,19.6,6.025,100,100
+tires 5% stiffer,"lap, tires",True,True,True,False,False,0,0,0,0,67.34,90.53,15.9,5.825,100,100
+"exact, model trusted 4x",constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+"exact, model trusted 4x",innovation,True,True,False,False,False,0,0,0,0,0,6.968,inf,6.2,0,100
+"exact, model trusted 4x",network,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+"exact, model trusted 4x",classifier,True,True,False,True,False,0,0,0,0,18.08,43.49,6.575,4.125,100,100
+"exact, model trusted 4x",window,True,True,True,True,True,0.005992,0.007626,0,0,58.03,68.35,3.85,3.675,100,100
+"exact, model trusted 4x",lap,True,True,True,True,True,0,0,0,0,93.91,94.26,3.85,3.675,100,100
+"exact, model trusted 4x","lap, tires",True,True,True,True,True,0.02996,0.03432,0,0,93.71,94.15,3.975,3.75,100,100

@@ -1,0 +1,31 @@
+[
+ {
+  "git": {
+   "commit": "576397091ae57760809a1e0bcf4c4518293a6599",
+   "modified": true
+  },
+  "changed_since_freeze": [],
+  "cells": [
+   "f0.70_v14@0.6:residual",
+   "f0.70_v14@0.65:residual",
+   "f0.70_v14@0.8:residual",
+   "f0.70_v14@1:residual",
+   "c0.80_v8.4@0.65:residual",
+   "c0.75_v8.4@0.8:residual",
+   "c0.65_v8.4@1:residual",
+   "c0.70_v10@0.6:residual",
+   "c0.50_v10@1:SlipMPC"
+  ],
+  "sizes": {
+   "side": {
+    "moderate": 35.0,
+    "strong": 55.0
+   },
+   "yaw": {
+    "moderate": 2.2,
+    "strong": 2.7
+   }
+  },
+  "runs": 20000
+ }
+]

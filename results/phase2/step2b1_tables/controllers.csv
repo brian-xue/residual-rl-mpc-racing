@@ -1,0 +1,97 @@
+set,line,speed,family,plan,controller,reference,unsafe,unsafe_ref,laps_ok,screened,screened_ref,screened_ok,raw,raw_ref,raw_ok,screened_rate,lap_gain,failed_stints,failed_stints_ref,stints_ok,gain,cells,cells_total,missing,sd_rise_ms,more_unsafe,more_screened,more_raw,more_stints,common,more_yaw,more_side
+dev,L0,8.4,SlipMPC,v8.4_a4_b4,slip-mpc,slip-mpc,3,3,True,9,9,True,24,24,True,0.0225,0,1,1,True,0,15,16,Austin forward 0.6,0,0,0,0,0,False,0,0
+dev,L0,8.4,residual,v8.4_a4_b4,slip-rl:0,slip-rl:0,0,0,True,2,2,True,16,16,True,0.005,0,0,0,True,0,16,16,,0,0,0,0,0,True,0,0
+dev,L0,8.4,residual,v8.4_a4_b4,slip-rl:1,slip-rl:1,0,0,True,4,4,True,19,19,True,0.01,0,0,0,True,0,16,16,,0,0,0,0,0,True,0,0
+dev,L0,8.4,residual,v8.4_a4_b4,slip-rl:2,slip-rl:2,0,0,True,5,5,True,16,16,True,0.0125,0,0,0,True,0,16,16,,0,0,0,0,0,True,0,0
+dev,L0,10,SlipMPC,v10_a4_b4,slip-mpc,slip-mpc,3,3,True,23,9,False,44,24,False,0.0575,6.4851,1,1,True,6.4866,15,16,Austin forward 0.6,-0.19541,0,14,20,0,False,17.925,15.409
+dev,L0,10,residual,v10_a4_b4,slip-rl:0,slip-rl:0,0,0,True,6,2,True,25,16,False,0.015,6.3928,0,0,True,6.3965,16,16,,-0.27802,0,4,9,0,False,27.812,3.75
+dev,L0,10,residual,v10_a4_b4,slip-rl:1,slip-rl:1,0,0,True,10,4,False,32,19,False,0.025,6.3793,0,0,True,6.3803,16,16,,0.44668,0,6,13,0,False,18.906,4.0625
+dev,L0,10,residual,v10_a4_b4,slip-rl:2,slip-rl:2,0,0,True,9,5,True,30,16,False,0.0225,6.3867,0,0,True,6.3908,16,16,,0.087909,0,4,14,0,False,19.688,3.9062
+dev,L0,12,SlipMPC,v12_a4_b4,slip-mpc,slip-mpc,3,3,True,32,9,False,58,24,False,0.08,10.321,1,1,True,10.322,15,16,Austin forward 0.6,-0.0015917,0,23,34,0,False,32.803,22.611
+dev,L0,12,residual,v12_a4_b4,slip-rl:0,slip-rl:0,0,0,True,11,2,False,36,16,False,0.0275,10.171,0,0,True,10.173,16,16,,-0.055841,0,9,20,0,False,46.25,7.9687
+dev,L0,12,residual,v12_a4_b4,slip-rl:1,slip-rl:1,0,0,True,14,4,False,40,19,False,0.035,10.151,0,0,True,10.15,16,16,,0.56524,0,10,21,0,False,39.375,10.312
+dev,L0,12,residual,v12_a4_b4,slip-rl:2,slip-rl:2,0,0,True,12,5,False,38,16,False,0.03,10.163,0,0,True,10.165,16,16,,-0.2098,0,7,22,0,False,39.688,3.75
+dev,L0,14,SlipMPC,v14_a4_b4,slip-mpc,slip-mpc,3,3,True,42,9,False,67,24,False,0.105,11.929,1,1,True,11.928,15,16,Austin forward 0.6,0.14944,0,33,43,0,False,37.261,28.185
+dev,L0,14,residual,v14_a4_b4,slip-rl:0,slip-rl:0,0,0,True,13,2,False,40,16,False,0.0325,11.762,0,0,True,11.762,16,16,,0.22303,0,11,24,0,False,50,11.25
+dev,L0,14,residual,v14_a4_b4,slip-rl:1,slip-rl:1,0,0,True,15,4,False,42,19,False,0.0375,11.741,0,0,True,11.739,16,16,,0.79499,0,11,23,0,False,45.469,11.875
+dev,L0,14,residual,v14_a4_b4,slip-rl:2,slip-rl:2,0,0,True,13,5,False,40,16,False,0.0325,11.755,0,0,True,11.755,16,16,,0.0099652,0,8,24,0,False,46.406,4.375
+dev,L1,8.4,SlipMPC,v8.4_a4_b4_r35,slip-mpc,slip-mpc,0,3,True,4,9,True,7,24,True,0.01,-0.25463,0,1,True,-0.25718,15,16,Austin forward 0.6,-0.063845,-3,-5,-17,-1,True,-21.226,-21.384
+dev,L1,8.4,residual,v8.4_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,1,2,True,4,16,True,0.0025,-0.25946,0,0,True,-0.25948,16,16,,0.089261,0,-1,-12,0,True,-12.031,-11.406
+dev,L1,8.4,residual,v8.4_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,1,4,True,4,19,True,0.0025,-0.25468,0,0,True,-0.25847,16,16,,0.29786,0,-3,-15,0,True,-16.406,-12.812
+dev,L1,8.4,residual,v8.4_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,1,5,True,4,16,True,0.0025,-0.25234,0,0,True,-0.2548,16,16,,0.33713,0,-4,-12,0,True,-19.531,-20.312
+dev,L1,10,SlipMPC,v10_a4_b4_r35,slip-mpc,slip-mpc,0,3,True,10,9,True,14,24,True,0.025,6.1827,0,1,True,6.1847,15,16,Austin forward 0.6,-0.16486,-3,1,-10,-1,False,2.673,-9.5912
+dev,L1,10,residual,v10_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,2,2,True,5,16,True,0.005,6.088,0,0,True,6.0924,16,16,,-0.22454,0,0,-11,0,True,19.688,-8.75
+dev,L1,10,residual,v10_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,2,4,True,5,19,True,0.005,6.0803,0,0,True,6.0822,16,16,,0.3239,0,-2,-14,0,True,5.1562,-9.0625
+dev,L1,10,residual,v10_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,2,5,True,5,16,True,0.005,6.0886,0,0,True,6.0923,16,16,,0.54331,0,-3,-11,0,True,1.4062,-19.375
+dev,L1,12,SlipMPC,v12_a4_b4_r35,slip-mpc,slip-mpc,3,3,True,19,9,False,27,24,True,0.0475,9.9802,1,1,True,9.9775,15,16,Austin forward 0.6,-0.14935,0,10,3,0,False,23.408,-0.79618
+dev,L1,12,residual,v12_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,5,2,True,9,16,True,0.0125,9.829,0,0,True,9.8281,16,16,,-0.1316,0,3,-7,0,True,40,-4.0625
+dev,L1,12,residual,v12_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,4,4,True,10,19,True,0.01,9.8174,0,0,True,9.8149,16,16,,0.23311,0,0,-9,0,True,27.812,-4.0625
+dev,L1,12,residual,v12_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,3,5,True,7,16,True,0.0075,9.8281,0,0,True,9.8267,16,16,,0.40972,0,-2,-9,0,True,25.625,-18.594
+dev,L1,14,SlipMPC,v14_a4_b4_r35,slip-mpc,slip-mpc,3,3,True,26,9,False,35,24,False,0.065,11.569,1,1,True,11.569,15,16,Austin forward 0.6,-0.19269,0,17,11,0,False,28.025,8.2803
+dev,L1,14,residual,v14_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,5,2,True,10,16,True,0.0125,11.402,0,0,True,11.402,16,16,,0.38546,0,3,-6,0,True,44.844,-3.75
+dev,L1,14,residual,v14_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,4,4,True,10,19,True,0.01,11.386,0,0,True,11.386,16,16,,0.56159,0,0,-9,0,True,33.438,-3.4375
+dev,L1,14,residual,v14_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,4,5,True,9,16,True,0.01,11.401,0,0,True,11.4,16,16,,0.27688,0,-1,-7,0,True,32.5,-18.281
+dev,L2,8.4,SlipMPC,v8.4_a4_b4_g35,slip-mpc,slip-mpc,0,3,True,3,9,True,5,24,True,0.0075,-0.33128,0,1,True,-0.33288,15,16,Austin forward 0.6,-0.12377,-3,-6,-19,-1,True,-21.384,-21.384
+dev,L2,8.4,residual,v8.4_a4_b4_g35,slip-rl:0,slip-rl:0,0,0,True,0,2,True,3,16,True,0,-0.33598,0,0,True,-0.33637,16,16,,0.2366,0,-2,-13,0,True,-11.719,-11.406
+dev,L2,8.4,residual,v8.4_a4_b4_g35,slip-rl:1,slip-rl:1,0,0,True,0,4,True,3,19,True,0,-0.33029,0,0,True,-0.3334,16,16,,0.27326,0,-4,-16,0,True,-16.25,-12.812
+dev,L2,8.4,residual,v8.4_a4_b4_g35,slip-rl:2,slip-rl:2,0,0,True,0,5,True,2,16,True,0,-0.3263,0,0,True,-0.32785,16,16,,0.23785,0,-5,-14,0,True,-18.906,-20.312
+dev,L2,10,SlipMPC,v10_a4_b4_g35,slip-mpc,slip-mpc,0,3,True,9,9,True,11,24,True,0.0225,6.0947,0,1,True,6.0966,15,16,Austin forward 0.6,0.086678,-3,0,-13,-1,False,2.5157,-9.5912
+dev,L2,10,residual,v10_a4_b4_g35,slip-rl:0,slip-rl:0,0,0,True,1,2,True,4,16,True,0.0025,6.0015,0,0,True,6.0058,16,16,,0.29536,0,-1,-12,0,True,19.688,-8.2812
+dev,L2,10,residual,v10_a4_b4_g35,slip-rl:1,slip-rl:1,0,0,True,1,4,True,4,19,True,0.0025,5.9942,0,0,True,5.9979,16,16,,1.0184,0,-3,-15,0,True,5.1562,-9.0625
+dev,L2,10,residual,v10_a4_b4_g35,slip-rl:2,slip-rl:2,0,0,True,1,5,True,3,16,True,0.0025,6.0055,0,0,True,6.0076,16,16,,0.2303,0,-4,-13,0,True,1.0938,-19.375
+dev,L2,12,SlipMPC,v12_a4_b4_g35,slip-mpc,slip-mpc,3,3,True,17,9,False,24,24,True,0.0425,9.8818,1,1,True,9.8792,15,16,Austin forward 0.6,-0.38622,0,8,0,0,False,23.408,-0.63694
+dev,L2,12,residual,v12_a4_b4_g35,slip-rl:0,slip-rl:0,0,0,True,4,2,True,9,16,True,0.01,9.7332,0,0,True,9.7324,16,16,,-0.29701,0,2,-7,0,True,39.531,-4.375
+dev,L2,12,residual,v12_a4_b4_g35,slip-rl:1,slip-rl:1,0,0,True,3,4,True,9,19,True,0.0075,9.7228,0,0,True,9.7211,16,16,,0.74817,0,-1,-10,0,True,27.969,-3.9062
+dev,L2,12,residual,v12_a4_b4_g35,slip-rl:2,slip-rl:2,0,0,True,2,5,True,5,16,True,0.005,9.7346,0,0,True,9.7328,16,16,,0.52032,0,-3,-11,0,True,25,-18.594
+dev,L2,14,SlipMPC,v14_a4_b4_g35,slip-mpc,slip-mpc,3,3,True,25,9,False,33,24,False,0.0625,11.463,1,1,True,11.462,15,16,Austin forward 0.6,-0.31143,0,16,9,0,False,28.025,7.8025
+dev,L2,14,residual,v14_a4_b4_g35,slip-rl:0,slip-rl:0,0,0,True,4,2,True,9,16,True,0.01,11.299,0,0,True,11.298,16,16,,0.0073306,0,2,-7,0,True,44.688,-3.75
+dev,L2,14,residual,v14_a4_b4_g35,slip-rl:1,slip-rl:1,0,0,True,3,4,True,9,19,True,0.0075,11.286,0,0,True,11.283,16,16,,0.45335,0,-1,-10,0,True,33.594,-3.4375
+dev,L2,14,residual,v14_a4_b4_g35,slip-rl:2,slip-rl:2,0,0,True,4,5,True,8,16,True,0.01,11.299,0,0,True,11.298,16,16,,0.13552,0,-1,-8,0,True,32.5,-18.125
+val,L0,8.4,SlipMPC,v8.4_a4_b4,slip-mpc,slip-mpc,0,0,True,21,21,True,32,32,True,0.035,0,1,1,True,0,23,24,Monza forward 0.6,0,0,0,0,0,False,0,0
+val,L0,8.4,residual,v8.4_a4_b4,slip-rl:0,slip-rl:0,0,0,True,9,9,True,21,21,True,0.015,0,0,0,True,0,24,24,,0,0,0,0,0,True,0,0
+val,L0,8.4,residual,v8.4_a4_b4,slip-rl:1,slip-rl:1,0,0,True,7,7,True,19,19,True,0.011667,0,0,0,True,0,24,24,,0,0,0,0,0,True,0,0
+val,L0,8.4,residual,v8.4_a4_b4,slip-rl:2,slip-rl:2,0,0,True,9,9,True,21,21,True,0.015,0,0,0,True,0,24,24,,0,0,0,0,0,True,0,0
+val,L0,10,SlipMPC,v10_a4_b4,slip-mpc,slip-mpc,6,0,False,30,21,False,43,32,False,0.05,6.8567,2,1,False,6.8598,22,24,"Monza forward 0.6, Zandvoort forward 0.6",0.039066,6,9,11,1,False,18.372,13.256
+val,L0,10,residual,v10_a4_b4,slip-rl:0,slip-rl:0,0,0,True,11,9,True,26,21,True,0.018333,6.9847,0,0,True,6.9879,24,24,,0.062744,0,2,5,0,False,29.514,6.5972
+val,L0,10,residual,v10_a4_b4,slip-rl:1,slip-rl:1,0,0,True,8,7,True,25,19,True,0.013333,6.9769,0,0,True,6.9764,24,24,,0.20282,0,1,6,0,True,22.454,5.5556
+val,L0,10,residual,v10_a4_b4,slip-rl:2,slip-rl:2,0,0,True,12,9,True,27,21,True,0.02,6.9815,0,0,True,6.9843,24,24,,0.21882,0,3,6,0,False,21.759,4.6296
+val,L0,12,SlipMPC,v12_a4_b4,slip-mpc,slip-mpc,6,0,False,47,21,False,68,32,False,0.078333,10.853,2,1,False,10.855,22,24,"Monza forward 0.6, Zandvoort forward 0.6",0.38888,6,26,36,1,False,35.349,24.651
+val,L0,12,residual,v12_a4_b4,slip-rl:0,slip-rl:0,0,0,True,16,9,False,38,21,False,0.026667,11.072,0,0,True,11.073,24,24,,0.089278,0,7,17,0,False,47.106,11.111
+val,L0,12,residual,v12_a4_b4,slip-rl:1,slip-rl:1,0,0,True,16,7,False,40,19,False,0.026667,11.059,0,0,True,11.06,24,24,,0.046233,0,9,21,0,False,41.551,10.995
+val,L0,12,residual,v12_a4_b4,slip-rl:2,slip-rl:2,0,0,True,16,9,False,39,21,False,0.026667,11.068,0,0,True,11.068,24,24,,0.22275,0,7,18,0,False,39.583,5.3241
+val,L0,14,SlipMPC,v14_a4_b4,slip-mpc,slip-mpc,6,0,False,67,21,False,90,32,False,0.11167,12.457,2,1,False,12.458,22,24,"Monza forward 0.6, Zandvoort forward 0.6",-0.067302,6,46,58,1,False,39.767,30
+val,L0,14,residual,v14_a4_b4,slip-rl:0,slip-rl:0,0,0,True,21,9,False,46,21,False,0.035,12.732,0,0,True,12.735,24,24,,0.22625,0,12,25,0,False,53.721,13.721
+val,L0,14,residual,v14_a4_b4,slip-rl:1,slip-rl:1,0,0,True,21,7,False,48,19,False,0.035,12.719,0,0,True,12.718,24,24,,0.0039589,0,14,29,0,False,47.338,12.731
+val,L0,14,residual,v14_a4_b4,slip-rl:2,slip-rl:2,0,0,True,17,9,False,43,21,False,0.028333,12.728,0,0,True,12.729,24,24,,0.20838,0,8,22,0,False,46.296,6.0185
+val,L1,8.4,SlipMPC,v8.4_a4_b4_r35,slip-mpc,slip-mpc,3,0,False,11,21,True,9,32,True,0.018333,-0.26467,1,1,True,-0.25634,22,24,"Monza forward 0.6, Oschersleben forward 0.6",0.047308,3,-10,-23,0,False,-19.419,-16.977
+val,L1,8.4,residual,v8.4_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,5,9,True,5,21,True,0.0083333,-0.26467,0,0,True,-0.26506,24,24,,-0.25558,0,-4,-16,0,True,-7.2917,-10.532
+val,L1,8.4,residual,v8.4_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,4,7,True,4,19,True,0.0066667,-0.26388,0,0,True,-0.26543,24,24,,0.013261,0,-3,-15,0,True,-13.079,-9.838
+val,L1,8.4,residual,v8.4_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,3,9,True,3,21,True,0.005,-0.2571,0,0,True,-0.25627,24,24,,0.10375,0,-6,-18,0,True,-17.014,-15.972
+val,L1,10,SlipMPC,v10_a4_b4_r35,slip-mpc,slip-mpc,3,0,False,17,21,True,15,32,True,0.028333,6.7319,1,1,True,6.5722,22,24,"Monza forward 0.6, Zandvoort forward 0.6",-0.17916,3,-4,-17,0,False,2.5463,-6.9444
+val,L1,10,residual,v10_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,6,9,True,6,21,True,0.01,6.6746,0,0,True,6.6785,24,24,,-0.1446,0,-3,-15,0,True,23.958,-6.25
+val,L1,10,residual,v10_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,5,7,True,5,19,True,0.0083333,6.6666,0,0,True,6.6684,24,24,,0.27363,0,-2,-14,0,True,10.301,-5.5556
+val,L1,10,residual,v10_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,5,9,True,5,21,True,0.0083333,6.6791,0,0,True,6.6822,24,24,,0.24509,0,-4,-16,0,True,4.5139,-15.278
+val,L1,12,SlipMPC,v12_a4_b4_r35,slip-mpc,slip-mpc,4,0,False,28,21,False,31,32,True,0.046667,10.832,1,1,True,10.526,22,24,"Monza forward 0.6, Zandvoort forward 0.6",0.17895,4,7,-1,0,False,25.116,5.3241
+val,L1,12,residual,v12_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,9,9,True,11,21,True,0.015,10.723,0,0,True,10.725,24,24,,-0.3061,0,0,-10,0,True,43.75,-1.9676
+val,L1,12,residual,v12_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,9,7,True,10,19,True,0.015,10.712,0,0,True,10.71,24,24,,-0.20057,0,2,-9,0,True,31.829,-0.46296
+val,L1,12,residual,v12_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,7,9,True,9,21,True,0.011667,10.724,0,0,True,10.727,24,24,,0.17915,0,-2,-12,0,True,30.671,-14.468
+val,L1,14,SlipMPC,v14_a4_b4_r35,slip-mpc,slip-mpc,4,0,False,50,21,False,54,32,False,0.083333,12.515,1,1,True,12.119,22,24,"Monza forward 0.6, Zandvoort forward 0.6",0.062336,4,29,22,0,False,31.25,11.343
+val,L1,14,residual,v14_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,14,9,True,17,21,True,0.023333,12.375,0,0,True,12.376,24,24,,0.14858,0,5,-4,0,False,50.231,-0.5787
+val,L1,14,residual,v14_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,14,7,False,18,19,True,0.023333,12.363,0,0,True,12.364,24,24,,-0.17232,0,7,-1,0,False,37.5,0.46296
+val,L1,14,residual,v14_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,8,9,True,11,21,True,0.013333,12.379,0,0,True,12.379,24,24,,0.82003,0,-1,-10,0,True,37.616,-14.352
+val,L2,8.4,SlipMPC,v8.4_a4_b4_g35,slip-mpc,slip-mpc,3,0,False,11,21,True,9,32,True,0.018333,-0.30864,1,1,True,-0.29982,22,24,"Monza forward 0.6, Oschersleben forward 0.6",0.0063817,3,-10,-23,0,False,-19.302,-16.86
+val,L2,8.4,residual,v8.4_a4_b4_g35,slip-rl:0,slip-rl:0,0,0,True,5,9,True,5,21,True,0.0083333,-0.31681,0,0,True,-0.3174,24,24,,-0.18652,0,-4,-16,0,True,-7.4074,-10.532
+val,L2,8.4,residual,v8.4_a4_b4_g35,slip-rl:1,slip-rl:1,0,0,True,4,7,True,4,19,True,0.0066667,-0.31485,0,0,True,-0.31674,24,24,,-0.15364,0,-3,-15,0,True,-13.079,-9.838
+val,L2,8.4,residual,v8.4_a4_b4_g35,slip-rl:2,slip-rl:2,0,0,True,1,9,True,1,21,True,0.0016667,-0.30595,0,0,True,-0.3069,24,24,,0.27106,0,-8,-20,0,True,-16.898,-15.972
+val,L2,10,SlipMPC,v10_a4_b4_g35,slip-mpc,slip-mpc,3,0,False,16,21,True,14,32,True,0.026667,6.6794,1,1,True,6.5169,22,24,"Monza forward 0.6, Zandvoort forward 0.6",0.5603,3,-5,-18,0,False,2.4306,-7.1759
+val,L2,10,residual,v10_a4_b4_g35,slip-rl:0,slip-rl:0,0,0,True,5,9,True,5,21,True,0.0083333,6.6247,0,0,True,6.6283,24,24,,-0.033555,0,-4,-16,0,True,25.231,-6.25
+val,L2,10,residual,v10_a4_b4_g35,slip-rl:1,slip-rl:1,0,0,True,5,7,True,5,19,True,0.0083333,6.6181,0,0,True,6.6188,24,24,,0.37996,0,-2,-14,0,True,9.7222,-5.3241
+val,L2,10,residual,v10_a4_b4_g35,slip-rl:2,slip-rl:2,0,0,True,3,9,True,3,21,True,0.005,6.6333,0,0,True,6.6356,24,24,,0.20317,0,-6,-18,0,True,4.7454,-15.278
+val,L2,12,SlipMPC,v12_a4_b4_g35,slip-mpc,slip-mpc,4,0,False,26,21,True,29,32,True,0.043333,10.779,1,1,True,10.474,22,24,"Monza forward 0.6, Zandvoort forward 0.6",0.54276,4,5,-3,0,False,25,5.3241
+val,L2,12,residual,v12_a4_b4_g35,slip-rl:0,slip-rl:0,0,0,True,8,9,True,10,21,True,0.013333,10.674,0,0,True,10.675,24,24,,-0.348,0,-1,-11,0,True,43.634,-1.8519
+val,L2,12,residual,v12_a4_b4_g35,slip-rl:1,slip-rl:1,0,0,True,10,7,True,11,19,True,0.016667,10.664,0,0,True,10.662,24,24,,-0.20022,0,3,-8,0,True,32.292,-0.5787
+val,L2,12,residual,v12_a4_b4_g35,slip-rl:2,slip-rl:2,0,0,True,4,9,True,6,21,True,0.0066667,10.68,0,0,True,10.68,24,24,,0.65883,0,-5,-15,0,True,30.324,-14.468
+val,L2,14,SlipMPC,v14_a4_b4_g35,slip-mpc,slip-mpc,4,0,False,49,21,False,53,32,False,0.081667,12.463,1,1,True,12.065,22,24,"Monza forward 0.6, Zandvoort forward 0.6",0.2068,4,28,21,0,False,31.134,11.69
+val,L2,14,residual,v14_a4_b4_g35,slip-rl:0,slip-rl:0,0,0,True,12,9,True,15,21,True,0.02,12.325,0,0,True,12.325,24,24,,-0.5606,0,3,-6,0,True,50,-0.46512
+val,L2,14,residual,v14_a4_b4_g35,slip-rl:1,slip-rl:1,0,0,True,15,7,False,19,19,True,0.025,12.312,0,0,True,12.314,24,24,,-0.045209,0,8,0,0,False,37.963,0.11574
+val,L2,14,residual,v14_a4_b4_g35,slip-rl:2,slip-rl:2,0,0,True,6,9,True,8,21,True,0.01,12.33,0,0,True,12.333,24,24,,0.13664,0,-3,-13,0,True,37.384,-14.352

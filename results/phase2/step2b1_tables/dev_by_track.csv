@@ -1,0 +1,129 @@
+kind,family,track,speed,runs_L0,runs_L1,runs_L2,failed_L0,failed_L1,failed_L2
+P2-raw,SlipMPC,Austin,8.4,100,100,100,10,5,4
+P2-raw,SlipMPC,Austin,10,100,100,100,16,6,5
+P2-raw,SlipMPC,Austin,12,100,100,100,19,9,8
+P2-raw,SlipMPC,Austin,14,100,100,100,20,10,9
+P2-raw,SlipMPC,Catalunya,8.4,100,100,100,1,1,1
+P2-raw,SlipMPC,Catalunya,10,100,100,100,5,4,4
+P2-raw,SlipMPC,Catalunya,12,100,100,100,9,7,7
+P2-raw,SlipMPC,Catalunya,14,100,100,100,9,7,7
+P2-raw,SlipMPC,Silverstone,8.4,100,100,100,8,0,0
+P2-raw,SlipMPC,Silverstone,10,100,100,100,14,0,0
+P2-raw,SlipMPC,Silverstone,12,100,100,100,17,3,3
+P2-raw,SlipMPC,Silverstone,14,100,100,100,19,5,5
+P2-raw,SlipMPC,Spielberg,8.4,100,100,100,5,1,0
+P2-raw,SlipMPC,Spielberg,10,100,100,100,9,4,2
+P2-raw,SlipMPC,Spielberg,12,100,100,100,13,8,6
+P2-raw,SlipMPC,Spielberg,14,100,100,100,19,13,12
+P2-raw,residual,Austin,8.4,300,300,300,21,9,6
+P2-raw,residual,Austin,10,300,300,300,33,9,6
+P2-raw,residual,Austin,12,300,300,300,39,10,7
+P2-raw,residual,Austin,14,300,300,300,39,10,7
+P2-raw,residual,Catalunya,8.4,300,300,300,0,0,0
+P2-raw,residual,Catalunya,10,300,300,300,8,3,3
+P2-raw,residual,Catalunya,12,300,300,300,8,3,3
+P2-raw,residual,Catalunya,14,300,300,300,10,3,3
+P2-raw,residual,Silverstone,8.4,300,300,300,18,0,0
+P2-raw,residual,Silverstone,10,300,300,300,28,0,0
+P2-raw,residual,Silverstone,12,300,300,300,41,7,7
+P2-raw,residual,Silverstone,14,300,300,300,45,7,7
+P2-raw,residual,Spielberg,8.4,300,300,300,12,3,2
+P2-raw,residual,Spielberg,10,300,300,300,18,3,2
+P2-raw,residual,Spielberg,12,300,300,300,26,6,6
+P2-raw,residual,Spielberg,14,300,300,300,28,9,9
+P2-screened,SlipMPC,Austin,8.4,100,100,100,6,3,2
+P2-screened,SlipMPC,Austin,10,100,100,100,7,4,3
+P2-screened,SlipMPC,Austin,12,100,100,100,10,6,5
+P2-screened,SlipMPC,Austin,14,100,100,100,11,7,6
+P2-screened,SlipMPC,Catalunya,8.4,100,100,100,1,1,1
+P2-screened,SlipMPC,Catalunya,10,100,100,100,4,4,4
+P2-screened,SlipMPC,Catalunya,12,100,100,100,7,7,7
+P2-screened,SlipMPC,Catalunya,14,100,100,100,7,7,7
+P2-screened,SlipMPC,Silverstone,8.4,100,100,100,2,0,0
+P2-screened,SlipMPC,Silverstone,10,100,100,100,7,0,0
+P2-screened,SlipMPC,Silverstone,12,100,100,100,8,1,1
+P2-screened,SlipMPC,Silverstone,14,100,100,100,11,3,3
+P2-screened,SlipMPC,Spielberg,8.4,100,100,100,0,0,0
+P2-screened,SlipMPC,Spielberg,10,100,100,100,5,2,2
+P2-screened,SlipMPC,Spielberg,12,100,100,100,7,5,4
+P2-screened,SlipMPC,Spielberg,14,100,100,100,13,9,9
+P2-screened,residual,Austin,8.4,300,300,300,6,3,0
+P2-screened,residual,Austin,10,300,300,300,7,3,0
+P2-screened,residual,Austin,12,300,300,300,9,4,1
+P2-screened,residual,Austin,14,300,300,300,9,4,1
+P2-screened,residual,Catalunya,8.4,300,300,300,0,0,0
+P2-screened,residual,Catalunya,10,300,300,300,5,3,3
+P2-screened,residual,Catalunya,12,300,300,300,4,3,3
+P2-screened,residual,Catalunya,14,300,300,300,4,3,3
+P2-screened,residual,Silverstone,8.4,300,300,300,3,0,0
+P2-screened,residual,Silverstone,10,300,300,300,7,0,0
+P2-screened,residual,Silverstone,12,300,300,300,15,5,5
+P2-screened,residual,Silverstone,14,300,300,300,18,5,5
+P2-screened,residual,Spielberg,8.4,300,300,300,2,0,0
+P2-screened,residual,Spielberg,10,300,300,300,6,0,0
+P2-screened,residual,Spielberg,12,300,300,300,9,0,0
+P2-screened,residual,Spielberg,14,300,300,300,10,1,2
+side pushes,SlipMPC,Austin,8.4,124,128,128,45,4,4
+side pushes,SlipMPC,Austin,10,128,128,128,71,24,24
+side pushes,SlipMPC,Austin,12,116,120,120,65,31,32
+side pushes,SlipMPC,Austin,14,120,120,120,72,39,38
+side pushes,SlipMPC,Catalunya,8.4,160,160,160,9,0,0
+side pushes,SlipMPC,Catalunya,10,160,160,160,37,26,27
+side pushes,SlipMPC,Catalunya,12,160,160,160,59,43,43
+side pushes,SlipMPC,Catalunya,14,160,160,160,62,49,49
+side pushes,SlipMPC,Silverstone,8.4,192,192,192,47,0,0
+side pushes,SlipMPC,Silverstone,10,192,192,192,66,13,13
+side pushes,SlipMPC,Silverstone,12,192,192,192,79,32,32
+side pushes,SlipMPC,Silverstone,14,192,192,192,90,53,53
+side pushes,SlipMPC,Spielberg,8.4,160,160,160,41,3,3
+side pushes,SlipMPC,Spielberg,10,160,160,160,70,22,20
+side pushes,SlipMPC,Spielberg,12,160,160,160,81,35,35
+side pushes,SlipMPC,Spielberg,14,160,160,160,99,57,55
+side pushes,residual,Austin,8.4,384,384,384,106,1,1
+side pushes,residual,Austin,10,384,384,384,103,13,15
+side pushes,residual,Austin,12,384,384,384,110,25,25
+side pushes,residual,Austin,14,384,384,384,111,25,24
+side pushes,residual,Catalunya,8.4,480,480,480,6,0,0
+side pushes,residual,Catalunya,10,480,480,480,41,21,23
+side pushes,residual,Catalunya,12,480,480,480,74,52,52
+side pushes,residual,Catalunya,14,480,480,480,80,54,56
+side pushes,residual,Silverstone,8.4,576,576,576,84,0,0
+side pushes,residual,Silverstone,10,576,576,576,102,10,10
+side pushes,residual,Silverstone,12,576,576,576,128,23,23
+side pushes,residual,Silverstone,14,576,576,576,138,29,30
+side pushes,residual,Spielberg,8.4,480,480,480,90,0,0
+side pushes,residual,Spielberg,10,480,480,480,115,4,3
+side pushes,residual,Spielberg,12,480,480,480,115,15,14
+side pushes,residual,Spielberg,14,480,480,480,133,15,14
+yaw pushes,SlipMPC,Austin,8.4,124,128,128,64,31,31
+yaw pushes,SlipMPC,Austin,10,128,128,128,91,67,67
+yaw pushes,SlipMPC,Austin,12,116,120,120,90,78,79
+yaw pushes,SlipMPC,Austin,14,120,120,120,98,83,82
+yaw pushes,SlipMPC,Catalunya,8.4,160,160,160,41,34,34
+yaw pushes,SlipMPC,Catalunya,10,160,160,160,81,75,75
+yaw pushes,SlipMPC,Catalunya,12,160,160,160,116,107,107
+yaw pushes,SlipMPC,Catalunya,14,160,160,160,122,113,113
+yaw pushes,SlipMPC,Silverstone,8.4,192,192,192,83,39,39
+yaw pushes,SlipMPC,Silverstone,10,192,192,192,115,79,79
+yaw pushes,SlipMPC,Silverstone,12,192,192,192,146,126,126
+yaw pushes,SlipMPC,Silverstone,14,192,192,192,157,137,138
+yaw pushes,SlipMPC,Spielberg,8.4,160,160,160,82,35,34
+yaw pushes,SlipMPC,Spielberg,10,160,160,160,101,70,69
+yaw pushes,SlipMPC,Spielberg,12,160,160,160,121,107,106
+yaw pushes,SlipMPC,Spielberg,14,160,160,160,128,114,114
+yaw pushes,residual,Austin,8.4,384,384,384,148,28,33
+yaw pushes,residual,Austin,10,384,384,384,216,119,120
+yaw pushes,residual,Austin,12,384,384,384,257,188,187
+yaw pushes,residual,Austin,14,384,384,384,264,206,208
+yaw pushes,residual,Catalunya,8.4,480,480,480,46,43,44
+yaw pushes,residual,Catalunya,10,480,480,480,179,168,167
+yaw pushes,residual,Catalunya,12,480,480,480,306,293,293
+yaw pushes,residual,Catalunya,14,480,480,480,329,313,314
+yaw pushes,residual,Silverstone,8.4,576,576,576,118,35,35
+yaw pushes,residual,Silverstone,10,576,576,576,250,165,164
+yaw pushes,residual,Silverstone,12,576,576,576,375,303,304
+yaw pushes,residual,Silverstone,14,576,576,576,408,345,344
+yaw pushes,residual,Spielberg,8.4,480,480,480,121,20,21
+yaw pushes,residual,Spielberg,10,480,480,480,213,149,148
+yaw pushes,residual,Spielberg,12,480,480,480,297,247,241
+yaw pushes,residual,Spielberg,14,480,480,480,340,278,276

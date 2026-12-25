@@ -1,0 +1,7 @@
+family,faster,pairs,places,failed_ref,failed,points,lo,hi
+SlipMPC,same speed (within 0.1 m/s),3776,60,30.46,33.32,2.86,1.306,4.509
+SlipMPC,1 to 2,1320,40,31.52,48.48,16.97,13.38,20.76
+SlipMPC,more than 2,1208,38,33.53,66.56,33.03,28.95,37.17
+residual,same speed (within 0.1 m/s),11504,60,22.91,24.32,1.408,0.7465,2.162
+residual,1 to 2,4032,40,18.35,31.72,13.37,10.99,15.75
+residual,more than 2,3648,38,19.13,47.78,28.65,24.34,32.87

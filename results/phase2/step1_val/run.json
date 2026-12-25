@@ -1,0 +1,33 @@
+{
+ "git": {
+  "commit": "b65168010d631e5ffe2fd3ec415f53b9860ab93a",
+  "modified": false
+ },
+ "changed_since_freeze": [],
+ "scenarios": "6bcafab901808cc688abb500936f6ebc09dddfa1e25b1f195c5aec0495a14b79",
+ "kinds": [
+  "laps",
+  "p2",
+  "stints"
+ ],
+ "plans": [
+  "v8.4_a4_b4",
+  "v10_a4_b4"
+ ],
+ "controllers": [
+  "slip-mpc",
+  "slip-rl:0",
+  "slip-rl:1",
+  "slip-rl:2"
+ ],
+ "tracks": [
+  "BrandsHatch",
+  "Monza",
+  "Oschersleben",
+  "Sakhir",
+  "Spa",
+  "Zandvoort"
+ ],
+ "reverse": false,
+ "stress": true
+}

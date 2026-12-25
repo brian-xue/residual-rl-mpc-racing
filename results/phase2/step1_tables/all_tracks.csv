@@ -1,0 +1,13 @@
+set,controller,runs,failed_ref,failed,new_failures,newly_safe,rise_points,interval_95
+laps,slip-mpc,120,3,9,6,0,5,3.9
+laps,slip-rl:0,120,0,0,0,0,0,0
+laps,slip-rl:1,120,0,0,0,0,0,0
+laps,slip-rl:2,120,0,0,0,0,0,0
+P2-screened,slip-mpc,1000,30,53,27,4,2.3,1.082
+P2-screened,slip-rl:0,1000,11,17,7,1,0.6,0.5531
+P2-screened,slip-rl:1,1000,11,18,8,1,0.7,0.5864
+P2-screened,slip-rl:2,1000,14,21,7,0,0.7,0.5167
+P2-raw,slip-mpc,1000,56,87,35,4,3.1,1.209
+P2-raw,slip-rl:0,1000,37,51,15,1,1.4,0.7792
+P2-raw,slip-rl:1,1000,38,57,20,1,1.9,0.8904
+P2-raw,slip-rl:2,1000,37,57,20,0,2,0.8677

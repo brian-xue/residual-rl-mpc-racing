@@ -1,0 +1,68 @@
+Austin
+  base 60.27s  at-top 0.42
+  vc9               -2.1%
+  vc10              -4.7%
+  vc12              -7.4%
+  ax494             -1.3%
+  brake494          -0.6%
+  ax494_vc10        -6.4%
+  ax494_vc12        -9.5%
+  cap90             -3.0%
+  cap90_ax_vc10    -10.3%
+  known_mu1_all    -20.9%
+  known_mu08_all   -15.4%
+  phase1 line max offset 0.98 m, half width 1.10
+  line, same max offset as phase1 (0.98 m): base limits  +1.5% (lam 0); on ax494_vc10, against phase1 line  +1.0%; 5 of 5 valid
+  line, body 0.1 m inside the strip (0.84 m): base limits  -0.3% (lam 0.03); on ax494_vc10, against phase1 line  -0.6%; 5 of 5 valid
+  line, center of the car up to the edge (1.10 m): base limits  -0.9% (lam 0.03); on ax494_vc10, against phase1 line  -1.7%; 5 of 5 valid
+Catalunya
+  base 56.53s  at-top 0.48
+  vc9               -2.6%
+  vc10              -5.6%
+  vc12              -8.9%
+  ax494             -0.9%
+  brake494          -0.5%
+  ax494_vc10        -7.0%
+  ax494_vc12       -10.7%
+  cap90             -2.8%
+  cap90_ax_vc10    -10.7%
+  known_mu1_all    -20.2%
+  known_mu08_all   -15.3%
+  phase1 line max offset 0.92 m, half width 1.10
+  line, same max offset as phase1 (0.92 m): base limits  -1.0% (lam 0.003); on ax494_vc10, against phase1 line  -0.9%; 5 of 5 valid
+  line, body 0.1 m inside the strip (0.84 m): base limits  -0.3% (lam 0.003); on ax494_vc10, against phase1 line  -0.1%; 5 of 5 valid
+  line, center of the car up to the edge (1.10 m): base limits  -2.7% (lam 0.003); on ax494_vc10, against phase1 line  -2.6%; 5 of 5 valid
+Silverstone
+  base 60.68s  at-top 0.61
+  vc9               -3.4%
+  vc10              -7.3%
+  vc12             -11.4%
+  ax494             -0.7%
+  brake494          -0.4%
+  ax494_vc10        -8.4%
+  ax494_vc12       -13.0%
+  cap90             -2.1%
+  cap90_ax_vc10    -11.6%
+  known_mu1_all    -19.2%
+  known_mu08_all   -15.5%
+  phase1 line max offset 0.94 m, half width 1.10
+  line, same max offset as phase1 (0.94 m): base limits  -0.8% (lam 0.003); on ax494_vc10, against phase1 line  -1.2%; 5 of 5 valid
+  line, body 0.1 m inside the strip (0.84 m): base limits  -0.2% (lam 0.003); on ax494_vc10, against phase1 line  -0.4%; 5 of 5 valid
+  line, center of the car up to the edge (1.10 m): base limits  -1.7% (lam 0.003); on ax494_vc10, against phase1 line  -2.1%; 5 of 5 valid
+Spielberg
+  base 45.03s  at-top 0.62
+  vc9               -3.6%
+  vc10              -7.9%
+  vc12             -12.9%
+  ax494             -0.8%
+  brake494          -0.4%
+  ax494_vc10        -9.2%
+  ax494_vc12       -14.8%
+  cap90             -2.0%
+  cap90_ax_vc10    -12.1%
+  known_mu1_all    -19.1%
+  known_mu08_all   -15.6%
+  phase1 line max offset 0.94 m, half width 1.10
+  line, same max offset as phase1 (0.94 m): base limits  +0.6% (lam 0.03); on ax494_vc10, against phase1 line  +0.4%; 5 of 5 valid
+  line, body 0.1 m inside the strip (0.84 m): base limits  +1.0% (lam 0.01); on ax494_vc10, against phase1 line  +1.0%; 5 of 5 valid
+  line, center of the car up to the edge (1.10 m): base limits  +0.0% (lam 0.003); on ax494_vc10, against phase1 line  +0.0%; 5 of 5 valid

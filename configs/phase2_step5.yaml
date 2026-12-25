@@ -1,0 +1,58 @@
+# Phase II, step 5: the final evaluation (docs/phase2_step5.md, pilot/final.py). Fixed before the final tracks were opened, and driven once.
+# Everything not named here (starts, draws, laps, friction, limits of the controllers) is that of configs/phase2.yaml and configs/phase1.yaml.
+
+groups:                                  # judged one by one; both have to pass
+  new:                                   # new geometry. These maps have no racing line: pilot.line makes L0 with its frozen rule
+    tracks: [Montreal, Shanghai]
+    directions: [forward, reverse]
+    line: generated
+  reverse:                               # known geometry, new direction: the test tracks of Phase I, which were driven forward there
+    tracks: [Budapest, Hockenheim, Melbourne, MexicoCity, MoscowRaceway, Nuerburgring, SaoPaulo, Sepang, Sochi, YasMarina]
+    directions: [reverse]
+    line: supplied
+
+rehearsal:                               # the same program on tracks that Phase II has used before; no result of it is a result of the evaluation
+  new: {tracks: [Silverstone], directions: [forward, reverse], line: generated}
+  reverse: {tracks: [Monza], directions: [reverse], line: supplied}
+  known: {tracks: [Spielberg], directions: [forward], line: supplied}    # has to give the saved runs of steps 1 and 2B-1 again
+
+arms:                                    # line, speed plan, and what each controller drives. L2 = 35 cm of room at every wall, frozen rule of step 2B-1
+  reference:                             # today's Phase I
+    line: L0
+    plan: v8.4_a4_b4
+    slip-rl: [laps, p2, stints, recovery, pushes]
+    slip-mpc: [laps, p2, stints]
+  candidate:                             # the selected configuration
+    line: L2
+    plan: v12_a4_b4
+    slip-rl: [laps, p2, stints, recovery, pushes]
+    slip-mpc: [laps, p2, stints]
+  slower:                                # for information: the plan asks for the gain at 10 m/s too
+    line: L2
+    plan: v10_a4_b4
+    slip-rl: [laps, p2, stints]
+  without_line:                          # for information: the selected speed on the Phase I line
+    line: L0
+    plan: v12_a4_b4
+    slip-rl: [laps, p2, stints]
+judged: ["slip-rl:0", "slip-rl:1", "slip-rl:2"]     # every seed has to meet every rule; candidate against reference, same seed
+
+pushes:                                  # while driving, sizes of step 1.5; for information
+  levels: [moderate, strong]
+  places: [straight, approach]
+cost:                                    # computing time per control step: one process, frozen solver code, one lap per track and direction
+  controllers: [slip-mpc, "slip-rl:2"]
+  mu_scale: 0.8
+
+rules:                                   # those of docs/phase2_plan.md and step 2B-1 on the validation tracks
+  max_increase_points: 1.0               # disturbed starts, P2-screened and P2-raw each
+  min_gain_percent: 5.0                  # flying laps
+  max_sd_rise_ms: 10.0                   # spread of the five flying laps: flagged, not judged
+  yaw_points: 1.0                        # "keeps yaw robustness": reported, not judged
+  bootstrap: 10000
+
+maps:                                    # the two maps that are not on this computer yet
+  source: https://github.com/TeoIlie/F1TENTH_Racetracks/releases/download/v1.4.0
+  sha256:
+    Montreal.tar.xz: a051bffbc768ec41a43d7da31a563e5138be4d7c6ecbd05919efa0fe6616fb10
+    Shanghai.tar.xz: 150bb48de9da0aa09c878021e4f7ac32733e368d67960c75b4b5b9a3d01398bc

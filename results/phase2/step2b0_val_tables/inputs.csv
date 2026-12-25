@@ -1,0 +1,13 @@
+plan,controller,input,percent
+v10_a4_b4,slip-rl:0,v,46.9
+v10_a4_b4_r35,slip-rl:0,v,46.49
+v14_a4_b4_r35,slip-rl:0,v,43.01
+v8.4_a4_b4,slip-rl:0,gap_left@0s,20.64
+v10_a4_b4,slip-rl:1,v,51.93
+v10_a4_b4_r35,slip-rl:1,v,51.19
+v14_a4_b4_r35,slip-rl:1,v,48.05
+v8.4_a4_b4,slip-rl:1,v,53.74
+v10_a4_b4,slip-rl:2,v,46.04
+v10_a4_b4_r35,slip-rl:2,v,45.62
+v14_a4_b4_r35,slip-rl:2,v,42.07
+v8.4_a4_b4,slip-rl:2,gap_left@0s,22.49

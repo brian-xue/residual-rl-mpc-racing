@@ -1,0 +1,129 @@
+kind,family,mu_scale,speed,runs_L0,runs_L1,runs_L2,failed_L0,failed_L1,failed_L2
+P2-raw,SlipMPC,0.6,8.4,150,150,150,18,8,9
+P2-raw,SlipMPC,0.6,10,150,150,150,24,14,14
+P2-raw,SlipMPC,0.6,12,150,150,150,35,25,24
+P2-raw,SlipMPC,0.6,14,150,150,150,46,39,38
+P2-raw,SlipMPC,0.65,8.4,150,150,150,5,1,0
+P2-raw,SlipMPC,0.65,10,150,150,150,7,1,0
+P2-raw,SlipMPC,0.65,12,150,150,150,15,4,3
+P2-raw,SlipMPC,0.65,14,150,150,150,25,13,12
+P2-raw,SlipMPC,0.8,8.4,150,150,150,4,0,0
+P2-raw,SlipMPC,0.8,10,150,150,150,5,0,0
+P2-raw,SlipMPC,0.8,12,150,150,150,10,1,1
+P2-raw,SlipMPC,0.8,14,150,150,150,10,1,1
+P2-raw,SlipMPC,1,8.4,150,150,150,5,0,0
+P2-raw,SlipMPC,1,10,150,150,150,7,0,0
+P2-raw,SlipMPC,1,12,150,150,150,8,1,1
+P2-raw,SlipMPC,1,14,150,150,150,9,1,2
+P2-raw,residual,0.6,8.4,450,450,450,23,10,8
+P2-raw,residual,0.6,10,450,450,450,28,13,10
+P2-raw,residual,0.6,12,450,450,450,40,20,18
+P2-raw,residual,0.6,14,450,450,450,52,30,27
+P2-raw,residual,0.65,8.4,450,450,450,14,2,2
+P2-raw,residual,0.65,10,450,450,450,21,3,3
+P2-raw,residual,0.65,12,450,450,450,33,8,8
+P2-raw,residual,0.65,14,450,450,450,40,13,13
+P2-raw,residual,0.8,8.4,450,450,450,11,0,0
+P2-raw,residual,0.8,10,450,450,450,12,0,0
+P2-raw,residual,0.8,12,450,450,450,21,2,1
+P2-raw,residual,0.8,14,450,450,450,20,1,1
+P2-raw,residual,1,8.4,450,450,450,13,0,0
+P2-raw,residual,1,10,450,450,450,17,0,0
+P2-raw,residual,1,12,450,450,450,23,0,0
+P2-raw,residual,1,14,450,450,450,25,2,1
+P2-screened,SlipMPC,0.6,8.4,150,150,150,15,10,11
+P2-screened,SlipMPC,0.6,10,150,150,150,24,16,16
+P2-screened,SlipMPC,0.6,12,150,150,150,34,24,23
+P2-screened,SlipMPC,0.6,14,150,150,150,44,38,37
+P2-screened,SlipMPC,0.65,8.4,150,150,150,3,1,0
+P2-screened,SlipMPC,0.65,10,150,150,150,3,1,0
+P2-screened,SlipMPC,0.65,12,150,150,150,8,3,2
+P2-screened,SlipMPC,0.65,14,150,150,150,17,11,10
+P2-screened,SlipMPC,0.8,8.4,150,150,150,1,0,0
+P2-screened,SlipMPC,0.8,10,150,150,150,1,0,0
+P2-screened,SlipMPC,0.8,12,150,150,150,3,1,1
+P2-screened,SlipMPC,0.8,14,150,150,150,4,1,1
+P2-screened,SlipMPC,1,8.4,150,150,150,2,0,0
+P2-screened,SlipMPC,1,10,150,150,150,2,0,0
+P2-screened,SlipMPC,1,12,150,150,150,2,0,0
+P2-screened,SlipMPC,1,14,150,150,150,2,0,1
+P2-screened,residual,0.6,8.4,450,450,450,14,10,8
+P2-screened,residual,0.6,10,450,450,450,19,13,10
+P2-screened,residual,0.6,12,450,450,450,30,17,15
+P2-screened,residual,0.6,14,450,450,450,37,24,21
+P2-screened,residual,0.65,8.4,450,450,450,5,2,2
+P2-screened,residual,0.65,10,450,450,450,7,3,3
+P2-screened,residual,0.65,12,450,450,450,11,6,6
+P2-screened,residual,0.65,14,450,450,450,15,10,10
+P2-screened,residual,0.8,8.4,450,450,450,2,0,0
+P2-screened,residual,0.8,10,450,450,450,1,0,0
+P2-screened,residual,0.8,12,450,450,450,3,2,1
+P2-screened,residual,0.8,14,450,450,450,2,1,1
+P2-screened,residual,1,8.4,450,450,450,4,0,0
+P2-screened,residual,1,10,450,450,450,4,0,0
+P2-screened,residual,1,12,450,450,450,4,0,0
+P2-screened,residual,1,14,450,450,450,5,1,1
+side pushes,SlipMPC,0.6,8.4,216,212,212,44,6,7
+side pushes,SlipMPC,0.6,10,212,216,216,115,87,86
+side pushes,SlipMPC,0.6,12,212,216,216,158,145,145
+side pushes,SlipMPC,0.6,14,212,216,216,177,170,173
+side pushes,SlipMPC,0.65,8.4,216,216,216,38,0,0
+side pushes,SlipMPC,0.65,10,216,216,216,70,7,6
+side pushes,SlipMPC,0.65,12,216,216,216,110,50,50
+side pushes,SlipMPC,0.65,14,216,216,216,132,77,77
+side pushes,SlipMPC,0.8,8.4,216,216,216,37,0,0
+side pushes,SlipMPC,0.8,10,216,216,216,43,1,1
+side pushes,SlipMPC,0.8,12,216,216,216,53,4,4
+side pushes,SlipMPC,0.8,14,216,216,216,57,4,4
+side pushes,SlipMPC,1,8.4,216,216,216,36,0,0
+side pushes,SlipMPC,1,10,216,216,216,40,0,0
+side pushes,SlipMPC,1,12,216,216,216,45,2,2
+side pushes,SlipMPC,1,14,216,216,216,46,2,2
+side pushes,residual,0.6,8.4,648,648,648,90,0,0
+side pushes,residual,0.6,10,648,648,648,166,60,62
+side pushes,residual,0.6,12,648,648,648,225,122,122
+side pushes,residual,0.6,14,648,648,648,250,138,135
+side pushes,residual,0.65,8.4,648,648,648,83,0,0
+side pushes,residual,0.65,10,648,648,648,130,20,20
+side pushes,residual,0.65,12,648,648,648,154,45,45
+side pushes,residual,0.65,14,648,648,648,163,50,50
+side pushes,residual,0.8,8.4,648,648,648,74,0,0
+side pushes,residual,0.8,10,648,648,648,92,0,0
+side pushes,residual,0.8,12,648,648,648,93,1,1
+side pushes,residual,0.8,14,644,648,648,102,1,1
+side pushes,residual,1,8.4,648,648,648,67,0,0
+side pushes,residual,1,10,648,648,648,71,0,0
+side pushes,residual,1,12,648,648,648,79,0,0
+side pushes,residual,1,14,648,648,644,78,0,0
+yaw pushes,SlipMPC,0.6,8.4,216,212,212,149,112,114
+yaw pushes,SlipMPC,0.6,10,212,216,216,184,175,175
+yaw pushes,SlipMPC,0.6,12,212,216,216,208,207,207
+yaw pushes,SlipMPC,0.6,14,212,216,216,210,212,212
+yaw pushes,SlipMPC,0.65,8.4,216,216,216,99,54,53
+yaw pushes,SlipMPC,0.65,10,216,216,216,160,136,136
+yaw pushes,SlipMPC,0.65,12,216,216,216,196,192,190
+yaw pushes,SlipMPC,0.65,14,216,216,216,201,201,200
+yaw pushes,SlipMPC,0.8,8.4,216,216,216,54,6,6
+yaw pushes,SlipMPC,0.8,10,216,216,216,91,50,49
+yaw pushes,SlipMPC,0.8,12,216,216,216,147,115,117
+yaw pushes,SlipMPC,0.8,14,216,216,216,159,127,129
+yaw pushes,SlipMPC,1,8.4,216,216,216,41,0,0
+yaw pushes,SlipMPC,1,10,216,216,216,62,4,4
+yaw pushes,SlipMPC,1,12,216,216,216,92,46,45
+yaw pushes,SlipMPC,1,14,216,216,216,111,73,71
+yaw pushes,residual,0.6,8.4,648,648,648,219,127,127
+yaw pushes,residual,0.6,10,648,648,648,447,404,407
+yaw pushes,residual,0.6,12,648,648,648,558,533,535
+yaw pushes,residual,0.6,14,648,648,648,587,568,570
+yaw pushes,residual,0.65,8.4,648,648,648,161,54,53
+yaw pushes,residual,0.65,10,648,648,648,375,295,302
+yaw pushes,residual,0.65,12,648,648,648,502,480,480
+yaw pushes,residual,0.65,14,648,648,648,539,511,512
+yaw pushes,residual,0.8,8.4,648,648,648,85,10,11
+yaw pushes,residual,0.8,10,648,648,648,214,115,112
+yaw pushes,residual,0.8,12,648,648,648,364,295,294
+yaw pushes,residual,0.8,14,644,648,648,411,350,348
+yaw pushes,residual,1,8.4,648,648,648,49,0,0
+yaw pushes,residual,1,10,648,648,648,115,35,36
+yaw pushes,residual,1,12,648,648,648,198,124,123
+yaw pushes,residual,1,14,648,648,644,247,168,165

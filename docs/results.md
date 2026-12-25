@@ -11,6 +11,7 @@ The project used several evaluation protocols over time. **Numbers from differen
 - [F. The steering residual under an identical plan](#f-the-steering-residual-under-an-identical-plan)
 - [G. Unseen tracks](#g-unseen-tracks)
 - [H. Perturbed starts](#h-perturbed-starts)
+- [I. A faster plan on a line with room (Phase II)](#i-a-faster-plan-on-a-line-with-room-phase-ii)
 - [Trade-offs](#trade-offs)
 - [How far to trust this](#how-far-to-trust-this)
 
@@ -145,6 +146,27 @@ Full record, including the faults during the run: [generalization_plan.md](gener
 
 P1 matches the training range for the sideways and heading offsets. Full record: [generalization_plan.md](generalization_plan.md).
 
+## I. A faster plan on a line with room (Phase II)
+
+*Protocol: Phase II's own ([benchmark](phase2_benchmark.md), [final protocol](phase2_step5.md#protocol)). Same car, MPC and frozen policy as in G. The candidate has a top speed of 12 m/s and a line with at least 35 cm of room at every wall. Each of the three seeds is compared with itself on the current controller's setting (8.4 m/s, Phase I line). Lap times are flying laps: five timed laps after a warm-up lap. Disturbed starts have offsets like P2 in H, 100 per track and direction and 3 s each. Yaw pushes turn the car while it drives.*
+
+| Residual, three seeds together, current controller → candidate | Ten tracks used for the choice | Final test: two new maps, both directions | Final test: the ten tracks of G in reverse |
+| --- | --- | --- | --- |
+| 12 m/s: faster by | 9.7 to 10.7% | 11.7 to 11.8% | 9.1 to 9.2% |
+| 12 m/s: unsafe laps | 0 → 0 of 360 | 0 → 0 of 144 | 0 → 6 of 360 |
+| 12 m/s: failed starts, raw | 112 → 50 of 3,000 | 14 → 22 of 1,200 | 80 → 52 of 3,000 |
+| 12 m/s: failed starts, screened | 36 → 31 of 3,000 | 7 → 22 of 1,200 | 43 → 47 of 3,000 |
+| 12 m/s: failed yaw pushes | 21 → 54% | 11 → 56% | 18 → 53% |
+| 12 m/s: seeds that meet all five safety and speed rules | 3 of 3 | 1 of 3 | 2 of 3 |
+| 10 m/s: faster by | 6.0 to 6.6% | 7.0% | 5.6% |
+| 10 m/s: seeds that meet all five rules | 3 of 3 | 3 of 3 | 3 of 3 |
+
+- **The candidate did not pass its final test, and the current controller stays.** Every seed had to meet every rule in both groups.
+- 10 m/s was driven in the final test for information only. The protocol ruled out choosing it afterwards.
+- *Screened* replaces starts that fail a [screen of six constant commands](phase2_benchmark.md) by others. It asks how well the controller recovers. *Raw* keeps every start and asks how well the whole car copes, its speed included.
+
+Full record: [phase2_step5.md](phase2_step5.md). Phase II as a whole: [phase2_summary.md](phase2_summary.md). Status: the gain in lap time is confirmed on tracks not used for the choice, the safety is not.
+
 ## Trade-offs
 
 | More of this | Costs this | Evidence |
@@ -153,10 +175,11 @@ P1 matches the training range for the sideways and heading offsets. Full record:
 | Lap time from a higher top speed | no measured safety cost with the residual; for SlipMPC alone the counts are too close to tell (5 against 3 unsafe of 176) | E |
 | Safety from the steering residual | tracking accuracy (RMS 2.4–6.3 cm against 2.0 cm) and smoothness (steering changes 17–26% larger) | G |
 | Lap time from the acceleration residual | the planner's limits: two seeds exceed the corner cap and the top speed, and the seeds disagree | D |
+| Lap time from 12 m/s on a line with room | safety on tracks where the old line already had room; and more than half of the pushes that turn the car end in a failure | I |
 
 ## How far to trust this
 
 - **Laps are not independent samples.** The simulator is deterministic, and laps from different starts drive the same corners. "5 of 145" means three places where SlipMPC fails, not five independent events. The same applies to the residual's zeros.
 - **Three seeds** show that a result repeats. They do not give a tight distribution.
-- **Ten new tracks, one car.** Same map family, track width and wall rule, same vehicle and tire law as in training, no sensor noise.
+- **22 tracks, one car.** All have been used by now. Same map family, track width and wall rule, same vehicle and tire law as in training, no sensor noise.
 - **Zero failures is a count, not a guarantee.** At μ/μ₀ 0.55, below the training range, every controller fails somewhere.

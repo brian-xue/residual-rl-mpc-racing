@@ -1,0 +1,13 @@
+family,plan,controller,reference,unsafe,unsafe_ref,laps_ok,screened,screened_ref,screened_ok,raw,raw_ref,raw_ok,screened_rate,lap_gain,failed_stints,failed_stints_ref,stints_ok,gain,cells,cells_total,missing,sd_rise_ms
+SlipMPC,v10_a4_b4,slip-mpc,slip-mpc,3,3,True,23,9,False,44,24,False,0.0575,6.485,1,1,True,6.487,15,16,Austin forward 0.6,-0.1954
+residual,v10_a4_b4,slip-rl:0,slip-rl:0,0,0,True,6,2,True,25,16,False,0.015,6.393,0,0,True,6.397,16,16,,-0.278
+residual,v10_a4_b4,slip-rl:1,slip-rl:1,0,0,True,10,4,False,32,19,False,0.025,6.379,0,0,True,6.38,16,16,,0.4467
+residual,v10_a4_b4,slip-rl:2,slip-rl:2,0,0,True,9,5,True,30,16,False,0.0225,6.387,0,0,True,6.391,16,16,,0.08791
+SlipMPC,v8.4_a4_b4_r35,slip-mpc,slip-mpc,0,3,True,4,9,True,7,24,True,0.01,-0.2546,0,1,True,-0.2572,15,16,Austin forward 0.6,-0.06384
+residual,v8.4_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,1,2,True,4,16,True,0.0025,-0.2595,0,0,True,-0.2595,16,16,,0.08926
+residual,v8.4_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,1,4,True,4,19,True,0.0025,-0.2547,0,0,True,-0.2585,16,16,,0.2979
+residual,v8.4_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,1,5,True,4,16,True,0.0025,-0.2523,0,0,True,-0.2548,16,16,,0.3371
+SlipMPC,v10_a4_b4_r35,slip-mpc,slip-mpc,0,3,True,10,9,True,14,24,True,0.025,6.183,0,1,True,6.185,15,16,Austin forward 0.6,-0.1649
+residual,v10_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,2,2,True,5,16,True,0.005,6.088,0,0,True,6.092,16,16,,-0.2245
+residual,v10_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,2,4,True,5,19,True,0.005,6.08,0,0,True,6.082,16,16,,0.3239
+residual,v10_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,2,5,True,5,16,True,0.005,6.089,0,0,True,6.092,16,16,,0.5433

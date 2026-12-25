@@ -1,0 +1,33 @@
+mu_scale,family,rules,among,plan,gain,unsafe,screened,raw
+0.6,SlipMPC,all,fixed plans,v8.4_a4_b4,0,3,3,4
+0.6,SlipMPC,all,all plans,v8.4_a4_b4,0,3,3,4
+0.6,SlipMPC,without P2-raw,fixed plans,v8.4_a4_b4,0,3,3,4
+0.6,SlipMPC,without P2-raw,all plans,v8.4_a4_b4,0,3,3,4
+0.6,residual,all,fixed plans,v8.4_a4_b4,0,0/0/0,0/0/1,1/1/1
+0.6,residual,all,all plans,v8.4_a4_b4,0,0/0/0,0/0/1,1/1/1
+0.6,residual,without P2-raw,fixed plans,f0.70_v10,2.866,0/0/0,1/1/1,3/5/4
+0.6,residual,without P2-raw,all plans,c0.70_v10,2.866,0/0/0,1/1/1,3/5/4
+0.65,SlipMPC,all,fixed plans,v8.4_a4_b4,0,0,3,10
+0.65,SlipMPC,all,all plans,c0.75_v8.4,0.3249,0,4,11
+0.65,SlipMPC,without P2-raw,fixed plans,f0.75_v10,4.728,0,4,13
+0.65,SlipMPC,without P2-raw,all plans,c0.70_v10_x,5.586,0,4,13
+0.65,residual,all,fixed plans,v8.4_a4_b4,0,0/0/0,0/2/2,7/9/8
+0.65,residual,all,all plans,c0.80_v8.4,1.588,0/0/0,1/3/3,8/10/9
+0.65,residual,without P2-raw,fixed plans,f0.70_v14,7.771,0/0/0,1/1/2,10/10/11
+0.65,residual,without P2-raw,all plans,f0.70_v14,7.771,0/0/0,1/1/2,10/10/11
+0.8,SlipMPC,all,fixed plans,v12_a4_b4,10.15,0,3,6
+0.8,SlipMPC,all,all plans,v12_a4_b4,10.15,0,3,6
+0.8,SlipMPC,without P2-raw,fixed plans,v12_a4_b4,10.15,0,3,6
+0.8,SlipMPC,without P2-raw,all plans,v12_a4_b4,10.15,0,3,6
+0.8,residual,all,fixed plans,v8.4_a4_b4,0,0/0/0,2/2/2,4/4/4
+0.8,residual,all,all plans,c0.65_v8.4,1.658,0/0/0,2/2/2,4/4/4
+0.8,residual,without P2-raw,fixed plans,v14_a4_b4,11.75,0/0/0,2/2/2,6/6/6
+0.8,residual,without P2-raw,all plans,c0.65_v14,13.97,0/0/0,2/3/3,6/7/7
+1,SlipMPC,all,fixed plans,v8.4_a4_b4,0,0,0,5
+1,SlipMPC,all,all plans,c0.56_v8.4,3.104,0,0,5
+1,SlipMPC,without P2-raw,fixed plans,v14_a4_b4,11.74,0,1,12
+1,SlipMPC,without P2-raw,all plans,c0.50_v14,12.9,0,1,12
+1,residual,all,fixed plans,v8.4_a4_b4,0,0/0/0,0/0/0,4/5/3
+1,residual,all,all plans,c0.65_v8.4,5.15,0/0/0,0/0/1,4/5/4
+1,residual,without P2-raw,fixed plans,f0.70_v14,7.739,0/0/0,0/0/1,10/11/13
+1,residual,without P2-raw,all plans,f0.70_v14,7.739,0/0/0,0/0/1,10/11/13

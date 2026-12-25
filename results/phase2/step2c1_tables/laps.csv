@@ -1,0 +1,5 @@
+family,error,laps,acts,failed_without,failed,new,rescued
+SlipMPC,+0.05,64,6,2,3,1,0
+SlipMPC,-0.05,64,6,2,4,2,0
+residual,+0.05,192,0,0,0,0,0
+residual,-0.05,192,0,0,0,0,0

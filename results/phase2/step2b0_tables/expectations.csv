@@ -1,0 +1,5 @@
+expectation,value,shown,text
+R1,0.2595,True,"slowest controller at 8.4 m/s on the new line, % slower"
+R2,,True,the residual passes at 10 m/s on the new line
+R3,87.5,True,% of the net drop in failed raw starts where the Phase I line is fast and near a wall
+R4,-10.31,True,"smallest improvement of any controller, points"

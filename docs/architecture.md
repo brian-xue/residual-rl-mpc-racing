@@ -40,6 +40,8 @@ flowchart LR
 | Policy files | [checkpoints.py](../pilot/checkpoints.py) |
 | Recording, drawing | [telemetry.py](../pilot/telemetry.py), [replay.py](../pilot/replay.py) |
 | Baseline checks | [baseline.py](../pilot/baseline.py) |
+| Phase II [benchmark](phase2_benchmark.md): scenarios and gate timing, scores and selection rules, policy-input and sector diagnostics, generated lines | [bench.py](../pilot/bench.py), [score.py](../pilot/score.py), [diagnostics.py](../pilot/diagnostics.py), [line.py](../pilot/line.py) |
+| Phase II experiments: [pushes while driving](phase2_step15.md), [speed plans that know the friction](phase2_step2a0.md), [a line with more room](phase2_step2b0.md), [three lines at four top speeds](phase2_step2b1.md), [recovery after a push](phase2_step2c0.md) (diagnostics only), [steering planned anew while the car skids](phase2_step2c1.md) (an experiment, no recommended controller uses it), [the final evaluation](phase2_step5.md) and the selected configuration as a file | [disturb.py](../pilot/disturb.py), [oracle.py](../pilot/oracle.py), [room.py](../pilot/room.py), [families.py](../pilot/families.py) and [fastmpc.py](../pilot/fastmpc.py), [recover.py](../pilot/recover.py), [replan.py](../pilot/replan.py), [final.py](../pilot/final.py) |
 
 ## The controller interface
 
@@ -61,6 +63,7 @@ class MyController:
 - **`ReferenceData`** holds what is known before the lap: the line, the speed plan and the wall distances.
 - **Neither contains the friction**, the simulator, or the plant's parameters. One caveat: a standard start is a steady cornering state computed at the true friction, so the *initial* steering angle depends on it slightly, as a measured steering angle would.
 - **`Command`** is a target steering angle [rad] and an acceleration [m/s²]. `LapSim` clips and rate-limits it and applies the actuator delay, for every controller alike. `Command.info` can carry diagnostics for the log.
+- **An external push** (a side force and a yaw moment) can be passed to `LapSim.advance_interval`, or to a whole run with `run(..., disturb=...)`. The controller is not told. It is off unless an experiment uses it.
 
 Pass the controller to the simulation:
 

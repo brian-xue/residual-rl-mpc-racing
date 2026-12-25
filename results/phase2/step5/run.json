@@ -1,0 +1,104 @@
+[
+ {
+  "part": "bench",
+  "line": "L0",
+  "git": {
+   "commit": "f49e148f962c9adef27ca850524819912ca3ff7a",
+   "modified": true
+  },
+  "changed_since_freeze": [],
+  "scenarios": "dc04ab933bb291f31341a5d5b10cc3caa6bf0ea4e758a72e94538c5b230a7d30",
+  "made": "2026-12-24T23:12:04",
+  "finished": "2026-12-24T23:42:28",
+  "rows": {
+   "laps": 1470,
+   "p2": 10080,
+   "recovery": 858,
+   "stints": 392,
+   "sectors": 31870,
+   "profile": 6374,
+   "inputs": 47880
+  },
+  "seconds": 1787,
+  "workers": 8,
+  "solver": "pilot.fastmpc"
+ },
+ {
+  "part": "bench",
+  "line": "L2",
+  "git": {
+   "commit": "f49e148f962c9adef27ca850524819912ca3ff7a",
+   "modified": true
+  },
+  "changed_since_freeze": [],
+  "scenarios": "dc04ab933bb291f31341a5d5b10cc3caa6bf0ea4e758a72e94538c5b230a7d30",
+  "made": "2026-12-24T23:12:04",
+  "finished": "2026-12-25T00:12:25",
+  "rows": {
+   "laps": 1470,
+   "p2": 10080,
+   "recovery": 858,
+   "stints": 392,
+   "sectors": 31780,
+   "profile": 6356,
+   "inputs": 47880
+  },
+  "seconds": 1797,
+  "workers": 8,
+  "solver": "pilot.fastmpc"
+ },
+ {
+  "part": "pushes",
+  "line": "L0",
+  "git": {
+   "commit": "f49e148f962c9adef27ca850524819912ca3ff7a",
+   "modified": true
+  },
+  "changed_since_freeze": [],
+  "scenarios": "dc04ab933bb291f31341a5d5b10cc3caa6bf0ea4e758a72e94538c5b230a7d30",
+  "made": "2026-12-24T23:12:04",
+  "finished": "2026-12-25T00:19:03",
+  "rows": {
+   "pushes": 11520
+  },
+  "seconds": 398,
+  "workers": 8,
+  "solver": "pilot.fastmpc"
+ },
+ {
+  "part": "pushes",
+  "line": "L2",
+  "git": {
+   "commit": "f49e148f962c9adef27ca850524819912ca3ff7a",
+   "modified": true
+  },
+  "changed_since_freeze": [],
+  "scenarios": "dc04ab933bb291f31341a5d5b10cc3caa6bf0ea4e758a72e94538c5b230a7d30",
+  "made": "2026-12-24T23:12:04",
+  "finished": "2026-12-25T00:26:52",
+  "rows": {
+   "pushes": 11520
+  },
+  "seconds": 469,
+  "workers": 8,
+  "solver": "pilot.fastmpc"
+ },
+ {
+  "part": "cost",
+  "line": "",
+  "git": {
+   "commit": "f49e148f962c9adef27ca850524819912ca3ff7a",
+   "modified": true
+  },
+  "changed_since_freeze": [],
+  "scenarios": "dc04ab933bb291f31341a5d5b10cc3caa6bf0ea4e758a72e94538c5b230a7d30",
+  "made": "2026-12-24T23:12:04",
+  "finished": "2026-12-25T00:29:03",
+  "rows": {
+   "cost": 56
+  },
+  "seconds": 114,
+  "workers": 1,
+  "solver": "pilot.mpc"
+ }
+]

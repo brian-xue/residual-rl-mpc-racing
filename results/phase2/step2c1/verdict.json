@@ -1,0 +1,17 @@
+{
+ "met": false,
+ "errors": [
+  {
+   "error": -0.05,
+   "saved": 108,
+   "lost": 7,
+   "met": false
+  },
+  {
+   "error": 0.05,
+   "saved": 112,
+   "lost": 8,
+   "met": false
+  }
+ ]
+}

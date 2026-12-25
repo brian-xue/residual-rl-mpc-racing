@@ -1,0 +1,78 @@
+kind,family,n,count,percent,lo,hi
+steering,all,173,117,67.63,60.47,75.46
+steering,SlipMPC,83,52,62.65,49.49,75.56
+steering,residual,90,65,72.22,61.25,82.22
+steering,8.4 m/s,33,27,81.82,68.57,94.12
+steering,10 m/s,44,35,79.55,67.44,89.8
+steering,12 m/s,48,29,60.42,46.67,72.55
+steering,14 m/s,48,26,54.17,40.38,67.44
+steering,friction 0.6,48,21,43.75,32.14,57.45
+steering,friction 0.65,48,27,56.25,40.82,70.73
+steering,friction 0.8,45,39,86.67,75.61,95.83
+steering,friction 1,32,30,93.75,84.85,100
+anything,all,173,131,75.72,69.19,82.39
+anything,SlipMPC,83,57,68.67,56.25,80.52
+anything,residual,90,74,82.22,75.58,88.54
+anything,8.4 m/s,33,31,93.94,85.19,100
+anything,10 m/s,44,37,84.09,72.73,94
+anything,12 m/s,48,33,68.75,54.55,81.48
+anything,14 m/s,48,30,62.5,47.37,76.6
+anything,friction 0.6,48,24,50,36.96,64.58
+anything,friction 0.65,48,31,64.58,50.98,78.43
+anything,friction 0.8,45,44,97.78,92.5,100
+anything,friction 1,32,32,100,100,100
+search_steer,all,173,115,66.47,59.59,73.99
+search_steer,SlipMPC,83,52,62.65,49.49,75.56
+search_steer,residual,90,63,70,59.78,79.55
+search_steer,8.4 m/s,33,27,81.82,68.57,94.12
+search_steer,10 m/s,44,34,77.27,63.83,88.89
+search_steer,12 m/s,48,29,60.42,46.67,72.55
+search_steer,14 m/s,48,25,52.08,39.13,64.81
+search_steer,friction 0.6,48,20,41.67,30.43,54.84
+search_steer,friction 0.65,48,26,54.17,39.53,68.42
+search_steer,friction 0.8,45,39,86.67,75.61,95.83
+search_steer,friction 1,32,30,93.75,84.85,100
+search_both,all,173,114,65.9,59.09,73.15
+search_both,SlipMPC,83,48,57.83,45.83,69.41
+search_both,residual,90,66,73.33,66.34,80.9
+search_both,8.4 m/s,33,29,87.88,76.92,97.06
+search_both,10 m/s,44,32,72.73,60,85
+search_both,12 m/s,48,26,54.17,41.67,65.12
+search_both,14 m/s,48,27,56.25,40.43,71.43
+search_both,friction 0.6,48,16,33.33,24.56,44.68
+search_both,friction 0.65,48,26,54.17,40.91,68.09
+search_both,friction 0.8,45,41,91.11,82.22,97.92
+search_both,friction 1,32,31,96.88,90.91,100
+search_instant,all,173,167,96.53,93.33,98.92
+search_instant,SlipMPC,83,81,97.59,93.83,100
+search_instant,residual,90,86,95.56,90,100
+search_instant,8.4 m/s,33,33,100,100,100
+search_instant,10 m/s,44,44,100,100,100
+search_instant,12 m/s,48,46,95.83,88.89,100
+search_instant,14 m/s,48,44,91.67,82.93,98.11
+search_instant,friction 0.6,48,46,95.83,88.57,100
+search_instant,friction 0.65,48,44,91.67,80.95,100
+search_instant,friction 0.8,45,45,100,100,100
+search_instant,friction 1,32,32,100,100,100
+at_push,all,173,149,86.13,79.79,92.13
+at_push,SlipMPC,83,70,84.34,75,92.5
+at_push,residual,90,79,87.78,82.18,93.83
+at_push,8.4 m/s,33,33,100,100,100
+at_push,10 m/s,44,41,93.18,82.93,100
+at_push,12 m/s,48,37,77.08,65,88
+at_push,14 m/s,48,38,79.17,64.29,92.98
+at_push,friction 0.6,48,32,66.67,53.45,81.08
+at_push,friction 0.65,48,42,87.5,76.6,96.23
+at_push,friction 0.8,45,43,95.56,89.36,100
+at_push,friction 1,32,32,100,100,100
+foreseen,all,173,153,88.44,83.82,92.81
+foreseen,SlipMPC,83,68,81.93,73.33,89.77
+foreseen,residual,90,85,94.44,90.1,98.08
+foreseen,8.4 m/s,33,33,100,100,100
+foreseen,10 m/s,44,43,97.73,93.1,100
+foreseen,12 m/s,48,41,85.42,74.51,95.12
+foreseen,14 m/s,48,36,75,63.04,86.67
+foreseen,friction 0.6,48,36,75,62.96,87.8
+foreseen,friction 0.65,48,40,83.33,73.91,92
+foreseen,friction 0.8,45,45,100,100,100
+foreseen,friction 1,32,32,100,100,100

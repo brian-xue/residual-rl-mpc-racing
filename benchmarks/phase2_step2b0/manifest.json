@@ -1,0 +1,224 @@
+{
+ "name": "phase2-step2b0",
+ "created": "2026-12-24",
+ "git": {
+  "commit": "8632c3f61a48d2e8dc3e2160bde8c63b123fa1cb",
+  "modified": true
+ },
+ "settings": {
+  "tracks": [
+   "Austin",
+   "Catalunya",
+   "Silverstone",
+   "Spielberg"
+  ],
+  "plans": [
+   "v8.4_a4_b4",
+   "v10_a4_b4"
+  ],
+  "suffix": "r35",
+  "line": {
+   "room_m": 0.35,
+   "fast_plan": "v10_a4_b4",
+   "ahead_m": 10.0,
+   "spare_m": 0.02,
+   "edge_m": 0.1,
+   "pull": 0.001
+  },
+  "min_gain_percent": 3.0,
+  "expectations": {
+   "max_slower_percent": 0.5,
+   "min_share_percent": 80.0,
+   "material_points": 1.0
+  },
+  "more_starts": {
+   "per_track": 16,
+   "mu_scale": 0.6
+  },
+  "pushes": [
+   "moderate",
+   "strong"
+  ]
+ },
+ "geometry": [
+  {
+   "track": "Austin",
+   "new": {
+    "length_m": 406.0326759715166,
+    "plan_time_v8.4_a4_b4": 60.43028818968342,
+    "plan_time_v10_a4_b4": 57.61375015968948,
+    "fast_share": 0.5827586206896552,
+    "room_fast_min": 0.37,
+    "near_fast_share": 0.0,
+    "room_elsewhere_min": 0.1,
+    "near_elsewhere_share": 0.14403778040141677,
+    "kappa_max": 0.44462388369721173,
+    "off_track": 0,
+    "tires_off": 0,
+    "wall_contacts": 0
+   },
+   "phase1": {
+    "length_m": 406.28633402746027,
+    "plan_time_v8.4_a4_b4": 60.26875046441024,
+    "plan_time_v10_a4_b4": 57.43913833199173,
+    "fast_share": 0.5835589465911888,
+    "room_fast_min": 0.09000000000000001,
+    "near_fast_share": 0.6149304091100801,
+    "room_elsewhere_min": 0.09000000000000001,
+    "near_elsewhere_share": 0.16371158392434987,
+    "kappa_max": 0.44579420437776085,
+    "off_track": 0,
+    "tires_off": 0,
+    "wall_contacts": 0
+   },
+   "shift_max_m": 0.35100396873594214,
+   "shift_mean_m": 0.12322523746019608,
+   "moved_share": 0.6120137863121615,
+   "starts_beyond_the_rules": {}
+  },
+  {
+   "track": "Catalunya",
+   "new": {
+    "length_m": 403.0766598600154,
+    "plan_time_v8.4_a4_b4": 56.55560297215111,
+    "plan_time_v10_a4_b4": 53.383301026567004,
+    "fast_share": 0.679980153807988,
+    "room_fast_min": 0.37,
+    "near_fast_share": 0.0,
+    "room_elsewhere_min": 0.31,
+    "near_elsewhere_share": 0.017054263565891473,
+    "kappa_max": 0.35107244293928785,
+    "off_track": 0,
+    "tires_off": 0,
+    "wall_contacts": 0
+   },
+   "phase1": {
+    "length_m": 403.7427146232428,
+    "plan_time_v8.4_a4_b4": 56.525591159573665,
+    "plan_time_v10_a4_b4": 53.339715596003614,
+    "fast_share": 0.6816943274708942,
+    "room_fast_min": 0.22999999999999998,
+    "near_fast_share": 0.470203488372093,
+    "room_elsewhere_min": 0.22999999999999998,
+    "near_elsewhere_share": 0.031906614785992216,
+    "kappa_max": 0.34763700324909624,
+    "off_track": 0,
+    "tires_off": 0,
+    "wall_contacts": 0
+   },
+   "shift_max_m": 0.14977784854743806,
+   "shift_mean_m": 0.06095005756974617,
+   "moved_share": 0.8052527254707631,
+   "starts_beyond_the_rules": {}
+  },
+  {
+   "track": "Silverstone",
+   "new": {
+    "length_m": 444.9275081741677,
+    "plan_time_v8.4_a4_b4": 60.793902594555206,
+    "plan_time_v10_a4_b4": 56.43158193533459,
+    "fast_share": 0.7768037761294673,
+    "room_fast_min": 0.37,
+    "near_fast_share": 0.0,
+    "room_elsewhere_min": 0.12000000000000001,
+    "near_elsewhere_share": 0.025176233635448138,
+    "kappa_max": 0.4273891710269533,
+    "off_track": 0,
+    "tires_off": 0,
+    "wall_contacts": 0
+   },
+   "phase1": {
+    "length_m": 446.0491334777458,
+    "plan_time_v8.4_a4_b4": 60.68040049333999,
+    "plan_time_v10_a4_b4": 56.270827379456605,
+    "fast_share": 0.7854260089686098,
+    "room_fast_min": 0.09000000000000001,
+    "near_fast_share": 0.46674279189266343,
+    "room_elsewhere_min": 0.1,
+    "near_elsewhere_share": 0.0522466039707419,
+    "kappa_max": 0.42582969187474223,
+    "off_track": 0,
+    "tires_off": 0,
+    "wall_contacts": 0
+   },
+   "shift_max_m": 0.2937961410013272,
+   "shift_mean_m": 0.13881177188735894,
+   "moved_share": 0.8726457399103139,
+   "starts_beyond_the_rules": {}
+  },
+  {
+   "track": "Spielberg",
+   "new": {
+    "length_m": 337.4246579991924,
+    "plan_time_v8.4_a4_b4": 45.257783079568384,
+    "plan_time_v10_a4_b4": 41.714130349867986,
+    "fast_share": 0.7969768820391228,
+    "room_fast_min": 0.37,
+    "near_fast_share": 0.0,
+    "room_elsewhere_min": 0.1,
+    "near_elsewhere_share": 0.12700729927007298,
+    "kappa_max": 0.4030313084557215,
+    "off_track": 0,
+    "tires_off": 0,
+    "wall_contacts": 0
+   },
+   "phase1": {
+    "length_m": 338.07350714950263,
+    "plan_time_v8.4_a4_b4": 45.0265283401755,
+    "plan_time_v10_a4_b4": 41.45642247925595,
+    "fast_share": 0.8000591540964211,
+    "room_fast_min": 0.09000000000000001,
+    "near_fast_share": 0.5238447319778189,
+    "room_elsewhere_min": 0.09000000000000001,
+    "near_elsewhere_share": 0.14940828402366865,
+    "kappa_max": 0.3874289296635316,
+    "off_track": 0,
+    "tires_off": 0,
+    "wall_contacts": 0
+   },
+   "shift_max_m": 0.3359246508877917,
+   "shift_mean_m": 0.1537680800357945,
+   "moved_share": 0.9142011834319527,
+   "starts_beyond_the_rules": {}
+  }
+ ],
+ "sha256": {
+  "Austin.csv": "cfa9669865b3291da337f24f663883d8bee23962845389d54a3a1f0f78425490",
+  "Catalunya.csv": "df6e87d51e4e5a9760114b8513a6b60043455160400332a15a081dce7df8c310",
+  "Silverstone.csv": "0efe1cba2baf0cc9d4eb34f9392d0da84c023ab2bdb739d47fc726bd81e0d39d",
+  "Spielberg.csv": "5f0436c9e756290e6704bde4beeb974d75f62a45edfe13e58ffc1ca93f703f2e",
+  "configs/phase2_step2b0.yaml": "881fc25dd0bc53485a149177dce35901882ca815f11016e7061313c7dc31a5ea",
+  "pilot/room.py": "0774958f5adbd893d70d421c1adac3fde3a4e01fa235de01c9b68402204f4ab3",
+  "pilot/bench.py": "78e1f4e6e7fccb4930d3165f770580b0b733b29075950f107abc2c4a75041a30",
+  "pilot/score.py": "1faa8c4ccfd9e87d9282cbd63a4341bbfca920698ca64354d4092b1e6d3b81b4",
+  "pilot/diagnostics.py": "2358b646bdc784a59bbb9d1ee301d2c963fe5a1508a2d5650114574b541223ba",
+  "pilot/line.py": "c036887a99728f833c439264869cefe9aba9fd17a7965e13e318966bb78ef46e",
+  "pilot/closedloop.py": "e81a0169b589b036cdf76c3242655b9b6fee23c7acd41493a6dfed0a243593df",
+  "pilot/control.py": "ae8f77d73d057c86f0cca2a4d757f88d105c60e79890cf8957e6810450949048",
+  "pilot/runner.py": "c67d3fa6d2204262c2f0fbea50b8b2e429b779b3bdbe8f7dfd496830a5ced69b",
+  "pilot/mpc.py": "da12ed99f3571074a2e53a748b4776c89db0d05e06b53d80629ce583dcc5b860",
+  "pilot/reference.py": "b9f7a105d4e76f8e2d17378b3ec3625ec855cd3aafa5a2fa60ac2149911a8c25",
+  "pilot/residual_env.py": "e1f85d5e83235649c6fc837843874e52fdfd65079340fc6d9660525d9bfab828",
+  "pilot/tires.py": "817ca2577cb8d300f0eea929ebf3e3d458de2730804c84ba356e9d7c461a033d",
+  "pilot/trim.py": "ab19ef82cf482d7bba5238152ca1b49b85590d240762bd09849ae5a51fbed656",
+  "pilot_core/src/kernel.rs": "fef2dd38dd9693693f3c273ddc9230e5bdc64c92680295fa0ce47c1a30b5c959",
+  "uv.lock": "3f2781b0f203375f8495d5bb46924e67e584d5bd9a2ba568399ddec05735ee70",
+  "configs/phase2_step15.yaml": "26a20a1fd3e34bfbfe167744c0c4830637577d00ae39e00d5c479920c8417767",
+  "configs/phase2.yaml": "ff4bfa6c495bfd7a50f9bf7d1b547e9588a202d7cd9e019db191ec39838970a6",
+  "configs/phase1.yaml": "b0f33d265c03e442ae85226edc63db7e82325c32a9f1ef26fa577d179f19899a",
+  "pilot/disturb.py": "4f4e42f27320f413b656faf38e4f88aae902d92583a33fb5d9813aade9b9b69d",
+  "benchmarks/phase2_v2/manifest.json": "6bcafab901808cc688abb500936f6ebc09dddfa1e25b1f195c5aec0495a14b79",
+  "benchmarks/phase2_step15/manifest.json": "fbe64fdd0349172d8b79e6f986be0d2289d1228ea0663070737b38b14e4691dc"
+ },
+ "versions": {
+  "gymkhana": "1.2.0",
+  "gymnasium": "0.29.1",
+  "numpy": "2.4.6",
+  "osqp": "1.1.3",
+  "scipy": "1.17.1",
+  "shapely": "2.2.0",
+  "stable-baselines3": "2.9.2",
+  "torch": "2.15.0",
+  "pilot-core": "0.1.0"
+ }
+}

@@ -1,0 +1,31 @@
+where,comparison,controller,pairs,failed_ref,failed,points,lo,hi,kind
+straight and approach,"10 m/s on the new line, against Phase I",slip-mpc,864,17.94,11,-6.944,-14.12,0.2315,side
+straight and approach,"10 m/s on the new line, against Phase I",slip-rl:0,864,10.53,4.282,-6.25,-11.23,-1.157,side
+straight and approach,"10 m/s on the new line, against Phase I",slip-rl:1,864,9.838,4.282,-5.556,-12.27,0.6944,side
+straight and approach,"10 m/s on the new line, against Phase I",slip-rl:2,864,15.97,0.6944,-15.28,-21.76,-9.028,side
+straight and approach,"10 m/s on the new line, against Phase I",residual,2592,12.11,3.086,-9.028,-14.54,-3.549,side
+straight and approach,"10 m/s on the Phase I line, against Phase I",slip-mpc,860,17.91,31.16,13.26,10.4,16.44,side
+straight and approach,"10 m/s on the Phase I line, against Phase I",slip-rl:0,864,10.53,17.13,6.597,3.704,9.722,side
+straight and approach,"10 m/s on the Phase I line, against Phase I",slip-rl:1,864,9.838,15.39,5.556,2.778,8.333,side
+straight and approach,"10 m/s on the Phase I line, against Phase I",slip-rl:2,864,15.97,20.6,4.63,2.662,6.829,side
+straight and approach,"10 m/s on the Phase I line, against Phase I",residual,2592,12.11,17.71,5.594,3.704,7.562,side
+straight and approach,"new line instead of the Phase I line, at 10 m/s",slip-mpc,860,31.16,10.93,-20.23,-26.05,-14.7,side
+straight and approach,"new line instead of the Phase I line, at 10 m/s",slip-rl:0,864,17.13,4.282,-12.85,-17.36,-8.565,side
+straight and approach,"new line instead of the Phase I line, at 10 m/s",slip-rl:1,864,15.39,4.282,-11.11,-15.97,-6.713,side
+straight and approach,"new line instead of the Phase I line, at 10 m/s",slip-rl:2,864,20.6,0.6944,-19.91,-25.81,-14,side
+straight and approach,"new line instead of the Phase I line, at 10 m/s",residual,2592,17.71,3.086,-14.62,-19.14,-10.22,side
+straight and approach,"10 m/s on the new line, against Phase I",slip-mpc,864,39.7,42.25,2.546,-2.662,7.986,yaw
+straight and approach,"10 m/s on the new line, against Phase I",slip-rl:0,864,17.94,41.9,23.96,17.48,29.98,yaw
+straight and approach,"10 m/s on the new line, against Phase I",slip-rl:1,864,20.25,30.56,10.3,3.819,16.55,yaw
+straight and approach,"10 m/s on the new line, against Phase I",slip-rl:2,864,21.3,25.81,4.514,-2.315,11.23,yaw
+straight and approach,"10 m/s on the new line, against Phase I",residual,2592,19.83,32.75,12.92,7.022,18.67,yaw
+straight and approach,"10 m/s on the Phase I line, against Phase I",slip-mpc,860,39.42,57.79,18.37,15.86,21.07,yaw
+straight and approach,"10 m/s on the Phase I line, against Phase I",slip-rl:0,864,17.94,47.45,29.51,24.65,34.14,yaw
+straight and approach,"10 m/s on the Phase I line, against Phase I",slip-rl:1,864,20.25,42.71,22.45,18.98,25.93,yaw
+straight and approach,"10 m/s on the Phase I line, against Phase I",slip-rl:2,864,21.3,43.06,21.76,19.21,24.54,yaw
+straight and approach,"10 m/s on the Phase I line, against Phase I",residual,2592,19.83,44.41,24.58,21.57,27.58,yaw
+straight and approach,"new line instead of the Phase I line, at 10 m/s",slip-mpc,860,57.79,42.09,-15.7,-19.53,-11.8,yaw
+straight and approach,"new line instead of the Phase I line, at 10 m/s",slip-rl:0,864,47.45,41.9,-5.556,-9.144,-1.968,yaw
+straight and approach,"new line instead of the Phase I line, at 10 m/s",slip-rl:1,864,42.71,30.56,-12.15,-15.97,-8.449,yaw
+straight and approach,"new line instead of the Phase I line, at 10 m/s",slip-rl:2,864,43.06,25.81,-17.25,-22.34,-12.27,yaw
+straight and approach,"new line instead of the Phase I line, at 10 m/s",residual,2592,44.41,32.75,-11.65,-15.12,-8.295,yaw

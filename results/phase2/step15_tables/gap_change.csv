@@ -1,0 +1,9 @@
+seed,plan,pairs,points,lo,hi,shown
+slip-rl:0,v10_a4_b4,3168,1.547,-0.2855,3.54,False
+slip-rl:0,v14_a4_b4,3128,2.27,-0.1603,4.715,False
+slip-rl:1,v10_a4_b4,3176,2.802,1.188,4.471,True
+slip-rl:1,v14_a4_b4,3128,2.398,0,4.791,False
+slip-rl:2,v10_a4_b4,3176,2.613,1.281,4.093,True
+slip-rl:2,v14_a4_b4,3128,3.389,2.115,4.577,True
+all seeds,v10_a4_b4,9520,2.321,0.8436,3.911,True
+all seeds,v14_a4_b4,9384,2.685,0.8182,4.484,True

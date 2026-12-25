@@ -1,0 +1,7 @@
+plan,family,passes,fails,worst_gain,more_screened,more_raw
+v10_a4_b4,SlipMPC,False,"P2-screened, P2-raw",6.487,14,20
+v10_a4_b4,residual,False,"P2-screened, P2-raw",6.38,6,14
+v8.4_a4_b4_r35,SlipMPC,True,,-0.2572,-5,-17
+v8.4_a4_b4_r35,residual,True,,-0.2595,-1,-12
+v10_a4_b4_r35,SlipMPC,True,,6.185,1,-10
+v10_a4_b4_r35,residual,True,,6.082,0,-11

@@ -1,0 +1,4 @@
+point,line,speed,why
+conservative,L1,8.4,nothing above 8.4 m/s keeps yaw robustness; fewest failed yaw pushes at 8.4 m/s
+balanced,L2,12,fastest eligible configuration
+aggressive,L0,14,fastest with every normal lap and flying lap safe

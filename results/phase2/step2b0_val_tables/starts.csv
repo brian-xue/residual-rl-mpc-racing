@@ -1,0 +1,601 @@
+track,scenario,fast,room_old,room_new,kind
+BrandsHatch,0,True,0.84,0.85,"fast, no wall near"
+BrandsHatch,1,True,0.28,0.37,"fast, wall near"
+BrandsHatch,2,True,0.28,0.37,"fast, wall near"
+BrandsHatch,3,False,0.29,0.37,not faster
+BrandsHatch,4,False,1.5,1.5,not faster
+BrandsHatch,5,False,1.5,1.5,not faster
+BrandsHatch,6,False,0.32,0.37,not faster
+BrandsHatch,7,False,0.32,0.32,not faster
+BrandsHatch,8,True,0.73,0.76,"fast, no wall near"
+BrandsHatch,9,True,1.5,1.5,"fast, no wall near"
+BrandsHatch,10,False,1.5,1.5,not faster
+BrandsHatch,11,True,0.27,0.37,"fast, wall near"
+BrandsHatch,12,True,0.28,0.37,"fast, wall near"
+BrandsHatch,13,True,1.5,1.5,"fast, no wall near"
+BrandsHatch,14,False,1.5,1.5,not faster
+BrandsHatch,15,True,0.29,0.37,"fast, wall near"
+BrandsHatch,16,True,0.28,0.37,"fast, wall near"
+BrandsHatch,17,True,1.5,1.5,"fast, no wall near"
+BrandsHatch,18,True,0.29,0.37,"fast, wall near"
+BrandsHatch,19,False,0.28,0.37,not faster
+BrandsHatch,20,True,0.28,0.37,"fast, wall near"
+BrandsHatch,21,False,0.28,0.37,not faster
+BrandsHatch,22,True,0.29,0.37,"fast, wall near"
+BrandsHatch,23,False,0.38,0.42,not faster
+BrandsHatch,24,False,1.5,1.5,not faster
+BrandsHatch,25,True,0.27,0.37,"fast, wall near"
+BrandsHatch,26,False,1.5,1.5,not faster
+BrandsHatch,27,True,0.29,0.37,"fast, wall near"
+BrandsHatch,28,False,0.29,0.37,not faster
+BrandsHatch,29,True,0.28,0.37,"fast, wall near"
+BrandsHatch,30,True,0.29,0.37,"fast, wall near"
+BrandsHatch,31,True,0.29,0.37,"fast, wall near"
+BrandsHatch,32,False,1.5,1.5,not faster
+BrandsHatch,33,True,0.28,0.37,"fast, wall near"
+BrandsHatch,34,False,1.5,1.5,not faster
+BrandsHatch,35,False,1.5,1.5,not faster
+BrandsHatch,36,True,0.47,0.51,"fast, no wall near"
+BrandsHatch,37,False,1.5,1.5,not faster
+BrandsHatch,38,False,0.5,0.56,not faster
+BrandsHatch,39,True,0.34,0.42,"fast, wall near"
+BrandsHatch,40,False,1.5,1.5,not faster
+BrandsHatch,41,False,0.3,0.38,not faster
+BrandsHatch,42,False,0.28,0.37,not faster
+BrandsHatch,43,False,0.29,0.37,not faster
+BrandsHatch,44,False,0.29,0.37,not faster
+BrandsHatch,45,True,0.29,0.37,"fast, wall near"
+BrandsHatch,46,False,1.5,1.5,not faster
+BrandsHatch,47,True,1.5,1.5,"fast, no wall near"
+BrandsHatch,48,True,0.35,0.4,"fast, no wall near"
+BrandsHatch,49,True,0.27,0.37,"fast, wall near"
+BrandsHatch,50,False,0.28,0.38,not faster
+BrandsHatch,51,True,0.28,0.37,"fast, wall near"
+BrandsHatch,52,True,1.5,1.5,"fast, no wall near"
+BrandsHatch,53,False,0.29,0.37,not faster
+BrandsHatch,54,True,0.28,0.37,"fast, wall near"
+BrandsHatch,55,True,0.49,0.53,"fast, no wall near"
+BrandsHatch,56,False,0.29,0.37,not faster
+BrandsHatch,57,True,1.24,1.5,"fast, no wall near"
+BrandsHatch,58,True,0.28,0.37,"fast, wall near"
+BrandsHatch,59,False,0.29,0.37,not faster
+BrandsHatch,60,False,1.5,1.5,not faster
+BrandsHatch,61,False,1.5,1.5,not faster
+BrandsHatch,62,True,0.29,0.37,"fast, wall near"
+BrandsHatch,63,True,0.29,0.37,"fast, wall near"
+BrandsHatch,64,False,1.5,1.5,not faster
+BrandsHatch,65,False,1.5,1.5,not faster
+BrandsHatch,66,True,0.29,0.37,"fast, wall near"
+BrandsHatch,67,False,0.29,0.37,not faster
+BrandsHatch,68,False,1.5,1.5,not faster
+BrandsHatch,69,True,0.29,0.37,"fast, wall near"
+BrandsHatch,70,False,0.32,0.39,not faster
+BrandsHatch,71,False,1.5,1.5,not faster
+BrandsHatch,72,False,1.5,1.5,not faster
+BrandsHatch,73,False,1.5,1.5,not faster
+BrandsHatch,74,True,0.54,0.57,"fast, no wall near"
+BrandsHatch,75,True,0.28,0.37,"fast, wall near"
+BrandsHatch,76,False,0.29,0.37,not faster
+BrandsHatch,77,True,0.28,0.37,"fast, wall near"
+BrandsHatch,78,False,0.33,0.33,not faster
+BrandsHatch,79,False,0.32,0.32,not faster
+BrandsHatch,80,True,0.27,0.37,"fast, wall near"
+BrandsHatch,81,False,0.29,0.37,not faster
+BrandsHatch,82,False,1.5,1.5,not faster
+BrandsHatch,83,True,0.4,0.44,"fast, no wall near"
+BrandsHatch,84,True,0.3,0.38,"fast, wall near"
+BrandsHatch,85,False,1.5,1.5,not faster
+BrandsHatch,86,True,0.29,0.37,"fast, wall near"
+BrandsHatch,87,True,0.28,0.37,"fast, wall near"
+BrandsHatch,88,True,1.5,1.5,"fast, no wall near"
+BrandsHatch,89,True,1.5,1.5,"fast, no wall near"
+BrandsHatch,90,True,0.35,0.42,"fast, no wall near"
+BrandsHatch,91,True,0.43,0.47,"fast, no wall near"
+BrandsHatch,92,False,1.5,1.5,not faster
+BrandsHatch,93,True,0.35,0.41,"fast, no wall near"
+BrandsHatch,94,True,0.28,0.37,"fast, wall near"
+BrandsHatch,95,True,0.28,0.37,"fast, wall near"
+BrandsHatch,96,True,0.28,0.37,"fast, wall near"
+BrandsHatch,97,True,0.28,0.37,"fast, wall near"
+BrandsHatch,98,False,0.32,0.32,not faster
+BrandsHatch,99,False,0.32,0.37,not faster
+Monza,0,False,0.09,0.28,not faster
+Monza,1,True,0.09,0.37,"fast, wall near"
+Monza,2,True,0.1,0.37,"fast, wall near"
+Monza,3,True,0.09,0.38,"fast, wall near"
+Monza,4,False,0.13,0.38,not faster
+Monza,5,False,0.09,0.28,not faster
+Monza,6,True,0.12,0.38,"fast, wall near"
+Monza,7,True,0.09,0.37,"fast, wall near"
+Monza,8,True,0.11,0.38,"fast, wall near"
+Monza,9,False,1.5,1.5,not faster
+Monza,10,False,0.26,0.48,not faster
+Monza,11,True,0.09,0.37,"fast, wall near"
+Monza,12,True,0.09,0.38,"fast, wall near"
+Monza,13,True,0.14,0.38,"fast, wall near"
+Monza,14,False,0.14,0.38,not faster
+Monza,15,True,0.14,0.41,"fast, wall near"
+Monza,16,True,0.09,0.38,"fast, wall near"
+Monza,17,True,0.32,0.47,"fast, wall near"
+Monza,18,False,1.5,1.5,not faster
+Monza,19,False,1.5,1.5,not faster
+Monza,20,True,0.1,0.37,"fast, wall near"
+Monza,21,True,0.09,0.38,"fast, wall near"
+Monza,22,True,0.09,0.37,"fast, wall near"
+Monza,23,False,0.1,0.37,not faster
+Monza,24,True,0.32,0.51,"fast, wall near"
+Monza,25,True,0.09,0.37,"fast, wall near"
+Monza,26,False,0.09,0.38,not faster
+Monza,27,True,0.1,0.38,"fast, wall near"
+Monza,28,True,0.1,0.37,"fast, wall near"
+Monza,29,True,0.1,0.37,"fast, wall near"
+Monza,30,True,0.12,0.37,"fast, wall near"
+Monza,31,False,1.5,1.5,not faster
+Monza,32,True,0.1,0.37,"fast, wall near"
+Monza,33,True,0.09,0.38,"fast, wall near"
+Monza,34,True,0.09,0.37,"fast, wall near"
+Monza,35,True,0.1,0.37,"fast, wall near"
+Monza,36,True,0.1,0.37,"fast, wall near"
+Monza,37,True,0.1,0.37,"fast, wall near"
+Monza,38,True,0.1,0.37,"fast, wall near"
+Monza,39,False,0.09,0.38,not faster
+Monza,40,False,1.5,1.5,not faster
+Monza,41,True,0.09,0.37,"fast, wall near"
+Monza,42,True,0.19,0.41,"fast, wall near"
+Monza,43,True,0.09,0.37,"fast, wall near"
+Monza,44,True,0.09,0.38,"fast, wall near"
+Monza,45,True,0.15,0.39,"fast, wall near"
+Monza,46,True,0.1,0.37,"fast, wall near"
+Monza,47,True,0.1,0.37,"fast, wall near"
+Monza,48,True,0.1,0.37,"fast, wall near"
+Monza,49,False,1.5,1.5,not faster
+Monza,50,True,0.09,0.38,"fast, wall near"
+Monza,51,False,0.1,0.37,not faster
+Monza,52,False,0.09,0.38,not faster
+Monza,53,True,0.09,0.37,"fast, wall near"
+Monza,54,True,0.11,0.37,"fast, wall near"
+Monza,55,True,0.27,0.43,"fast, wall near"
+Monza,56,False,1.33,0.54,not faster
+Monza,57,True,0.09,0.38,"fast, wall near"
+Monza,58,True,0.09,0.38,"fast, wall near"
+Monza,59,True,0.1,0.38,"fast, wall near"
+Monza,60,True,0.11,0.38,"fast, wall near"
+Monza,61,True,0.1,0.37,"fast, wall near"
+Monza,62,True,1.5,1.5,"fast, no wall near"
+Monza,63,True,0.12,0.38,"fast, wall near"
+Monza,64,True,0.31,0.44,"fast, wall near"
+Monza,65,True,0.1,0.37,"fast, wall near"
+Monza,66,True,0.09,0.37,"fast, wall near"
+Monza,67,True,0.14,0.41,"fast, wall near"
+Monza,68,False,1.5,1.5,not faster
+Monza,69,True,1.5,1.5,"fast, no wall near"
+Monza,70,True,0.09,0.37,"fast, wall near"
+Monza,71,True,0.19,0.41,"fast, wall near"
+Monza,72,True,0.09,0.37,"fast, wall near"
+Monza,73,True,0.1,0.37,"fast, wall near"
+Monza,74,True,0.1,0.37,"fast, wall near"
+Monza,75,True,0.09,0.37,"fast, wall near"
+Monza,76,True,0.09,0.38,"fast, wall near"
+Monza,77,True,0.1,0.38,"fast, wall near"
+Monza,78,True,0.1,0.37,"fast, wall near"
+Monza,79,False,0.1,0.37,not faster
+Monza,80,True,0.1,0.37,"fast, wall near"
+Monza,81,True,0.1,0.37,"fast, wall near"
+Monza,82,False,1.5,1.5,not faster
+Monza,83,True,0.09,0.38,"fast, wall near"
+Monza,84,True,0.11,0.38,"fast, wall near"
+Monza,85,True,0.09,0.37,"fast, wall near"
+Monza,86,False,0.09,0.28,not faster
+Monza,87,True,0.09,0.38,"fast, wall near"
+Monza,88,True,0.1,0.37,"fast, wall near"
+Monza,89,True,0.37,0.49,"fast, no wall near"
+Monza,90,False,0.1,0.28,not faster
+Monza,91,True,0.09,0.37,"fast, wall near"
+Monza,92,False,0.09,0.33,not faster
+Monza,93,True,0.21,0.42,"fast, wall near"
+Monza,94,True,0.09,0.37,"fast, wall near"
+Monza,95,False,0.1,0.28,not faster
+Monza,96,False,1.5,1.5,not faster
+Monza,97,True,0.1,0.37,"fast, wall near"
+Monza,98,True,0.27,0.52,"fast, wall near"
+Monza,99,True,0.09,0.37,"fast, wall near"
+Oschersleben,0,False,0.1,0.1,not faster
+Oschersleben,1,False,0.1,0.16,not faster
+Oschersleben,2,False,0.09,0.31,not faster
+Oschersleben,3,False,0.1,0.1,not faster
+Oschersleben,4,False,0.09,0.26,not faster
+Oschersleben,5,True,0.09,0.37,"fast, wall near"
+Oschersleben,6,False,0.1,0.37,not faster
+Oschersleben,7,True,0.12,0.39,"fast, wall near"
+Oschersleben,8,True,0.1,0.37,"fast, wall near"
+Oschersleben,9,False,0.09,0.09,not faster
+Oschersleben,10,False,1.5,1.5,not faster
+Oschersleben,11,False,0.12,0.31,not faster
+Oschersleben,12,False,0.09,0.09,not faster
+Oschersleben,13,False,0.09,0.29,not faster
+Oschersleben,14,False,1.5,1.5,not faster
+Oschersleben,15,True,0.09,0.38,"fast, wall near"
+Oschersleben,16,True,0.09,0.37,"fast, wall near"
+Oschersleben,17,False,1.5,1.5,not faster
+Oschersleben,18,False,1.5,1.5,not faster
+Oschersleben,19,True,0.09,0.38,"fast, wall near"
+Oschersleben,20,False,0.09,0.09,not faster
+Oschersleben,21,False,1.5,1.5,not faster
+Oschersleben,22,False,0.1,0.16,not faster
+Oschersleben,23,False,1.5,1.5,not faster
+Oschersleben,24,False,0.54,0.52,not faster
+Oschersleben,25,False,1.5,1.5,not faster
+Oschersleben,26,True,0.09,0.37,"fast, wall near"
+Oschersleben,27,False,0.09,0.31,not faster
+Oschersleben,28,False,0.1,0.1,not faster
+Oschersleben,29,True,0.1,0.37,"fast, wall near"
+Oschersleben,30,False,0.1,0.16,not faster
+Oschersleben,31,False,1.5,1.5,not faster
+Oschersleben,32,False,1.5,1.5,not faster
+Oschersleben,33,True,0.09,0.37,"fast, wall near"
+Oschersleben,34,False,0.1,0.16,not faster
+Oschersleben,35,True,0.1,0.38,"fast, wall near"
+Oschersleben,36,True,0.34,0.5,"fast, wall near"
+Oschersleben,37,False,1.5,1.5,not faster
+Oschersleben,38,False,1.5,1.5,not faster
+Oschersleben,39,False,0.09,0.31,not faster
+Oschersleben,40,False,0.1,0.16,not faster
+Oschersleben,41,False,0.54,0.52,not faster
+Oschersleben,42,False,0.09,0.09,not faster
+Oschersleben,43,False,1.5,1.5,not faster
+Oschersleben,44,True,0.1,0.37,"fast, wall near"
+Oschersleben,45,True,0.1,0.37,"fast, wall near"
+Oschersleben,46,False,1.5,1.5,not faster
+Oschersleben,47,False,0.09,0.26,not faster
+Oschersleben,48,False,1.5,1.5,not faster
+Oschersleben,49,False,0.1,0.16,not faster
+Oschersleben,50,False,0.1,0.37,not faster
+Oschersleben,51,True,0.09,0.37,"fast, wall near"
+Oschersleben,52,True,0.22,0.43,"fast, wall near"
+Oschersleben,53,False,0.54,0.52,not faster
+Oschersleben,54,True,0.09,0.37,"fast, wall near"
+Oschersleben,55,False,0.21,0.17,not faster
+Oschersleben,56,True,0.1,0.37,"fast, wall near"
+Oschersleben,57,False,1.5,1.5,not faster
+Oschersleben,58,False,1.5,1.5,not faster
+Oschersleben,59,True,0.35,0.51,"fast, no wall near"
+Oschersleben,60,False,1.5,1.5,not faster
+Oschersleben,61,True,0.41,0.57,"fast, no wall near"
+Oschersleben,62,False,0.09,0.26,not faster
+Oschersleben,63,False,0.81,0.8,not faster
+Oschersleben,64,False,0.1,0.16,not faster
+Oschersleben,65,False,1.5,1.5,not faster
+Oschersleben,66,True,0.77,0.75,"fast, no wall near"
+Oschersleben,67,False,0.09,0.31,not faster
+Oschersleben,68,False,1.5,1.5,not faster
+Oschersleben,69,True,0.1,0.37,"fast, wall near"
+Oschersleben,70,False,0.1,0.37,not faster
+Oschersleben,71,False,1.5,1.5,not faster
+Oschersleben,72,False,0.1,0.1,not faster
+Oschersleben,73,False,0.1,0.37,not faster
+Oschersleben,74,True,0.09,0.38,"fast, wall near"
+Oschersleben,75,True,1.5,1.5,"fast, no wall near"
+Oschersleben,76,False,0.54,0.52,not faster
+Oschersleben,77,False,0.09,0.31,not faster
+Oschersleben,78,False,0.1,0.37,not faster
+Oschersleben,79,True,0.1,0.37,"fast, wall near"
+Oschersleben,80,False,0.1,0.1,not faster
+Oschersleben,81,True,0.09,0.37,"fast, wall near"
+Oschersleben,82,True,1.5,1.5,"fast, no wall near"
+Oschersleben,83,False,1.5,1.5,not faster
+Oschersleben,84,False,0.09,0.26,not faster
+Oschersleben,85,False,0.09,0.31,not faster
+Oschersleben,86,False,1.5,1.5,not faster
+Oschersleben,87,False,0.1,0.26,not faster
+Oschersleben,88,True,0.09,0.37,"fast, wall near"
+Oschersleben,89,True,0.25,0.45,"fast, wall near"
+Oschersleben,90,False,0.12,0.38,not faster
+Oschersleben,91,False,0.1,0.31,not faster
+Oschersleben,92,True,0.09,0.37,"fast, wall near"
+Oschersleben,93,True,0.09,0.37,"fast, wall near"
+Oschersleben,94,False,1.5,1.5,not faster
+Oschersleben,95,False,0.54,0.52,not faster
+Oschersleben,96,False,0.1,0.1,not faster
+Oschersleben,97,False,1.5,1.5,not faster
+Oschersleben,98,True,0.1,0.37,"fast, wall near"
+Oschersleben,99,True,0.22,0.44,"fast, wall near"
+Sakhir,0,False,1.5,1.5,not faster
+Sakhir,1,False,1.5,1.5,not faster
+Sakhir,2,False,0.13,0.38,not faster
+Sakhir,3,True,0.13,0.37,"fast, wall near"
+Sakhir,4,False,0.21,0.47,not faster
+Sakhir,5,False,0.12,0.38,not faster
+Sakhir,6,False,1.5,1.5,not faster
+Sakhir,7,True,0.12,0.38,"fast, wall near"
+Sakhir,8,False,0.13,0.38,not faster
+Sakhir,9,False,1.5,1.5,not faster
+Sakhir,10,False,0.12,0.34,not faster
+Sakhir,11,False,0.13,0.38,not faster
+Sakhir,12,True,0.13,0.37,"fast, wall near"
+Sakhir,13,False,0.14,0.22,not faster
+Sakhir,14,True,0.17,0.37,"fast, wall near"
+Sakhir,15,True,0.13,0.38,"fast, wall near"
+Sakhir,16,False,0.12,0.37,not faster
+Sakhir,17,False,0.14,0.37,not faster
+Sakhir,18,True,0.21,0.37,"fast, wall near"
+Sakhir,19,True,0.14,0.38,"fast, wall near"
+Sakhir,20,False,1.5,1.5,not faster
+Sakhir,21,True,0.13,0.37,"fast, wall near"
+Sakhir,22,True,0.12,0.38,"fast, wall near"
+Sakhir,23,True,0.2,0.37,"fast, wall near"
+Sakhir,24,True,0.13,0.38,"fast, wall near"
+Sakhir,25,False,0.12,0.34,not faster
+Sakhir,26,False,1.5,1.5,not faster
+Sakhir,27,True,0.19,0.37,"fast, wall near"
+Sakhir,28,True,0.17,0.38,"fast, wall near"
+Sakhir,29,False,0.12,0.34,not faster
+Sakhir,30,True,0.14,0.37,"fast, wall near"
+Sakhir,31,False,0.12,0.37,not faster
+Sakhir,32,False,0.17,0.38,not faster
+Sakhir,33,True,0.14,0.37,"fast, wall near"
+Sakhir,34,False,1.5,1.5,not faster
+Sakhir,35,True,0.13,0.37,"fast, wall near"
+Sakhir,36,False,0.62,0.82,not faster
+Sakhir,37,False,1.5,1.5,not faster
+Sakhir,38,True,0.13,0.37,"fast, wall near"
+Sakhir,39,True,0.21,0.37,"fast, wall near"
+Sakhir,40,False,1.5,1.5,not faster
+Sakhir,41,True,0.13,0.37,"fast, wall near"
+Sakhir,42,True,0.13,0.37,"fast, wall near"
+Sakhir,43,True,0.13,0.37,"fast, wall near"
+Sakhir,44,True,0.19,0.37,"fast, wall near"
+Sakhir,45,False,1.5,1.5,not faster
+Sakhir,46,False,1.5,1.5,not faster
+Sakhir,47,True,0.16,0.37,"fast, wall near"
+Sakhir,48,False,0.13,0.38,not faster
+Sakhir,49,True,0.18,0.37,"fast, wall near"
+Sakhir,50,False,0.12,0.38,not faster
+Sakhir,51,False,1.5,1.5,not faster
+Sakhir,52,True,0.13,0.37,"fast, wall near"
+Sakhir,53,True,0.13,0.37,"fast, wall near"
+Sakhir,54,True,0.13,0.37,"fast, wall near"
+Sakhir,55,False,1.5,1.5,not faster
+Sakhir,56,True,0.22,0.37,"fast, wall near"
+Sakhir,57,False,1.5,1.5,not faster
+Sakhir,58,True,0.18,0.37,"fast, wall near"
+Sakhir,59,False,1.5,1.5,not faster
+Sakhir,60,False,0.12,0.38,not faster
+Sakhir,61,True,0.17,0.37,"fast, wall near"
+Sakhir,62,False,1.5,1.5,not faster
+Sakhir,63,True,0.13,0.37,"fast, wall near"
+Sakhir,64,False,0.14,0.22,not faster
+Sakhir,65,False,1.5,1.5,not faster
+Sakhir,66,True,0.13,0.37,"fast, wall near"
+Sakhir,67,False,1.5,1.5,not faster
+Sakhir,68,False,1.5,1.5,not faster
+Sakhir,69,True,0.13,0.37,"fast, wall near"
+Sakhir,70,False,1.5,1.5,not faster
+Sakhir,71,True,0.13,0.37,"fast, wall near"
+Sakhir,72,False,1.5,1.5,not faster
+Sakhir,73,True,0.2,0.37,"fast, wall near"
+Sakhir,74,False,0.15,0.28,not faster
+Sakhir,75,True,0.13,0.37,"fast, wall near"
+Sakhir,76,False,0.14,0.37,not faster
+Sakhir,77,False,0.13,0.38,not faster
+Sakhir,78,True,0.12,0.38,"fast, wall near"
+Sakhir,79,True,1.5,1.5,"fast, no wall near"
+Sakhir,80,True,0.14,0.37,"fast, wall near"
+Sakhir,81,True,0.13,0.37,"fast, wall near"
+Sakhir,82,True,0.14,0.37,"fast, wall near"
+Sakhir,83,True,0.17,0.37,"fast, wall near"
+Sakhir,84,True,0.17,0.37,"fast, wall near"
+Sakhir,85,True,0.13,0.37,"fast, wall near"
+Sakhir,86,True,0.13,0.37,"fast, wall near"
+Sakhir,87,True,0.17,0.37,"fast, wall near"
+Sakhir,88,True,1.5,1.5,"fast, no wall near"
+Sakhir,89,False,1.5,1.5,not faster
+Sakhir,90,True,0.19,0.37,"fast, wall near"
+Sakhir,91,True,0.2,0.37,"fast, wall near"
+Sakhir,92,True,0.17,0.38,"fast, wall near"
+Sakhir,93,False,0.13,0.38,not faster
+Sakhir,94,True,0.16,0.37,"fast, wall near"
+Sakhir,95,True,0.23,0.37,"fast, wall near"
+Sakhir,96,False,1.5,1.5,not faster
+Sakhir,97,True,0.16,0.38,"fast, wall near"
+Sakhir,98,False,0.14,0.22,not faster
+Sakhir,99,True,0.23,0.37,"fast, wall near"
+Spa,0,True,0.14,0.37,"fast, wall near"
+Spa,1,True,0.36,0.55,"fast, no wall near"
+Spa,2,True,1.5,1.5,"fast, no wall near"
+Spa,3,True,0.11,0.38,"fast, wall near"
+Spa,4,True,0.09,0.37,"fast, wall near"
+Spa,5,False,0.1,0.32,not faster
+Spa,6,True,0.49,0.48,"fast, no wall near"
+Spa,7,True,0.25,0.37,"fast, wall near"
+Spa,8,True,0.51,0.45,"fast, no wall near"
+Spa,9,True,0.1,0.37,"fast, wall near"
+Spa,10,False,0.4,0.41,not faster
+Spa,11,True,0.1,0.37,"fast, wall near"
+Spa,12,False,1.5,1.5,not faster
+Spa,13,False,0.18,0.47,not faster
+Spa,14,False,0.1,0.24,not faster
+Spa,15,True,0.09,0.37,"fast, wall near"
+Spa,16,True,0.31,0.37,"fast, wall near"
+Spa,17,False,1.5,1.5,not faster
+Spa,18,False,1.5,1.5,not faster
+Spa,19,False,0.47,0.47,not faster
+Spa,20,True,0.38,0.48,"fast, no wall near"
+Spa,21,True,0.09,0.38,"fast, wall near"
+Spa,22,False,0.09,0.09,not faster
+Spa,23,True,0.14,0.37,"fast, wall near"
+Spa,24,True,0.49,0.48,"fast, no wall near"
+Spa,25,False,0.4,0.41,not faster
+Spa,26,False,0.09,0.38,not faster
+Spa,27,False,1.5,1.5,not faster
+Spa,28,False,1.5,1.5,not faster
+Spa,29,False,1.5,1.5,not faster
+Spa,30,True,0.1,0.38,"fast, wall near"
+Spa,31,False,0.1,0.25,not faster
+Spa,32,True,0.25,0.37,"fast, wall near"
+Spa,33,True,0.2,0.42,"fast, wall near"
+Spa,34,True,0.42,0.6,"fast, no wall near"
+Spa,35,False,1.5,1.5,not faster
+Spa,36,True,0.09,0.4,"fast, wall near"
+Spa,37,True,0.09,0.37,"fast, wall near"
+Spa,38,False,1.5,1.5,not faster
+Spa,39,True,1.5,1.5,"fast, no wall near"
+Spa,40,False,1.5,1.5,not faster
+Spa,41,False,1.5,1.5,not faster
+Spa,42,False,1.5,1.5,not faster
+Spa,43,True,0.34,0.46,"fast, wall near"
+Spa,44,True,0.31,0.37,"fast, wall near"
+Spa,45,False,0.09,0.35,not faster
+Spa,46,False,1.5,1.5,not faster
+Spa,47,True,0.09,0.39,"fast, wall near"
+Spa,48,False,1.5,1.5,not faster
+Spa,49,True,0.11,0.38,"fast, wall near"
+Spa,50,False,0.1,0.24,not faster
+Spa,51,True,0.31,0.37,"fast, wall near"
+Spa,52,True,0.55,0.6,"fast, no wall near"
+Spa,53,False,0.47,0.47,not faster
+Spa,54,True,0.24,0.46,"fast, wall near"
+Spa,55,True,0.51,0.45,"fast, no wall near"
+Spa,56,False,1.5,1.5,not faster
+Spa,57,True,1.5,1.5,"fast, no wall near"
+Spa,58,True,0.09,0.37,"fast, wall near"
+Spa,59,True,0.09,0.4,"fast, wall near"
+Spa,60,False,0.44,0.44,not faster
+Spa,61,True,0.21,0.43,"fast, wall near"
+Spa,62,True,0.11,0.37,"fast, wall near"
+Spa,63,True,0.1,0.37,"fast, wall near"
+Spa,64,True,0.54,0.47,"fast, no wall near"
+Spa,65,False,1.5,1.5,not faster
+Spa,66,True,0.14,0.37,"fast, wall near"
+Spa,67,False,0.09,0.09,not faster
+Spa,68,False,0.09,0.09,not faster
+Spa,69,True,0.25,0.37,"fast, wall near"
+Spa,70,True,1.5,1.5,"fast, no wall near"
+Spa,71,True,0.13,0.37,"fast, wall near"
+Spa,72,True,0.34,0.55,"fast, wall near"
+Spa,73,True,0.1,0.37,"fast, wall near"
+Spa,74,True,0.09,0.37,"fast, wall near"
+Spa,75,False,1.5,1.5,not faster
+Spa,76,True,0.25,0.49,"fast, wall near"
+Spa,77,True,0.19,0.4,"fast, wall near"
+Spa,78,True,0.46,0.45,"fast, no wall near"
+Spa,79,True,0.1,0.38,"fast, wall near"
+Spa,80,True,0.25,0.37,"fast, wall near"
+Spa,81,True,0.49,0.48,"fast, no wall near"
+Spa,82,False,1.5,1.5,not faster
+Spa,83,True,0.51,0.49,"fast, no wall near"
+Spa,84,True,0.46,0.45,"fast, no wall near"
+Spa,85,True,0.16,0.39,"fast, wall near"
+Spa,86,True,0.36,0.5,"fast, no wall near"
+Spa,87,True,0.09,0.37,"fast, wall near"
+Spa,88,True,0.09,0.37,"fast, wall near"
+Spa,89,True,0.11,0.38,"fast, wall near"
+Spa,90,False,0.09,0.37,not faster
+Spa,91,True,0.51,0.45,"fast, no wall near"
+Spa,92,True,0.46,0.45,"fast, no wall near"
+Spa,93,True,0.09,0.39,"fast, wall near"
+Spa,94,False,1.5,1.5,not faster
+Spa,95,False,1.5,1.5,not faster
+Spa,96,True,0.31,0.37,"fast, wall near"
+Spa,97,True,0.31,0.37,"fast, wall near"
+Spa,98,True,0.53,0.48,"fast, no wall near"
+Spa,99,True,0.09,0.37,"fast, wall near"
+Zandvoort,0,False,1.5,1.5,not faster
+Zandvoort,1,True,0.12,0.37,"fast, wall near"
+Zandvoort,2,False,1.5,1.5,not faster
+Zandvoort,3,True,0.1,0.38,"fast, wall near"
+Zandvoort,4,False,1.5,1.5,not faster
+Zandvoort,5,True,0.12,0.37,"fast, wall near"
+Zandvoort,6,False,0.1,0.31,not faster
+Zandvoort,7,False,1.5,1.5,not faster
+Zandvoort,8,True,0.19,0.42,"fast, wall near"
+Zandvoort,9,True,0.81,0.79,"fast, no wall near"
+Zandvoort,10,False,0.27,0.32,not faster
+Zandvoort,11,False,1.5,1.5,not faster
+Zandvoort,12,True,0.1,0.41,"fast, wall near"
+Zandvoort,13,True,0.09,0.37,"fast, wall near"
+Zandvoort,14,True,0.1,0.37,"fast, wall near"
+Zandvoort,15,True,0.1,0.37,"fast, wall near"
+Zandvoort,16,False,0.1,0.21,not faster
+Zandvoort,17,False,0.23,0.36,not faster
+Zandvoort,18,False,0.19,0.43,not faster
+Zandvoort,19,False,1.5,1.5,not faster
+Zandvoort,20,False,0.18,0.42,not faster
+Zandvoort,21,False,1.5,1.5,not faster
+Zandvoort,22,True,0.49,0.57,"fast, no wall near"
+Zandvoort,23,False,1.5,1.5,not faster
+Zandvoort,24,False,0.1,0.21,not faster
+Zandvoort,25,True,0.45,0.53,"fast, no wall near"
+Zandvoort,26,True,0.44,0.59,"fast, no wall near"
+Zandvoort,27,True,0.33,0.38,"fast, wall near"
+Zandvoort,28,True,0.1,0.41,"fast, wall near"
+Zandvoort,29,True,0.09,0.37,"fast, wall near"
+Zandvoort,30,False,0.47,1.35,not faster
+Zandvoort,31,True,0.39,0.5,"fast, no wall near"
+Zandvoort,32,False,1.5,1.5,not faster
+Zandvoort,33,False,0.16,0.43,not faster
+Zandvoort,34,True,0.81,0.79,"fast, no wall near"
+Zandvoort,35,False,1.5,1.5,not faster
+Zandvoort,36,True,0.09,0.37,"fast, wall near"
+Zandvoort,37,True,0.27,0.43,"fast, wall near"
+Zandvoort,38,False,1.5,1.5,not faster
+Zandvoort,39,False,1.5,1.5,not faster
+Zandvoort,40,True,0.33,0.38,"fast, wall near"
+Zandvoort,41,True,0.09,0.37,"fast, wall near"
+Zandvoort,42,False,1.5,1.5,not faster
+Zandvoort,43,False,0.1,0.21,not faster
+Zandvoort,44,False,1.5,1.5,not faster
+Zandvoort,45,False,0.09,0.34,not faster
+Zandvoort,46,False,1.5,1.5,not faster
+Zandvoort,47,True,0.28,0.43,"fast, wall near"
+Zandvoort,48,False,1.5,1.5,not faster
+Zandvoort,49,False,1.5,1.5,not faster
+Zandvoort,50,False,1.5,1.5,not faster
+Zandvoort,51,False,0.27,0.32,not faster
+Zandvoort,52,True,0.69,0.68,"fast, no wall near"
+Zandvoort,53,True,0.33,0.38,"fast, wall near"
+Zandvoort,54,True,0.09,0.37,"fast, wall near"
+Zandvoort,55,False,1.5,1.5,not faster
+Zandvoort,56,False,0.1,0.31,not faster
+Zandvoort,57,False,1.5,1.5,not faster
+Zandvoort,58,True,0.1,0.37,"fast, wall near"
+Zandvoort,59,True,0.33,0.38,"fast, wall near"
+Zandvoort,60,True,0.1,0.37,"fast, wall near"
+Zandvoort,61,False,1.5,1.5,not faster
+Zandvoort,62,False,1.5,1.5,not faster
+Zandvoort,63,False,0.09,0.34,not faster
+Zandvoort,64,True,0.09,0.37,"fast, wall near"
+Zandvoort,65,False,1.5,1.5,not faster
+Zandvoort,66,False,0.1,0.31,not faster
+Zandvoort,67,False,1.5,1.5,not faster
+Zandvoort,68,False,1.5,1.5,not faster
+Zandvoort,69,True,0.15,0.39,"fast, wall near"
+Zandvoort,70,False,0.27,0.32,not faster
+Zandvoort,71,False,0.1,0.21,not faster
+Zandvoort,72,False,1.5,1.5,not faster
+Zandvoort,73,True,0.09,0.37,"fast, wall near"
+Zandvoort,74,False,1.5,1.5,not faster
+Zandvoort,75,False,1.5,1.5,not faster
+Zandvoort,76,True,0.18,0.46,"fast, wall near"
+Zandvoort,77,True,0.81,0.79,"fast, no wall near"
+Zandvoort,78,True,0.09,0.37,"fast, wall near"
+Zandvoort,79,False,0.1,0.37,not faster
+Zandvoort,80,False,1.5,1.5,not faster
+Zandvoort,81,False,1.5,1.5,not faster
+Zandvoort,82,False,1.5,1.5,not faster
+Zandvoort,83,True,0.13,0.39,"fast, wall near"
+Zandvoort,84,False,0.1,0.21,not faster
+Zandvoort,85,False,1.5,1.5,not faster
+Zandvoort,86,False,1.5,1.5,not faster
+Zandvoort,87,False,0.25,0.48,not faster
+Zandvoort,88,False,1.5,1.5,not faster
+Zandvoort,89,True,0.09,0.37,"fast, wall near"
+Zandvoort,90,False,1.5,1.5,not faster
+Zandvoort,91,True,0.1,0.38,"fast, wall near"
+Zandvoort,92,False,1.5,1.5,not faster
+Zandvoort,93,True,0.43,0.59,"fast, no wall near"
+Zandvoort,94,True,0.32,0.55,"fast, wall near"
+Zandvoort,95,False,0.09,0.34,not faster
+Zandvoort,96,False,1.5,1.5,not faster
+Zandvoort,97,True,0.09,0.37,"fast, wall near"
+Zandvoort,98,True,0.69,0.68,"fast, no wall near"
+Zandvoort,99,True,0.1,0.37,"fast, wall near"

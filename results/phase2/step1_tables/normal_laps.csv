@@ -1,0 +1,49 @@
+split,starts,plan,controller,laps,unsafe
+dev,standard starts,v8.4_a4_b4,slip-mpc,12,3
+dev,standard starts,v8.4_a4_b4,slip-rl:0,12,0
+dev,standard starts,v8.4_a4_b4,slip-rl:1,12,0
+dev,standard starts,v8.4_a4_b4,slip-rl:2,12,0
+dev,standard starts,v10_a4_b4,slip-mpc,12,3
+dev,standard starts,v10_a4_b4,slip-rl:0,12,0
+dev,standard starts,v10_a4_b4,slip-rl:1,12,0
+dev,standard starts,v10_a4_b4,slip-rl:2,12,0
+dev,standard starts,v14_a4_b4,slip-mpc,12,3
+dev,standard starts,v14_a4_b4,slip-rl:0,12,0
+dev,standard starts,v14_a4_b4,slip-rl:1,12,0
+dev,standard starts,v14_a4_b4,slip-rl:2,12,0
+dev,beside recovery runs,v8.4_a4_b4,slip-mpc,21,2
+dev,beside recovery runs,v8.4_a4_b4,slip-rl:0,21,0
+dev,beside recovery runs,v8.4_a4_b4,slip-rl:1,21,0
+dev,beside recovery runs,v8.4_a4_b4,slip-rl:2,21,0
+dev,beside recovery runs,v10_a4_b4,slip-mpc,21,4
+dev,beside recovery runs,v10_a4_b4,slip-rl:0,21,1
+dev,beside recovery runs,v10_a4_b4,slip-rl:1,21,0
+dev,beside recovery runs,v10_a4_b4,slip-rl:2,21,0
+dev,extra starts,v8.4_a4_b4,slip-mpc,64,9
+dev,extra starts,v8.4_a4_b4,slip-rl:0,64,0
+dev,extra starts,v8.4_a4_b4,slip-rl:1,64,0
+dev,extra starts,v8.4_a4_b4,slip-rl:2,64,0
+dev,extra starts,v10_a4_b4,slip-mpc,64,6
+dev,extra starts,v10_a4_b4,slip-rl:0,64,0
+dev,extra starts,v10_a4_b4,slip-rl:1,64,0
+dev,extra starts,v10_a4_b4,slip-rl:2,64,0
+dev,extra starts,v14_a4_b4,slip-mpc,64,15
+dev,extra starts,v14_a4_b4,slip-rl:0,64,0
+dev,extra starts,v14_a4_b4,slip-rl:1,64,0
+dev,extra starts,v14_a4_b4,slip-rl:2,64,0
+val,standard starts,v8.4_a4_b4,slip-mpc,18,0
+val,standard starts,v8.4_a4_b4,slip-rl:0,18,0
+val,standard starts,v8.4_a4_b4,slip-rl:1,18,0
+val,standard starts,v8.4_a4_b4,slip-rl:2,18,0
+val,standard starts,v10_a4_b4,slip-mpc,18,6
+val,standard starts,v10_a4_b4,slip-rl:0,18,0
+val,standard starts,v10_a4_b4,slip-rl:1,18,0
+val,standard starts,v10_a4_b4,slip-rl:2,18,0
+val,beside recovery runs,v8.4_a4_b4,slip-mpc,30,1
+val,beside recovery runs,v8.4_a4_b4,slip-rl:0,30,0
+val,beside recovery runs,v8.4_a4_b4,slip-rl:1,30,0
+val,beside recovery runs,v8.4_a4_b4,slip-rl:2,30,0
+val,beside recovery runs,v10_a4_b4,slip-mpc,30,9
+val,beside recovery runs,v10_a4_b4,slip-rl:0,30,0
+val,beside recovery runs,v10_a4_b4,slip-rl:1,30,0
+val,beside recovery runs,v10_a4_b4,slip-rl:2,30,0

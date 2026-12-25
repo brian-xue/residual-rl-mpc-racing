@@ -1,0 +1,10 @@
+plan,where,pushes,all_four_fail_percent,residual_percent
+v10_a4_b4,everywhere,3176,19.08,27.11
+v10_a4_b4,in corners,1896,18.78,23.98
+v10_a4_b4,straights and approaches,1280,19.53,31.74
+v14_a4_b4,everywhere,3136,25.1,33.13
+v14_a4_b4,in corners,1872,18.27,23.9
+v14_a4_b4,straights and approaches,1264,35.21,46.81
+v8.4_a4_b4,everywhere,3176,14.92,21.11
+v8.4_a4_b4,in corners,1904,18.01,22.79
+v8.4_a4_b4,straights and approaches,1272,10.3,18.58

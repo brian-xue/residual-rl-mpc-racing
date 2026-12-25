@@ -1,0 +1,25 @@
+rules,strategy,family,controller,pairs,failed_ref,failed,new,saved,points,lo,hi
+all,v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4,SlipMPC,slip-mpc,3176,996,996,0,0,0,0,0
+all,v8.4_a4_b4 / v8.4_a4_b4 / v10_a4_b4 / c0.50_v10,SlipMPC,slip-mpc,3176,996,1066,74,4,2.204,1.439,3.173
+all,v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4,residual,slip-rl:0,3200,626,626,0,0,0,0,0
+all,v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4,residual,slip-rl:1,3200,686,686,0,0,0,0,0
+all,v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4 / v8.4_a4_b4,residual,slip-rl:2,3200,730,730,0,0,0,0,0
+all,v8.4_a4_b4 / v8.4_a4_b4 / v14_a4_b4 / v8.4_a4_b4,residual,slip-rl:0,3200,626,714,98,10,2.75,2,3.438
+all,v8.4_a4_b4 / v8.4_a4_b4 / v14_a4_b4 / v8.4_a4_b4,residual,slip-rl:1,3200,686,768,94,12,2.562,1.875,3.219
+all,v8.4_a4_b4 / v8.4_a4_b4 / v14_a4_b4 / v8.4_a4_b4,residual,slip-rl:2,3200,730,812,85,3,2.562,2.031,3.062
+all,v8.4_a4_b4 / c0.80_v8.4 / c0.75_v8.4 / c0.65_v8.4,residual,slip-rl:0,3200,626,698,88,16,2.25,1.656,2.938
+all,v8.4_a4_b4 / c0.80_v8.4 / c0.75_v8.4 / c0.65_v8.4,residual,slip-rl:1,3200,686,802,130,14,3.625,2.906,4.312
+all,v8.4_a4_b4 / c0.80_v8.4 / c0.75_v8.4 / c0.65_v8.4,residual,slip-rl:2,3200,730,835,118,13,3.281,2.343,4.312
+without P2-raw,f0.70_v14 / f0.70_v14 / f0.70_v14 / f0.70_v14,residual,slip-rl:0,3200,626,887,387,126,8.156,6.219,10.16
+without P2-raw,f0.70_v14 / f0.70_v14 / f0.70_v14 / f0.70_v14,residual,slip-rl:1,3200,686,927,367,126,7.531,5.125,9.782
+without P2-raw,f0.70_v14 / f0.70_v14 / f0.70_v14 / f0.70_v14,residual,slip-rl:2,3200,730,917,317,130,5.844,4.375,7.312
+without P2-raw,v8.4_a4_b4 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,residual,slip-rl:0,3200,626,896,292,22,8.438,6.938,9.969
+without P2-raw,v8.4_a4_b4 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,residual,slip-rl:1,3200,686,943,288,31,8.031,6.031,9.938
+without P2-raw,v8.4_a4_b4 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,residual,slip-rl:2,3200,730,969,249,10,7.469,6.25,8.656
+without P2-raw,c0.70_v10 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,residual,slip-rl:0,3200,626,939,379,66,9.781,7.906,11.78
+without P2-raw,c0.70_v10 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,residual,slip-rl:1,3200,686,987,375,74,9.406,6.938,11.81
+without P2-raw,c0.70_v10 / v14_a4_b4 / v14_a4_b4 / v14_a4_b4,residual,slip-rl:2,3200,730,986,318,62,8,6.531,9.5
+comparison,v8.4_a4_b4 / v8.4_a4_b4 / v10_a4_b4 / v10_a4_b4,SlipMPC,slip-mpc,3176,996,1058,66,4,1.952,1.259,2.749
+comparison,v8.4_a4_b4 / v8.4_a4_b4 / v10_a4_b4 / v10_a4_b4,residual,slip-rl:0,3200,626,694,84,16,2.125,1.469,2.75
+comparison,v8.4_a4_b4 / v8.4_a4_b4 / v10_a4_b4 / v10_a4_b4,residual,slip-rl:1,3200,686,710,43,19,0.75,0.1875,1.312
+comparison,v8.4_a4_b4 / v8.4_a4_b4 / v10_a4_b4 / v10_a4_b4,residual,slip-rl:2,3200,730,778,56,8,1.5,0.8438,2.188

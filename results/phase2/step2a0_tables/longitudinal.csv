@@ -1,0 +1,15 @@
+mu_scale,plan,family,lap_gain,lap_gain_x,unsafe,unsafe_x,screened,screened_x,raw,raw_x,passes,passes_x,passes_raw_too,passes_raw_too_x,more
+0.65,c0.75_v8.4,SlipMPC,0.3215,0.6921,0,0,4,6,11,11,True,False,True,False,0.3706
+0.65,c0.75_v8.4,residual,0.3239,0.6805,0/0/0,0/0/0,1/2/2,1/2/3,8/9/8,8/9/9,True,True,True,True,0.3566
+0.65,c0.70_v10,SlipMPC,5.012,5.584,0,0,5,4,14,13,False,True,False,False,0.572
+0.65,c0.70_v10,residual,5.012,5.583,0/0/0,0/0/0,1/2/1,1/3/1,9/11/10,9/12/10,True,True,False,False,0.571
+0.65,c0.75_v10,SlipMPC,6.749,7.299,0,0,7,8,16,16,False,False,False,False,0.55
+0.65,c0.75_v10,residual,6.753,7.28,0/0/0,0/0/0,2/4/2,2/4/3,10/13/11,10/13/12,False,False,False,False,0.5264
+0.65,c0.75_v14,SlipMPC,12.15,13.06,0,0,16,18,24,25,False,False,False,False,0.902
+0.65,c0.75_v14,residual,12.17,13.05,0/0/0,0/0/0,3/6/3,4/7/5,12/15/12,13/16/14,False,False,False,False,0.885
+0.8,c0.70_v14,SlipMPC,15.93,,0,3,11,22,13,24,False,False,False,False,
+0.8,c0.70_v14,residual,15.85,,0/0/0,0/6/0,2/6/4,6/10/4,6/9/7,8/12/7,False,False,False,False,
+0.8,c0.65_v14,SlipMPC,13.98,16.92,0,0,6,12,9,14,False,False,False,False,2.946
+0.8,c0.65_v14,residual,13.97,16.79,0/0/0,0/0/0,2/3/3,4/7/4,6/7/7,7/9/7,True,False,False,False,2.822
+1,c0.55_v14,SlipMPC,15.52,20.22,0,0,3,9,14,20,False,False,False,False,4.7
+1,c0.55_v14,residual,15.49,,0/0/0,3/9/0,1/3/3,5/10/6,12/13/15,16/19/18,False,False,False,False,

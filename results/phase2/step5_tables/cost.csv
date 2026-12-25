@@ -1,0 +1,9 @@
+group,arm,controller,laps,steps,median,p99,p99_worst,slowest,solver
+new,candidate,slip-mpc,4,3784,1.46991,1.68226,1.7281,34.0108,0.67952
+new,candidate,slip-rl:2,4,3772,1.58721,1.651,1.68493,3.06908,0.681229
+new,reference,slip-mpc,4,4278,1.27056,1.79859,3.88263,8.10988,0.434812
+new,reference,slip-rl:2,4,4265,1.42841,1.70772,2.17705,7.75525,0.513896
+reverse,candidate,slip-mpc,10,10128,1.47354,1.52346,2.11999,3.56529,0.681896
+reverse,candidate,slip-rl:2,10,10097,1.58547,1.64586,1.66979,2.61342,0.680135
+reverse,reference,slip-mpc,10,11151,1.46239,1.52454,1.91232,4.23937,0.676615
+reverse,reference,slip-rl:2,10,11121,1.58196,1.63918,3.7028,6.08496,0.678813

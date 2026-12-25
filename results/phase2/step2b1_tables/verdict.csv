@@ -1,0 +1,45 @@
+set,line,speed,family,meets,fails,worst_gain,mean_gain,spare_P2-screened,spare_P2-raw,spare_unsafe laps,spare_flying-lap runs,common,more_yaw,keeps_yaw,screened,raw
+dev,L0,10,SlipMPC,False,"P2-screened, P2-raw",6.4866,6.4866,-10,-16,0,0,False,17.925,False,23,44
+dev,L0,10,residual,False,"P2-screened, P2-raw",6.3803,6.3892,-2,-10,0,0,False,27.812,False,25,87
+dev,L0,12,SlipMPC,False,"P2-screened, P2-raw",10.322,10.322,-19,-30,0,0,False,32.803,False,32,58
+dev,L0,12,residual,False,"P2-screened, P2-raw",10.15,10.163,-6,-18,0,0,False,46.25,False,37,114
+dev,L0,14,SlipMPC,False,"P2-screened, P2-raw",11.928,11.928,-29,-39,0,0,False,37.261,False,42,67
+dev,L0,14,residual,False,"P2-screened, P2-raw",11.739,11.752,-7,-20,0,0,False,50,False,41,122
+dev,L1,8.4,SlipMPC,True,,-0.25718,-0.25718,9,21,3,1,True,-21.226,True,4,7
+dev,L1,8.4,residual,True,,-0.25948,-0.25758,5,16,0,0,True,-12.031,True,3,12
+dev,L1,10,SlipMPC,True,,6.1847,6.1847,3,14,3,1,False,2.673,False,10,14
+dev,L1,10,residual,True,,6.0822,6.089,4,15,0,0,True,19.688,False,6,15
+dev,L1,12,SlipMPC,False,P2-screened,9.9775,9.9775,-6,1,0,0,False,23.408,False,19,27
+dev,L1,12,residual,True,,9.8149,9.8232,1,11,0,0,True,40,False,12,26
+dev,L1,14,SlipMPC,False,"P2-screened, P2-raw",11.569,11.569,-13,-7,0,0,False,28.025,False,26,35
+dev,L1,14,residual,True,,11.386,11.396,1,10,0,0,True,44.844,False,13,29
+dev,L2,8.4,SlipMPC,True,,-0.33288,-0.33288,10,23,3,1,True,-21.384,True,3,5
+dev,L2,8.4,residual,True,,-0.33637,-0.33254,6,17,0,0,True,-11.719,True,0,8
+dev,L2,10,SlipMPC,True,,6.0966,6.0966,4,17,3,1,False,2.5157,False,9,11
+dev,L2,10,residual,True,,5.9979,6.0038,5,16,0,0,True,19.688,False,3,11
+dev,L2,12,SlipMPC,False,P2-screened,9.8792,9.8792,-4,4,0,0,False,23.408,False,17,24
+dev,L2,12,residual,True,,9.7211,9.7288,2,11,0,0,True,39.531,False,9,23
+dev,L2,14,SlipMPC,False,"P2-screened, P2-raw",11.462,11.462,-12,-5,0,0,False,28.025,False,25,33
+dev,L2,14,residual,True,,11.283,11.293,2,11,0,0,True,44.688,False,11,26
+val,L0,10,SlipMPC,False,"unsafe laps, P2-screened, P2-raw, flying-lap runs",6.8598,6.8598,-3,-5,-6,-1,False,18.372,False,30,43
+val,L0,10,residual,True,,6.9764,6.9829,3,0,0,0,False,29.514,False,31,78
+val,L0,12,SlipMPC,False,"unsafe laps, P2-screened, P2-raw, flying-lap runs",10.855,10.855,-20,-30,-6,-1,False,35.349,False,47,68
+val,L0,12,residual,False,"P2-screened, P2-raw",11.06,11.067,-3,-15,0,0,False,47.106,False,48,117
+val,L0,14,SlipMPC,False,"unsafe laps, P2-screened, P2-raw, flying-lap runs",12.458,12.458,-40,-52,-6,-1,False,39.767,False,67,90
+val,L0,14,residual,False,"P2-screened, P2-raw",12.718,12.727,-8,-23,0,0,False,53.721,False,59,137
+val,L1,8.4,SlipMPC,False,unsafe laps,-0.25634,-0.25634,16,29,-3,0,False,-19.419,True,11,9
+val,L1,8.4,residual,True,,-0.26543,-0.26225,9,21,0,0,True,-7.2917,True,12,12
+val,L1,10,SlipMPC,False,unsafe laps,6.5722,6.5722,10,23,-3,0,False,2.5463,False,17,15
+val,L1,10,residual,True,,6.6684,6.6764,8,20,0,0,True,23.958,False,16,16
+val,L1,12,SlipMPC,False,"unsafe laps, P2-screened",10.526,10.526,-1,7,-4,0,False,25.116,False,28,31
+val,L1,12,residual,True,,10.71,10.721,4,15,0,0,True,43.75,False,25,30
+val,L1,14,SlipMPC,False,"unsafe laps, P2-screened, P2-raw",12.119,12.119,-23,-16,-4,0,False,31.25,False,50,54
+val,L1,14,residual,False,P2-screened,12.364,12.373,-1,7,0,0,False,50.231,False,36,46
+val,L2,8.4,SlipMPC,False,unsafe laps,-0.29982,-0.29982,16,29,-3,0,False,-19.302,True,11,9
+val,L2,8.4,residual,True,,-0.3174,-0.31368,9,21,0,0,True,-7.4074,True,10,10
+val,L2,10,SlipMPC,False,unsafe laps,6.5169,6.5169,11,24,-3,0,False,2.4306,False,16,14
+val,L2,10,residual,True,,6.6188,6.6276,8,20,0,0,True,25.231,False,13,13
+val,L2,12,SlipMPC,False,unsafe laps,10.474,10.474,1,9,-4,0,False,25,False,26,29
+val,L2,12,residual,True,,10.662,10.672,3,14,0,0,True,43.634,False,22,27
+val,L2,14,SlipMPC,False,"unsafe laps, P2-screened, P2-raw",12.065,12.065,-22,-15,-4,0,False,31.134,False,49,53
+val,L2,14,residual,False,P2-screened,12.314,12.324,-2,6,0,0,False,50,False,33,42

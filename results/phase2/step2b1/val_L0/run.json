@@ -1,0 +1,43 @@
+{
+ "git": {
+  "commit": "c2546e32793fe72c4c98c489ad383fe8cc80bedc",
+  "modified": false
+ },
+ "changed_since_freeze": [],
+ "lines": "ab7295ad267ac17cf33cb8673ad6cf7f32fe1908ce75a3247efa580237599c5d",
+ "line": "L0",
+ "runs": {
+  "v8.4_a4_b4": [
+   "starts"
+  ],
+  "v10_a4_b4": [
+   "starts"
+  ],
+  "v12_a4_b4": [
+   "laps",
+   "p2",
+   "stints",
+   "starts",
+   "pushes"
+  ],
+  "v14_a4_b4": [
+   "laps",
+   "p2",
+   "stints",
+   "starts",
+   "pushes"
+  ]
+ },
+ "rows": {
+  "laps": 720,
+  "p2": 5056,
+  "stints": 192,
+  "sectors": 15400,
+  "profile": 3080,
+  "inputs": 17784,
+  "laps_more_starts": 1536,
+  "pushes": 13824
+ },
+ "seconds": 2025,
+ "solver": "pilot.fastmpc"
+}

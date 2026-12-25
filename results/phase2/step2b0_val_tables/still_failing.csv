@@ -1,0 +1,22 @@
+track,scenario,mu_scale,raw,screened,controllers,where_failed,failure,new_for,fast,room_old,room_new,kind
+BrandsHatch,40,0.6,True,True,slip-mpc,C2,off_track,0,False,1.5,1.5,not faster
+BrandsHatch,89,0.65,True,True,slip-rl:2,C5,tracking,1,True,1.5,1.5,"fast, no wall near"
+Monza,180,0.6,False,True,slip-mpc,S7,tracking,1,,,,
+Oschersleben,1,0.65,True,True,slip-mpc,C1,wall_collision,0,False,0.1,0.16,not faster
+Oschersleben,12,0.6,True,True,slip-mpc slip-rl:0 slip-rl:1,C6,spin,0,False,0.09,0.09,not faster
+Oschersleben,24,0.6,True,True,slip-rl:0,C6,wall_collision,1,False,0.54,0.52,not faster
+Oschersleben,68,0.6,True,True,slip-mpc,C3,spin,0,False,1.5,1.5,not faster
+Oschersleben,76,0.6,True,True,slip-mpc slip-rl:0,C6,tracking/wall_collision,2,False,0.54,0.52,not faster
+Oschersleben,80,0.6,True,True,slip-mpc slip-rl:2,C3,wall_collision,0,False,0.1,0.1,not faster
+Oschersleben,192,0.6,False,True,slip-mpc,C1,spin,1,,,,
+Sakhir,24,0.6,True,True,slip-mpc,S6,wall_collision,1,True,0.13,0.38,"fast, wall near"
+Sakhir,76,0.6,True,True,slip-mpc slip-rl:0,C1,spin,0,False,0.14,0.37,not faster
+Sakhir,84,0.6,True,True,slip-mpc,C5,spin,1,True,0.17,0.37,"fast, wall near"
+Sakhir,96,0.6,True,True,slip-mpc,C5,spin,0,False,1.5,1.5,not faster
+Spa,12,0.6,True,True,slip-mpc,S9,wall_collision,0,False,1.5,1.5,not faster
+Spa,68,0.6,True,True,slip-mpc slip-rl:2,C8,wall_collision,0,False,0.09,0.09,not faster
+Spa,96,0.6,True,True,slip-mpc,S9,wall_collision,1,True,0.31,0.37,"fast, wall near"
+Zandvoort,4,0.6,True,True,slip-mpc slip-rl:0 slip-rl:1 slip-rl:2,C7/S8,tracking/wall_collision,0,False,1.5,1.5,not faster
+Zandvoort,36,0.6,True,True,slip-mpc slip-rl:1 slip-rl:2,S4,spin/tracking,3,True,0.09,0.37,"fast, wall near"
+Zandvoort,40,0.6,True,True,slip-rl:1,C7,spin,1,True,0.33,0.38,"fast, wall near"
+Zandvoort,85,0.65,True,True,slip-rl:0 slip-rl:1,C1,spin,0,False,1.5,1.5,not faster

@@ -10,7 +10,7 @@ reference MPCs, the residual policy, logging and the summary.
 | `dynamics.rs` | Gym-Khana 1.2.0 `vehicle_dynamics_st`, `pilot.tires` (Pacejka / Fiala + friction circle), RK4, `RaceCar.update_pose` (2-step steering FIFO, yaw wrap) |
 | `geometry.rs` | `TrackGeometry.check`: tire patches vs the legal region, body vs wall cells (exact `orient2d`) |
 | `track.rs` | `Reference.project`, the periodic speed-plan lookup |
-| `kernel.rs` | `LapSim._physics`, `_pre`, `advance_interval` (servo, speed controller, metrics, wall / spin / timeout) and the kinematic branch of `LapSim.plan` |
+| `kernel.rs` | `LapSim._physics`, `_pre`, `advance_interval` (servo, speed controller, metrics, wall / spin / timeout, optional external push) and the kinematic branch of `LapSim.plan` |
 | `mpc.rs` | `KinematicMPC`: closed-form ZOH, QP assembly (CSC structure from Python), OSQP 1.0 via `osqp-sys` with the Python wrapper's calls and settings |
 | `numerics.rs` | Python / NumPy float semantics (see below) |
 

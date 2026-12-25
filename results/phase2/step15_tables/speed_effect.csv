@@ -1,0 +1,121 @@
+group,controller,plan,pairs,failed_ref,failed,new,saved,points,lo,hi,shown
+all,slip-mpc,v10_a4_b4,3176,996,1262,281,15,8.375,6.5,10.45,True
+all,slip-mpc,v14_a4_b4,3128,975,1440,486,21,14.87,12.88,16.81,True
+all,slip-rl:0,v10_a4_b4,3192,622,839,265,48,6.798,5.531,8.144,True
+all,slip-rl:0,v14_a4_b4,3200,626,1028,435,33,12.56,10.44,14.66,True
+all,slip-rl:1,v10_a4_b4,3200,686,863,214,37,5.531,3.906,7.312,True
+all,slip-rl:1,v14_a4_b4,3192,680,1077,436,39,12.44,9.656,15.07,True
+all,slip-rl:2,v10_a4_b4,3200,730,915,204,19,5.781,4.625,7.031,True
+all,slip-rl:2,v14_a4_b4,3200,730,1098,382,14,11.5,9.75,13.28,True
+straight,slip-mpc,v10_a4_b4,640,184,263,79,0,12.34,8.75,16.41,True
+straight,slip-mpc,v14_a4_b4,632,182,402,222,2,34.81,29.91,39.91,True
+straight,slip-rl:0,v10_a4_b4,640,100,172,87,15,11.25,8.594,14.06,True
+straight,slip-rl:0,v14_a4_b4,640,100,281,184,3,28.28,22.97,33.75,True
+straight,slip-rl:1,v10_a4_b4,640,116,172,66,10,8.75,5.781,11.88,True
+straight,slip-rl:1,v14_a4_b4,640,116,280,177,13,25.62,19.38,31.56,True
+straight,slip-rl:2,v10_a4_b4,640,143,189,50,4,7.187,4.531,10.31,True
+straight,slip-rl:2,v14_a4_b4,640,143,301,158,0,24.69,20,29.69,True
+approach,slip-mpc,v10_a4_b4,632,228,361,133,0,21.04,17.25,25,True
+approach,slip-mpc,v14_a4_b4,624,227,418,191,0,30.61,26.44,34.85,True
+approach,slip-rl:0,v10_a4_b4,640,108,238,141,11,20.31,16.72,23.75,True
+approach,slip-rl:0,v14_a4_b4,640,108,319,218,7,32.97,27.66,38.12,True
+approach,slip-rl:1,v10_a4_b4,640,115,206,103,12,14.22,9.844,18.75,True
+approach,slip-rl:1,v14_a4_b4,640,115,318,211,8,31.72,25.31,37.81,True
+approach,slip-rl:2,v10_a4_b4,640,137,242,113,8,16.41,13.28,19.06,True
+approach,slip-rl:2,v14_a4_b4,640,137,304,175,8,26.09,21.56,30.47,True
+entry,slip-mpc,v10_a4_b4,632,186,199,17,4,2.057,0.6494,3.481,True
+entry,slip-mpc,v14_a4_b4,624,182,192,17,7,1.603,0.1623,3.126,True
+entry,slip-rl:0,v10_a4_b4,640,149,155,9,3,0.9375,0,2.031,False
+entry,slip-rl:0,v14_a4_b4,640,149,149,5,5,0,-0.625,0.625,False
+entry,slip-rl:1,v10_a4_b4,640,158,167,13,4,1.406,-0.1562,2.969,False
+entry,slip-rl:1,v14_a4_b4,640,158,166,13,5,1.25,-0.4688,2.969,False
+entry,slip-rl:2,v10_a4_b4,640,129,139,10,0,1.562,0.625,2.656,True
+entry,slip-rl:2,v14_a4_b4,640,129,141,12,0,1.875,0.9375,2.969,True
+apex,slip-mpc,v10_a4_b4,632,188,197,14,5,1.424,0,3.045,False
+apex,slip-mpc,v14_a4_b4,624,183,196,16,3,2.083,0.4934,3.797,True
+apex,slip-rl:0,v10_a4_b4,632,124,124,7,7,0,-1.122,1.299,False
+apex,slip-rl:0,v14_a4_b4,640,128,131,9,6,0.4688,-0.7812,2.031,False
+apex,slip-rl:1,v10_a4_b4,640,148,153,9,4,0.7812,0,1.719,False
+apex,slip-rl:1,v14_a4_b4,640,148,154,10,4,0.9375,0,2.031,False
+apex,slip-rl:2,v10_a4_b4,640,152,159,9,2,1.094,0,2.344,False
+apex,slip-rl:2,v14_a4_b4,640,152,161,10,1,1.406,0.3125,2.969,True
+exit,slip-mpc,v10_a4_b4,640,210,242,38,6,5,1.875,8.438,True
+exit,slip-mpc,v14_a4_b4,624,201,232,40,9,4.968,1.875,8.228,True
+exit,slip-rl:0,v10_a4_b4,640,141,150,21,12,1.406,0,2.812,False
+exit,slip-rl:0,v14_a4_b4,640,141,148,19,12,1.094,-0.3125,2.344,False
+exit,slip-rl:1,v10_a4_b4,640,149,165,23,7,2.5,0.9375,4.375,True
+exit,slip-rl:1,v14_a4_b4,632,143,159,25,9,2.532,0.7911,4.531,True
+exit,slip-rl:2,v10_a4_b4,640,169,186,22,5,2.656,1.094,4.531,True
+exit,slip-rl:2,v14_a4_b4,640,169,191,27,5,3.438,1.562,5.938,True
+braking,slip-mpc,v10_a4_b4,632,263,352,120,31,14.08,7.212,20.62,True
+braking,slip-mpc,v14_a4_b4,632,267,462,213,18,30.85,22.63,38.14,True
+braking,slip-rl:0,v10_a4_b4,640,184,268,119,35,13.12,8.594,17.81,True
+braking,slip-rl:0,v14_a4_b4,640,184,310,155,29,19.69,14.06,25.47,True
+braking,slip-rl:1,v10_a4_b4,640,191,246,96,41,8.594,4.531,12.66,True
+braking,slip-rl:1,v14_a4_b4,640,191,325,162,28,20.94,15.16,25.94,True
+braking,slip-rl:2,v10_a4_b4,640,181,244,92,29,9.844,5,14.69,True
+braking,slip-rl:2,v14_a4_b4,640,181,365,199,15,28.75,21.25,35.31,True
+friction 0.6,slip-mpc,v10_a4_b4,776,419,533,118,4,14.69,10.25,19.62,True
+friction 0.6,slip-mpc,v14_a4_b4,728,398,557,163,4,21.84,17.69,26.03,True
+friction 0.6,slip-rl:0,v10_a4_b4,792,274,360,99,13,10.86,8.5,13.52,True
+friction 0.6,slip-rl:0,v14_a4_b4,800,278,410,143,11,16.5,13.25,19.75,True
+friction 0.6,slip-rl:1,v10_a4_b4,800,303,386,90,7,10.38,8.25,12.75,True
+friction 0.6,slip-rl:1,v14_a4_b4,792,297,437,148,8,17.68,14.38,21,True
+friction 0.6,slip-rl:2,v10_a4_b4,800,304,383,84,5,9.875,7.25,12.62,True
+friction 0.6,slip-rl:2,v14_a4_b4,800,304,433,133,4,16.12,13.5,19,True
+friction 0.65,slip-mpc,v10_a4_b4,800,316,406,97,7,11.25,9.5,13.25,True
+friction 0.65,slip-mpc,v14_a4_b4,800,316,472,164,8,19.5,16.75,22.25,True
+friction 0.65,slip-rl:0,v10_a4_b4,800,224,287,82,19,7.875,6,9.75,True
+friction 0.65,slip-rl:0,v14_a4_b4,800,224,344,129,9,15,12.62,17.38,True
+friction 0.65,slip-rl:1,v10_a4_b4,800,227,297,81,11,8.75,5.875,11.88,True
+friction 0.65,slip-rl:1,v14_a4_b4,800,227,353,138,12,15.75,12,19.38,True
+friction 0.65,slip-rl:2,v10_a4_b4,800,244,302,64,6,7.25,5.25,9.25,True
+friction 0.65,slip-rl:2,v14_a4_b4,800,244,363,124,5,14.88,11.75,17.88,True
+friction 0.8,slip-mpc,v10_a4_b4,800,171,215,47,3,5.5,3.497,8,True
+friction 0.8,slip-mpc,v14_a4_b4,800,171,266,101,6,11.88,9.625,14.25,True
+friction 0.8,slip-rl:0,v10_a4_b4,800,89,124,47,12,4.375,2.25,6.625,True
+friction 0.8,slip-rl:0,v14_a4_b4,800,89,177,98,10,11,8,13.75,True
+friction 0.8,slip-rl:1,v10_a4_b4,800,107,129,34,12,2.75,1.125,4.375,True
+friction 0.8,slip-rl:1,v14_a4_b4,800,107,189,94,12,10.25,7.5,12.88,True
+friction 0.8,slip-rl:2,v10_a4_b4,800,114,143,35,6,3.625,1.875,5.625,True
+friction 0.8,slip-rl:2,v14_a4_b4,800,114,196,85,3,10.25,8.125,12.25,True
+friction 1,slip-mpc,v10_a4_b4,800,90,108,19,1,2.25,1.25,3.375,True
+friction 1,slip-mpc,v14_a4_b4,800,90,145,58,3,6.875,5.25,8.75,True
+friction 1,slip-rl:0,v10_a4_b4,800,35,68,37,4,4.125,2.5,5.875,True
+friction 1,slip-rl:0,v14_a4_b4,800,35,97,65,3,7.75,5.375,10.12,True
+friction 1,slip-rl:1,v10_a4_b4,800,49,51,9,7,0.25,-0.75,1.125,False
+friction 1,slip-rl:1,v14_a4_b4,800,49,98,56,7,6.125,4,8.125,True
+friction 1,slip-rl:2,v10_a4_b4,800,68,87,21,2,2.375,1.375,3.5,True
+friction 1,slip-rl:2,v14_a4_b4,800,68,106,40,2,4.75,3.625,5.875,True
+"side, moderate",slip-mpc,v10_a4_b4,794,131,198,68,1,8.438,6.25,10.83,True
+"side, moderate",slip-mpc,v14_a4_b4,782,128,234,108,2,13.55,11.11,16.06,True
+"side, moderate",slip-rl:0,v10_a4_b4,798,37,53,16,0,2.005,0.75,3.418,True
+"side, moderate",slip-rl:0,v14_a4_b4,800,38,80,43,1,5.25,2.75,8,True
+"side, moderate",slip-rl:1,v10_a4_b4,800,76,83,21,14,0.875,-1.75,3.375,False
+"side, moderate",slip-rl:1,v14_a4_b4,798,75,98,41,18,2.882,-1.253,6.892,False
+"side, moderate",slip-rl:2,v10_a4_b4,800,94,113,26,7,2.375,0.25,4.625,True
+"side, moderate",slip-rl:2,v14_a4_b4,800,94,109,23,8,1.875,0,3.75,False
+"side, strong",slip-mpc,v10_a4_b4,794,239,304,66,1,8.186,5.668,11,True
+"side, strong",slip-mpc,v14_a4_b4,782,235,343,108,0,13.81,11.03,16.62,True
+"side, strong",slip-rl:0,v10_a4_b4,798,190,216,31,5,3.258,1.375,5.402,True
+"side, strong",slip-rl:0,v14_a4_b4,800,191,237,50,4,5.75,3.375,8.25,True
+"side, strong",slip-rl:1,v10_a4_b4,800,185,226,45,4,5.125,3,7.375,True
+"side, strong",slip-rl:1,v14_a4_b4,798,184,259,77,2,9.398,6.75,12.12,True
+"side, strong",slip-rl:2,v10_a4_b4,800,213,238,25,0,3.125,1.625,4.875,True
+"side, strong",slip-rl:2,v14_a4_b4,800,213,252,39,0,4.875,2.375,7.75,True
+"yaw, moderate",slip-mpc,v10_a4_b4,794,261,316,62,7,6.927,4.5,9.698,True
+"yaw, moderate",slip-mpc,v14_a4_b4,782,255,374,129,10,15.22,12.44,17.79,True
+"yaw, moderate",slip-rl:0,v10_a4_b4,798,128,219,109,18,11.4,8.794,14.11,True
+"yaw, moderate",slip-rl:0,v14_a4_b4,800,129,292,177,14,20.38,17,23.62,True
+"yaw, moderate",slip-rl:1,v10_a4_b4,800,156,192,51,15,4.5,2.25,7,True
+"yaw, moderate",slip-rl:1,v14_a4_b4,798,154,271,132,15,14.66,11.38,17.92,True
+"yaw, moderate",slip-rl:2,v10_a4_b4,800,157,219,71,9,7.75,5.625,10,True
+"yaw, moderate",slip-rl:2,v14_a4_b4,800,157,303,151,5,18.25,15.12,21.25,True
+"yaw, strong",slip-mpc,v10_a4_b4,794,365,444,85,6,9.95,7.625,12.47,True
+"yaw, strong",slip-mpc,v14_a4_b4,782,357,489,141,9,16.88,13.89,19.92,True
+"yaw, strong",slip-rl:0,v10_a4_b4,798,267,351,109,25,10.53,7.393,13.53,True
+"yaw, strong",slip-rl:0,v14_a4_b4,800,268,419,165,14,18.88,16,21.75,True
+"yaw, strong",slip-rl:1,v10_a4_b4,800,269,362,97,4,11.62,9.5,13.75,True
+"yaw, strong",slip-rl:1,v14_a4_b4,798,267,449,186,4,22.81,19.17,26.44,True
+"yaw, strong",slip-rl:2,v10_a4_b4,800,266,345,82,3,9.875,7.75,12.12,True
+"yaw, strong",slip-rl:2,v14_a4_b4,800,266,434,169,1,21,18,24.12,True

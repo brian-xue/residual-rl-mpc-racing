@@ -1,0 +1,30 @@
+{
+ "git": {
+  "commit": "03532f3f9e99457b94f517ca693893720752b745",
+  "modified": false
+ },
+ "scenarios": "57bde05ece06d4d4687d6406fcd32b19a9c440f26b8796ba2fe8afca75bf8a51",
+ "kinds": [
+  "laps",
+  "p2",
+  "recovery",
+  "stints"
+ ],
+ "plans": [
+  "v8.4_a4_b4"
+ ],
+ "controllers": [
+  "slip-mpc",
+  "slip-rl:0",
+  "slip-rl:1",
+  "slip-rl:2"
+ ],
+ "tracks": [
+  "Austin",
+  "Catalunya",
+  "Silverstone",
+  "Spielberg"
+ ],
+ "reverse": false,
+ "stress": true
+}

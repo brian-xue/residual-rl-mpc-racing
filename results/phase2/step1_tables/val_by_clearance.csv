@@ -1,0 +1,17 @@
+set,plan,family,line,draws,runs,failed,percent
+raw,v8.4_a4_b4,SlipMPC,at least 0.3 m,240,240,6,2.5
+raw,v10_a4_b4,SlipMPC,at least 0.3 m,240,240,8,3.333
+raw,v8.4_a4_b4,SlipMPC,closer than 0.3 m,360,360,26,7.222
+raw,v10_a4_b4,SlipMPC,closer than 0.3 m,360,360,35,9.722
+raw,v8.4_a4_b4,residual,at least 0.3 m,240,720,7,0.9722
+raw,v10_a4_b4,residual,at least 0.3 m,240,720,15,2.083
+raw,v8.4_a4_b4,residual,closer than 0.3 m,360,1080,54,5
+raw,v10_a4_b4,residual,closer than 0.3 m,360,1080,63,5.833
+screened,v8.4_a4_b4,SlipMPC,at least 0.3 m,253,253,6,2.372
+screened,v10_a4_b4,SlipMPC,at least 0.3 m,253,253,8,3.162
+screened,v8.4_a4_b4,SlipMPC,closer than 0.3 m,347,347,15,4.323
+screened,v10_a4_b4,SlipMPC,closer than 0.3 m,347,347,22,6.34
+screened,v8.4_a4_b4,residual,at least 0.3 m,253,759,7,0.9223
+screened,v10_a4_b4,residual,at least 0.3 m,253,759,13,1.713
+screened,v8.4_a4_b4,residual,closer than 0.3 m,347,1041,18,1.729
+screened,v10_a4_b4,residual,closer than 0.3 m,347,1041,18,1.729

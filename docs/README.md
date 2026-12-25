@@ -4,11 +4,27 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 
 | Overview | |
 | --- | --- |
-| [research_journey.md](research_journey.md) | The ten stages: problem, hypothesis, observation, lesson |
+| [research_journey.md](research_journey.md) | The eleven stages: problem, hypothesis, observation, lesson |
 | [results.md](results.md) | Headline results by protocol, definitions, what may be compared with what |
 | [reproducing.md](reproducing.md) | Install, run, compare, record, check the baseline, retrain; what a fresh clone lacks |
 | [architecture.md](architecture.md) | The parts of the code, the controller interface, design decisions |
 | [telemetry.md](telemetry.md) | The saved-lap format |
+| [phase2_summary.md](phase2_summary.md) | **Phase II as a whole:** the recommendation, what made the car faster, what did not work, lessons, open points |
+| [phase2_plan.md](phase2_plan.md) | Phase II plan: evaluation rules, steps, exploratory evidence |
+| [phase2_benchmark.md](phase2_benchmark.md) | The Phase II benchmark: scenarios, timing, scores, rules, checks |
+| [phase2_step1.md](phase2_step1.md) | Phase II, step 1: 16 speed plans. Phase I stays the baseline |
+| [phase2_step15.md](phase2_step15.md) | Phase II, step 1.5: pushes while driving. Faster plans recover less often |
+| [phase2_step2a0.md](phase2_step2a0.md) | Phase II, step 2A-0: a speed planner that knows the true friction |
+| [phase2_step2a1.md](phase2_step2a1.md) | Phase II, step 2A-1: how well friction can be told from recorded laps |
+| [phase2_decision_summary.md](phase2_decision_summary.md) | What steps 1 to 2A-1 say together, and what to do next |
+| [phase2_step2b0.md](phase2_step2b0.md) | Phase II, step 2B-0: a line with more room to the walls. 10 m/s meets the rules on the development tracks |
+| [phase2_step2b0_val.md](phase2_step2b0_val.md) | The same line rule on the validation tracks. The rules are met again; hits that turn the car are the open problem |
+| [phase2_step2b1.md](phase2_step2b1.md) | Phase II, step 2B-1: three lines and four top speeds. With the residual, 12 m/s on a line with room meets every rule |
+| [phase2_step2c0.md](phase2_step2c0.md) | Phase II, step 2C-0: what limits recovery from a push that turns the car, and what could have saved it |
+| [phase2_decision_summary_2.md](phase2_decision_summary_2.md) | What steps 2B-1 and 2C-0 say together, and what to do next |
+| [phase2_step2c1.md](phase2_step2c1.md) | Phase II, step 2C-1: steering planned anew every 50 ms while the car skids. It saves most of the cars but loses too many safe ones |
+| [phase2_decision_summary_3.md](phase2_decision_summary_3.md) | What step 2C-1 means: no further recovery controller, conclude Phase II |
+| [phase2_step5.md](phase2_step5.md) | Phase II, step 5: the final evaluation. 12 m/s on a line with room is faster everywhere but misses the rules, so Phase I stays the default |
 | [releases/v1.0.0.md](releases/v1.0.0.md) | Notes of the Phase I release |
 
 ## Experiment records by stage

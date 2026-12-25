@@ -1,0 +1,25 @@
+limit,family,n,count,percent,lo,hi,neighbours,lost,whole_lap
+angle,SlipMPC,83,0,0,0,0,58,0,0
+angle,residual,90,0,0,0,0,76,0,0
+delay,SlipMPC,83,66,79.52,70,88.61,58,0,0
+delay,residual,90,76,84.44,78.95,90.12,76,0,0
+friction,SlipMPC,83,55,66.27,55.13,77.38,58,0,0
+friction,residual,90,59,65.56,52.69,78.31,76,2,0
+instant,SlipMPC,83,82,98.8,95.77,100,58,0,0
+instant,residual,90,90,100,100,100,76,0,0
+none,SlipMPC,83,0,0,0,0,58,0,57
+none,residual,90,0,0,0,0,76,0,76
+rate,SlipMPC,83,53,63.86,54.55,72.62,58,2,0
+rate,residual,90,86,95.56,91.67,98.9,76,0,0
+slip limits,SlipMPC,83,4,4.819,1.124,9.722,58,14,0
+slip limits,residual,90,9,10,3.488,17.2,76,2,0
+walls,SlipMPC,83,7,8.434,2.41,15.56,58,0,0
+walls,residual,90,4,4.444,0,9.677,76,0,0
+angle,all,173,0,0,0,0,134,0,0
+delay,all,173,142,82.08,77.6,86.96,134,0,0
+friction,all,173,114,65.9,58.72,72.73,134,2,0
+instant,all,173,172,99.42,98.01,100,134,0,0
+none,all,173,0,0,0,0,134,0,133
+rate,all,173,139,80.35,75.53,85.09,134,2,0
+slip limits,all,173,13,7.514,3.723,11.98,134,16,0
+walls,all,173,11,6.358,2.286,11.41,134,0,0

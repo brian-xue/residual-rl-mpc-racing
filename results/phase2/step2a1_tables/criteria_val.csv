@@ -1,0 +1,43 @@
+case,estimator,screening,no_long_errors,used,early,all,dangerous_06,dangerous_065,long_laps_06,long_laps_065,useful_08,useful_10,reach_s_08,reach_s_10,reaching_08,reaching_10
+exact,constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+exact,innovation,True,True,False,False,False,0.01962,0,0,0,0,7.075,inf,6,0,100
+exact,network,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+exact,classifier,True,True,False,True,False,0,0,0,0,15.93,39.51,4.2,3.75,100,100
+exact,window,True,True,False,False,False,0,0,0,0,3.702,48.1,11.18,3.65,75,100
+exact,lap,True,True,True,True,True,0,0,0,0,90.48,93.26,5.675,3.65,100,100
+exact,"lap, tires",True,True,True,True,True,0,0,0,0,89.48,93.14,5.975,3.75,100,100
+noise low,constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+noise low,innovation,True,False,False,False,False,0.314,0.03534,4.167,0,0.04715,8.215,inf,5.625,33.33,100
+noise low,network,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+noise low,classifier,True,True,False,True,False,0.01962,0.04712,0,0,25.51,43.81,4.025,3.65,100,100
+noise low,window,True,True,False,False,False,0,0,0,0,0.003929,8.471,inf,6.75,4.167,100
+noise low,lap,True,True,True,False,False,0,0,0,0,58.81,90.76,17.38,4.475,95.83,100
+noise low,"lap, tires",True,True,True,False,False,0,0,0,0,68.55,91.11,11.03,4.575,100,100
+noise medium,constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+noise medium,innovation,False,False,False,True,False,29.34,26.01,100,100,26.58,31.19,1.375,1.55,100,100
+noise medium,network,False,False,False,False,False,13.21,1.088,100,50,0.07073,0.02751,inf,inf,25,12.5
+noise medium,classifier,False,False,False,True,False,36.42,38.25,100,100,49.64,60.45,1.225,1.2,100,100
+noise medium,window,True,False,False,False,False,0.08242,0,4.167,0,0.07859,0.01965,inf,inf,4.167,16.67
+noise medium,lap,True,True,False,False,False,0,0,0,0,34.88,72.08,17.17,7.975,83.33,91.67
+noise medium,"lap, tires",True,True,False,False,False,0,0.003927,0,0,47.82,74.69,17.17,8.45,83.33,100
+tires 5% softer,constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+tires 5% softer,innovation,True,False,False,False,False,0.2669,0.01571,8.333,0,0.01179,0.8883,inf,14.8,12.5,87.5
+tires 5% softer,network,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+tires 5% softer,classifier,True,True,False,True,False,0.01177,0.02356,0,0,3.077,36.3,6.55,3.775,100,100
+tires 5% softer,window,True,True,False,False,False,0,0,0,0,0,7.358,inf,6.675,0,100
+tires 5% softer,lap,True,True,False,False,False,0,0,0,0,32.19,90.01,31.4,4.3,83.33,100
+tires 5% softer,"lap, tires",True,True,True,False,False,0,0,0,0,61.41,90.72,14.8,4.95,95.83,100
+tires 5% stiffer,constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+tires 5% stiffer,innovation,True,False,False,False,False,0.5534,0.07854,4.167,0,0.4676,28.93,10.6,3.975,95.83,100
+tires 5% stiffer,network,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+tires 5% stiffer,classifier,True,True,False,True,False,0.05887,0.2238,0,0,39.63,47.76,3.75,3.625,100,100
+tires 5% stiffer,window,True,True,False,False,False,0,0,0,0,0.1965,9.724,inf,6.175,41.67,100
+tires 5% stiffer,lap,True,True,True,True,True,0,0,0,0,75.11,91.39,9.4,4.35,100,100
+tires 5% stiffer,"lap, tires",True,True,True,True,True,0,0,0,0,74.22,91.37,9.375,4.55,100,100
+"exact, model trusted 4x",constant,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+"exact, model trusted 4x",innovation,True,True,False,False,False,0.01962,0,0,0,0,7.075,inf,6,0,100
+"exact, model trusted 4x",network,True,True,False,False,False,0,0,0,0,0,0,inf,inf,0,0
+"exact, model trusted 4x",classifier,True,True,False,True,False,0,0,0,0,15.93,39.51,4.2,3.75,100,100
+"exact, model trusted 4x",window,True,True,True,True,True,0,0.01571,0,0,53.64,64.93,3.6,3.55,100,100
+"exact, model trusted 4x",lap,True,True,True,True,True,0,0,0,0,93.37,93.65,3.6,3.55,100,100
+"exact, model trusted 4x","lap, tires",True,True,True,True,True,0,0,0,0,93.32,93.57,3.625,3.575,100,100

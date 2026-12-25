@@ -1,0 +1,9 @@
+split,value,family,runs,failed,use_r_failed,use_r_safe,accel_failed,accel_safe
+place,approach,SlipMPC,1272,56.53,0.4641,0.1638,-2.809,-0.1345
+place,straight,SlipMPC,1272,45.28,0.08757,0.03808,0.001033,6.833e-05
+place,approach,residual,3840,43.98,0.4874,0.1489,-3.307,-0.1505
+place,straight,residual,3840,31.54,0.2091,0.04119,0.0009311,0.0002453
+more than 25% of the rear grip in use,False,SlipMPC,1468,38.42,0.04529,0.02818,0.0002062,0.0001744
+more than 25% of the rear grip in use,True,SlipMPC,1076,67.94,0.5263,0.3744,-2.656,-1.121
+more than 25% of the rear grip in use,False,residual,4452,22.55,0.06734,0.04317,0.0001424,0.0003019
+more than 25% of the rear grip in use,True,residual,3228,58.74,0.5378,0.3866,-2.812,-1.199

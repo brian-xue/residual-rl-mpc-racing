@@ -1,0 +1,9 @@
+plan,wall_within_10_m,family,starts,failed_phase1_percent,points,lo,hi
+v10_a4_b4,True,SlipMPC,127,9.055,10.63,6.693,14.96
+v10_a4_b4,True,residual,127,7.743,7.808,4.199,11.94
+v10_a4_b4,False,SlipMPC,38,0.6579,4.605,0.6579,9.211
+v10_a4_b4,False,residual,38,0,0.6579,0,1.754
+v14_a4_b4,True,SlipMPC,105,10,29.52,23.1,36.19
+v14_a4_b4,True,residual,105,8.492,16.19,10.24,22.78
+v14_a4_b4,False,SlipMPC,25,0,10,4,17
+v14_a4_b4,False,residual,25,0,1.333,0,3

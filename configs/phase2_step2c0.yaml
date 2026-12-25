@@ -1,0 +1,92 @@
+# Phase II, step 2C-0: what limits recovery from a yaw push, and could the car be saved? (docs/phase2_step2c0.md, pilot/recover.py)
+# Diagnostics on the development tracks. Pushes, sizes, places and the end of a run are those of configs/phase2_step15.yaml.
+tracks: [Austin, Catalunya, Silverstone, Spielberg]
+plans: [v8.4_a4_b4, v10_a4_b4, v12_a4_b4, v14_a4_b4]
+places: [straight, approach]       # middle of the straight, and 10 m before the corner
+line: L1                           # for every experiment except the comparison of the lines
+audit_lines: [L0, L1]              # driven again with all signals
+wall_lines: [L0, L1, L2]           # wall hits driven again without walls
+warning: {runs: 0.99, margin: 1.25}   # "first warning": the yaw rate deviation is above the largest one in 99% of the undisturbed runs, times 1.25
+
+# The cases for the interventions: failed yaw pushes of step 2B-1 on this line, and a safe neighbour of each
+subset:
+  per_stratum: 6                   # failed pushes for each family (SlipMPC, residual), top speed and friction level, drawn with this seed,
+  seed: 20261                      # a new corner first; all of them where fewer failed
+  # neighbour: the same controller, corner and place, safe, and different in one thing. The first of these that is there:
+  neighbours: [other direction, moderate instead of strong, next higher friction, next lower speed]
+  tried:                           # pushes on which the tools were tried before; they are not drawn, neither as failed nor as neighbours
+    - [Austin, C1, straight, "slip-mpc", 10.0, 0.6, strong, 1]
+    - [Austin, C1, straight, "slip-rl:0", 10.0, 0.6, moderate, 1]
+    - [Austin, C1, straight, "slip-mpc", 10.0, 0.8, strong, -1]
+    - [Austin, C1, approach, "slip-rl:0", 10.0, 0.8, strong, 1]
+    - [Silverstone, C9, straight, "slip-mpc", 8.4, 0.6, strong, 1]
+    - [Silverstone, C9, straight, "slip-mpc", 8.4, 0.6, strong, -1]
+    - [Austin, C3, straight, "slip-mpc", 8.4, 0.8, strong, 1]
+    - [Austin, C3, straight, "slip-mpc", 8.4, 0.8, strong, -1]
+    - [Silverstone, C1, straight, "slip-mpc", 10.0, 0.65, strong, -1]
+    - [Silverstone, C1, straight, "slip-mpc", 10.0, 0.65, moderate, -1]
+    - [Silverstone, C5, approach, "slip-mpc", 10.0, 1.0, strong, -1]
+    - [Silverstone, C5, approach, "slip-mpc", 10.0, 1.0, strong, 1]
+    - [Silverstone, C1, straight, "slip-rl:0", 8.4, 0.65, strong, 1]
+    - [Silverstone, C1, straight, "slip-rl:0", 8.4, 0.65, strong, -1]
+    - [Spielberg, C6, approach, "slip-rl:1", 10.0, 0.6, moderate, 1]
+    - [Spielberg, C6, approach, "slip-rl:1", 10.0, 0.6, moderate, -1]
+
+# Interventions. They begin in interval 1, the first in which the push can be seen, unless a list of starts is given. 1 interval = 50 ms.
+placebo: {n: 16, size: 0.02, intervals: 4, seed: 7}       # R0: the controller's own steering +- at most 0.02 rad, at random. What luck alone saves
+pulse:                             # R1: steer against the rotation, then hold the wheels along the line
+  steer: [0.1, 0.2, 0.3, 0.4189]   # [rad]
+  against: [1, 2, 3, 4]            # intervals
+  straight: [0, 2]                 # intervals
+brake: {accel: [0.0, -2.0, -4.0, -8.0], intervals: [2, 4, 8, 16]}    # R2 [m/s^2]: the controller keeps steering
+throttle: {accel: [4.0], intervals: [4, 8]}      # not braking: what load on the rear wheels does
+both: {steer: [0.2, 0.3, 0.4189], straight: [0], accel: [-2.0, -4.0, -8.0]}    # R3: some of the same pulses, with braking for as long
+rule:                              # one fixed rule for all cases, measured signals only: pilot.recover.Countersteer. Forms found on L0 at 10 m/s
+  forms:                           # own: added to the controller's steering; line: added to wheels that point where the car will move
+    - {base: own, g: 0.03}         # g [s]
+    - {base: own, g: 0.06}
+    - {base: own, g: 0.1}
+    - {base: line, g: 0.0}
+    - {base: line, g: 0.05}
+  ahead: 0.05                      # [s] looks this far ahead, by the change of the yaw rate since the last interval
+  accel: [null, -4.0]              # steering only, or with braking
+  calm: [0.5, 0.15]                # hands back when |yaw rate deviation| [rad/s] and |sideslip| [rad] are both below
+  intervals: 80                    # at most
+  delays: [1, 2, 3, 4, 6]          # first interval in which it may act
+  side_pushes_at: [10.0]           # [m/s] every yaw push on the line, and the side pushes at this top speed: does the rule do harm?
+search:                            # R4: privileged; pilot.recover.search
+  samples: 300
+  elite: 30
+  rounds: 12
+  starts: 4
+  lengths: [10, 16, 6]             # intervals; the best sequence of each length is driven in the simulator, with the controller taking over again, until one saves the car
+  first: [-4, -2, 0, 1, 2, 3, 4, 6, 8]    # below 0: before the push, knowing that it comes
+  steer_only: [1, 2, 3]            # the same with steering alone; and at 1 also without delay and rate limit
+  blind: {first: 2, assume: [0.6, 1.0]}    # NOT privileged: steering alone when the push is over, with one friction for all roads; first length only, driven once, right or wrong
+
+map:                               # recovery map: a force and a moment for ONE interval, so that every controller first sees the same state
+  places: [[Catalunya, C7], [Spielberg, C2]]              # the straights with the most room to the closer wall
+  speeds: [8.4, 14.0]
+  mu_scale: [0.6, 1.0]
+  beta: [-0.6, 0.6, 13]            # [rad] sideslip after it
+  dr: [-6.0, 6.0, 13]              # [rad/s] yaw rate deviation after it
+  pilot: {places: 1, every: 2}     # first place, every second value
+
+# Hypotheses and decisions, fixed before any intervention was driven (docs/phase2_step2c0.md)
+rules:
+  authority: 0.5                   # Y1: from interval 1 steering alone (a pulse of R1 or the search) saves at least this share of the drawn failed pushes
+  late: {interval: 4, share: 0.5}  # Y2: from this interval on it saves at most this share of what it saves from interval 1 (both channels)
+  brake_points: 5                  # Y3: braking or accelerating as well (R2, R3, throttle or the search) saves less than this many points more
+  limits: {instant: 0.5, angle: 0.1}    # Y4: the unchanged controller saves at least / at most these shares with that limit lifted
+  stability_points: 2              # Y5: without walls, L1 has fewer than this many points more spins than L0
+  rule: {saved: 0.25, side_points: 2}   # Y6: the fixed rule removes less than this net share of all failed yaw pushes. If more: failed side pushes that it may add
+  blind: 0.5                       # Y7: the search that knows neither friction nor push saves at least this share of what the privileged one saves from the same interval, each with its first try
+  learned_points: 20               # a learned recovery policy is worth a try if the search saves this many points more than the best fixed rule
+  placebo: 0.5                     # a case is called unstable if this share of the placebos saves it
+  map_points: 10                   # the pilot map is extended if the search saves this many points more of its states than the better controller
+
+# Runs shown in the report: the first drawn case of each kind that the search with steering alone saves
+examples:
+  - {family: residual, speed: 10.0, failure: wall_collision}
+  - {family: residual, speed: 10.0, failure: spin}
+  - {family: SlipMPC, speed: 14.0, failure: spin}

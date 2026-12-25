@@ -1,0 +1,13 @@
+group,arm,controller,runs,no_reference,failed,not_recovered,recovery_s_median,recovery_s_max,time_lost_ms_mean,time_lost_ms_max
+new,candidate,slip-rl:0,80,0,1,0,0.4,3.1,3.23197,49.6023
+new,candidate,slip-rl:1,80,0,1,0,0.35,1.95,3.69178,49.9597
+new,candidate,slip-rl:2,80,0,0,0,0.375,1.4,3.54773,63.8222
+new,reference,slip-rl:0,80,0,1,0,0.35,1.55,3.45077,49.921
+new,reference,slip-rl:1,80,0,1,0,0.35,1.95,4.13772,50.0038
+new,reference,slip-rl:2,80,0,1,0,0.35,1.4,4.56827,82.4319
+reverse,candidate,slip-rl:0,200,8,6,0,0.4,2.2,2.85806,37.1393
+reverse,candidate,slip-rl:1,200,0,3,0,0.4,3.65,4.05931,57.0318
+reverse,candidate,slip-rl:2,200,0,0,0,0.4,1.55,2.60937,42.5932
+reverse,reference,slip-rl:0,200,0,7,0,0.35,2.15,2.55592,46.083
+reverse,reference,slip-rl:1,200,0,7,0,0.4,2.65,3.37755,52.3492
+reverse,reference,slip-rl:2,200,0,5,0,0.35,1.55,2.21017,45.9814

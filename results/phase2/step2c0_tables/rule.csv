@@ -1,0 +1,21 @@
+rule,half,saved,lost,base,g,accel
+0,Austin + Catalunya,26.03,6.897,own,0.03,
+0,Silverstone + Spielberg,28,13.16,own,0.03,
+1,Austin + Catalunya,21.92,12.07,own,0.06,
+1,Silverstone + Spielberg,23,15.79,own,0.06,
+2,Austin + Catalunya,17.81,18.97,own,0.1,
+2,Silverstone + Spielberg,21,18.42,own,0.1,
+3,Austin + Catalunya,45.21,12.07,line,0,
+3,Silverstone + Spielberg,39,13.16,line,0,
+4,Austin + Catalunya,20.55,39.66,line,0.05,
+4,Silverstone + Spielberg,19,26.32,line,0.05,
+5,Austin + Catalunya,9.589,34.48,own,0.03,-4
+5,Silverstone + Spielberg,13,46.05,own,0.03,-4
+6,Austin + Catalunya,13.7,37.93,own,0.06,-4
+6,Silverstone + Spielberg,13,43.42,own,0.06,-4
+7,Austin + Catalunya,15.07,37.93,own,0.1,-4
+7,Silverstone + Spielberg,10,43.42,own,0.1,-4
+8,Austin + Catalunya,19.18,24.14,line,0,-4
+8,Silverstone + Spielberg,18,32.89,line,0,-4
+9,Austin + Catalunya,10.96,48.28,line,0.05,-4
+9,Silverstone + Spielberg,12,51.32,line,0.05,-4

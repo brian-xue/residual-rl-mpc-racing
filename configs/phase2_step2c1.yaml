@@ -1,0 +1,62 @@
+# Phase II, step 2C-1: steering planned anew every 50 ms while the car skids (docs/phase2_step2c1.md, pilot/replan.py)
+# The cases are the frozen ones of step 2C-0, benchmarks/phase2_step2c0/cases.csv: 173 failed yaw pushes and 134 safe neighbours.
+line: L1
+tracks: [Austin, Catalunya, Silverstone, Spielberg]
+
+planner:
+  trigger: 1.6401124999999999      # [rad/s] takes over when |yaw rate - speed x curvature| is above this: the first warning of step 2C-0, unchanged
+  calm: [0.5, 0.15]                # hands back when this deviation [rad/s] and |sideslip| [rad] are both below, as the fixed rule does. Armed again at once
+  intervals: 7                     # looks this many control intervals of 50 ms ahead, one steering angle for each
+  hold: 1                          # a new plan every so many intervals
+  margin: [0.0]                    # plans for the believed friction plus each of these (mean of the costs)
+  weights: [40.0, 20.0, 0.3, 10.0, 0.05, 20.0, 10000.0, 20.0]    # as the search of step 2C-0: e_y, course, yaw rate, sideslip, speed, closeness to a limit, failure, last interval
+  samples: 150                     # cross-entropy search: sequences per round, the best of them that are kept, rounds
+  elite: 15
+  rounds: 5
+  spread: 0.15                     # [rad] standard deviation in the first round, and the smallest in any round
+  least: 0.01
+  seed: 0
+
+errors: [0.0, -0.02, 0.02, -0.05, 0.05]    # believed minus true friction ratio. These runs go on to the end of the lap
+slower: {hold: [2, 4], errors: [0.0, -0.05, 0.05]}    # for comparison: a new plan only every 100 and 200 ms
+one_belief: [0.6, 0.8, 1.0]        # for comparison: the same friction on every road, so no estimate at all
+
+rules:                             # as proposed in docs/phase2_decision_summary_2.md, before this step
+  errors: [-0.05, 0.05]            # with each of the two on its own
+  failed: 173
+  saved_at_least: 94
+  safe: 134
+  lost_at_most: 6
+  learned_points: 20               # a learned policy: worth a try if the search of step 2C-0 saves at least so many points more (the mark of step 2C-0)
+  phase1_points: 1                 # a speed is back at today's robustness if no seed fails in more pushes than Phase I plus so many points (the mark of step 1)
+
+compare: {rule: 3, first: 1}       # the setting of the fixed rule in step 2C-0 that is best on the drawn cases (72 saved, 17 lost)
+
+every:                             # only if the criterion is met: every push on the line, not only the drawn ones
+  family: residual
+  speeds: [10.0, 12.0]
+  kinds: [yaw, side]
+  errors: [-0.05, 0.05]
+
+seconds: {every_nth: 8, error: 0.05}    # planning time, one process alone
+
+examples:                          # for the figure: the first drawn case, by its number, that is saved with both errors, or with neither
+  - {family: residual, speed: 10.0, saved: true}
+  - {family: residual, speed: 12.0, saved: true}
+  - {family: residual, speed: 12.0, saved: false}
+
+tuning:                            # done before, on other pushes. Every design that was tried, as changes to the first one
+  seed: 20262
+  errors: [-0.05, 0.05]
+  first: {intervals: 10}
+  designs:
+    "first design, 0.5 s ahead": {}
+    "two frictions, 0.05 below and above": {margin: [-0.05, 0.05], samples: 100, elite: 10}
+    "three frictions": {margin: [-0.05, 0.0, 0.05], samples: 100, elite: 10}
+    "0.7 s ahead": {intervals: 14}
+    "0.35 s ahead": {intervals: 7}
+    "five times the computing": {samples: 400, elite: 40, rounds: 10}
+    "calmer before handing back": {calm: [0.3, 0.08]}
+    "0.25 s ahead": {intervals: 5}
+    "0.3 s ahead": {intervals: 6}
+    "0.35 s ahead, three frictions": {intervals: 7, margin: [-0.05, 0.0, 0.05], samples: 100, elite: 10}

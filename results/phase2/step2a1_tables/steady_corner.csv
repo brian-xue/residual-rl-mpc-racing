@@ -1,0 +1,21 @@
+mu,corner,lateral,sigmas_per_step,seconds_to_two_sigma
+0.6,30% of the plan's limit,1.482,0.003333,1.8e+04
+0.6,60% of the plan's limit,2.963,0.02763,261.9
+0.6,the plan's limit,4.939,0.1516,8.699
+0.6,80% of the true grip,4.939,0.1516,8.699
+0.6,"80% of the true grip, braking",2.897,0.3802,1.383
+0.65,30% of the plan's limit,1.482,0.002638,2.874e+04
+0.65,60% of the plan's limit,2.963,0.02165,426.6
+0.65,the plan's limit,4.939,0.1146,15.23
+0.65,80% of the true grip,5.351,0.1525,8.599
+0.65,"80% of the true grip, braking",3.554,0.4211,1.128
+0.8,30% of the plan's limit,1.482,0.001437,9.689e+04
+0.8,60% of the plan's limit,2.963,0.01157,1493
+0.8,the plan's limit,4.939,0.05774,59.99
+0.8,80% of the true grip,6.585,0.1545,8.378
+0.8,"80% of the true grip, braking",5.231,0.4532,0.9736
+1,30% of the plan's limit,1.482,0.0007463,3.591e+05
+1,60% of the plan's limit,2.963,0.00594,5669
+1,the plan's limit,4.939,0.0286,244.5
+1,80% of the true grip,8.232,0.1563,8.19
+1,"80% of the true grip, braking",7.195,0.4348,1.058

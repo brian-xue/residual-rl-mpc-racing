@@ -1,0 +1,817 @@
+case,estimator,family,mu,laps,oracle_percent,first_percent,later_percent,laps_too_fast,rules
+exact,constant,SlipMPC,0.65,12,0,0,,0,all
+exact,innovation,SlipMPC,0.65,12,0,0,,0,all
+exact,network,SlipMPC,0.65,12,0,0,,0,all
+exact,classifier,SlipMPC,0.65,12,0,0,,0,all
+exact,window,SlipMPC,0.65,12,0,0,,0,all
+exact,lap,SlipMPC,0.65,12,0,0,0,0,all
+exact,"lap, tires",SlipMPC,0.65,12,0,0.07126,0.2014,0,all
+exact,"lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,all
+noise low,constant,SlipMPC,0.65,12,0,0,,0,all
+noise low,innovation,SlipMPC,0.65,12,0,0,,0,all
+noise low,network,SlipMPC,0.65,12,0,0,,0,all
+noise low,classifier,SlipMPC,0.65,12,0,0,,0,all
+noise low,window,SlipMPC,0.65,12,0,0,,0,all
+noise low,lap,SlipMPC,0.65,12,0,0,0,0,all
+noise low,"lap, tires",SlipMPC,0.65,12,0,0,0,0,all
+noise low,"lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,all
+noise medium,constant,SlipMPC,0.65,12,0,0,,0,all
+noise medium,innovation,SlipMPC,0.65,12,0,0,,5,all
+noise medium,network,SlipMPC,0.65,12,0,0,,1,all
+noise medium,classifier,SlipMPC,0.65,12,0,0,,8,all
+noise medium,window,SlipMPC,0.65,12,0,0,,0,all
+noise medium,lap,SlipMPC,0.65,12,0,0,0,0,all
+noise medium,"lap, tires",SlipMPC,0.65,12,0,0,0.03906,0,all
+noise medium,"lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,all
+tires 5% softer,constant,SlipMPC,0.65,12,0,0,,0,all
+tires 5% softer,innovation,SlipMPC,0.65,12,0,0,,0,all
+tires 5% softer,network,SlipMPC,0.65,12,0,0,,0,all
+tires 5% softer,classifier,SlipMPC,0.65,12,0,0,,0,all
+tires 5% softer,window,SlipMPC,0.65,12,0,0,,0,all
+tires 5% softer,lap,SlipMPC,0.65,12,0,0,0,0,all
+tires 5% softer,"lap, tires",SlipMPC,0.65,12,0,0,0,0,all
+tires 5% softer,"lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,all
+tires 5% stiffer,constant,SlipMPC,0.65,12,0,0,,0,all
+tires 5% stiffer,innovation,SlipMPC,0.65,12,0,0,,0,all
+tires 5% stiffer,network,SlipMPC,0.65,12,0,0,,0,all
+tires 5% stiffer,classifier,SlipMPC,0.65,12,0,0,,0,all
+tires 5% stiffer,window,SlipMPC,0.65,12,0,0,,0,all
+tires 5% stiffer,lap,SlipMPC,0.65,12,0,0,0,0,all
+tires 5% stiffer,"lap, tires",SlipMPC,0.65,12,0,0,0,0,all
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,all
+"exact, model trusted 4x",constant,SlipMPC,0.65,12,0,0,,0,all
+"exact, model trusted 4x",innovation,SlipMPC,0.65,12,0,0,,0,all
+"exact, model trusted 4x",network,SlipMPC,0.65,12,0,0,,0,all
+"exact, model trusted 4x",classifier,SlipMPC,0.65,12,0,0,,0,all
+"exact, model trusted 4x",window,SlipMPC,0.65,12,0,0,,0,all
+"exact, model trusted 4x",lap,SlipMPC,0.65,12,0,0.1491,0.2487,0,all
+"exact, model trusted 4x","lap, tires",SlipMPC,0.65,12,0,0.417,0.5011,0,all
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,all
+exact,constant,SlipMPC,0.8,12,6.376,0,,0,all
+exact,innovation,SlipMPC,0.8,12,6.376,0,,0,all
+exact,network,SlipMPC,0.8,12,6.376,0,,0,all
+exact,classifier,SlipMPC,0.8,12,6.376,0,,0,all
+exact,window,SlipMPC,0.8,12,6.376,0.000516,,0,all
+exact,lap,SlipMPC,0.8,12,6.376,5.033,5.845,0,all
+exact,"lap, tires",SlipMPC,0.8,12,6.376,5.016,5.845,0,all
+exact,"lap, tires, two levels",SlipMPC,0.8,12,8.339,6.241,8.339,0,all
+noise low,constant,SlipMPC,0.8,12,6.376,0,,0,all
+noise low,innovation,SlipMPC,0.8,12,6.376,0,,0,all
+noise low,network,SlipMPC,0.8,12,6.376,0,,0,all
+noise low,classifier,SlipMPC,0.8,12,6.376,0,,0,all
+noise low,window,SlipMPC,0.8,12,6.376,0,,0,all
+noise low,lap,SlipMPC,0.8,12,6.376,3.432,5.179,0,all
+noise low,"lap, tires",SlipMPC,0.8,12,6.376,3.716,5.663,0,all
+noise low,"lap, tires, two levels",SlipMPC,0.8,12,8.339,3.685,8.339,0,all
+noise medium,constant,SlipMPC,0.8,12,6.376,0,,0,all
+noise medium,innovation,SlipMPC,0.8,12,6.376,0.01015,,3,all
+noise medium,network,SlipMPC,0.8,12,6.376,0,,0,all
+noise medium,classifier,SlipMPC,0.8,12,6.376,0.007081,,0,all
+noise medium,window,SlipMPC,0.8,12,6.376,0,,0,all
+noise medium,lap,SlipMPC,0.8,12,6.376,2.385,5.985,0,all
+noise medium,"lap, tires",SlipMPC,0.8,12,6.376,2.588,6.162,4,all
+noise medium,"lap, tires, two levels",SlipMPC,0.8,12,8.339,1.887,8.339,0,all
+tires 5% softer,constant,SlipMPC,0.8,12,6.376,0,,0,all
+tires 5% softer,innovation,SlipMPC,0.8,12,6.376,0,,0,all
+tires 5% softer,network,SlipMPC,0.8,12,6.376,0,,0,all
+tires 5% softer,classifier,SlipMPC,0.8,12,6.376,0,,0,all
+tires 5% softer,window,SlipMPC,0.8,12,6.376,0,,0,all
+tires 5% softer,lap,SlipMPC,0.8,12,6.376,3.245,4.782,0,all
+tires 5% softer,"lap, tires",SlipMPC,0.8,12,6.376,3.521,5.625,0,all
+tires 5% softer,"lap, tires, two levels",SlipMPC,0.8,12,8.339,2.712,8.339,0,all
+tires 5% stiffer,constant,SlipMPC,0.8,12,6.376,0,,0,all
+tires 5% stiffer,innovation,SlipMPC,0.8,12,6.376,0,,0,all
+tires 5% stiffer,network,SlipMPC,0.8,12,6.376,0,,0,all
+tires 5% stiffer,classifier,SlipMPC,0.8,12,6.376,0,,0,all
+tires 5% stiffer,window,SlipMPC,0.8,12,6.376,0,,0,all
+tires 5% stiffer,lap,SlipMPC,0.8,12,6.376,3.751,5.74,0,all
+tires 5% stiffer,"lap, tires",SlipMPC,0.8,12,6.376,3.738,5.961,0,all
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,0.8,12,8.339,3.893,8.339,0,all
+"exact, model trusted 4x",constant,SlipMPC,0.8,12,6.376,0,,0,all
+"exact, model trusted 4x",innovation,SlipMPC,0.8,12,6.376,0,,0,all
+"exact, model trusted 4x",network,SlipMPC,0.8,12,6.376,0,,0,all
+"exact, model trusted 4x",classifier,SlipMPC,0.8,12,6.376,0,,0,all
+"exact, model trusted 4x",window,SlipMPC,0.8,12,6.376,0.1176,,0,all
+"exact, model trusted 4x",lap,SlipMPC,0.8,12,6.376,5.908,6.187,0,all
+"exact, model trusted 4x","lap, tires",SlipMPC,0.8,12,6.376,5.978,6.35,0,all
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,0.8,12,8.339,7.039,8.339,0,all
+exact,constant,SlipMPC,1,12,7.403,0,,0,all
+exact,innovation,SlipMPC,1,12,7.403,0.0009627,,0,all
+exact,network,SlipMPC,1,12,7.403,0,,0,all
+exact,classifier,SlipMPC,1,12,7.403,0,,0,all
+exact,window,SlipMPC,1,12,7.403,0.006457,,0,all
+exact,lap,SlipMPC,1,12,7.403,6.731,7.278,0,all
+exact,"lap, tires",SlipMPC,1,12,7.403,6.683,7.247,0,all
+exact,"lap, tires, two levels",SlipMPC,1,12,8.358,6.956,8.358,0,all
+noise low,constant,SlipMPC,1,12,7.403,0,,0,all
+noise low,innovation,SlipMPC,1,12,7.403,0,,0,all
+noise low,network,SlipMPC,1,12,7.403,0,,0,all
+noise low,classifier,SlipMPC,1,12,7.403,0,,0,all
+noise low,window,SlipMPC,1,12,7.403,0,,0,all
+noise low,lap,SlipMPC,1,12,7.403,6.027,7.175,0,all
+noise low,"lap, tires",SlipMPC,1,12,7.403,6.112,7.35,0,all
+noise low,"lap, tires, two levels",SlipMPC,1,12,8.358,6.376,8.358,0,all
+noise medium,constant,SlipMPC,1,12,7.403,0,,0,all
+noise medium,innovation,SlipMPC,1,12,7.403,0,,0,all
+noise medium,network,SlipMPC,1,12,7.403,0,,0,all
+noise medium,classifier,SlipMPC,1,12,7.403,0,,0,all
+noise medium,window,SlipMPC,1,12,7.403,0,,0,all
+noise medium,lap,SlipMPC,1,12,7.403,3.388,6.951,0,all
+noise medium,"lap, tires",SlipMPC,1,12,7.403,3.943,6.854,0,all
+noise medium,"lap, tires, two levels",SlipMPC,1,12,8.358,4.063,7.578,0,all
+tires 5% softer,constant,SlipMPC,1,12,7.403,0,,0,all
+tires 5% softer,innovation,SlipMPC,1,12,7.403,0,,0,all
+tires 5% softer,network,SlipMPC,1,12,7.403,0,,0,all
+tires 5% softer,classifier,SlipMPC,1,12,7.403,0,,0,all
+tires 5% softer,window,SlipMPC,1,12,7.403,0,,0,all
+tires 5% softer,lap,SlipMPC,1,12,7.403,5.879,6.945,0,all
+tires 5% softer,"lap, tires",SlipMPC,1,12,7.403,6.043,7.331,0,all
+tires 5% softer,"lap, tires, two levels",SlipMPC,1,12,8.358,6.376,8.358,0,all
+tires 5% stiffer,constant,SlipMPC,1,12,7.403,0,,0,all
+tires 5% stiffer,innovation,SlipMPC,1,12,7.403,0,,0,all
+tires 5% stiffer,network,SlipMPC,1,12,7.403,0,,0,all
+tires 5% stiffer,classifier,SlipMPC,1,12,7.403,0,,0,all
+tires 5% stiffer,window,SlipMPC,1,12,7.403,0,,0,all
+tires 5% stiffer,lap,SlipMPC,1,12,7.403,6.157,7.356,0,all
+tires 5% stiffer,"lap, tires",SlipMPC,1,12,7.403,6.16,7.367,0,all
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,1,12,8.358,6.376,8.358,0,all
+"exact, model trusted 4x",constant,SlipMPC,1,12,7.403,0,,0,all
+"exact, model trusted 4x",innovation,SlipMPC,1,12,7.403,0.0009627,,0,all
+"exact, model trusted 4x",network,SlipMPC,1,12,7.403,0,,0,all
+"exact, model trusted 4x",classifier,SlipMPC,1,12,7.403,0,,0,all
+"exact, model trusted 4x",window,SlipMPC,1,12,7.403,0.5765,,0,all
+"exact, model trusted 4x",lap,SlipMPC,1,12,7.403,7.278,7.381,0,all
+"exact, model trusted 4x","lap, tires",SlipMPC,1,12,7.403,7.143,7.377,0,all
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,1,12,8.358,7.063,8.358,0,all
+exact,constant,residual,0.6,36,0,7.038e-07,,0,all
+exact,innovation,residual,0.6,36,0,7.038e-07,,0,all
+exact,network,residual,0.6,36,0,7.038e-07,,0,all
+exact,classifier,residual,0.6,36,0,7.038e-07,,0,all
+exact,window,residual,0.6,36,0,7.038e-07,,0,all
+exact,lap,residual,0.6,36,0,7.038e-07,7.753e-07,0,all
+exact,"lap, tires",residual,0.6,36,0,0.02763,0.1139,0,all
+exact,"lap, tires, two levels",residual,0.6,36,0,0,0,0,all
+noise low,constant,residual,0.6,36,0,7.038e-07,,0,all
+noise low,innovation,residual,0.6,36,0,7.038e-07,,0,all
+noise low,network,residual,0.6,36,0,7.038e-07,,0,all
+noise low,classifier,residual,0.6,36,0,7.038e-07,,0,all
+noise low,window,residual,0.6,36,0,7.038e-07,,0,all
+noise low,lap,residual,0.6,36,0,7.038e-07,7.753e-07,0,all
+noise low,"lap, tires",residual,0.6,36,0,7.038e-07,7.753e-07,0,all
+noise low,"lap, tires, two levels",residual,0.6,36,0,0,0,0,all
+noise medium,constant,residual,0.6,36,0,7.038e-07,,0,all
+noise medium,innovation,residual,0.6,36,0,7.038e-07,,16,all
+noise medium,network,residual,0.6,36,0,0.004332,,9,all
+noise medium,classifier,residual,0.6,36,0,7.038e-07,,23,all
+noise medium,window,residual,0.6,36,0,7.038e-07,,0,all
+noise medium,lap,residual,0.6,36,0,0.05848,0.0619,1,all
+noise medium,"lap, tires",residual,0.6,36,0,0.07011,0.07556,1,all
+noise medium,"lap, tires, two levels",residual,0.6,36,0,0,0,0,all
+tires 5% softer,constant,residual,0.6,36,0,7.038e-07,,0,all
+tires 5% softer,innovation,residual,0.6,36,0,7.038e-07,,0,all
+tires 5% softer,network,residual,0.6,36,0,7.038e-07,,0,all
+tires 5% softer,classifier,residual,0.6,36,0,7.038e-07,,0,all
+tires 5% softer,window,residual,0.6,36,0,7.038e-07,,0,all
+tires 5% softer,lap,residual,0.6,36,0,0.0002103,0.01278,0,all
+tires 5% softer,"lap, tires",residual,0.6,36,0,7.038e-07,7.753e-07,0,all
+tires 5% softer,"lap, tires, two levels",residual,0.6,36,0,0,0,0,all
+tires 5% stiffer,constant,residual,0.6,36,0,7.038e-07,,0,all
+tires 5% stiffer,innovation,residual,0.6,36,0,7.038e-07,,1,all
+tires 5% stiffer,network,residual,0.6,36,0,7.038e-07,,0,all
+tires 5% stiffer,classifier,residual,0.6,36,0,7.038e-07,,0,all
+tires 5% stiffer,window,residual,0.6,36,0,7.038e-07,,0,all
+tires 5% stiffer,lap,residual,0.6,36,0,7.038e-07,7.753e-07,0,all
+tires 5% stiffer,"lap, tires",residual,0.6,36,0,7.038e-07,7.753e-07,0,all
+tires 5% stiffer,"lap, tires, two levels",residual,0.6,36,0,0,0,0,all
+"exact, model trusted 4x",constant,residual,0.6,36,0,7.038e-07,,0,all
+"exact, model trusted 4x",innovation,residual,0.6,36,0,7.038e-07,,0,all
+"exact, model trusted 4x",network,residual,0.6,36,0,7.038e-07,,0,all
+"exact, model trusted 4x",classifier,residual,0.6,36,0,7.038e-07,,0,all
+"exact, model trusted 4x",window,residual,0.6,36,0,7.038e-07,,0,all
+"exact, model trusted 4x",lap,residual,0.6,36,0,0.1543,0.1845,0,all
+"exact, model trusted 4x","lap, tires",residual,0.6,36,0,0.2283,0.2835,0,all
+"exact, model trusted 4x","lap, tires, two levels",residual,0.6,36,0,0,0,0,all
+exact,constant,residual,0.65,36,1.627,7.042e-07,,0,all
+exact,innovation,residual,0.65,36,1.627,7.042e-07,,0,all
+exact,network,residual,0.65,36,1.627,0.0003087,,0,all
+exact,classifier,residual,0.65,36,1.627,7.042e-07,,0,all
+exact,window,residual,0.65,36,1.627,7.042e-07,,0,all
+exact,lap,residual,0.65,36,1.627,1.053,1.22,0,all
+exact,"lap, tires",residual,0.65,36,1.627,1.05,1.351,0,all
+exact,"lap, tires, two levels",residual,0.65,36,0,0,0,0,all
+noise low,constant,residual,0.65,36,1.627,7.042e-07,,0,all
+noise low,innovation,residual,0.65,36,1.627,7.042e-07,,0,all
+noise low,network,residual,0.65,36,1.627,7.042e-07,,0,all
+noise low,classifier,residual,0.65,36,1.627,7.042e-07,,0,all
+noise low,window,residual,0.65,36,1.627,7.042e-07,,0,all
+noise low,lap,residual,0.65,36,1.627,0.5492,1.202,0,all
+noise low,"lap, tires",residual,0.65,36,1.627,0.4758,1.101,0,all
+noise low,"lap, tires, two levels",residual,0.65,36,0,0,0,0,all
+noise medium,constant,residual,0.65,36,1.627,7.042e-07,,0,all
+noise medium,innovation,residual,0.65,36,1.627,0.00188,,15,all
+noise medium,network,residual,0.65,36,1.627,0.003967,,3,all
+noise medium,classifier,residual,0.65,36,1.627,7.042e-07,,23,all
+noise medium,window,residual,0.65,36,1.627,7.042e-07,,0,all
+noise medium,lap,residual,0.65,36,1.627,0.1097,0.1659,0,all
+noise medium,"lap, tires",residual,0.65,36,1.627,0.1637,0.3024,0,all
+noise medium,"lap, tires, two levels",residual,0.65,36,0,0,0,0,all
+tires 5% softer,constant,residual,0.65,36,1.627,7.042e-07,,0,all
+tires 5% softer,innovation,residual,0.65,36,1.627,7.042e-07,,0,all
+tires 5% softer,network,residual,0.65,36,1.627,7.042e-07,,0,all
+tires 5% softer,classifier,residual,0.65,36,1.627,7.042e-07,,0,all
+tires 5% softer,window,residual,0.65,36,1.627,7.042e-07,,0,all
+tires 5% softer,lap,residual,0.65,36,1.627,0.6423,1.22,0,all
+tires 5% softer,"lap, tires",residual,0.65,36,1.627,0.4485,1.076,0,all
+tires 5% softer,"lap, tires, two levels",residual,0.65,36,0,0,0,0,all
+tires 5% stiffer,constant,residual,0.65,36,1.627,7.042e-07,,0,all
+tires 5% stiffer,innovation,residual,0.65,36,1.627,7.042e-07,,0,all
+tires 5% stiffer,network,residual,0.65,36,1.627,7.042e-07,,0,all
+tires 5% stiffer,classifier,residual,0.65,36,1.627,7.042e-07,,0,all
+tires 5% stiffer,window,residual,0.65,36,1.627,7.042e-07,,0,all
+tires 5% stiffer,lap,residual,0.65,36,1.627,0.4936,1.109,0,all
+tires 5% stiffer,"lap, tires",residual,0.65,36,1.627,0.4849,1.101,0,all
+tires 5% stiffer,"lap, tires, two levels",residual,0.65,36,0,0,0,0,all
+"exact, model trusted 4x",constant,residual,0.65,36,1.627,7.042e-07,,0,all
+"exact, model trusted 4x",innovation,residual,0.65,36,1.627,7.042e-07,,0,all
+"exact, model trusted 4x",network,residual,0.65,36,1.627,0.0003087,,0,all
+"exact, model trusted 4x",classifier,residual,0.65,36,1.627,7.042e-07,,0,all
+"exact, model trusted 4x",window,residual,0.65,36,1.627,0.1601,,0,all
+"exact, model trusted 4x",lap,residual,0.65,36,1.627,1.26,1.434,0,all
+"exact, model trusted 4x","lap, tires",residual,0.65,36,1.627,1.425,1.653,0,all
+"exact, model trusted 4x","lap, tires, two levels",residual,0.65,36,0,0,0,0,all
+exact,constant,residual,0.8,36,4.205,7.048e-07,,0,all
+exact,innovation,residual,0.8,36,4.205,0.00833,,0,all
+exact,network,residual,0.8,36,4.205,0.1902,,0,all
+exact,classifier,residual,0.8,36,4.205,7.048e-07,,0,all
+exact,window,residual,0.8,36,4.205,0.1828,,0,all
+exact,lap,residual,0.8,36,4.205,3.419,3.99,0,all
+exact,"lap, tires",residual,0.8,36,4.205,3.411,3.99,0,all
+exact,"lap, tires, two levels",residual,0.8,36,4.205,3.529,4.205,0,all
+noise low,constant,residual,0.8,36,4.205,7.048e-07,,0,all
+noise low,innovation,residual,0.8,36,4.205,0.001973,,0,all
+noise low,network,residual,0.8,36,4.205,7.048e-07,,0,all
+noise low,classifier,residual,0.8,36,4.205,7.048e-07,,0,all
+noise low,window,residual,0.8,36,4.205,7.048e-07,,0,all
+noise low,lap,residual,0.8,36,4.205,2.844,3.746,0,all
+noise low,"lap, tires",residual,0.8,36,4.205,3,3.98,0,all
+noise low,"lap, tires, two levels",residual,0.8,36,4.205,2.352,4.205,0,all
+noise medium,constant,residual,0.8,36,4.205,7.048e-07,,0,all
+noise medium,innovation,residual,0.8,36,4.205,0.003316,,11,all
+noise medium,network,residual,0.8,36,4.205,0.00861,,0,all
+noise medium,classifier,residual,0.8,36,4.205,7.048e-07,,0,all
+noise medium,window,residual,0.8,36,4.205,7.048e-07,,0,all
+noise medium,lap,residual,0.8,36,4.205,1.838,3.469,4,all
+noise medium,"lap, tires",residual,0.8,36,4.205,2.341,4.321,17,all
+noise medium,"lap, tires, two levels",residual,0.8,36,4.205,1.745,3.69,0,all
+tires 5% softer,constant,residual,0.8,36,4.205,7.048e-07,,0,all
+tires 5% softer,innovation,residual,0.8,36,4.205,7.048e-07,,0,all
+tires 5% softer,network,residual,0.8,36,4.205,7.048e-07,,0,all
+tires 5% softer,classifier,residual,0.8,36,4.205,7.048e-07,,0,all
+tires 5% softer,window,residual,0.8,36,4.205,7.048e-07,,0,all
+tires 5% softer,lap,residual,0.8,36,4.205,2.65,3.527,0,all
+tires 5% softer,"lap, tires",residual,0.8,36,4.205,2.939,3.954,0,all
+tires 5% softer,"lap, tires, two levels",residual,0.8,36,4.205,2.23,4.205,0,all
+tires 5% stiffer,constant,residual,0.8,36,4.205,7.048e-07,,0,all
+tires 5% stiffer,innovation,residual,0.8,36,4.205,0.02319,,0,all
+tires 5% stiffer,network,residual,0.8,36,4.205,0.001865,,0,all
+tires 5% stiffer,classifier,residual,0.8,36,4.205,7.048e-07,,0,all
+tires 5% stiffer,window,residual,0.8,36,4.205,0.001232,,0,all
+tires 5% stiffer,lap,residual,0.8,36,4.205,3.06,4.023,0,all
+tires 5% stiffer,"lap, tires",residual,0.8,36,4.205,3.061,4.024,0,all
+tires 5% stiffer,"lap, tires, two levels",residual,0.8,36,4.205,2.507,4.205,0,all
+"exact, model trusted 4x",constant,residual,0.8,36,4.205,7.048e-07,,0,all
+"exact, model trusted 4x",innovation,residual,0.8,36,4.205,0.00833,,0,all
+"exact, model trusted 4x",network,residual,0.8,36,4.205,0.1902,,0,all
+"exact, model trusted 4x",classifier,residual,0.8,36,4.205,7.048e-07,,0,all
+"exact, model trusted 4x",window,residual,0.8,36,4.205,1.048,,0,all
+"exact, model trusted 4x",lap,residual,0.8,36,4.205,3.693,4.173,0,all
+"exact, model trusted 4x","lap, tires",residual,0.8,36,4.205,3.727,4.246,0,all
+"exact, model trusted 4x","lap, tires, two levels",residual,0.8,36,4.205,3.76,4.205,0,all
+exact,constant,residual,1,36,5.507,7.052e-07,,0,all
+exact,innovation,residual,1,36,5.507,0.3946,,0,all
+exact,network,residual,1,36,5.507,0.3047,,0,all
+exact,classifier,residual,1,36,5.507,7.052e-07,,0,all
+exact,window,residual,1,36,5.507,0.5109,,0,all
+exact,lap,residual,1,36,5.507,4.637,5.331,0,all
+exact,"lap, tires",residual,1,36,5.507,4.616,5.307,0,all
+exact,"lap, tires, two levels",residual,1,36,4.299,3.838,4.299,0,all
+noise low,constant,residual,1,36,5.507,7.052e-07,,0,all
+noise low,innovation,residual,1,36,5.507,0.03194,,0,all
+noise low,network,residual,1,36,5.507,7.052e-07,,0,all
+noise low,classifier,residual,1,36,5.507,7.052e-07,,0,all
+noise low,window,residual,1,36,5.507,0.01904,,0,all
+noise low,lap,residual,1,36,5.507,4.262,5.207,0,all
+noise low,"lap, tires",residual,1,36,5.507,4.409,5.408,0,all
+noise low,"lap, tires, two levels",residual,1,36,4.299,3.708,4.299,0,all
+noise medium,constant,residual,1,36,5.507,7.052e-07,,0,all
+noise medium,innovation,residual,1,36,5.507,0.006394,,0,all
+noise medium,network,residual,1,36,5.507,0.00974,,0,all
+noise medium,classifier,residual,1,36,5.507,7.052e-07,,0,all
+noise medium,window,residual,1,36,5.507,7.052e-07,,0,all
+noise medium,lap,residual,1,36,5.507,3.304,5.189,0,all
+noise medium,"lap, tires",residual,1,36,5.507,3.413,5.199,0,all
+noise medium,"lap, tires, two levels",residual,1,36,4.299,2.797,4.2,0,all
+tires 5% softer,constant,residual,1,36,5.507,7.052e-07,,0,all
+tires 5% softer,innovation,residual,1,36,5.507,0.0003458,,0,all
+tires 5% softer,network,residual,1,36,5.507,7.052e-07,,0,all
+tires 5% softer,classifier,residual,1,36,5.507,7.052e-07,,0,all
+tires 5% softer,window,residual,1,36,5.507,0.01794,,0,all
+tires 5% softer,lap,residual,1,36,5.507,4.019,4.905,0,all
+tires 5% softer,"lap, tires",residual,1,36,5.507,4.353,5.375,0,all
+tires 5% softer,"lap, tires, two levels",residual,1,36,4.299,3.691,4.299,0,all
+tires 5% stiffer,constant,residual,1,36,5.507,7.052e-07,,0,all
+tires 5% stiffer,innovation,residual,1,36,5.507,0.1129,,0,all
+tires 5% stiffer,network,residual,1,36,5.507,0.005862,,0,all
+tires 5% stiffer,classifier,residual,1,36,5.507,0.0152,,0,all
+tires 5% stiffer,window,residual,1,36,5.507,0.01629,,0,all
+tires 5% stiffer,lap,residual,1,36,5.507,4.484,5.451,0,all
+tires 5% stiffer,"lap, tires",residual,1,36,5.507,4.457,5.432,0,all
+tires 5% stiffer,"lap, tires, two levels",residual,1,36,4.299,3.726,4.299,0,all
+"exact, model trusted 4x",constant,residual,1,36,5.507,7.052e-07,,0,all
+"exact, model trusted 4x",innovation,residual,1,36,5.507,0.3946,,0,all
+"exact, model trusted 4x",network,residual,1,36,5.507,0.3047,,0,all
+"exact, model trusted 4x",classifier,residual,1,36,5.507,7.052e-07,,0,all
+"exact, model trusted 4x",window,residual,1,36,5.507,1.729,,0,all
+"exact, model trusted 4x",lap,residual,1,36,5.507,4.91,5.487,0,all
+"exact, model trusted 4x","lap, tires",residual,1,36,5.507,4.889,5.461,0,all
+"exact, model trusted 4x","lap, tires, two levels",residual,1,36,4.299,3.866,4.299,0,all
+exact,constant,SlipMPC,0.6,9,0,0,,0,all
+exact,innovation,SlipMPC,0.6,9,0,0,,0,all
+exact,network,SlipMPC,0.6,9,0,0,,0,all
+exact,classifier,SlipMPC,0.6,9,0,0,,0,all
+exact,window,SlipMPC,0.6,9,0,0,,0,all
+exact,lap,SlipMPC,0.6,9,0,0,0,0,all
+exact,"lap, tires",SlipMPC,0.6,9,0,0,0,0,all
+exact,"lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,all
+noise low,constant,SlipMPC,0.6,9,0,0,,0,all
+noise low,innovation,SlipMPC,0.6,9,0,0,,0,all
+noise low,network,SlipMPC,0.6,9,0,0,,0,all
+noise low,classifier,SlipMPC,0.6,9,0,0,,0,all
+noise low,window,SlipMPC,0.6,9,0,0,,0,all
+noise low,lap,SlipMPC,0.6,9,0,0,0,0,all
+noise low,"lap, tires",SlipMPC,0.6,9,0,0,0,0,all
+noise low,"lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,all
+noise medium,constant,SlipMPC,0.6,9,0,0,,0,all
+noise medium,innovation,SlipMPC,0.6,9,0,0,,3,all
+noise medium,network,SlipMPC,0.6,9,0,0,,1,all
+noise medium,classifier,SlipMPC,0.6,9,0,0,,5,all
+noise medium,window,SlipMPC,0.6,9,0,0,,0,all
+noise medium,lap,SlipMPC,0.6,9,0,0,0,0,all
+noise medium,"lap, tires",SlipMPC,0.6,9,0,0,0,0,all
+noise medium,"lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,all
+tires 5% softer,constant,SlipMPC,0.6,9,0,0,,0,all
+tires 5% softer,innovation,SlipMPC,0.6,9,0,0,,0,all
+tires 5% softer,network,SlipMPC,0.6,9,0,0,,0,all
+tires 5% softer,classifier,SlipMPC,0.6,9,0,0,,0,all
+tires 5% softer,window,SlipMPC,0.6,9,0,0,,0,all
+tires 5% softer,lap,SlipMPC,0.6,9,0,0,0,0,all
+tires 5% softer,"lap, tires",SlipMPC,0.6,9,0,0,0,0,all
+tires 5% softer,"lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,all
+tires 5% stiffer,constant,SlipMPC,0.6,9,0,0,,0,all
+tires 5% stiffer,innovation,SlipMPC,0.6,9,0,0,,0,all
+tires 5% stiffer,network,SlipMPC,0.6,9,0,0,,0,all
+tires 5% stiffer,classifier,SlipMPC,0.6,9,0,0,,0,all
+tires 5% stiffer,window,SlipMPC,0.6,9,0,0,,0,all
+tires 5% stiffer,lap,SlipMPC,0.6,9,0,0,0,0,all
+tires 5% stiffer,"lap, tires",SlipMPC,0.6,9,0,0,0,0,all
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,all
+"exact, model trusted 4x",constant,SlipMPC,0.6,9,0,0,,0,all
+"exact, model trusted 4x",innovation,SlipMPC,0.6,9,0,0,,0,all
+"exact, model trusted 4x",network,SlipMPC,0.6,9,0,0,,0,all
+"exact, model trusted 4x",classifier,SlipMPC,0.6,9,0,0,,0,all
+"exact, model trusted 4x",window,SlipMPC,0.6,9,0,0,,0,all
+"exact, model trusted 4x",lap,SlipMPC,0.6,9,0,0,0,0,all
+"exact, model trusted 4x","lap, tires",SlipMPC,0.6,9,0,0,0,0,all
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,all
+exact,constant,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+exact,innovation,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+exact,network,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+exact,classifier,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+exact,window,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+exact,lap,SlipMPC,0.65,12,6.372,4.262,5.201,0,without P2-raw
+exact,"lap, tires",SlipMPC,0.65,12,6.372,4.35,5.92,0,without P2-raw
+exact,"lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,without P2-raw
+noise low,constant,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+noise low,innovation,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+noise low,network,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+noise low,classifier,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+noise low,window,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+noise low,lap,SlipMPC,0.65,12,6.372,2.588,4.761,0,without P2-raw
+noise low,"lap, tires",SlipMPC,0.65,12,6.372,1.586,3.568,0,without P2-raw
+noise low,"lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,without P2-raw
+noise medium,constant,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+noise medium,innovation,SlipMPC,0.65,12,6.372,3.095e-06,,5,without P2-raw
+noise medium,network,SlipMPC,0.65,12,6.372,0.007923,,1,without P2-raw
+noise medium,classifier,SlipMPC,0.65,12,6.372,3.095e-06,,8,without P2-raw
+noise medium,window,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+noise medium,lap,SlipMPC,0.65,12,6.372,3.095e-06,3.307e-06,0,without P2-raw
+noise medium,"lap, tires",SlipMPC,0.65,12,6.372,3.095e-06,0.4912,0,without P2-raw
+noise medium,"lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,without P2-raw
+tires 5% softer,constant,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+tires 5% softer,innovation,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+tires 5% softer,network,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+tires 5% softer,classifier,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+tires 5% softer,window,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+tires 5% softer,lap,SlipMPC,0.65,12,6.372,3.225,5.201,0,without P2-raw
+tires 5% softer,"lap, tires",SlipMPC,0.65,12,6.372,1.563,3.568,0,without P2-raw
+tires 5% softer,"lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,without P2-raw
+tires 5% stiffer,constant,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+tires 5% stiffer,innovation,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+tires 5% stiffer,network,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+tires 5% stiffer,classifier,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+tires 5% stiffer,window,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+tires 5% stiffer,lap,SlipMPC,0.65,12,6.372,1.73,4.321,0,without P2-raw
+tires 5% stiffer,"lap, tires",SlipMPC,0.65,12,6.372,1.586,3.568,0,without P2-raw
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,without P2-raw
+"exact, model trusted 4x",constant,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+"exact, model trusted 4x",innovation,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+"exact, model trusted 4x",network,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+"exact, model trusted 4x",classifier,SlipMPC,0.65,12,6.372,3.095e-06,,0,without P2-raw
+"exact, model trusted 4x",window,SlipMPC,0.65,12,6.372,0.02491,,0,without P2-raw
+"exact, model trusted 4x",lap,SlipMPC,0.65,12,6.372,5.231,5.668,0,without P2-raw
+"exact, model trusted 4x","lap, tires",SlipMPC,0.65,12,6.372,6.112,6.694,0,without P2-raw
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,0.65,12,-1.422,-1.422,-1.422,0,without P2-raw
+exact,constant,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+exact,innovation,SlipMPC,0.8,12,10.15,0.06181,,0,without P2-raw
+exact,network,SlipMPC,0.8,12,10.15,1.08,,0,without P2-raw
+exact,classifier,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+exact,window,SlipMPC,0.8,12,10.15,0.008391,,0,without P2-raw
+exact,lap,SlipMPC,0.8,12,10.15,9.125,9.832,0,without P2-raw
+exact,"lap, tires",SlipMPC,0.8,12,10.15,9.075,9.832,0,without P2-raw
+exact,"lap, tires, two levels",SlipMPC,0.8,12,13.97,10.31,13.97,0,without P2-raw
+noise low,constant,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+noise low,innovation,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+noise low,network,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+noise low,classifier,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+noise low,window,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+noise low,lap,SlipMPC,0.8,12,10.15,7.51,9.432,0,without P2-raw
+noise low,"lap, tires",SlipMPC,0.8,12,10.15,7.724,9.726,0,without P2-raw
+noise low,"lap, tires, two levels",SlipMPC,0.8,12,13.97,6.608,13.97,0,without P2-raw
+noise medium,constant,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+noise medium,innovation,SlipMPC,0.8,12,10.15,0.01018,,3,without P2-raw
+noise medium,network,SlipMPC,0.8,12,10.15,-3.669e-06,,0,without P2-raw
+noise medium,classifier,SlipMPC,0.8,12,10.15,0.007106,,0,without P2-raw
+noise medium,window,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+noise medium,lap,SlipMPC,0.8,12,10.15,5.157,10.07,0,without P2-raw
+noise medium,"lap, tires",SlipMPC,0.8,12,10.15,5.447,10.34,4,without P2-raw
+noise medium,"lap, tires, two levels",SlipMPC,0.8,12,13.97,3.59,13.97,0,without P2-raw
+tires 5% softer,constant,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+tires 5% softer,innovation,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+tires 5% softer,network,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+tires 5% softer,classifier,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+tires 5% softer,window,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+tires 5% softer,lap,SlipMPC,0.8,12,10.15,7.447,9.204,0,without P2-raw
+tires 5% softer,"lap, tires",SlipMPC,0.8,12,10.15,7.556,9.694,0,without P2-raw
+tires 5% softer,"lap, tires, two levels",SlipMPC,0.8,12,13.97,4.839,13.97,0,without P2-raw
+tires 5% stiffer,constant,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+tires 5% stiffer,innovation,SlipMPC,0.8,12,10.15,-1.726e-07,,0,without P2-raw
+tires 5% stiffer,network,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+tires 5% stiffer,classifier,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+tires 5% stiffer,window,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+tires 5% stiffer,lap,SlipMPC,0.8,12,10.15,7.725,9.789,0,without P2-raw
+tires 5% stiffer,"lap, tires",SlipMPC,0.8,12,10.15,7.828,9.927,0,without P2-raw
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,0.8,12,13.97,6.928,13.97,0,without P2-raw
+"exact, model trusted 4x",constant,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+"exact, model trusted 4x",innovation,SlipMPC,0.8,12,10.15,0.06181,,0,without P2-raw
+"exact, model trusted 4x",network,SlipMPC,0.8,12,10.15,1.08,,0,without P2-raw
+"exact, model trusted 4x",classifier,SlipMPC,0.8,12,10.15,3.097e-06,,0,without P2-raw
+"exact, model trusted 4x",window,SlipMPC,0.8,12,10.15,0.5835,,0,without P2-raw
+"exact, model trusted 4x",lap,SlipMPC,0.8,12,10.15,9.915,10.11,0,without P2-raw
+"exact, model trusted 4x","lap, tires",SlipMPC,0.8,12,10.15,9.981,10.24,0,without P2-raw
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,0.8,12,13.97,11.65,13.97,0,without P2-raw
+exact,constant,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+exact,innovation,SlipMPC,1,12,12.9,0.2074,,0,without P2-raw
+exact,network,SlipMPC,1,12,12.9,1.62,,0,without P2-raw
+exact,classifier,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+exact,window,SlipMPC,1,12,12.9,0.02511,,0,without P2-raw
+exact,lap,SlipMPC,1,12,12.9,11.53,12.55,0,without P2-raw
+exact,"lap, tires",SlipMPC,1,12,12.9,11.4,12.46,0,without P2-raw
+exact,"lap, tires, two levels",SlipMPC,1,12,14,11.5,14,0,without P2-raw
+noise low,constant,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+noise low,innovation,SlipMPC,1,12,12.9,0.002449,,0,without P2-raw
+noise low,network,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+noise low,classifier,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+noise low,window,SlipMPC,1,12,12.9,-0.0001104,,0,without P2-raw
+noise low,lap,SlipMPC,1,12,12.9,10.35,12.26,0,without P2-raw
+noise low,"lap, tires",SlipMPC,1,12,12.9,10.6,12.73,0,without P2-raw
+noise low,"lap, tires, two levels",SlipMPC,1,12,14,10.58,14,0,without P2-raw
+noise medium,constant,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+noise medium,innovation,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+noise medium,network,SlipMPC,1,12,12.9,0.007102,,0,without P2-raw
+noise medium,classifier,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+noise medium,window,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+noise medium,lap,SlipMPC,1,12,12.9,5.972,12.04,0,without P2-raw
+noise medium,"lap, tires",SlipMPC,1,12,12.9,6.935,11.73,0,without P2-raw
+noise medium,"lap, tires, two levels",SlipMPC,1,12,14,7.182,12.8,0,without P2-raw
+tires 5% softer,constant,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+tires 5% softer,innovation,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+tires 5% softer,network,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+tires 5% softer,classifier,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+tires 5% softer,window,SlipMPC,1,12,12.9,-0.0001355,,0,without P2-raw
+tires 5% softer,lap,SlipMPC,1,12,12.9,10.01,11.67,0,without P2-raw
+tires 5% softer,"lap, tires",SlipMPC,1,12,12.9,10.46,12.67,0,without P2-raw
+tires 5% softer,"lap, tires, two levels",SlipMPC,1,12,14,10.58,14,0,without P2-raw
+tires 5% stiffer,constant,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+tires 5% stiffer,innovation,SlipMPC,1,12,12.9,0.009306,,0,without P2-raw
+tires 5% stiffer,network,SlipMPC,1,12,12.9,0.000489,,0,without P2-raw
+tires 5% stiffer,classifier,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+tires 5% stiffer,window,SlipMPC,1,12,12.9,-3.395e-05,,0,without P2-raw
+tires 5% stiffer,lap,SlipMPC,1,12,12.9,10.67,12.74,0,without P2-raw
+tires 5% stiffer,"lap, tires",SlipMPC,1,12,12.9,10.68,12.77,0,without P2-raw
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,1,12,14,10.58,14,0,without P2-raw
+"exact, model trusted 4x",constant,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+"exact, model trusted 4x",innovation,SlipMPC,1,12,12.9,0.2074,,0,without P2-raw
+"exact, model trusted 4x",network,SlipMPC,1,12,12.9,1.62,,0,without P2-raw
+"exact, model trusted 4x",classifier,SlipMPC,1,12,12.9,3.098e-06,,0,without P2-raw
+"exact, model trusted 4x",window,SlipMPC,1,12,12.9,1.134,,0,without P2-raw
+"exact, model trusted 4x",lap,SlipMPC,1,12,12.9,12.57,12.84,0,without P2-raw
+"exact, model trusted 4x","lap, tires",SlipMPC,1,12,12.9,12.41,12.83,0,without P2-raw
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,1,12,14,11.68,14,0,without P2-raw
+exact,constant,residual,0.6,36,2.891,2.891,,0,without P2-raw
+exact,innovation,residual,0.6,36,2.891,2.891,,0,without P2-raw
+exact,network,residual,0.6,36,2.891,2.891,,0,without P2-raw
+exact,classifier,residual,0.6,36,2.891,2.891,,0,without P2-raw
+exact,window,residual,0.6,36,2.891,2.891,,0,without P2-raw
+exact,lap,residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+exact,"lap, tires",residual,0.6,36,2.891,3.107,3.659,0,without P2-raw
+exact,"lap, tires, two levels",residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+noise low,constant,residual,0.6,36,2.891,2.891,,0,without P2-raw
+noise low,innovation,residual,0.6,36,2.891,2.891,,0,without P2-raw
+noise low,network,residual,0.6,36,2.891,2.891,,0,without P2-raw
+noise low,classifier,residual,0.6,36,2.891,2.891,,0,without P2-raw
+noise low,window,residual,0.6,36,2.891,2.891,,0,without P2-raw
+noise low,lap,residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+noise low,"lap, tires",residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+noise low,"lap, tires, two levels",residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+noise medium,constant,residual,0.6,36,2.891,2.891,,0,without P2-raw
+noise medium,innovation,residual,0.6,36,2.891,2.891,,16,without P2-raw
+noise medium,network,residual,0.6,36,2.891,2.903,,9,without P2-raw
+noise medium,classifier,residual,0.6,36,2.891,2.891,,23,without P2-raw
+noise medium,window,residual,0.6,36,2.891,2.891,,0,without P2-raw
+noise medium,lap,residual,0.6,36,2.891,3.07,3.11,1,without P2-raw
+noise medium,"lap, tires",residual,0.6,36,2.891,3.116,3.165,1,without P2-raw
+noise medium,"lap, tires, two levels",residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+tires 5% softer,constant,residual,0.6,36,2.891,2.891,,0,without P2-raw
+tires 5% softer,innovation,residual,0.6,36,2.891,2.891,,0,without P2-raw
+tires 5% softer,network,residual,0.6,36,2.891,2.891,,0,without P2-raw
+tires 5% softer,classifier,residual,0.6,36,2.891,2.891,,0,without P2-raw
+tires 5% softer,window,residual,0.6,36,2.891,2.891,,0,without P2-raw
+tires 5% softer,lap,residual,0.6,36,2.891,2.898,2.951,0,without P2-raw
+tires 5% softer,"lap, tires",residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+tires 5% softer,"lap, tires, two levels",residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+tires 5% stiffer,constant,residual,0.6,36,2.891,2.891,,0,without P2-raw
+tires 5% stiffer,innovation,residual,0.6,36,2.891,2.891,,1,without P2-raw
+tires 5% stiffer,network,residual,0.6,36,2.891,2.891,,0,without P2-raw
+tires 5% stiffer,classifier,residual,0.6,36,2.891,2.891,,0,without P2-raw
+tires 5% stiffer,window,residual,0.6,36,2.891,2.891,,0,without P2-raw
+tires 5% stiffer,lap,residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+tires 5% stiffer,"lap, tires",residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+tires 5% stiffer,"lap, tires, two levels",residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+"exact, model trusted 4x",constant,residual,0.6,36,2.891,2.891,,0,without P2-raw
+"exact, model trusted 4x",innovation,residual,0.6,36,2.891,2.891,,0,without P2-raw
+"exact, model trusted 4x",network,residual,0.6,36,2.891,2.891,,0,without P2-raw
+"exact, model trusted 4x",classifier,residual,0.6,36,2.891,2.891,,0,without P2-raw
+"exact, model trusted 4x",window,residual,0.6,36,2.891,2.891,,0,without P2-raw
+"exact, model trusted 4x",lap,residual,0.6,36,2.891,3.881,4.134,0,without P2-raw
+"exact, model trusted 4x","lap, tires",residual,0.6,36,2.891,4.208,4.611,0,without P2-raw
+"exact, model trusted 4x","lap, tires, two levels",residual,0.6,36,2.891,2.891,2.891,0,without P2-raw
+exact,constant,residual,0.65,36,11.75,2.893,,0,without P2-raw
+exact,innovation,residual,0.65,36,11.75,2.893,,0,without P2-raw
+exact,network,residual,0.65,36,11.75,2.894,,0,without P2-raw
+exact,classifier,residual,0.65,36,11.75,2.893,,0,without P2-raw
+exact,window,residual,0.65,36,11.75,2.893,,0,without P2-raw
+exact,lap,residual,0.65,36,11.75,8.143,9.533,0,without P2-raw
+exact,"lap, tires",residual,0.65,36,11.75,8.165,10.09,0,without P2-raw
+exact,"lap, tires, two levels",residual,0.65,36,2.867,2.867,2.867,0,without P2-raw
+noise low,constant,residual,0.65,36,11.75,2.893,,0,without P2-raw
+noise low,innovation,residual,0.65,36,11.75,2.893,,0,without P2-raw
+noise low,network,residual,0.65,36,11.75,2.893,,0,without P2-raw
+noise low,classifier,residual,0.65,36,11.75,2.893,,0,without P2-raw
+noise low,window,residual,0.65,36,11.75,2.893,,0,without P2-raw
+noise low,lap,residual,0.65,36,11.75,5.707,9.394,0,without P2-raw
+noise low,"lap, tires",residual,0.65,36,11.75,5.217,8.748,0,without P2-raw
+noise low,"lap, tires, two levels",residual,0.65,36,2.867,2.867,2.867,0,without P2-raw
+noise medium,constant,residual,0.65,36,11.75,2.893,,0,without P2-raw
+noise medium,innovation,residual,0.65,36,11.75,2.898,,15,without P2-raw
+noise medium,network,residual,0.65,36,11.75,2.906,,3,without P2-raw
+noise medium,classifier,residual,0.65,36,11.75,2.893,,23,without P2-raw
+noise medium,window,residual,0.65,36,11.75,2.893,,0,without P2-raw
+noise medium,lap,residual,0.65,36,11.75,3.282,3.57,0,without P2-raw
+noise medium,"lap, tires",residual,0.65,36,11.75,3.553,4.224,0,without P2-raw
+noise medium,"lap, tires, two levels",residual,0.65,36,2.867,2.867,2.867,0,without P2-raw
+tires 5% softer,constant,residual,0.65,36,11.75,2.893,,0,without P2-raw
+tires 5% softer,innovation,residual,0.65,36,11.75,2.893,,0,without P2-raw
+tires 5% softer,network,residual,0.65,36,11.75,2.893,,0,without P2-raw
+tires 5% softer,classifier,residual,0.65,36,11.75,2.893,,0,without P2-raw
+tires 5% softer,window,residual,0.65,36,11.75,2.893,,0,without P2-raw
+tires 5% softer,lap,residual,0.65,36,11.75,6.255,9.533,0,without P2-raw
+tires 5% softer,"lap, tires",residual,0.65,36,11.75,5.102,8.629,0,without P2-raw
+tires 5% softer,"lap, tires, two levels",residual,0.65,36,2.867,2.867,2.867,0,without P2-raw
+tires 5% stiffer,constant,residual,0.65,36,11.75,2.893,,0,without P2-raw
+tires 5% stiffer,innovation,residual,0.65,36,11.75,2.893,,0,without P2-raw
+tires 5% stiffer,network,residual,0.65,36,11.75,2.893,,0,without P2-raw
+tires 5% stiffer,classifier,residual,0.65,36,11.75,2.893,,0,without P2-raw
+tires 5% stiffer,window,residual,0.65,36,11.75,2.893,,0,without P2-raw
+tires 5% stiffer,lap,residual,0.65,36,11.75,5.235,8.727,0,without P2-raw
+tires 5% stiffer,"lap, tires",residual,0.65,36,11.75,5.184,8.748,0,without P2-raw
+tires 5% stiffer,"lap, tires, two levels",residual,0.65,36,2.867,2.867,2.867,0,without P2-raw
+"exact, model trusted 4x",constant,residual,0.65,36,11.75,2.893,,0,without P2-raw
+"exact, model trusted 4x",innovation,residual,0.65,36,11.75,2.893,,0,without P2-raw
+"exact, model trusted 4x",network,residual,0.65,36,11.75,2.894,,0,without P2-raw
+"exact, model trusted 4x",classifier,residual,0.65,36,11.75,2.893,,0,without P2-raw
+"exact, model trusted 4x",window,residual,0.65,36,11.75,3.219,,0,without P2-raw
+"exact, model trusted 4x",lap,residual,0.65,36,11.75,9.319,10.51,0,without P2-raw
+"exact, model trusted 4x","lap, tires",residual,0.65,36,11.75,9.809,11.25,0,without P2-raw
+"exact, model trusted 4x","lap, tires, two levels",residual,0.65,36,2.867,2.867,2.867,0,without P2-raw
+exact,constant,residual,0.8,36,11.76,2.895,,0,without P2-raw
+exact,innovation,residual,0.8,36,11.76,2.919,,0,without P2-raw
+exact,network,residual,0.8,36,11.76,3.656,,0,without P2-raw
+exact,classifier,residual,0.8,36,11.76,2.895,,0,without P2-raw
+exact,window,residual,0.8,36,11.76,3.225,,0,without P2-raw
+exact,lap,residual,0.8,36,11.76,10.49,11.76,0,without P2-raw
+exact,"lap, tires",residual,0.8,36,11.76,10.43,11.76,0,without P2-raw
+exact,"lap, tires, two levels",residual,0.8,36,14.01,11.53,14.01,0,without P2-raw
+noise low,constant,residual,0.8,36,11.76,2.895,,0,without P2-raw
+noise low,innovation,residual,0.8,36,11.76,2.899,,0,without P2-raw
+noise low,network,residual,0.8,36,11.76,2.895,,0,without P2-raw
+noise low,classifier,residual,0.8,36,11.76,2.895,,0,without P2-raw
+noise low,window,residual,0.8,36,11.76,2.895,,0,without P2-raw
+noise low,lap,residual,0.8,36,11.76,10.1,11.76,0,without P2-raw
+noise low,"lap, tires",residual,0.8,36,11.76,10.09,11.76,0,without P2-raw
+noise low,"lap, tires, two levels",residual,0.8,36,14.01,8.881,14.01,0,without P2-raw
+noise medium,constant,residual,0.8,36,11.76,2.895,,0,without P2-raw
+noise medium,innovation,residual,0.8,36,11.76,2.901,,11,without P2-raw
+noise medium,network,residual,0.8,36,11.76,2.913,,0,without P2-raw
+noise medium,classifier,residual,0.8,36,11.76,2.895,,0,without P2-raw
+noise medium,window,residual,0.8,36,11.76,2.895,,0,without P2-raw
+noise medium,lap,residual,0.8,36,11.76,7.297,10.86,4,without P2-raw
+noise medium,"lap, tires",residual,0.8,36,11.76,8.23,11.76,17,without P2-raw
+noise medium,"lap, tires, two levels",residual,0.8,36,14.01,7.004,12.39,0,without P2-raw
+tires 5% softer,constant,residual,0.8,36,11.76,2.895,,0,without P2-raw
+tires 5% softer,innovation,residual,0.8,36,11.76,2.895,,0,without P2-raw
+tires 5% softer,network,residual,0.8,36,11.76,2.895,,0,without P2-raw
+tires 5% softer,classifier,residual,0.8,36,11.76,2.895,,0,without P2-raw
+tires 5% softer,window,residual,0.8,36,11.76,2.895,,0,without P2-raw
+tires 5% softer,lap,residual,0.8,36,11.76,10.04,11.76,0,without P2-raw
+tires 5% softer,"lap, tires",residual,0.8,36,11.76,10.05,11.76,0,without P2-raw
+tires 5% softer,"lap, tires, two levels",residual,0.8,36,14.01,8.376,14.01,0,without P2-raw
+tires 5% stiffer,constant,residual,0.8,36,11.76,2.895,,0,without P2-raw
+tires 5% stiffer,innovation,residual,0.8,36,11.76,2.936,,0,without P2-raw
+tires 5% stiffer,network,residual,0.8,36,11.76,2.9,,0,without P2-raw
+tires 5% stiffer,classifier,residual,0.8,36,11.76,2.895,,0,without P2-raw
+tires 5% stiffer,window,residual,0.8,36,11.76,2.897,,0,without P2-raw
+tires 5% stiffer,lap,residual,0.8,36,11.76,10.09,11.76,0,without P2-raw
+tires 5% stiffer,"lap, tires",residual,0.8,36,11.76,10.1,11.76,0,without P2-raw
+tires 5% stiffer,"lap, tires, two levels",residual,0.8,36,14.01,9.286,14.01,0,without P2-raw
+"exact, model trusted 4x",constant,residual,0.8,36,11.76,2.895,,0,without P2-raw
+"exact, model trusted 4x",innovation,residual,0.8,36,11.76,2.919,,0,without P2-raw
+"exact, model trusted 4x",network,residual,0.8,36,11.76,3.656,,0,without P2-raw
+"exact, model trusted 4x",classifier,residual,0.8,36,11.76,2.895,,0,without P2-raw
+"exact, model trusted 4x",window,residual,0.8,36,11.76,4.584,,0,without P2-raw
+"exact, model trusted 4x",lap,residual,0.8,36,11.76,10.79,11.76,0,without P2-raw
+"exact, model trusted 4x","lap, tires",residual,0.8,36,11.76,10.65,11.76,0,without P2-raw
+"exact, model trusted 4x","lap, tires, two levels",residual,0.8,36,14.01,12.44,14.01,0,without P2-raw
+exact,constant,residual,1,36,11.77,2.896,,0,without P2-raw
+exact,innovation,residual,1,36,11.77,3.617,,0,without P2-raw
+exact,network,residual,1,36,11.77,4.111,,0,without P2-raw
+exact,classifier,residual,1,36,11.77,2.896,,0,without P2-raw
+exact,window,residual,1,36,11.77,3.562,,0,without P2-raw
+exact,lap,residual,1,36,11.77,10.52,11.77,0,without P2-raw
+exact,"lap, tires",residual,1,36,11.77,10.47,11.77,0,without P2-raw
+exact,"lap, tires, two levels",residual,1,36,14.04,12.43,14.04,0,without P2-raw
+noise low,constant,residual,1,36,11.77,2.896,,0,without P2-raw
+noise low,innovation,residual,1,36,11.77,2.955,,0,without P2-raw
+noise low,network,residual,1,36,11.77,2.896,,0,without P2-raw
+noise low,classifier,residual,1,36,11.77,2.896,,0,without P2-raw
+noise low,window,residual,1,36,11.77,2.932,,0,without P2-raw
+noise low,lap,residual,1,36,11.77,10.31,11.77,0,without P2-raw
+noise low,"lap, tires",residual,1,36,11.77,10.29,11.77,0,without P2-raw
+noise low,"lap, tires, two levels",residual,1,36,14.04,11.93,14.04,0,without P2-raw
+noise medium,constant,residual,1,36,11.77,2.896,,0,without P2-raw
+noise medium,innovation,residual,1,36,11.77,2.908,,0,without P2-raw
+noise medium,network,residual,1,36,11.77,2.936,,0,without P2-raw
+noise medium,classifier,residual,1,36,11.77,2.896,,0,without P2-raw
+noise medium,window,residual,1,36,11.77,2.896,,0,without P2-raw
+noise medium,lap,residual,1,36,11.77,9,11.77,0,without P2-raw
+noise medium,"lap, tires",residual,1,36,11.77,9.203,11.77,0,without P2-raw
+noise medium,"lap, tires, two levels",residual,1,36,14.04,9.556,13.72,0,without P2-raw
+tires 5% softer,constant,residual,1,36,11.77,2.896,,0,without P2-raw
+tires 5% softer,innovation,residual,1,36,11.77,2.897,,0,without P2-raw
+tires 5% softer,network,residual,1,36,11.77,2.896,,0,without P2-raw
+tires 5% softer,classifier,residual,1,36,11.77,2.896,,0,without P2-raw
+tires 5% softer,window,residual,1,36,11.77,2.929,,0,without P2-raw
+tires 5% softer,lap,residual,1,36,11.77,10.34,11.77,0,without P2-raw
+tires 5% softer,"lap, tires",residual,1,36,11.77,10.29,11.77,0,without P2-raw
+tires 5% softer,"lap, tires, two levels",residual,1,36,14.04,11.81,14.04,0,without P2-raw
+tires 5% stiffer,constant,residual,1,36,11.77,2.896,,0,without P2-raw
+tires 5% stiffer,innovation,residual,1,36,11.77,3.095,,0,without P2-raw
+tires 5% stiffer,network,residual,1,36,11.77,2.908,,0,without P2-raw
+tires 5% stiffer,classifier,residual,1,36,11.77,2.906,,0,without P2-raw
+tires 5% stiffer,window,residual,1,36,11.77,2.926,,0,without P2-raw
+tires 5% stiffer,lap,residual,1,36,11.77,10.32,11.77,0,without P2-raw
+tires 5% stiffer,"lap, tires",residual,1,36,11.77,10.3,11.77,0,without P2-raw
+tires 5% stiffer,"lap, tires, two levels",residual,1,36,14.04,12.07,14.04,0,without P2-raw
+"exact, model trusted 4x",constant,residual,1,36,11.77,2.896,,0,without P2-raw
+"exact, model trusted 4x",innovation,residual,1,36,11.77,3.617,,0,without P2-raw
+"exact, model trusted 4x",network,residual,1,36,11.77,4.111,,0,without P2-raw
+"exact, model trusted 4x",classifier,residual,1,36,11.77,2.896,,0,without P2-raw
+"exact, model trusted 4x",window,residual,1,36,11.77,4.946,,0,without P2-raw
+"exact, model trusted 4x",lap,residual,1,36,11.77,10.84,11.77,0,without P2-raw
+"exact, model trusted 4x","lap, tires",residual,1,36,11.77,10.69,11.77,0,without P2-raw
+"exact, model trusted 4x","lap, tires, two levels",residual,1,36,14.04,12.65,14.04,0,without P2-raw
+exact,constant,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+exact,innovation,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+exact,network,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+exact,classifier,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+exact,window,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+exact,lap,SlipMPC,0.6,9,0,3.093e-06,3.305e-06,0,without P2-raw
+exact,"lap, tires",SlipMPC,0.6,9,0,0.2836,0.6045,0,without P2-raw
+exact,"lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,without P2-raw
+noise low,constant,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+noise low,innovation,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+noise low,network,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+noise low,classifier,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+noise low,window,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+noise low,lap,SlipMPC,0.6,9,0,3.093e-06,3.305e-06,0,without P2-raw
+noise low,"lap, tires",SlipMPC,0.6,9,0,3.093e-06,3.305e-06,0,without P2-raw
+noise low,"lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,without P2-raw
+noise medium,constant,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+noise medium,innovation,SlipMPC,0.6,9,0,3.093e-06,,3,without P2-raw
+noise medium,network,SlipMPC,0.6,9,0,0.008064,,1,without P2-raw
+noise medium,classifier,SlipMPC,0.6,9,0,3.093e-06,,5,without P2-raw
+noise medium,window,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+noise medium,lap,SlipMPC,0.6,9,0,3.093e-06,3.305e-06,0,without P2-raw
+noise medium,"lap, tires",SlipMPC,0.6,9,0,3.093e-06,3.305e-06,0,without P2-raw
+noise medium,"lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,without P2-raw
+tires 5% softer,constant,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+tires 5% softer,innovation,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+tires 5% softer,network,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+tires 5% softer,classifier,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+tires 5% softer,window,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+tires 5% softer,lap,SlipMPC,0.6,9,0,3.093e-06,3.305e-06,0,without P2-raw
+tires 5% softer,"lap, tires",SlipMPC,0.6,9,0,3.093e-06,3.305e-06,0,without P2-raw
+tires 5% softer,"lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,without P2-raw
+tires 5% stiffer,constant,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+tires 5% stiffer,innovation,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+tires 5% stiffer,network,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+tires 5% stiffer,classifier,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+tires 5% stiffer,window,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+tires 5% stiffer,lap,SlipMPC,0.6,9,0,3.093e-06,3.305e-06,0,without P2-raw
+tires 5% stiffer,"lap, tires",SlipMPC,0.6,9,0,3.093e-06,3.305e-06,0,without P2-raw
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,without P2-raw
+"exact, model trusted 4x",constant,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+"exact, model trusted 4x",innovation,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+"exact, model trusted 4x",network,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+"exact, model trusted 4x",classifier,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+"exact, model trusted 4x",window,SlipMPC,0.6,9,0,3.093e-06,,0,without P2-raw
+"exact, model trusted 4x",lap,SlipMPC,0.6,9,0,0.666,1.044,0,without P2-raw
+"exact, model trusted 4x","lap, tires",SlipMPC,0.6,9,0,1.196,1.264,0,without P2-raw
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,0.6,9,-1.301,-1.301,-1.301,0,without P2-raw
+exact,"lap, tires, two levels",SlipMPC,0.65,12,0,0,0,0,10 m/s on good roads
+noise low,"lap, tires, two levels",SlipMPC,0.65,12,0,0,0,0,10 m/s on good roads
+noise medium,"lap, tires, two levels",SlipMPC,0.65,12,0,0,0,0,10 m/s on good roads
+tires 5% softer,"lap, tires, two levels",SlipMPC,0.65,12,0,0,0,0,10 m/s on good roads
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,0.65,12,0,0,0,0,10 m/s on good roads
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,0.65,12,0,0,0,0,10 m/s on good roads
+exact,"lap, tires, two levels",SlipMPC,0.8,12,6.376,4.818,6.376,0,10 m/s on good roads
+noise low,"lap, tires, two levels",SlipMPC,0.8,12,6.376,3.263,6.376,0,10 m/s on good roads
+noise medium,"lap, tires, two levels",SlipMPC,0.8,12,6.376,2.037,6.376,0,10 m/s on good roads
+tires 5% softer,"lap, tires, two levels",SlipMPC,0.8,12,6.376,2.473,6.376,0,10 m/s on good roads
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,0.8,12,6.376,3.405,6.376,0,10 m/s on good roads
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,0.8,12,6.376,5.426,6.376,0,10 m/s on good roads
+exact,"lap, tires, two levels",SlipMPC,1,12,6.381,5.34,6.381,0,10 m/s on good roads
+noise low,"lap, tires, two levels",SlipMPC,1,12,6.381,4.914,6.381,0,10 m/s on good roads
+noise medium,"lap, tires, two levels",SlipMPC,1,12,6.381,3.509,5.911,0,10 m/s on good roads
+tires 5% softer,"lap, tires, two levels",SlipMPC,1,12,6.381,4.914,6.381,0,10 m/s on good roads
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,1,12,6.381,4.914,6.381,0,10 m/s on good roads
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,1,12,6.381,5.431,6.381,0,10 m/s on good roads
+exact,"lap, tires, two levels",residual,0.6,36,0,0,0,0,10 m/s on good roads
+noise low,"lap, tires, two levels",residual,0.6,36,0,0,0,0,10 m/s on good roads
+noise medium,"lap, tires, two levels",residual,0.6,36,0,0,0,0,10 m/s on good roads
+tires 5% softer,"lap, tires, two levels",residual,0.6,36,0,0,0,0,10 m/s on good roads
+tires 5% stiffer,"lap, tires, two levels",residual,0.6,36,0,0,0,0,10 m/s on good roads
+"exact, model trusted 4x","lap, tires, two levels",residual,0.6,36,0,0,0,0,10 m/s on good roads
+exact,"lap, tires, two levels",residual,0.65,36,0,0,0,0,10 m/s on good roads
+noise low,"lap, tires, two levels",residual,0.65,36,0,0,0,0,10 m/s on good roads
+noise medium,"lap, tires, two levels",residual,0.65,36,0,0,0,0,10 m/s on good roads
+tires 5% softer,"lap, tires, two levels",residual,0.65,36,0,0,0,0,10 m/s on good roads
+tires 5% stiffer,"lap, tires, two levels",residual,0.65,36,0,0,0,0,10 m/s on good roads
+"exact, model trusted 4x","lap, tires, two levels",residual,0.65,36,0,0,0,0,10 m/s on good roads
+exact,"lap, tires, two levels",residual,0.8,36,6.393,4.796,6.393,0,10 m/s on good roads
+noise low,"lap, tires, two levels",residual,0.8,36,6.393,3.345,6.393,0,10 m/s on good roads
+noise medium,"lap, tires, two levels",residual,0.8,36,6.393,2.189,5.372,0,10 m/s on good roads
+tires 5% softer,"lap, tires, two levels",residual,0.8,36,6.393,3.01,6.393,0,10 m/s on good roads
+tires 5% stiffer,"lap, tires, two levels",residual,0.8,36,6.393,3.559,6.393,0,10 m/s on good roads
+"exact, model trusted 4x","lap, tires, two levels",residual,0.8,36,6.393,5.441,6.393,0,10 m/s on good roads
+exact,"lap, tires, two levels",residual,1,36,6.398,5.415,6.398,0,10 m/s on good roads
+noise low,"lap, tires, two levels",residual,1,36,6.398,5.073,6.398,0,10 m/s on good roads
+noise medium,"lap, tires, two levels",residual,1,36,6.398,3.654,6.196,0,10 m/s on good roads
+tires 5% softer,"lap, tires, two levels",residual,1,36,6.398,4.973,6.398,0,10 m/s on good roads
+tires 5% stiffer,"lap, tires, two levels",residual,1,36,6.398,5.178,6.398,0,10 m/s on good roads
+"exact, model trusted 4x","lap, tires, two levels",residual,1,36,6.398,5.594,6.398,0,10 m/s on good roads
+exact,"lap, tires, two levels",SlipMPC,0.6,9,0,0,0,0,10 m/s on good roads
+noise low,"lap, tires, two levels",SlipMPC,0.6,9,0,0,0,0,10 m/s on good roads
+noise medium,"lap, tires, two levels",SlipMPC,0.6,9,0,0,0,0,10 m/s on good roads
+tires 5% softer,"lap, tires, two levels",SlipMPC,0.6,9,0,0,0,0,10 m/s on good roads
+tires 5% stiffer,"lap, tires, two levels",SlipMPC,0.6,9,0,0,0,0,10 m/s on good roads
+"exact, model trusted 4x","lap, tires, two levels",SlipMPC,0.6,9,0,0,0,0,10 m/s on good roads

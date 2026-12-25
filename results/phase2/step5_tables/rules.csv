@@ -1,0 +1,7 @@
+group,arm,controller,laps,unsafe_ref,unsafe,newly_lost,newly_rescued,laps_ok,starts,screened_ref,screened,screened_ok,raw_ref,raw,raw_ok,stints,failed_stints_ref,failed_stints,stints_ok,gain,seconds,gain_ok,cells,cells_total,missing,sd_rise_ms,sd_flag
+new,candidate,slip-rl:0,48,0,0,0,0,True,400,3,9,False,5,9,True,16,0,0,True,11.7479,6.15968,True,16,16,,0.628094,False
+new,candidate,slip-rl:1,48,0,0,0,0,True,400,3,10,False,5,10,False,16,0,0,True,11.7458,6.16403,True,16,16,,-0.270866,False
+new,candidate,slip-rl:2,48,0,0,0,0,True,400,1,3,True,4,3,True,16,0,0,True,11.7544,6.16107,True,16,16,,-0.723496,False
+reverse,candidate,slip-rl:0,120,0,6,6,0,False,1000,15,19,True,27,21,True,40,0,2,False,9.17455,5.16127,True,38,40,"SaoPaulo reverse 0.6, YasMarina reverse 0.6",0.1302,False
+reverse,candidate,slip-rl:1,120,0,0,0,0,True,1000,19,23,True,30,25,True,40,0,0,True,9.1227,5.11867,True,40,40,,1.14984,False
+reverse,candidate,slip-rl:2,120,0,0,0,0,True,1000,9,5,True,23,6,True,40,0,0,True,9.14605,5.12364,True,40,40,,0.155842,False

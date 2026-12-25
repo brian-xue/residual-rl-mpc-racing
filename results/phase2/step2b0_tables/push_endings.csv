@@ -1,0 +1,17 @@
+family,kind,plan,wall,spin,off the line or track,safe,runs
+SlipMPC,side,v10_a4_b4,33.12,2.188,2.812,61.88,640
+SlipMPC,side,v10_a4_b4_r35,3.75,6.875,2.656,86.72,640
+SlipMPC,side,v8.4_a4_b4,21.7,0.4717,0.1572,77.67,636
+SlipMPC,side,v8.4_a4_b4_r35,0.3125,0.7812,0,98.91,640
+SlipMPC,yaw,v10_a4_b4,41.25,15.47,3.906,39.38,640
+SlipMPC,yaw,v10_a4_b4_r35,20.78,17.97,6.719,54.53,640
+SlipMPC,yaw,v8.4_a4_b4,34.59,4.717,3.145,57.55,636
+SlipMPC,yaw,v8.4_a4_b4_r35,10.47,8.125,3.125,78.28,640
+residual,side,v10_a4_b4,17.71,0.1562,0.9375,81.2,1920
+residual,side,v10_a4_b4_r35,0.9375,0.2083,1.354,97.5,1920
+residual,side,v8.4_a4_b4,14.84,0,0.05208,85.1,1920
+residual,side,v8.4_a4_b4_r35,0,0,0.05208,99.95,1920
+residual,yaw,v10_a4_b4,28.23,11.46,5,55.31,1920
+residual,yaw,v10_a4_b4_r35,10.42,14.79,6.094,68.7,1920
+residual,yaw,v8.4_a4_b4,18.59,2.083,1.875,77.45,1920
+residual,yaw,v8.4_a4_b4_r35,2.24,2.24,2.083,93.44,1920

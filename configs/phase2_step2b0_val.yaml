@@ -1,0 +1,28 @@
+# Phase II, step 2B-0 on the six validation tracks (docs/phase2_step2b0_val.md, results/phase2/step2b0_validation.py).
+# Does the result of the line test hold on tracks that did not suggest it? The rule for the line is the one of configs/phase2_step2b0.yaml,
+# to the letter; a test compares the two files. Controllers, starts, disturbances, gates and rules are those of configs/phase2.yaml.
+tracks: [BrandsHatch, Monza, Oschersleben, Sakhir, Spa, Zandvoort]
+plans: [v8.4_a4_b4, v10_a4_b4, v14_a4_b4]     # planned on the new lines, and of these ...
+driven: [v10_a4_b4, v14_a4_b4]                # ... driven there. 14 m/s runs along and decides nothing
+suffix: r35
+
+line:                              # unchanged
+  room_m: 0.35
+  fast_plan: v10_a4_b4
+  ahead_m: 10.0
+  spare_m: 0.02
+  edge_m: 0.10
+  pull: 1.0e-3
+
+# Same rule, against the same controller with the Phase I plan on the Phase I line. Two numbers belong to this set of tracks:
+# one percentage point is 6 of 600 disturbed starts, and the benchmark asks for more time on validation (min_validation_gain_percent).
+min_gain_percent: 5.0
+
+expectations:                      # docs/phase2_step2b0_val.md, protocol
+  min_share_percent: 80.0          # V2, as R3
+  material_points: 1.0             # V3, as R4
+
+more_starts: {per_track: 16, mu_scale: 0.6}   # 10 m/s on the new lines
+pushes: [moderate, strong]                    # of step 1.5, at its four friction levels and at every corner that qualifies there, but only ...
+push_places: [straight, approach]             # ... where the plans differ in speed. Step 1.5 has no such runs on these tracks, so both lines are driven
+push_plans: {phase1_line: [v8.4_a4_b4, v10_a4_b4], new_line: [v10_a4_b4]}

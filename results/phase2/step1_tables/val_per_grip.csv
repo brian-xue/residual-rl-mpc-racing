@@ -1,0 +1,9 @@
+family,mu_scale,laps + P2-screened,and P2-raw
+SlipMPC,0.6,none,none
+SlipMPC,0.65,v10_a4_b4 (7.0%),none
+SlipMPC,0.8,v10_a4_b4 (7.0%),v10_a4_b4 (7.0%)
+SlipMPC,1,v10_a4_b4 (7.0%),none
+residual,0.6,none,none
+residual,0.65,v10_a4_b4 (7.0%),none
+residual,0.8,v10_a4_b4 (7.0%),v10_a4_b4 (7.0%)
+residual,1,v10_a4_b4 (7.0%),none

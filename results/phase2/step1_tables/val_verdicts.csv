@@ -1,0 +1,5 @@
+plan,family,status,worst_gain,mean_gain,lap_gain,unsafe,screened,raw,failed_stints,cells,sd_flag,screened_rate,v_cap,common,common_without_raw
+v8.4_a4_b4,SlipMPC,reference,0,0,0,0,21,32,1,23of24,False,0.035,8.4,False,False
+v8.4_a4_b4,residual,reference,0,0,0,0/0/0,9/7/9,21/19/21,0/0/0,24of24/24of24/24of24,False,0.01389,8.4,,
+v10_a4_b4,SlipMPC,fails laps,6.86,6.86,6.857,6,30,43,2,22of24,False,0.05,10,False,False
+v10_a4_b4,residual,qualified,6.976,6.983,6.977,0/0/0,11/8/12,26/25/27,0/0/0,24of24/24of24/24of24,False,0.01722,10,,

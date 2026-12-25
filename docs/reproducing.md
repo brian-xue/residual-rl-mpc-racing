@@ -29,7 +29,7 @@ Gym-Khana downloads a track map the first time it is used, into `~/.gymkhana/map
 | **Arm R checkpoints: the recommended steering residual** | no | release [`v1.0.0`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0); see [get the policy](#get-the-policy) |
 | Checkpoints of the multi-seed, multi-track, history and capped-plan runs | no | retrain with the script named in each report |
 | Lap GIFs | no | release [`results-v1`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/results-v1); early controllers only. [`v1.0.0`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0) has the current one |
-| Track maps | no | downloaded by Gym-Khana. The unseen-track study used 16 maps from [F1TENTH_Racetracks](https://github.com/TeoIlie/F1TENTH_Racetracks) v1.4.0; hashes in [maps_sha256.txt](../results/analysis/generalization/maps_sha256.txt) |
+| Track maps | no | downloaded by Gym-Khana. The unseen-track study used 16 maps from [F1TENTH_Racetracks](https://github.com/TeoIlie/F1TENTH_Racetracks) v1.4.0; hashes in [maps_sha256.txt](../results/analysis/generalization/maps_sha256.txt). The final test of Phase II added Montreal and Shanghai from the same release; hashes in [phase2_step5.yaml](../configs/phase2_step5.yaml) |
 | Some raw traces and rollouts (for example slip_rl stage 5, the friction-probe rollouts) | no, too large | rerun the script named in the report |
 
 ## Drive a lap
@@ -115,11 +115,43 @@ uv run python -m pilot.baseline check --full
 
 | Check | What it covers | Time |
 | --- | --- | --- |
-| unit tests (also in CI) | equality with the original experiment on a few Austin laps, resets, zero acceleration residual, equal starts, bad checkpoints, telemetry | about 50 s |
+| unit tests (also in CI) | equality with the original experiment on a few Austin laps, resets, zero acceleration residual, equal starts, bad checkpoints, telemetry. For Phase II: starts, lines, pushes, the rules, and that the reports say what their tables say | about 3 min |
 | `check` | 8 laps on Austin, driven by the packaged code and by the original [common.py](../results/analysis/generalization/common.py) | about 25 s |
 | `check --full` | 352 laps: four tracks, seven conditions, three starts, all policies, plus disturbed starts | about 5 min on 8 cores |
 
 The two programs must agree **exactly**: start state, speed plan, policy inputs, commands, every logged state, outcome and errors. The checks also compare with saved laps. Those were made on one Mac; on other hardware or library versions small differences are likely there, and `--tolerance` sets what is accepted. Without the policy files, `check` skips those controllers and says so, and the unit tests use an untrained stand-in.
+
+## Drive the Phase II configuration
+
+Phase II selected a faster setting for the same car, MPC and policy: 12 m/s top speed, on a line with at least 35 cm of room at every wall. **It is an experiment and not the default:** it did not pass its final test, and it copes much worse with a push that turns the car ([summary](phase2_summary.md)). The line is a saved file per track, and there is one for 22 tracks. This writes the settings for one of them:
+
+```bash
+uv run python -m pilot.final config --track Austin --out runs/phase2_austin.yaml
+```
+
+```bash
+uv run python -m pilot.demo --config runs/phase2_austin.yaml --track Austin --controller slip-rl --mu-scale 0.6
+```
+
+It finishes in about 56.0 s, against 60.3 s with [configs/phase1.yaml](../configs/phase1.yaml). `pilot.compare` takes the same file. `--reverse` drives the track the other way. For a track without a saved line the command stops and lists those that have one.
+
+## Repeat the final evaluation of Phase II
+
+The [protocol](phase2_step5.md#protocol), the lines, the starts and the disturbances are saved with checksums, and the program refuses to run if one of the frozen files has changed. It needs [the policy](#get-the-policy) and the maps of twelve tracks.
+
+```bash
+uv run python -m pilot.final check
+```
+
+```bash
+uv run python -m pilot.final run --out runs/step5_again
+```
+
+```bash
+PYTHONPATH=. uv run python results/phase2/step5_analysis.py --runs runs/step5_again --out runs/step5_again/tables
+```
+
+The first command measures the saved lines again (about 15 s). The second drives everything (about 80 minutes with 8 workers on an Apple M4). The third applies the frozen rules and prints the verdict. Without `--runs` and `--out` it does so for the published runs. [step5_causes.py](../results/phase2/step5_causes.py) and [step5_figures.py](../results/phase2/step5_figures.py) make the later analysis and the figures of the report in the same way, in about a minute. The commands of the earlier steps are in their scripts under [results/phase2/](../results/phase2/).
 
 ## Retrain arm R
 
@@ -154,3 +186,5 @@ The exact commands of each study are at the end of its report. Those for the uns
 ## Verified in December 2026
 
 On an Apple M4 under macOS, with the original local policies: every command above except the training commands and a download from a real address (that code was tested with local files). `pilot.sim_checks`, `pilot.kernel_check` and `pilot.eval_residual` with a committed checkpoint were run as well. The training commands were **not** rerun.
+
+The commands for the Phase II configuration and the analysis of its final evaluation were run on 25 December. From the published runs, the analysis gives the same 18 tables again. The evaluation itself was driven once and not repeated as a whole. 14 of its laps were, with the same results.

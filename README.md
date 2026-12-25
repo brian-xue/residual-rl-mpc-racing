@@ -23,6 +23,7 @@ Each row below looks at one change. **The rows use different tests, so compare w
 | **Learned acceleration correction**, used together with the steering one | 1.8% faster, 1.8% slower and 3.0% faster than the MPC alone across three training seeds. The two faster seeds exceed the plan's limits. 6 unsafe laps of 528, against 0 with it **switched off** | 4 known tracks |
 | **Learned steering correction**, same speed plan | unsafe laps: 0 of 145 for each of three seeds, against 5 for the MPC alone; 0.2–0.3% faster than the MPC alone | **10 unseen tracks** |
 | The same, from **disturbed starts** | 3.5–3.8% of starts fail, against 6.8% for the MPC alone (medium disturbance) | 10 unseen tracks |
+| **Faster plan on a line with more room** (Phase II): top speed 8.4 → 12 m/s, at least 35 cm to every wall | 9–12% faster than the recommended controller, but less safe. Unsafe laps: 6 of 504, all from one of three seeds, against 0. Failed disturbed starts on the two new maps: 22 of 1,200, against 7. **Not adopted** | 2 new maps, 10 known tracks in reverse |
 
 The steering correction has a price: the car follows the line less precisely (2.4–6.3 cm RMS against 2.0 cm), and its steering changes are 17–26% larger.
 
@@ -126,6 +127,7 @@ The full story, with the reasoning at each step and the ideas that failed, is in
 | 8 | Cautious plan; dissecting the acceleration output | The plan removes most crashes. The acceleration output acted like a second, undeclared speed plan |
 | 9 | Steering output only, faster planner | Most of the speed comes back, openly, from the planner |
 | 10 | Unseen tracks, retuned SlipMPC | The steering correction transfers; its advantage is real but narrow |
+| 11 | Phase II: a faster plan, a line with more room | The room allows more speed, but in the final test 12 m/s was not as safe with every seed |
 
 **How the roles shifted.** Early on, the network was meant to fix everything, including speed. By the end the planner owns speed and margin, the MPC owns driving, and the network owns a small steering correction. Moving speed decisions from the network to the planner made the result easier to explain, and no less safe in the tests.
 
@@ -141,6 +143,8 @@ The full story, with the reasoning at each step and the ideas that failed, is in
 The policy was *not* trained as a steering-only controller. It was trained with both outputs, with random friction, on speed plans without the corner cap and with a top speed of 8.0 m/s. The acceleration output was disabled afterwards, because the seeds used it in opposite ways and two of them overrode the planner. If one training seed is needed, use seed 2: on the validation tracks it followed the line best, while failures were nearly equal across seeds.
 
 All of this is in [configs/phase1.yaml](configs/phase1.yaml), and `pilot.demo --controller slip-rl` drives it. It is **frozen** as the baseline for later work: on 352 laps the packaged version gave exactly the same commands and trajectories as the code of the original experiment ([baselines/phase1/](baselines/phase1/manifest.json)).
+
+The faster setting of Phase II can be driven as an [experiment](docs/reproducing.md#drive-the-phase-ii-configuration). It did not pass its final test, so it is not the default.
 
 ## Implementation and performance
 
@@ -177,20 +181,15 @@ Details: [docs/performance_profile.md](docs/performance_profile.md).
 - **Laps are not independent.** The simulator is deterministic, and laps from different starts meet the same corners. Zero failures is a count, not a safety guarantee.
 - **It is not reliable below the training range.** At μ/μ₀ 0.55 the three seeds had 17, 2 and 5 unsafe laps of 29, and SlipMPC had 29.
 - **The speed plan is conservative.** Because friction is never estimated, the car leaves grip unused on a good road.
-- **The ten test tracks have been used.** The next study needs new ones.
+- **All 22 tracks have been used.** The next final test needs new ones.
 
 ## Roadmap
 
-Phase I is done. Phases II and III are directions to explore, not commitments.
+Phases I and II are done. Phase III is a direction to explore, not a commitment.
 
-**Phase I: Robust racing under model mismatch (completed).** Everything above.
+**Phase I: Robust racing under model mismatch (completed).** Stages 1 to 10 above.
 
-**Phase II: Faster and more consistent racing (next).** The car already laps within about 0.2% of its cautious plan's time, so faster laps have to come mainly from a better plan.
-- Optimize the racing line; so far it is given.
-- Optimize the speed profile instead of using one cap everywhere.
-- Map the trade-off between speed and robustness, and drive closer to the handling limits.
-- Compare other planning and control approaches.
-- Use learning where an experiment shows that it is needed.
+**Phase II: Faster and more consistent racing (completed).** The car already lapped within about 0.2% of its cautious plan's time, so faster laps had to come from a better plan. On the Phase I line, no plan above 8.4 m/s stayed as safe on the development tracks: most of the extra failures were cars that a disturbance pushed into a wall close to the line. On a line with at least 35 cm of room at every wall, the same car, MPC and network drove 12 m/s within all limits on ten tracks, about 10% faster. The [final test](docs/phase2_step5.md) confirmed the speed but not the safety, so the recommended controller has not changed. The [summary](docs/phase2_summary.md) has what worked, what did not, and what is still open.
 
 **Phase III: A small racing game and simulation engine (later).**
 - Build on the controller interface, telemetry and replay of Phase I to get a backend that runs in real time.
@@ -202,6 +201,7 @@ Phase I is done. Phases II and III are directions to explore, not commitments.
 
 - [Research journey](docs/research_journey.md): what was tried, in order, and why
 - [Results](docs/results.md): numbers by test, with definitions
+- [Phase II summary](docs/phase2_summary.md): how to drive faster, what it costs, and what did not work
 - [Reproducing](docs/reproducing.md): install, run, compare, record, check the baseline, retrain
 - [Architecture](docs/architecture.md): the parts, and how to add a controller
 - [Documentation index](docs/README.md): all experiment records by stage and topic, and a glossary of controller names

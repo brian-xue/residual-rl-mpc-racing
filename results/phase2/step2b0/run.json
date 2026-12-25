@@ -1,0 +1,56 @@
+[
+ {
+  "git": {
+   "commit": "453fed8526b336176bc9de3e06bfdb59295d03a9",
+   "modified": false
+  },
+  "changed_since_freeze": [],
+  "lines": "abe108dc94058489bca36daffc1a1af37120e15aa05a7fd25e42bca6f7ec66c3",
+  "parts": [
+   "laps",
+   "p2",
+   "stints"
+  ],
+  "rows": {
+   "laps": 384,
+   "p2": 3464,
+   "stints": 128,
+   "sectors": 11520,
+   "profile": 2304,
+   "inputs": 10944
+  },
+  "seconds": 1312
+ },
+ {
+  "git": {
+   "commit": "3211d9869bc4189286053d5e84213fe8d2bd0e7d",
+   "modified": true
+  },
+  "changed_since_freeze": [],
+  "lines": "abe108dc94058489bca36daffc1a1af37120e15aa05a7fd25e42bca6f7ec66c3",
+  "parts": [
+   "starts",
+   "screen"
+  ],
+  "rows": {
+   "laps_more_starts": 512,
+   "screen": 1600
+  },
+  "seconds": 573
+ },
+ {
+  "git": {
+   "commit": "453fed8526b336176bc9de3e06bfdb59295d03a9",
+   "modified": false
+  },
+  "changed_since_freeze": [],
+  "lines": "abe108dc94058489bca36daffc1a1af37120e15aa05a7fd25e42bca6f7ec66c3",
+  "parts": [
+   "pushes"
+  ],
+  "rows": {
+   "pushes": 25600
+  },
+  "seconds": 2093
+ }
+]

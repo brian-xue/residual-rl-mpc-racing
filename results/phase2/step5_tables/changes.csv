@@ -1,0 +1,53 @@
+group,what,kind,runs,failed_a,failed_b,new,saved,points,lo,hi
+new,candidate against reference,P2-raw,1200,14,22,15,7,0.666667,-0.5,1.83333
+new,candidate against reference,P2-screened,1200,7,22,15,0,1.25,0.497917,2.25
+new,candidate against reference,side pushes,1728,51,125,119,45,4.28241,0.983796,7.8125
+new,candidate against reference,yaw pushes,1728,189,970,810,29,45.1968,40.5671,50.1736
+new,"candidate against reference, slip-rl:0",P2-raw,400,5,9,6,2,1,-0.25,2.5
+new,"candidate against reference, slip-rl:0",P2-screened,400,3,9,6,0,1.5,0.5,2.75
+new,"candidate against reference, slip-rl:0",side pushes,576,16,44,41,13,4.86111,0.694444,9.02778
+new,"candidate against reference, slip-rl:0",yaw pushes,576,89,354,283,18,46.0069,40.1042,51.7361
+new,"candidate against reference, slip-rl:1",P2-raw,400,5,10,7,2,1.25,0,2.75
+new,"candidate against reference, slip-rl:1",P2-screened,400,3,10,7,0,1.75,0.5,3.25
+new,"candidate against reference, slip-rl:1",side pushes,576,16,74,72,14,10.0694,5.03472,15.1042
+new,"candidate against reference, slip-rl:1",yaw pushes,576,63,305,247,5,42.0139,37.8472,46.5278
+new,"candidate against reference, slip-rl:2",P2-raw,400,4,3,2,3,-0.25,-1.25,0.75
+new,"candidate against reference, slip-rl:2",P2-screened,400,1,3,2,0,0.5,0,1.25
+new,"candidate against reference, slip-rl:2",side pushes,576,19,7,6,18,-2.08333,-4.16667,0.520833
+new,"candidate against reference, slip-rl:2",yaw pushes,576,37,311,280,6,47.5694,42.1875,53.4722
+new,candidate against the same speed on L0,P2-raw,1200,39,22,3,20,-1.41667,-2.83333,-0.166667
+new,candidate against the same speed on L0,P2-screened,1200,24,22,3,5,-0.166667,-0.916667,0.583333
+new,candidate against 10 m/s,P2-raw,1200,13,22,9,0,0.75,0.166667,1.5
+new,candidate against 10 m/s,P2-screened,1200,13,22,9,0,0.75,0.166667,1.58333
+new,10 m/s against reference,P2-raw,1200,14,13,6,7,-0.0833333,-1,0.75
+new,10 m/s against reference,P2-screened,1200,7,13,6,0,0.5,0.0833333,1.08333
+new,"SlipMPC against the residual, candidate",P2-raw,1200,22,51,29,0,2.41667,1.16667,3.83333
+new,"SlipMPC against the residual, candidate",P2-screened,1200,22,54,32,0,2.66667,1.33333,4.08333
+new,"SlipMPC against the residual, reference",P2-raw,1200,14,21,9,2,0.583333,-0.166667,1.41667
+new,"SlipMPC against the residual, reference",P2-screened,1200,7,15,9,1,0.666667,0,1.5
+reverse,candidate against reference,P2-raw,3000,80,52,34,62,-0.933333,-1.93333,0.0333333
+reverse,candidate against reference,P2-screened,3000,43,47,32,28,0.133333,-0.566667,0.833333
+reverse,candidate against reference,side pushes,4024,368,251,200,317,-2.90755,-5.55279,-0.299386
+reverse,candidate against reference,yaw pushes,4024,709,2121,1542,130,35.0895,32.4304,37.9225
+reverse,"candidate against reference, slip-rl:0",P2-raw,1000,27,21,13,19,-0.6,-1.7,0.5
+reverse,"candidate against reference, slip-rl:0",P2-screened,1000,15,19,12,8,0.4,-0.5,1.3
+reverse,"candidate against reference, slip-rl:0",side pushes,1336,75,80,68,63,0.374251,-2.02096,2.78614
+reverse,"candidate against reference, slip-rl:0",yaw pushes,1336,235,734,538,39,37.3503,33.6078,41.1145
+reverse,"candidate against reference, slip-rl:1",P2-raw,1000,30,25,17,22,-0.5,-1.7,0.7
+reverse,"candidate against reference, slip-rl:1",P2-screened,1000,19,23,16,12,0.4,-0.6,1.4
+reverse,"candidate against reference, slip-rl:1",side pushes,1344,144,125,101,120,-1.41369,-5.35714,2.52976
+reverse,"candidate against reference, slip-rl:1",yaw pushes,1344,255,699,488,44,33.0357,30.2083,35.9375
+reverse,"candidate against reference, slip-rl:2",P2-raw,1000,23,6,4,21,-1.7,-2.7,-0.8
+reverse,"candidate against reference, slip-rl:2",P2-screened,1000,9,5,4,8,-0.4,-1.1,0.2
+reverse,"candidate against reference, slip-rl:2",side pushes,1344,149,46,31,134,-7.66369,-10.1935,-5.20833
+reverse,"candidate against reference, slip-rl:2",yaw pushes,1344,219,688,516,47,34.8958,31.622,38.3185
+reverse,candidate against the same speed on L0,P2-raw,3000,153,52,6,107,-3.36667,-4.43333,-2.33333
+reverse,candidate against the same speed on L0,P2-screened,3000,80,47,7,40,-1.1,-1.73333,-0.533333
+reverse,candidate against 10 m/s,P2-raw,3000,34,52,18,0,0.6,0.266667,1.03333
+reverse,candidate against 10 m/s,P2-screened,3000,31,47,16,0,0.533333,0.2,0.933333
+reverse,10 m/s against reference,P2-raw,3000,80,34,16,62,-1.53333,-2.43333,-0.666667
+reverse,10 m/s against reference,P2-screened,3000,43,31,16,28,-0.4,-1.03333,0.166667
+reverse,"SlipMPC against the residual, candidate",P2-raw,3000,52,222,182,12,5.66667,4.33333,7.06667
+reverse,"SlipMPC against the residual, candidate",P2-screened,3000,47,195,160,12,4.93333,3.7,6.23333
+reverse,"SlipMPC against the residual, reference",P2-raw,3000,80,177,108,11,3.23333,2.2,4.33333
+reverse,"SlipMPC against the residual, reference",P2-screened,3000,43,144,111,10,3.36667,2.3,4.5

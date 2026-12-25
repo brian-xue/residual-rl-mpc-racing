@@ -1,6 +1,6 @@
 # Research journey
 
-How the project got from a feasibility pilot to the current controller, in ten stages. Each stage says what the problem was, what was tried, what happened, and why the next step followed. The numbers are only the ones needed to follow the argument. The full tables are in the linked reports, and [results.md](results.md) explains which numbers may be compared with each other.
+How the project got from a feasibility pilot to the current controller, and what a faster plan would cost, in eleven stages. Each stage says what the problem was, what was tried, what happened, and why the next step followed. The numbers are only the ones needed to follow the argument. The full tables are in the linked reports, and [results.md](results.md) explains which numbers may be compared with each other.
 
 **Status labels:** *confirmed* = the finding held again on starts, tracks or seeds that were not used to reach it; *tested once* = a planned test, usually with criteria fixed beforehand, but not repeated on fresh conditions; *diagnostic* = analysis of existing laps, or replays of them, without retraining; *exploratory* = chosen or noticed after looking at the results; *superseded* = still a valid record, but later work replaced the conclusion.
 
@@ -17,6 +17,7 @@ Three components can decide how the car drives: the **speed planner** (how fast 
 | 7 Low friction | (slowing down looks like the best lever) | unchanged | history observations do not help |
 | 8 Capped plan | **safety margin for low grip** | unchanged | acceleration acts as an undeclared speed plan |
 | 9–10 Current | margin **and** top speed | steering and acceleration | **steering correction only** |
+| 11 Phase II | higher top speed on a line with room (tested, not adopted) | unchanged | unchanged |
 
 The learned part ended up with less authority than it had in the middle of the project, and the system had fewer failures. The largest safety gain and most of the later speed gain came from decisions that can be written in the planner's configuration. What stayed with the policy is a small steering correction that a retuned MPC did not reproduce.
 
@@ -132,9 +133,19 @@ Four questions, answered in different ways. Only the first involved retraining p
 - **Hypothesis.** The frozen residual is at least as safe as SlipMPC on new tracks. Criteria were fixed first, with six validation tracks and ten test tracks driven once.
 - **Observed.** On the ten test tracks: no unsafe laps of 145 for any seed, against 5 for SlipMPC, on the same speed plan. Perturbed starts failed about half as often. The residual was 0.2–0.3% faster than SlipMPC. Of 64 SlipMPC settings, the tuning rule kept the published one.
 - **Learned.** The residual transfers to these tracks without retraining. Its advantage on nominal starts is narrow: SlipMPC's five failures are at one friction level and at three places on two tracks. It also costs tracking accuracy and smoothness.
-- **Next.** More training of the same kind is not justified: this test leaves no failures to fix. The open question is speed, which leads to [Phase II](../README.md#roadmap).
+- **Next.** More training of the same kind is not justified: this test leaves no failures to fix. The open question is speed, which leads to Phase II.
 
 *Confirmed on held-out tracks, in this simulator. Record: [generalization_plan.md](generalization_plan.md).*
+
+## 11. Phase II: a faster plan needs a line with room
+
+- **Problem.** The car follows its plan to within 0.2%. It can only get faster if the plan asks for more, and Phase I had shown how quickly that costs safety.
+- **Hypothesis.** The frozen steering residual lets the car use a faster plan than SlipMPC alone, within limits on failures that are fixed first.
+- **Observed.** On the Phase I line, no plan above 8.4 m/s stayed within the limits on the development tracks. Most of the additional failures were disturbed starts that ended at a wall close to the line. With a line that keeps 35 cm from every wall, the residual met every limit at 12 m/s on the ten tracks used for the choice, about 10% faster than Phase I. In the final test, on two new maps and ten known tracks in reverse, it was 9 to 12% faster, but two of three seeds missed a limit on the new maps, and one lost the car in two corners in reverse.
+- **Learned.** Room to the walls was worth more than knowing the friction, which gives about 3%. But it only helps where the old line runs close to a wall, and nearly all tracks used for the choice had such a line. Where it has room already, only the cost of the speed is left. The residual makes a higher speed nearly usable: SlipMPC alone fails about three times as often at 12 m/s. A push that turns the car is the weakness of every faster plan, and steering planned anew every 50 ms did not remove it safely.
+- **Next.** Phase II ends here, and the controller of stage 10 stays the default. 10 m/s on the same line met every limit in the final test too, but it was not the setting under test. It would need its own test on new tracks.
+
+*Tested once on tracks that had no part in the choice: the gain in lap time held, the safety did not. Record: [phase2_summary.md](phase2_summary.md), with links to every step.*
 
 ---
 
@@ -151,3 +162,6 @@ Four questions, answered in different ways. Only the first involved retraining p
 | Fine-tuning on the capped plan | learns to overspeed the plan |
 | Acceleration residual, scaled or limited | either breaks the cap or keeps less than the required two thirds of its gain |
 | Retuning SlipMPC's weights | nothing clearly better than the published setting |
+| 12 m/s on a line with room (Phase II) | faster on every track, but not as safe with every seed |
+
+Phase II has [its own list](phase2_summary.md#what-did-not-work).

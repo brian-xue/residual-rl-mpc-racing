@@ -1,0 +1,13 @@
+family,plan,controller,reference,unsafe,unsafe_ref,laps_ok,screened,screened_ref,screened_ok,raw,raw_ref,raw_ok,screened_rate,lap_gain,failed_stints,failed_stints_ref,stints_ok,gain,cells,cells_total,missing,sd_rise_ms
+SlipMPC,v10_a4_b4,slip-mpc,slip-mpc,6,0,False,30,21,False,43,32,False,0.05,6.857,2,1,False,6.86,22,24,"Monza forward 0.6, Zandvoort forward 0.6",0.03907
+residual,v10_a4_b4,slip-rl:0,slip-rl:0,0,0,True,11,9,True,26,21,True,0.01833,6.985,0,0,True,6.988,24,24,,0.06274
+residual,v10_a4_b4,slip-rl:1,slip-rl:1,0,0,True,8,7,True,25,19,True,0.01333,6.977,0,0,True,6.976,24,24,,0.2028
+residual,v10_a4_b4,slip-rl:2,slip-rl:2,0,0,True,12,9,True,27,21,True,0.02,6.982,0,0,True,6.984,24,24,,0.2188
+SlipMPC,v10_a4_b4_r35,slip-mpc,slip-mpc,3,0,False,17,21,True,15,32,True,0.02833,6.732,1,1,True,6.572,22,24,"Monza forward 0.6, Zandvoort forward 0.6",-0.1792
+residual,v10_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,6,9,True,6,21,True,0.01,6.675,0,0,True,6.678,24,24,,-0.1446
+residual,v10_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,5,7,True,5,19,True,0.008333,6.667,0,0,True,6.668,24,24,,0.2736
+residual,v10_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,5,9,True,5,21,True,0.008333,6.679,0,0,True,6.682,24,24,,0.2451
+SlipMPC,v14_a4_b4_r35,slip-mpc,slip-mpc,4,0,False,50,21,False,54,32,False,0.08333,12.52,1,1,True,12.12,22,24,"Monza forward 0.6, Zandvoort forward 0.6",0.06234
+residual,v14_a4_b4_r35,slip-rl:0,slip-rl:0,0,0,True,14,9,True,17,21,True,0.02333,12.38,0,0,True,12.38,24,24,,0.1486
+residual,v14_a4_b4_r35,slip-rl:1,slip-rl:1,0,0,True,14,7,False,18,19,True,0.02333,12.36,0,0,True,12.36,24,24,,-0.1723
+residual,v14_a4_b4_r35,slip-rl:2,slip-rl:2,0,0,True,8,9,True,11,21,True,0.01333,12.38,0,0,True,12.38,24,24,,0.82

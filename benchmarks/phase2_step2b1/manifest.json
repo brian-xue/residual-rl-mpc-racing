@@ -1,0 +1,333 @@
+{
+ "name": "phase2-step2b1",
+ "created": "2026-12-24",
+ "git": {
+  "commit": "e9acdf3a297f49dbb36509a0f0b7380e899c56c5",
+  "modified": false
+ },
+ "settings": {
+  "tracks": {
+   "dev": [
+    "Austin",
+    "Catalunya",
+    "Silverstone",
+    "Spielberg"
+   ],
+   "val": [
+    "BrandsHatch",
+    "Monza",
+    "Oschersleben",
+    "Sakhir",
+    "Spa",
+    "Zandvoort"
+   ]
+  },
+  "plans": [
+   "v8.4_a4_b4",
+   "v10_a4_b4",
+   "v12_a4_b4",
+   "v14_a4_b4"
+  ],
+  "reference": {
+   "line": "L0",
+   "plan": "v8.4_a4_b4"
+  },
+  "lines": {
+   "L0": "",
+   "L1": "r35",
+   "L2": "g35"
+  },
+  "line": {
+   "room_m": 0.35,
+   "spare_m": 0.02,
+   "edge_m": 0.1,
+   "pull": 0.001
+  },
+  "pushes": [
+   "moderate",
+   "strong"
+  ],
+  "push_places": {
+   "dev": [
+    "straight",
+    "approach",
+    "entry",
+    "apex",
+    "exit"
+   ],
+   "val": [
+    "straight",
+    "approach"
+   ]
+  },
+  "more_starts": {
+   "per_track": 16,
+   "mu_scale": 0.6
+  },
+  "runs": {
+   "dev": {
+    "L0": {
+     "v12_a4_b4": [
+      "stints",
+      "starts",
+      "pushes"
+     ],
+     "v14_a4_b4": [
+      "stints"
+     ]
+    },
+    "L1": {
+     "v8.4_a4_b4": [
+      "stress"
+     ],
+     "v10_a4_b4": [
+      "stress"
+     ],
+     "v12_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ],
+     "v14_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ]
+    },
+    "L2": {
+     "v8.4_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ],
+     "v10_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ],
+     "v12_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ],
+     "v14_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ]
+    }
+   },
+   "val": {
+    "L0": {
+     "v8.4_a4_b4": [
+      "starts"
+     ],
+     "v10_a4_b4": [
+      "starts"
+     ],
+     "v12_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ],
+     "v14_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ]
+    },
+    "L1": {
+     "v8.4_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ],
+     "v10_a4_b4": [
+      "stress"
+     ],
+     "v12_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ],
+     "v14_a4_b4": [
+      "stress",
+      "starts",
+      "pushes"
+     ]
+    },
+    "L2": {
+     "v8.4_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ],
+     "v10_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ],
+     "v12_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ],
+     "v14_a4_b4": [
+      "laps",
+      "p2",
+      "stints",
+      "starts",
+      "pushes"
+     ]
+    }
+   }
+  },
+  "rules": {
+   "min_gain_percent": {
+    "dev": 3.0,
+    "val": 5.0
+   },
+   "same_gain_points": 1.0,
+   "material_points": 1.0,
+   "max_cost_points": 0.5,
+   "bootstrap": 10000
+  }
+ },
+ "lines": [
+  {
+   "track": "Austin",
+   "shift_max_m": 0.36563565037422285,
+   "shift_mean_m": 0.16279432173108627,
+   "no_room_at_s": []
+  },
+  {
+   "track": "Catalunya",
+   "shift_max_m": 0.15090910705288327,
+   "shift_mean_m": 0.06227041436784657,
+   "no_room_at_s": []
+  },
+  {
+   "track": "Silverstone",
+   "shift_max_m": 0.2960522250760518,
+   "shift_mean_m": 0.14344462053063914,
+   "no_room_at_s": []
+  },
+  {
+   "track": "Spielberg",
+   "shift_max_m": 0.3670457656639343,
+   "shift_mean_m": 0.16282069474811034,
+   "no_room_at_s": []
+  },
+  {
+   "track": "BrandsHatch",
+   "shift_max_m": 0.10041188223783568,
+   "shift_mean_m": 0.04401866393546681,
+   "no_room_at_s": []
+  },
+  {
+   "track": "Monza",
+   "shift_max_m": 0.32970885818094764,
+   "shift_mean_m": 0.19078267015354408,
+   "no_room_at_s": []
+  },
+  {
+   "track": "Oschersleben",
+   "shift_max_m": 0.32538254607630845,
+   "shift_mean_m": 0.15255661252772362,
+   "no_room_at_s": []
+  },
+  {
+   "track": "Sakhir",
+   "shift_max_m": 0.28605700328820854,
+   "shift_mean_m": 0.15376952196493462,
+   "no_room_at_s": []
+  },
+  {
+   "track": "Spa",
+   "shift_max_m": 0.3385289238424245,
+   "shift_mean_m": 0.13454240914746732,
+   "no_room_at_s": []
+  },
+  {
+   "track": "Zandvoort",
+   "shift_max_m": 0.31653036903362614,
+   "shift_mean_m": 0.1337277854771508,
+   "no_room_at_s": []
+  }
+ ],
+ "sha256": {
+  "Austin.csv": "469ead38f0e0b35e2dfcd9213493f8d571ed7b5f274b8a05f4dc402294a32276",
+  "Catalunya.csv": "516ac5c6c1a266c87904200c952a5ecde2af739b1b15382cc219939a2985bc91",
+  "Silverstone.csv": "caf4de2027bf6d44ac8706fd752fa6b3d263b1f3477897bc2f5d6e1bba53c402",
+  "Spielberg.csv": "cd2427132970a2bf28f6ba3968e33a2688c9106eb9c7cf13f4a589b3ce7b52ac",
+  "BrandsHatch.csv": "83c6834ba724f1e1d77cb7becace3c6015f4271ffd593ac23aef2723d916518d",
+  "Monza.csv": "129d02273a99b5ce4dc2b185179a9888078f0b3d68d2dde6829bec70a59c2ba5",
+  "Oschersleben.csv": "24af193844e0eba543f080de4761a5a40fb7a476d646c3975c5355cd869c1f9a",
+  "Sakhir.csv": "095d7c455915c0041f138d5d2e1f122165c0ce795d82c191c8bd56087bbb1253",
+  "Spa.csv": "0d2c24ee1be798e8801167f9c18302d1403a8e8e36f76f1220a7c25b5c06df06",
+  "Zandvoort.csv": "3890a89bce319fa5b0363df1c8cfbe49e3152471983d47371206f0a0a65e6f56",
+  "configs/phase2_step2b1.yaml": "f5459531e5f93bdb1fab215b668aaede39dc7687dbe0967f632c407f98f81a2f",
+  "pilot/families.py": "123a3472545b7182b8cacc7cd25d9b7af94488e3db70766317c9a8e3850b9980",
+  "pilot/fastmpc.py": "7d5b0a87d2880573aeaf0f493f4d1e7225edcb8ab19d26bf8bf17dfc2001821e",
+  "pilot/room.py": "0774958f5adbd893d70d421c1adac3fde3a4e01fa235de01c9b68402204f4ab3",
+  "pilot/bench.py": "78e1f4e6e7fccb4930d3165f770580b0b733b29075950f107abc2c4a75041a30",
+  "pilot/score.py": "1faa8c4ccfd9e87d9282cbd63a4341bbfca920698ca64354d4092b1e6d3b81b4",
+  "pilot/diagnostics.py": "2358b646bdc784a59bbb9d1ee301d2c963fe5a1508a2d5650114574b541223ba",
+  "pilot/line.py": "c036887a99728f833c439264869cefe9aba9fd17a7965e13e318966bb78ef46e",
+  "pilot/closedloop.py": "e81a0169b589b036cdf76c3242655b9b6fee23c7acd41493a6dfed0a243593df",
+  "pilot/control.py": "ae8f77d73d057c86f0cca2a4d757f88d105c60e79890cf8957e6810450949048",
+  "pilot/runner.py": "c67d3fa6d2204262c2f0fbea50b8b2e429b779b3bdbe8f7dfd496830a5ced69b",
+  "pilot/mpc.py": "da12ed99f3571074a2e53a748b4776c89db0d05e06b53d80629ce583dcc5b860",
+  "pilot/reference.py": "b9f7a105d4e76f8e2d17378b3ec3625ec855cd3aafa5a2fa60ac2149911a8c25",
+  "pilot/residual_env.py": "e1f85d5e83235649c6fc837843874e52fdfd65079340fc6d9660525d9bfab828",
+  "pilot/tires.py": "817ca2577cb8d300f0eea929ebf3e3d458de2730804c84ba356e9d7c461a033d",
+  "pilot/trim.py": "ab19ef82cf482d7bba5238152ca1b49b85590d240762bd09849ae5a51fbed656",
+  "pilot_core/src/kernel.rs": "fef2dd38dd9693693f3c273ddc9230e5bdc64c92680295fa0ce47c1a30b5c959",
+  "uv.lock": "3f2781b0f203375f8495d5bb46924e67e584d5bd9a2ba568399ddec05735ee70",
+  "configs/phase2_step15.yaml": "26a20a1fd3e34bfbfe167744c0c4830637577d00ae39e00d5c479920c8417767",
+  "configs/phase2.yaml": "ff4bfa6c495bfd7a50f9bf7d1b547e9588a202d7cd9e019db191ec39838970a6",
+  "configs/phase1.yaml": "b0f33d265c03e442ae85226edc63db7e82325c32a9f1ef26fa577d179f19899a",
+  "pilot/disturb.py": "4f4e42f27320f413b656faf38e4f88aae902d92583a33fb5d9813aade9b9b69d",
+  "benchmarks/phase2_v2/manifest.json": "6bcafab901808cc688abb500936f6ebc09dddfa1e25b1f195c5aec0495a14b79",
+  "benchmarks/phase2_step15/manifest.json": "fbe64fdd0349172d8b79e6f986be0d2289d1228ea0663070737b38b14e4691dc",
+  "benchmarks/phase2_step2b0/manifest.json": "abe108dc94058489bca36daffc1a1af37120e15aa05a7fd25e42bca6f7ec66c3",
+  "benchmarks/phase2_step2b0_val/manifest.json": "0f83fa71afac90c747dca892e4630eb70fe693875bf832f05d450185efb4fd89"
+ },
+ "versions": {
+  "gymkhana": "1.2.0",
+  "gymnasium": "0.29.1",
+  "numpy": "2.4.6",
+  "osqp": "1.1.3",
+  "scipy": "1.17.1",
+  "shapely": "2.2.0",
+  "stable-baselines3": "2.9.2",
+  "torch": "2.15.0",
+  "pilot-core": "0.1.0"
+ }
+}

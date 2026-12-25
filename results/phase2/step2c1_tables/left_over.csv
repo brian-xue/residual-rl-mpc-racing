@@ -1,0 +1,37 @@
+role,error,end,runs,median_t
+failed,+0.02,"safe, not back to normal",2,
+failed,+0.02,solver,3,0.6
+failed,+0.02,spin,33,0.42
+failed,+0.02,wall_collision,24,0.625
+failed,+0.05,off_track,1,2.4
+failed,+0.05,"safe, not back to normal",3,
+failed,+0.05,spin,34,0.415
+failed,+0.05,wall_collision,23,0.57
+failed,-0.02,off_track,1,2.45
+failed,-0.02,"safe, not back to normal",3,
+failed,-0.02,solver,1,0.5
+failed,-0.02,spin,33,0.4
+failed,-0.02,wall_collision,20,0.585
+failed,-0.05,off_track,1,2.75
+failed,-0.05,"safe, not back to normal",2,
+failed,-0.05,solver,1,1.1
+failed,-0.05,spin,39,0.45
+failed,-0.05,tracking,1,2.85
+failed,-0.05,wall_collision,21,0.59
+failed,0,"safe, not back to normal",2,
+failed,0,solver,1,1.35
+failed,0,spin,36,0.42
+failed,0,tracking,1,1.9
+failed,0,wall_collision,18,0.555
+safe,+0.02,spin,1,0.87
+safe,+0.02,wall_collision,1,0.85
+safe,+0.05,solver,2,0.25
+safe,+0.05,spin,4,1.825
+safe,+0.05,wall_collision,2,1.2
+safe,-0.02,solver,1,0.45
+safe,-0.05,solver,1,0.5
+safe,-0.05,spin,3,1.17
+safe,-0.05,wall_collision,3,0.89
+safe,0,solver,1,0.55
+safe,0,spin,2,1.905
+safe,0,wall_collision,1,0.64
