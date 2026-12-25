@@ -1,0 +1,15 @@
+arm,other,both,only_arm,only_other,neither
+"every 50 ms, -0.05",fixed rule,70,38,2,63
+"every 50 ms, -0.05",search,99,9,16,49
+"every 50 ms, -0.05","every 50 ms, 0",105,3,10,55
+"every 50 ms, -0.02",fixed rule,70,45,2,56
+"every 50 ms, -0.02",search,108,7,7,51
+"every 50 ms, -0.02","every 50 ms, 0",110,5,5,53
+"every 50 ms, 0",fixed rule,70,45,2,56
+"every 50 ms, 0",search,107,8,8,50
+"every 50 ms, +0.02",fixed rule,69,42,3,59
+"every 50 ms, +0.02",search,103,8,12,50
+"every 50 ms, +0.02","every 50 ms, 0",108,3,7,55
+"every 50 ms, +0.05",fixed rule,70,42,2,59
+"every 50 ms, +0.05",search,105,7,10,51
+"every 50 ms, +0.05","every 50 ms, 0",110,2,5,56

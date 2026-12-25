@@ -1,0 +1,12 @@
+case,role,error,steps_without,at,it_steers_then,ends_early,max_ey,back_to_normal
+F057,failed,+0.02,1,0.4,True,False,0.43514,True
+F069,failed,+0.02,1,0.85,True,False,0.2928,True
+S078,safe,-0.02,1,0.45,True,False,0.09863,True
+S082,safe,-0.05,1,0.5,True,False,0.13005,True
+F115,failed,-0.02,1,0.5,True,False,0.24324,True
+S130,safe,+0.05,1,0.25,True,False,0.23531,True
+S144,safe,+0.05,1,0.25,True,False,0.16738,True
+S159,safe,0,1,0.55,True,False,0.12685,True
+F160,failed,+0.02,1,0.6,True,False,0.19571,True
+F160,failed,-0.05,1,1.1,True,False,0.30142,True
+F161,failed,0,1,1.35,True,False,0.31616,True

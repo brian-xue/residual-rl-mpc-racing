@@ -574,7 +574,7 @@ def step2c0():
 
 # ------------------------------------------------------------------------------------------------ step 2C-1
 def step2c1():
-    rd = lambda n: pd.read_csv(HERE / f"step2c1_tables/{n}.csv", keep_default_na=False, na_values=[""])  # noqa: E731
+    rd = lambda n: pd.read_csv(HERE / f"step2c1_tables/{n}.csv", keep_default_na=False, na_values=[""], dtype={"error": str})  # noqa: E731
     have = lambda n: (HERE / f"step2c1_tables/{n}.csv").exists()  # noqa: E731
     err = {"-0.05": "0.05 too low", "-0.02": "0.02 too low", "0": "right", "+0.02": "0.02 too high", "+0.05": "0.05 too high"}
     main = [f"every 50 ms, {e}" for e in err]
@@ -587,16 +587,16 @@ def step2c1():
         return
     t, w = rd("scores").set_index("arm"), rd("weighted")[lambda x: x.family == "all"].set_index("arm")
     names = {"fixed rule": "Fixed rule of step 2C-0", "search": "Search of step 2C-0 (privileged)", **{a: f"New plan every 50 ms, friction {err[a.split(', ')[1]]}" for a in main},
-             **{f"every {ms} ms, {e}": f"Every {ms} ms, friction {err[e]}" for ms in (100, 200) for e in ("-0.05", "0", "+0.05")}, **{f"one belief, always {m}": f"No estimate, always {m}" for m in ("0.6", "0.8", "1")}}
+             **{f"every {ms} ms, {e}": f"Every {ms} ms, friction {err[e]}" for ms in (100, 200) for e in ("-0.05", "0", "+0.05")}, **{f"one belief, always {m}": f"No estimate, always {'1.0' if m == '1' else m}" for m in ("0.6", "0.8", "1")}}
     for a, name in names.items():
         q, z = t.loc[a], w.loc[a]
-        add("step2c1", "arms", row(name, f"{q.saved} ({q.percent:.0f}% [{q.lo:.0f}, {q.hi:.0f}])", f"{z.percent:.0f}% [{z.lo:.0f}, {z.hi:.0f}]", "" if pd.isna(q.lost) else f"{q.lost:.0f}"))
+        add("step2c1", "arms", row(name, f"{q.saved:.0f} ({q.percent:.0f}% [{q.lo:.0f}, {q.hi:.0f}])", f"{z.percent:.0f}% [{z.lo:.0f}, {z.hi:.0f}]", "not driven" if pd.isna(q.lost) else f"{q.lost:.0f}"))
     for e in ("-0.05", "+0.05"):
         q = t.loc[f"every 50 ms, {e}"]
-        add("step2c1", "criterion", row(f"0.05 too {'low' if e[0] == '-' else 'high'}", f"{q.saved} of {q.failed}", f"{q.lost:.0f} of {q.safe}", "yes" if q.saved >= 94 and q.lost <= 6 else "no"))
+        add("step2c1", "criterion", row(f"0.05 too {'low' if e[0] == '-' else 'high'}", f"{q.saved:.0f} of {q.failed:.0f}", f"{q.lost:.0f} of {q.safe:.0f}", "yes" if q.saved >= 94 and q.lost <= 6 else "no"))
     show = ["fixed rule", "every 50 ms, -0.05", "every 50 ms, 0", "every 50 ms, +0.05", "search"]
     who = {"slip-mpc": "SlipMPC", **{f"slip-rl:{i}": f"Residual s{i}" for i in range(3)}}
-    for table, keys, label in (("speed", ["stratum_speed"], lambda k: f"{k[0]:g} m/s"), ("friction", ["stratum_mu"], lambda k: f"Friction {k[0]:g}" if k[0] < 1 else "Friction 1.0"), ("controller", ["controller"], lambda k: who[k[0]]),
+    for table, keys, label in (("family", ["family"], lambda k: "SlipMPC" if k[0] == "SlipMPC" else "Residual, all three"), ("speed", ["stratum_speed"], lambda k: f"{k[0]:g} m/s"), ("friction", ["stratum_mu"], lambda k: f"Friction {k[0]:g}" if k[0] < 1 else "Friction 1.0"), ("controller", ["controller"], lambda k: who[k[0]]),
                                ("family_speed", ["family", "stratum_speed"], lambda k: f"{'Residual' if k[0] == 'residual' else k[0]}, {k[1]:g} m/s")):
         for k, g in rd(f"by_{table}").groupby(keys):
             g = g.set_index("arm")
@@ -612,8 +612,18 @@ def step2c1():
     d = rd("whole_laps").set_index(["role", "error"])
     for role, name in (("failed", "Saved cars"), ("safe", "Neighbours that are still safe")):
         add("step2c1", "to the end of the lap", row(name, *[f"{d.finish[role, e]:.0f} of {d.cars[role, e]}" for e in err]))
+    z = rd("pairs")[lambda x: x.other == "every 50 ms, 0"].set_index("arm")
+    add("step2c1", "still saved with a wrong friction", row("A new plan every 50 ms", int(z.both.iloc[0] + z.only_other.iloc[0]), *[f"{100 * z.both[f'every 50 ms, {e}'] / (z.both + z.only_other)[f'every 50 ms, {e}']:.0f}%" for e in ("-0.05", "-0.02", "+0.02", "+0.05")]))
+    f = pd.read_csv(HERE / "step2c0/friction.csv.gz").pivot_table(index="case", columns="wrong_by", values="saved", aggfunc="first").astype(float)
+    add("step2c1", "still saved with a wrong friction", row("The plans of step 2C-0, driven to their end", len(f), *[f"{100 * f[e].mean():.0f}%" for e in (-0.05, -0.02, 0.02, 0.05)]))
+    if have("after_projection"):
+        z = rd("after_projection").set_index(["arm", "speed"])
+        for v in (10.0, 12.0):
+            two = [z.loc[(f"every 50 ms, {e}", v)] for e in ("-0.05", "+0.05")]
+            r = z.loc[("fixed rule", v)]
+            add("step2c1", "projection", row(f"{v:g} m/s", f"{r.before:.0f}%", *[f"{x.saved:.0f}% and {x.lost:.0f}%" for x in two], *[f"{x.projected:.0f}% [{x.lo:.0f}, {x.hi:.0f}]" for x in two], f"{r.projected:.0f}%, driven {r.driven:.0f}%"))
     if have("laps"):
-        for q in rd("laps").itertuples():
+        for q in rd("laps").sort_values(["family", "error"], ascending=[True, False]).itertuples():
             add("step2c1", "normal laps", row(f"{'Residual' if q.family == 'residual' else q.family}, {err[q.error]}", q.laps, q.acts, f"{q.failed_without} → {q.failed}", q.new, q.rescued))
     if have("seconds"):
         for q in rd("seconds").itertuples():

@@ -144,10 +144,11 @@ def fig_cases(t: pd.DataFrame, path):
     fig, (a, b) = plt.subplots(1, 2, figsize=(10.4, 4.6), layout="constrained", sharey=True, width_ratios=[1.6, 1])
     b.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
     for i, (_, s, x, col) in enumerate(bars[::-1]):
-        for ax, v in ((a, s), (b, x)):
-            ax.barh(i, v or 0, color=col, height=0.64)
-            ax.annotate("not asked" if v is None else f"{int(v)}", (v or 0, i), (5, 0), textcoords="offset points", va="center", fontsize=9, color=MUTED if v is None else INK, zorder=4,
-                        bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
+        for ax, v, end in ((a, s, r["failed"]), (b, x, 24)):  # a longer bar is cut off at the end of the axis and says so
+            cut = v is not None and v > end
+            ax.barh(i, min(v or 0, end), color=col, height=0.64)
+            ax.annotate("not driven" if v is None else f"{int(v)} →" if cut else f"{int(v)}", (min(v or 0, end), i), (-6 if cut else 5, 0), textcoords="offset points", ha="right" if cut else "left", va="center",
+                        fontsize=9, color=MUTED if v is None else INK, zorder=4, bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     a.set_yticks(range(len(bars)), [x[0] for x in bars[::-1]], fontsize=9.5, color=INK)
     for ax, v, text in ((a, r["saved_at_least"], f"at least {r['saved_at_least']}"), (b, r["lost_at_most"], f"at most {r['lost_at_most']}")):
         ax.axvline(v, color=INK, lw=1.2, ls="--")
@@ -157,6 +158,7 @@ def fig_cases(t: pd.DataFrame, path):
         ax.set_ylim(-0.6, len(bars) - 0.4)
     a.tick_params(axis="y", labelsize=9.5, labelcolor=INK)
     a.set_xlim(0, r["failed"])
+    b.set_xlim(0, 24)
     a.set_xlabel(f"saved, of {r['failed']} failed pushes", fontsize=9.5, color=INK)
     b.set_xlabel(f"lost, of {r['safe']} safe neighbours", fontsize=9.5, color=INK)
     fig.savefig(path, dpi=150)

@@ -1,0 +1,34 @@
+{
+ "tries": 16,
+ "mean_lost": 9.625,
+ "fewest": 1,
+ "most": 19,
+ "tries_with_at_most_6": 4,
+ "lost_by_the_controller": 17,
+ "never_lost_by_random_changes": 10,
+ "lost_with_one_error_only": 14,
+ "lost_percent_interval": {
+  "-0.05": [
+   2.1257870474083065,
+   10.467003035753836
+  ],
+  "+0.05": [
+   2.61244876607486,
+   11.424684023814807
+  ]
+ },
+ "lost_without_no_solution": {
+  "-0.05": 6,
+  "+0.05": 6
+ },
+ "rule_lost_of_neighbours_percent": 12.686567164179108,
+ "rule_lost_of_all_safe_percent": 6.634599436059048,
+ "all_safe": 6029,
+ "step2c0": 117,
+ "step2c0_or_this": 128,
+ "this_with_some_error": 123,
+ "this_with_all_errors": 96,
+ "time_lost_median_s": 0.0113113,
+ "time_lost_p90_s": 0.0365494,
+ "phase1_today_percent": 22.552083333333332
+}
