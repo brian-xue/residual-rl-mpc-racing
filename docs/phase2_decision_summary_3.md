@@ -1,5 +1,7 @@
 # Phase II: steering planned anew while the car skids, and whether to conclude
 
+*Added on 25 December: the final evaluation has been done since, see [step 5](phase2_step5.md) and the [summary of Phase II](phase2_summary.md). The rest of this page is as it was written before.*
+
 What [step 2C-1](phase2_step2c1.md) says and what follows from it. It continues the [second summary](phase2_decision_summary_2.md). Phase I stays the official baseline. Nothing was trained, and the final test tracks were not used.
 
 ## Recommendation

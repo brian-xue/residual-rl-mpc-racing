@@ -35,14 +35,14 @@ The 16 speed plans of step 1 are named after their limits: `v10_a4_b4.94` is 10 
 
 ## Reverse driving and generated lines
 
-These two are only needed for the final test, and are separate from the forward sweep.
+These two were only needed for the final test, and are separate from the forward sweep.
 
 - `reference.direction: reverse` drives the same line the other way. Starts, gates and draws are made for the reversed track by the same rules.
 - [`pilot.line`](../pilot/line.py) makes a line from the centerline, the track width and the walls, for tracks that have none (Montreal, Shanghai). It picks the fastest of five minimum-curvature candidates that pass the footprint check.
 
 The manifest lists the commit and file hashes it was made from. Every run records which of these files have changed since.
 
-The final tracks have not been touched. Their starts, gates and draws will be made by this code in step 5.
+The final tracks were opened only in [step 5](phase2_step5.md), after its protocol had been frozen and pushed. This code made their starts, gates and draws too. They are in [benchmarks/phase2_step5/](../benchmarks/phase2_step5/manifest.json).
 
 ## Step 0 checks
 

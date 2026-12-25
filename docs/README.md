@@ -4,11 +4,12 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 
 | Overview | |
 | --- | --- |
-| [research_journey.md](research_journey.md) | The ten stages: problem, hypothesis, observation, lesson |
+| [research_journey.md](research_journey.md) | The eleven stages: problem, hypothesis, observation, lesson |
 | [results.md](results.md) | Headline results by protocol, definitions, what may be compared with what |
 | [reproducing.md](reproducing.md) | Install, run, compare, record, check the baseline, retrain; what a fresh clone lacks |
 | [architecture.md](architecture.md) | The parts of the code, the controller interface, design decisions |
 | [telemetry.md](telemetry.md) | The saved-lap format |
+| [phase2_summary.md](phase2_summary.md) | **Phase II as a whole:** the recommendation, what made the car faster, what did not work, lessons, open points |
 | [phase2_plan.md](phase2_plan.md) | Phase II plan: evaluation rules, steps, exploratory evidence |
 | [phase2_benchmark.md](phase2_benchmark.md) | The Phase II benchmark: scenarios, timing, scores, rules, checks |
 | [phase2_step1.md](phase2_step1.md) | Phase II, step 1: 16 speed plans. Phase I stays the baseline |
@@ -23,6 +24,7 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [phase2_decision_summary_2.md](phase2_decision_summary_2.md) | What steps 2B-1 and 2C-0 say together, and what to do next |
 | [phase2_step2c1.md](phase2_step2c1.md) | Phase II, step 2C-1: steering planned anew every 50 ms while the car skids. It saves most of the cars but loses too many safe ones |
 | [phase2_decision_summary_3.md](phase2_decision_summary_3.md) | What step 2C-1 means: no further recovery controller, conclude Phase II |
+| [phase2_step5.md](phase2_step5.md) | Phase II, step 5: the final evaluation. 12 m/s on a line with room is faster everywhere but misses the rules, so Phase I stays the default |
 | [releases/v1.0.0.md](releases/v1.0.0.md) | Notes of the Phase I release |
 
 ## Experiment records by stage
