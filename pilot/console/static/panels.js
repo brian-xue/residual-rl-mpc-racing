@@ -41,7 +41,7 @@ export function header(app) {
   document.title = run ? `${outcome(run)[1]} · ${run.d.setup.track} · Control console` : "Control console";
 }
 
-const saved = (rep) => (rep.same ? ["good", "Same as saved"] : rep.close ? ["note", "As saved, but for the last digits"] : ["critical", "Not the saved run"]);
+const saved = (rep) => (rep.same ? ["good", "Same as saved"] : rep.close ? ["note", `As saved, within ${num(100 * rep.limit, 1)}%`] : ["critical", "Not the saved run"]);
 const total = (c) => Object.values(c.numbers).reduce((a, b) => a + b, 0);
 const where = (f) => `first difference at ${num(f.t)} s (control step ${f.step}), ${f.group}: ${f.name}, ${full(f.a)} and ${full(f.b)}`;
 

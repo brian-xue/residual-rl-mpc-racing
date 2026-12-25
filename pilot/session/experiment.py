@@ -171,19 +171,25 @@ class Saved:
     at = property(lambda self: self.session.changes[-1].at if self.session.changes else None)
 
     def reproduced(self) -> dict:
-        """Is it the same run, up to where it was saved? ``same``: to the last bit. ``close``: not that, but it ends in the same way and place, within
-        1e-6. ``first``: the first control step that is different, or None."""
+        """Is it the same run, up to where it was saved? ``same``: to the last bit. ``close``: not that, but it is where it was saved to be, and in the same
+        state, within ``cases.CLOSE``. ``first``: the first control step that is different, or None. ``largest``, ``worst``: the largest difference there."""
         s, r, old = self.session, self.record, self.record["digests"].split()
         if len(s.frames) > r["steps"] or (len(s.frames) < r["steps"] and not s.done):  # one that ends earlier than it did can be compared: it is different
             raise ValueError(f"this run was saved after {r['steps']} control steps and has been driven for {len(s.frames)}")
         new = digests(s, self.names)
         first = next((k for k, (a, b) in enumerate(zip(old, new)) if a != b), None if len(old) == len(new) else min(len(old), len(new)))
-        largest = max(apart(r["end"][k] or "", s.end[k] or "") if k == "outcome" else apart(r["end"][k], s.end[k]) for k in r["end"])
-        same = first is None and largest == 0.0
-        close = not same and len(s.frames) == r["steps"] and largest <= CLOSE
+        end = {k: apart(r["end"][k] or "", s.end[k] or "") if k == "outcome" else apart(r["end"][k], s.end[k]) for k in r["end"]}
+        worst = max(end, key=end.get)
+        same = first is None and end[worst] == 0.0
+        close = not same and len(s.frames) == r["steps"] and end[worst] <= CLOSE
         since = f"{(first or 0) * s.sim.Ts:.2f} s"
-        text = f"all {r['steps']} control steps are the same to the last bit" if same else f"the same to the last bit up to {since}, and it ends in the same way, place and moment within 1e-6" if close else f"different from {since} on"
-        return dict(same=same, close=close, largest=largest, first=first, compared=r["steps"], different=[] if same else [f"from {since} on"], text=text, rows=[])
+        if same:
+            text = f"all {r['steps']} control steps are the same to the last bit"
+        elif close:
+            text = f"{f'the same to the last bit up to {since}' if first else 'not every digit is the same, from the start on'}, but it ends as saved, with differences of {end[worst]:.0e} at most ({worst})"
+        else:
+            text = f"different from {since} on: {r['outcome']} at {r['end']['t']:.2f} s → {s.outcome} at {s.end['t']:.2f} s" + ("" if worst in ("outcome", "t") else f", {worst} {r['end'][worst]:.6g} → {s.end[worst]:.6g}")
+        return dict(same=same, close=close, limit=CLOSE, largest=end[worst], worst="" if same else worst, first=first, compared=r["steps"], different=[] if same else [f"from {since} on"], text=text, rows=[])
 
 
 @dataclass

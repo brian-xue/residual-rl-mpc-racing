@@ -6,7 +6,9 @@ name: checks
 #   the bit-identity was verified on (see pilot_core/README.md); other platforms may differ in libm.
 # - released-policies: the three Phase I policies of the release v1.0.0 are downloaded, their SHA-256 are compared, and everything that
 #   needs them is tested: the packaged controller, the saved failures of Phase II, branches, pushes and saved experiments. No skipped test
-#   is accepted there. On macOS arm64 too, because the results were saved there.
+#   is accepted there. On macOS arm64 too, because the results were saved there. GitHub's processor still rounds the policy network in another
+#   way than the one that saved them, so the saved numbers come out within a thousandth and not with every digit (CLOSE in
+#   pilot/session/cases.py). The log says how many do and how large the differences are. Another ending is a failure.
 # - install-without-rust: the project installs without a Rust toolchain (uv sync --no-group rust) and a
 #   `kernel: rust` lap falls back to the Python loop.
 #
@@ -83,6 +85,9 @@ jobs:
 
       - name: Download the Phase I policies of the release and compare their SHA-256
         run: uv run --no-group rust python -m pilot.checkpoints --download https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/v1.0.0
+
+      - name: Which computer this is (its rounding decides the last digits)
+        run: sysctl -n machdep.cpu.brand_string && sw_vers -productVersion
 
       - name: Tests with the real policies (a skipped test is a failure)
         run: uv run --no-group rust python tests/run.py --no-skips -k test_phase1. -k test_phase3_policies

@@ -149,9 +149,9 @@ def _pushed_row(row: dict, run: Session) -> dict:
 def reproduced(row: dict, run: Session) -> dict:
     """Does a finished run give the saved row again? Every number that the benchmark computes from one run, to all 9 digits that were saved.
 
-    ``same``: every digit. ``close``: not that, but every word, and every number within ``CLOSE`` of its size: another computer rounds differently. ``largest``:
-    the largest such difference. ``text`` says it. Not compared: what needs a second run (recovery of a disturbed start against the undisturbed lap) or the
-    gates of whole stints."""
+    ``same``: every digit. ``close``: not that, but it ended in the same way and every number is within ``CLOSE``. ``largest``: the largest difference, and
+    ``worst``: where it is. ``text`` says it. Not compared: what needs a second run (recovery of a disturbed start against the undisturbed lap) or the gates of
+    whole stints."""
     if not run.done:
         raise ValueError("the run is not over yet")
     if row["kind"] == "pushes":
@@ -164,10 +164,15 @@ def reproduced(row: dict, run: Session) -> dict:
             now.update(lap_time=None, lap_time_exact=None)
     text = lambda x: "" if x is None or (isinstance(x, float) and math.isnan(x)) else f"{x:.9g}" if isinstance(x, (float, np.floating)) else str(x)  # noqa: E731
     rows = [dict(name=k, saved=text(row[k]), now=text(v)) for k, v in now.items() if k in row]
-    return _said(len(rows), [r["name"] for r in rows if r["saved"] != r["now"]], max((apart(r["saved"], r["now"]) for r in rows), default=0.0), "saved values", rows)
+    bad = {r["name"]: apart(r["saved"], r["now"]) for r in rows if r["saved"] != r["now"]}
+    return _said(len(rows), len(bad), bad, "saved values", rows)
 
 
-CLOSE = 1e-6  # of the size of a number, or of 1 where it is smaller: what counts as the same run on another computer
+# A thousandth of the size of a number, or of 1 where it is smaller: a run that ends as it was saved and is nowhere further away is called "as saved". It is
+# not called "the same". There has to be such a limit because the policy network computes in single precision, and another processor rounds its last digit in
+# another way. A car that is about to spin makes that grow: noise of this size (6e-8) on the network's output moved the saved numbers of 116 failures by up to
+# 2e-4, on the computer that had saved them, and changed no ending (docs/phase3_summary.md).
+CLOSE = 1e-3
 
 
 def apart(a, b) -> float:
@@ -182,10 +187,18 @@ def apart(a, b) -> float:
     return 0.0 if math.isnan(x) and math.isnan(y) else math.inf if math.isnan(d) else d
 
 
-def _said(n: int, bad: list[str], largest: float, what: str, rows: list) -> dict:
-    close = bool(bad) and largest <= CLOSE
-    text = f"different: {', '.join(bad)}" if bad and not close else f"{n - len(bad)} of {n} {what} are the same, the others differ by {largest:.0e} at most" if bad else f"all {n:,} {what} are the same"
-    return dict(same=not bad, close=close, largest=largest, compared=n, different=bad, text=text, rows=rows)
+def _said(n: int, off: int, bad: dict[str, float], what: str, rows: list) -> dict:
+    """``off`` of ``n`` numbers and words are not the same. ``bad``: {name: how far apart}, infinite for another word."""
+    names = sorted(bad, key=lambda k: -bad[k])
+    largest, worst = (bad[names[0]], names[0]) if names else (0.0, "")
+    if not names:
+        text = f"all {n:,} {what} are the same"
+    elif largest <= CLOSE:
+        text = f"it ends as saved, {n - off:,} of {n:,} {what} are the same, and the others differ by {largest:.0e} at most ({worst})"
+    else:
+        words = {r["name"]: f" ({r['saved'] or 'none'} → {r['now'] or 'none'})" for r in rows}
+        text = f"different: {', '.join(k + words.get(k, '') for k in names[:4])}{f' and {len(names) - 4} more' if len(names) > 4 else ''}"
+    return dict(same=not names, close=bool(names) and largest <= CLOSE, limit=CLOSE, largest=largest, worst=worst, compared=n, different=names, text=text, rows=rows)
 
 
 # ------------------------------------------------------------------------------------------------ saved laps
@@ -219,7 +232,11 @@ def track_length(meta: dict) -> float:
 def same_as_lap(tel: telemetry.Telemetry, run: Session) -> dict:
     """Every column of the file against the run, to the last bit. Computing times are left out."""
     now, old = run.telemetry().data, tel.data
-    cols = [c for c in old if c not in TIMES]
-    bad = [c for c in cols if c not in now or len(now) != len(old) or now[c].to_numpy(float).tobytes() != old[c].to_numpy(float).tobytes()]
-    largest = math.inf if len(now) != len(old) or set(bad) - set(now) else max((apart(x, y) for c in bad for x, y in zip(old[c].astype(float), now[c].astype(float))), default=0.0)
-    return _said(len(cols) * len(old), bad, largest, "saved numbers" if len(now) == len(old) else f"saved numbers, but {len(old)} control intervals became {len(now)}", [])
+    cols, off, bad = [c for c in old if c not in TIMES], 0, {}
+    if len(now) != len(old):
+        return _said(len(cols) * len(old), len(cols) * len(old), {"control intervals": math.inf}, "saved numbers", [dict(name="control intervals", saved=str(len(old)), now=str(len(now)))])
+    for c in cols:
+        x, y = old[c].to_numpy(float), now[c].to_numpy(float) if c in now else np.full(len(old), math.nan)
+        if other := int((x.view(np.int64) != y.view(np.int64)).sum()) if c in now else len(old):
+            off, bad[c] = off + other, max(map(apart, x.tolist(), y.tolist())) if c in now else math.inf
+    return _said(len(cols) * len(old), off, bad, "saved numbers", [])

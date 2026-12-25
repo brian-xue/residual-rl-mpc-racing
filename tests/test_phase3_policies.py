@@ -1,4 +1,4 @@
-"""Tests with the real Phase I policies: the failures that Phase II ended with, branches of them, recorded pushes, and saved experiments. About half a
+"""Tests with the real Phase I policies: the failures that Phase II ended with, branches of them, recorded pushes, and saved experiments. Under a
 minute. They need the three policy files of the release:
 
     uv run python -m pilot.checkpoints --download https://github.com/brian-xue/residual-rl-mpc-racing/releases/download/v1.0.0
@@ -6,7 +6,8 @@ minute. They need the three policy files of the release:
 
 Without the files every test here is skipped, and ``tests/run.py`` says so. CI downloads them and accepts no skip.
 
-Two runs on one computer have to be the same to the last bit. Against numbers that were saved on another one, 1e-6 of their size is allowed.
+Two runs on one computer have to be the same to the last bit. Against numbers that were saved on another one, a thousandth is allowed, if the run ends in the
+same way: ``pilot.session.cases.CLOSE``, and ``test_another_rounding_of_the_network`` below.
 """
 
 import contextlib
@@ -49,6 +50,17 @@ def finished(setup, *changes):
 
 def yaw(run):
     return np.concatenate([f["fine"]["yaw"] for f in run.frames])
+
+
+class Rounded:
+    """The network as another processor might compute it: the last digit of its single precision comes out in another way."""
+
+    def __init__(self, model):
+        self.model, self.rng = model, np.random.default_rng(0)
+
+    def predict(self, obs, **kw):
+        a, state = self.model.predict(obs, **kw)
+        return (a + np.finfo(np.float32).eps / 2 * self.rng.uniform(-1, 1, a.shape)).astype(np.float32), state
 
 
 @unittest.skipIf(missing(), HOW)
@@ -104,6 +116,20 @@ class WithTheReleasedPolicies(unittest.TestCase):
         self.assertEqual(yaw(swapped).tobytes(), yaw(finished(dataclasses.replace(short, seed=1))).tobytes())
         self.assertEqual((swapped.seed_at(0), finished(short, Change(9, seed=1, steps=3)).seed_at(12)), (1, 0))
         self.assertEqual(yaw(finished(dataclasses.replace(short, controller="slip-mpc"), Change(0, seed=0))).tobytes(), yaw(finished(short)).tobytes())  # a residual where there was none
+
+    def test_another_rounding_of_the_network(self):
+        """Then hardly a number is the same any more, but the failure is, and the differences are small. That is why a run can be "as saved" without being
+        the same. A branch without a change has the same rounding and stays the same to the last bit, on every computer."""
+        for name in ("saopaulo", "yasmarina"):
+            with self.subTest(name):
+                row = cases.row_of(name)
+                a = Session(cases.setup_of(row))
+                a.controller.policy.model.model = Rounded(a.controller.policy.model.model)
+                a.advance()
+                r = cases.reproduced(row, a)
+                self.assertEqual((r["same"], r["close"]), (False, True), r["text"])
+                self.assertTrue(0 < r["largest"] < cases.CLOSE)
+                self.assertEqual((a.outcome, f"{a.t:.2f}"), (row["outcome"], f"{row['time_s']:.2f}"))
 
     def test_recorded_pushes(self):
         """One saved failure for each line, seed and kind of push, and one where the undisturbed run fails as well. All 4,802:

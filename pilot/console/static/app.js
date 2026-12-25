@@ -82,7 +82,7 @@ const app = {
       const n = runs.length, is = (what) => runs.filter((r) => r.d.reproduced?.[what]), bad = runs.filter((r) => !r.d.reproduced?.same && !r.d.reproduced?.close);
       this.refresh();
       if (is("same").length === n) toast(`${n === 1 ? "The run is" : `All ${n} runs are`} the same as saved, to the last bit.`, 7000);
-      else toast(`${bad.length ? `Not as saved: ${bad.map((r) => `run ${r.id}, ${r.d.reproduced?.text ?? "not driven"}`).join("; ")}.` : "The same runs as saved, but for the last digits."}${x.changed.length ? ` Changed since: ${x.changed.join(", ")}.` : ""}`, 20000);
+      else toast(`${bad.length ? `Not as saved: ${bad.map((r) => `run ${r.id}, ${r.d.reproduced?.text ?? "not driven"}`).join("; ")}.` : `The runs end as saved, within ${100 * runs[0].d.reproduced.limit}%, but not every digit is the same. Compare says more.`}${x.changed.length ? ` Changed since: ${x.changed.join(", ")}.` : ""}`, 20000);
     } catch (e) { toast(e.message, 9000); }
   },
 

@@ -7,9 +7,9 @@
     uv run python -m pilot.session --all laps p2 recovery stints pushes --every 50     # every 50th of each kind
     uv run python -m pilot.session --experiment runs/console/NAME.experiment.json   # a saved run with its branches: the same as when it was saved?
 
-Exit code 1 if anything is different. Another computer may round differently: a run that ends in the same way, with every number within 1e-6, is counted as
-the same, and it is said that the last digits are not. Two runs on this computer have to be the same to the last bit. Cases that need a policy file are
-skipped without it, and that is said too.
+Exit code 1 if anything is different. On another computer the last digits are, because its processor rounds the policy network in another way. A run that ends
+as it was saved, with every number within a thousandth, is accepted, and how many there are and how large the largest difference is, is said. A branch without a
+change, and every run of a saved experiment, has to be the same to the last bit. Cases that need a policy file are skipped without it, and that is said too.
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ def again(job) -> dict:
     run = Session(setup_of(row))
     run.advance()
     r = reproduced(row, run)
-    out = dict(case=case, title=title(row), same=r["same"], close=r["close"], text=r["text"], branches=[])
+    out = dict(case=row["case"], title=title(row), network=":" in row["controller"], **{k: r[k] for k in ("same", "close", "largest", "worst", "text")}, branches=[])
     for share in places:
         k = round(share * len(run.frames))
         b, before = branch(run, Change(at=k))
@@ -44,8 +44,24 @@ def again(job) -> dict:
     return {**out, "seconds": time.perf_counter() - t0}
 
 
+def as_saved(r: dict) -> bool:
+    """Did a case pass? It came out as saved, with every digit or nearly, and its branches without a change are the same to the last bit."""
+    return (r["same"] or r["close"]) and all(b["same"] for b in r["branches"])
+
+
+def summary(done: list[dict], seconds: float) -> str:
+    """What came out, in one line, or in three where digits differ. ``done``: from ``again``."""
+    near, most = sorted((r for r in done if r["close"]), key=lambda r: -r["largest"]), 1e-6
+    out = [f"{sum(map(as_saved, done))} of {len(done)} cases are as saved{'' if near else ', with every digit'}. {seconds:.0f} s"]
+    if near:
+        exact = [f"{sum(r['same'] for r in d)} of {len(d)}" for d in ([r for r in done if r["network"] == x] for x in (False, True))]
+        out.append(f"    every digit is the same in {exact[0]} cases without the policy network and in {exact[1]} with it")
+        out.append(f"    {sum(r['largest'] <= most for r in near)} of the {len(near)} others are within {most:.0e}. The largest differences: " + ", ".join(f"{r['largest']:.0e} ({r['worst']} in {r['case']})" for r in near[:5]))
+    return "\n".join(out)
+
+
 def opened(path) -> int:
-    """A saved experiment, driven again. Returns the exit code."""
+    """A saved experiment, driven again. Returns the exit code: 0 only if every run is the same to the last bit."""
     try:
         x = experiment.load(path)
     except (ValueError, CheckpointError) as e:
@@ -55,7 +71,8 @@ def opened(path) -> int:
     for i, r in enumerate(done):
         came = "" if r["parent"] is None else f"from {r['parent']}: "
         print(f"  {i}. {came}{r['label']}: {r['text']}")
-    return int(any(not (r["same"] or r["close"]) for r in done))
+    print(f"{sum(r['same'] for r in done)} of {len(done)} runs are the same to the last bit")
+    return int(not all(r["same"] for r in done))
 
 
 def main() -> int:
@@ -78,16 +95,15 @@ def main() -> int:
     todo = [c for c, who in rows if ":" not in who or int(who.split(":")[1]) in have]
     if skipped := len(rows) - len(todo):
         print(f"skipped: {skipped} of {len(rows)} cases need a policy file that is not on this computer (docs/reproducing.md, 'Get the policy')")
-    bad, close, t0 = 0, 0, time.perf_counter()
+    done, t0 = [], time.perf_counter()
     with ProcessPoolExecutor(min(a.workers, max(len(todo), 1))) as ex:
         for i, r in enumerate(ex.map(again, [(c, () if a.all else (0.0, 0.5, 0.9)) for c in todo], chunksize=12 if a.every == 1 and "pushes" in (a.all or ()) else 1)):  # the pushes at one place share their undisturbed run
-            ok = (r["same"] or r["close"]) and all(b["same"] for b in r["branches"])
-            bad, close = bad + (not ok), close + (ok and r["close"])
-            if not a.all or not ok:
+            done.append(r)
+            if not a.all or not as_saved(r):
                 print(f"{r['title']}  [{r['case']}]\n    against the saved row: {r['text']}")
                 for b in r["branches"]:
                     print(f"    branched at {b['at'] * 0.05:.2f} s without a change: " + (f"the same to the last bit, {b['steps']} control intervals, {b['numbers']} numbers" if b["same"] else f"DIFFERENT, first at {b['first']}"))
             elif (i + 1) % 50 == 0:
                 print(f"{i + 1} of {len(todo)}", flush=True)
-    print(f"{len(todo) - bad} of {len(todo)} cases are the same{f', {close} of them but for the last digits' if close else ''}, {time.perf_counter() - t0:.0f} s")
-    return int(bad > 0)
+    print(summary(done, time.perf_counter() - t0))
+    return int(not all(map(as_saved, done)))

@@ -31,7 +31,7 @@ from pilot.closedloop import ROOT, qualifies
 from pilot.console import server
 from pilot.control import Command, SlipMPCController, SteeringResidualController, make_controller
 from pilot.runner import run as drive
-from pilot.session import Change, Push, Session, Setup, branch, cases, compare, experiment, probe, verdict
+from pilot.session import Change, Push, Session, Setup, branch, cases, check, compare, experiment, probe, verdict
 from pilot.session.check import opened
 from pilot.session.core import FIELDS, FINE, TIMES, TIRES
 from pilot.session.setup import listen, start_of, track_of
@@ -481,12 +481,15 @@ class Experiments(Base):
         f = experiment.save(self.tmp / "x", self.family()[:4], "x")
         ask = lambda: subprocess.run([sys.executable, "-W", "ignore", "-m", "pilot.session", "--experiment", str(f)], cwd=ROOT, capture_output=True, text=True)  # noqa: E731
         r = ask()
-        self.assertEqual((r.returncode, r.stdout.count("the same to the last bit")), (0, 4), r.stdout + r.stderr)
+        self.assertEqual((r.returncode, r.stdout.count("control steps are the same to the last bit")), (0, 4), r.stdout + r.stderr)
+        self.assertIn("4 of 4 runs are the same to the last bit", r.stdout)
         d = json.loads(f.read_text())
-        d["runs"][1]["changes"][0]["steer_add"] = 0.0123
-        f.write_text(json.dumps(d))
-        r = ask()
-        self.assertEqual((r.returncode, r.stdout.count("the same to the last bit"), r.stdout.count("different from 0.60 s on")), (1, 3, 1), r.stdout + r.stderr)
+        for steer, text in ((0.0123, "the same to the last bit up to 0.60 s, but it ends as saved"), (0.03, "different from 0.60 s on")):  # it is not the same, even if it ends within a thousandth
+            d["runs"][1]["changes"][0]["steer_add"] = steer
+            f.write_text(json.dumps(d))
+            r = ask()
+            self.assertEqual((r.returncode, r.stdout.count("control steps are the same to the last bit"), r.stdout.count(text)), (1, 3, 1), r.stdout + r.stderr)
+            self.assertIn("3 of 4 runs are the same to the last bit", r.stdout)
 
     def test_any_difference_is_found(self):
         a = finished(MONZA)
@@ -499,10 +502,14 @@ class Experiments(Base):
             change(x.session)
             r = x.reproduced()
             self.assertEqual((r["same"], r["close"], r["first"]), (False, True, first))  # it still ends in the same way, place and moment
+            self.assertRegex(r["text"], rf"^the same to the last bit up to {0.05 * first:.2f} s, but it ends as saved, with differences of \S+ at most")
         x = experiment.load(f).runs[0]
         x.session = finished(MONZA, Change(30, steer_add=0.01))
         r = x.reproduced()
         self.assertEqual((r["same"], r["close"], r["first"]), (False, False, 30))
+        self.assertRegex(r["text"], r"^different from 1\.50 s on: running at 2\.00 s → running at 2\.00 s, \w+ \S+ → \S+$")
+        x.session = finished(MONZA, Change(30, force=150.0, steps=10))
+        self.assertRegex(x.reproduced()["text"], r"^different from 1\.50 s on: running at 2\.00 s → \w+ at 1\.\d\d s$")
 
     def test_controllers_and_configs_of_ones_own(self):
         a = finished(dataclasses.replace(MONZA, duration=0.5), controller=Follow)
@@ -638,7 +645,25 @@ class SavedFailures(Base):
             except ValueError:
                 self.assertEqual(a, b, x["name"])
         s = finished(cases.setup_of(row), Change(at=60, steer_add=0.01))
-        self.assertFalse(cases.reproduced(row, s)["same"])
+        r = cases.reproduced(row, s)
+        self.assertEqual((r["same"], r["close"]), (False, False))
+        self.assertRegex(r["text"], r"^different: \w+ \(\S+ → \S+\), .* and \d+ more$")
+
+    def test_how_far_a_run_is_from_the_saved_one(self):
+        """The same, or as saved with the size of the largest difference, or different. Another ending is another run, however small the numbers."""
+        row = cases.row_of("moscow")
+        s = finished(cases.setup_of(row))
+        for changed, close, text in (({"max_ey": row["max_ey"] + 2e-5}, True, r"^it ends as saved, 26 of 27 saved values are the same, and the others differ by 2e-05 at most \(max_ey\)$"),
+                                     ({"max_ey": row["max_ey"] + 2e-3}, False, r"^different: max_ey \(\S+ → \S+\)$"), ({"failure": "wall_collision"}, False, r"^different: failure \(wall_collision → spin\)$")):
+            with self.subTest(changed):
+                r = cases.reproduced({**row, **changed}, s)
+                self.assertEqual((r["same"], r["close"], [r["worst"]]), (False, close, list(changed)))
+                self.assertRegex(r["text"], text)
+        r = lambda case, network, largest, branches=(): dict(case=case, network=network, same=largest == 0, close=0 < largest <= cases.CLOSE, largest=largest, worst="v", branches=[dict(same=x) for x in branches])  # noqa: E731
+        self.assertEqual(check.summary([r("a", False, 0.0, (True,)), r("b", True, 0.0), r("c", True, 0.0, (True, False))], 3.2), "2 of 3 cases are as saved, with every digit. 3 s")
+        self.assertEqual(check.summary([r("a", False, 0.0), r("b", True, 0.0), r("c", True, 4e-7), r("d", True, 2e-5), r("e", True, 0.5)], 3.2).split("\n"), [
+            "4 of 5 cases are as saved. 3 s", "    every digit is the same in 1 of 1 cases without the policy network and in 1 of 4 with it", "    1 of the 2 others are within 1e-06. The largest differences: 2e-05 (v in d), 4e-07 (v in c)"])
+        self.assertEqual([cases.apart(*x) for x in ((2000.0, 2001.0), (0.001, 0.002), ("spin", "spin"), ("spin", "wall"), ("", 1.0), (math.nan, math.nan), (math.nan, 1.0))], [1 / 2001, 0.001, 0.0, math.inf, math.inf, 0.0, math.inf])
 
     def test_the_catalog(self):
         t = cases.table()
