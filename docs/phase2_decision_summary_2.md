@@ -16,6 +16,8 @@ What [step 2B-1](phase2_step2b1.md) (three lines, four top speeds) and [step 2C-
 
 The test would take the 173 failed pushes and their 134 safe neighbours. The planner believes a friction that is right, or wrong by 0.02 or 0.05. The larger error is a little more than what the skid leaves open after 50 ms with small noise (90% within 0.045). A controller of this kind is worth building if it saves at least 94 of the 173 with an error of 0.05, halfway between the fixed rule (72) and the search (115), and loses at most 6 of the 134. If not, the learned policy is the next candidate. No estimator drives, nothing is trained, and it should take less than an hour of computing. This is a proposal, nothing of it has been started.
 
+*Update, 24 December: this test has been done, see [step 2C-1](phase2_step2c1.md). The controller saves 108 and 112 of the 173 but loses 7 and 8 of the 134, so the criterion is missed. What follows is in the [third summary](phase2_decision_summary_3.md). The rest of this page is as it was before the test.*
+
 Until then, the residual with 12 m/s on L2 is the strongest candidate by the rules, and 10 m/s on L1 the better one where the car gets hit. Neither replaces Phase I.
 
 ## The nine questions

@@ -21,6 +21,8 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [phase2_step2b1.md](phase2_step2b1.md) | Phase II, step 2B-1: three lines and four top speeds. With the residual, 12 m/s on a line with room meets every rule |
 | [phase2_step2c0.md](phase2_step2c0.md) | Phase II, step 2C-0: what limits recovery from a push that turns the car, and what could have saved it |
 | [phase2_decision_summary_2.md](phase2_decision_summary_2.md) | What steps 2B-1 and 2C-0 say together, and what to do next |
+| [phase2_step2c1.md](phase2_step2c1.md) | Phase II, step 2C-1: steering planned anew every 50 ms while the car skids. It saves most of the cars but loses too many safe ones |
+| [phase2_decision_summary_3.md](phase2_decision_summary_3.md) | What step 2C-1 means: no further recovery controller, conclude Phase II |
 | [releases/v1.0.0.md](releases/v1.0.0.md) | Notes of the Phase I release |
 
 ## Experiment records by stage

@@ -5,6 +5,7 @@
     uv run python results/phase2/check_step2_reports.py step2a1    # only one report
 """
 
+import json
 import pathlib
 import re
 import sys
@@ -642,6 +643,16 @@ def step2c1():
                 add("step2c1", "every push by friction", row(f"{v:g} m/s", *[f"{g.before['-0.05', m]:.0f} → {g.now['-0.05', m]:.0f} / {g.now['+0.05', m]:.0f}%" for m in (0.6, 0.65, 0.8, 1.0)]))
 
 
+def summary3():
+    rd = lambda n: pd.read_csv(HERE / f"step2c1_tables/{n}.csv", dtype={"error": str})  # noqa: E731
+    g, z = rd("by_family_speed").set_index(["family", "stratum_speed", "arm"]), rd("after_projection").set_index(["speed", "arm"])
+    phase1 = json.loads((HERE / "step2c1_tables/after.json").read_text())["phase1_today_percent"]
+    for v in (10.0, 12.0):
+        a, b = [g.loc[("residual", v, f"every 50 ms, {e}")] for e in ("-0.05", "+0.05")]
+        p, q = [z.loc[(v, f"every 50 ms, {e}")] for e in ("-0.05", "+0.05")]
+        add("summary3", "residual", row(f"{v:g} m/s", f"{a.saved:.0f} and {b.saved:.0f} of {a.failed:.0f}", f"{a.lost:.0f} and {b.lost:.0f} of {a.safe:.0f}", f"{p.before:.0f}%", f"{p.projected:.0f} and {q.projected:.0f}%", f"{phase1:.0f}%"))
+
+
 def summary():
     z = pd.read_csv(HERE / "step2a0_tables/room_starts.csv")
     for p, v in ((TEN, "10 m/s"), (FOURTEEN, "14 m/s")):
@@ -652,7 +663,7 @@ def summary():
 
 REPORTS = {"summary": ("phase2_decision_summary.md", summary), "step15": ("phase2_step15.md", step15), "step2a0": ("phase2_step2a0.md", step2a0), "step2a1": ("phase2_step2a1.md", step2a1), "step2b0": ("phase2_step2b0.md", step2b0),
            "step2b0_val": ("phase2_step2b0_val.md", step2b0_val), "step2b1": ("phase2_step2b1.md", step2b1),
-           "step2c0": ("phase2_step2c0.md", step2c0), "step2c1": ("phase2_step2c1.md", step2c1)}
+           "step2c0": ("phase2_step2c0.md", step2c0), "step2c1": ("phase2_step2c1.md", step2c1), "summary3": ("phase2_decision_summary_3.md", summary3)}
 
 if __name__ == "__main__":
     bad = 0
