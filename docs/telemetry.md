@@ -24,7 +24,7 @@ Any tool that reads CSV and JSON can use them. Numbers survive saving and loadin
 | `columns` | group, unit and meaning of every column |
 | `privileged` | the true friction coefficient, and which fields are simulator-only |
 | `source`, `versions` | git commit, whether files were modified, package versions |
-| `session` | only in laps saved by the [debugging console](console.md): the setup, and what a branch changed |
+| `session` | only in laps saved by the [debugging console](console.md): the setup with its pushes, and what a branch changed. With it the console can open the lap again, also that of a branch |
 
 ## Columns
 
@@ -86,6 +86,15 @@ Any tool that reads CSV and JSON can use them. Numbers survive saving and loadin
 | `fy_rear` | N | lateral force of the rear axle |
 | `tire_use_front` | – | front axle force / its friction limit, 0 to 1 |
 | `tire_use_rear` | – | rear axle force / its friction limit, 0 to 1 |
+
+### Pushes from outside
+
+Only in laps from the debugging console in which the car was pushed. No controller is told.
+
+| Column | Unit | Meaning |
+| --- | --- | --- |
+| `push_force` | N | side force at the centre of gravity during the step, positive to the left |
+| `push_moment` | N m | yaw moment during the step, positive counter-clockwise |
 
 A controller can add its own diagnostics with `Command.info`; they are saved as extra columns.
 
