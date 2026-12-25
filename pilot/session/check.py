@@ -3,8 +3,12 @@
     uv run python -m pilot.session                       # the demo cases: same as saved? same when branched without a change? (about 10 s)
     uv run python -m pilot.session --all laps            # every failed single lap of the final evaluation, compared with its saved row
     uv run python -m pilot.session --all p2 --lines L2   # the same for disturbed starts, on one line
+    uv run python -m pilot.session --all pushes          # every push while driving that ended badly, 4,802 of them (about 10 min)
+    uv run python -m pilot.session --all laps p2 recovery stints pushes --every 50     # every 50th of each kind
 
-Exit code 1 if anything is different. Cases that need a policy file are skipped without it, and that is said.
+Exit code 1 if anything is different. Another computer may round differently: a run that ends in the same way, with every number within 1e-6, is counted as
+the same, and it is said that the last digits are not. Two runs on this computer have to be the same to the last bit. Cases that need a policy file are
+skipped without it, and that is said too.
 """
 
 from __future__ import annotations
@@ -26,7 +30,7 @@ def again(job) -> dict:
     run = Session(setup_of(row))
     run.advance()
     r = reproduced(row, run)
-    out = dict(case=case, title=title(row), same=r["same"], numbers=r["compared"], different=r["different"], branches=[])
+    out = dict(case=case, title=title(row), same=r["same"], close=r["close"], text=r["text"], branches=[])
     for share in places:
         k = round(share * len(run.frames))
         b, before = branch(run, Change(at=k))
@@ -38,30 +42,31 @@ def again(job) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(prog="python -m pilot.session", description="Drive saved failures of Phase II again and compare.")
-    ap.add_argument("--all", choices=KINDS, help="every failed run of this kind instead of the demo cases")
+    ap.add_argument("--all", nargs="+", choices=KINDS, metavar="KIND", help=f"every failed run of these kinds instead of the demo cases: {', '.join(KINDS)}")
     ap.add_argument("--lines", nargs="+", default=["L0", "L2"], choices=["L0", "L2"])
+    ap.add_argument("--every", type=int, default=1, metavar="N", help="with --all: only every Nth of each kind")
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
     if a.all:
         d = table()
-        d = d[(d.kind == a.all) & d.line.isin(a.lines)]
-        rows = list(zip(d.case, d.controller))
+        d = d[d.line.isin(a.lines)]
+        rows = [r for kind in dict.fromkeys(a.all) for r in list(zip(d.case[d.kind == kind], d.controller[d.kind == kind]))[::max(a.every, 1)]]
     else:
         rows = [(c, DEMO[c]["controller"]) for c in DEMO]
     have = available_seeds()
     todo = [c for c, who in rows if ":" not in who or int(who.split(":")[1]) in have]
     if skipped := len(rows) - len(todo):
         print(f"skipped: {skipped} of {len(rows)} cases need a policy file that is not on this computer (docs/reproducing.md, 'Get the policy')")
-    bad, t0 = 0, time.perf_counter()
+    bad, close, t0 = 0, 0, time.perf_counter()
     with ProcessPoolExecutor(min(a.workers, max(len(todo), 1))) as ex:
-        for i, r in enumerate(ex.map(again, [(c, () if a.all else (0.0, 0.5, 0.9)) for c in todo])):
-            ok = r["same"] and all(b["same"] for b in r["branches"])
-            bad += not ok
+        for i, r in enumerate(ex.map(again, [(c, () if a.all else (0.0, 0.5, 0.9)) for c in todo], chunksize=12 if a.every == 1 and "pushes" in (a.all or ()) else 1)):  # the pushes at one place share their undisturbed run
+            ok = (r["same"] or r["close"]) and all(b["same"] for b in r["branches"])
+            bad, close = bad + (not ok), close + (ok and r["close"])
             if not a.all or not ok:
-                print(f"{r['title']}\n    against the saved row: {r['numbers'] - len(r['different'])} of {r['numbers']} values the same{'' if r['same'] else ', different: ' + ', '.join(r['different'])}")
+                print(f"{r['title']}  [{r['case']}]\n    against the saved row: {r['text']}")
                 for b in r["branches"]:
                     print(f"    branched at {b['at'] * 0.05:.2f} s without a change: " + (f"the same to the last bit, {b['steps']} control intervals, {b['numbers']} numbers" if b["same"] else f"DIFFERENT, first at {b['first']}"))
             elif (i + 1) % 50 == 0:
                 print(f"{i + 1} of {len(todo)}", flush=True)
-    print(f"{len(todo) - bad} of {len(todo)} cases are the same, {time.perf_counter() - t0:.0f} s")
+    print(f"{len(todo) - bad} of {len(todo)} cases are the same{f', {close} of them but for the last digits' if close else ''}, {time.perf_counter() - t0:.0f} s")
     return int(bad > 0)

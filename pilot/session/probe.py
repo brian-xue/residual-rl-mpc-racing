@@ -25,6 +25,7 @@ MEMORY = {
     "mpc plan": ("controller", "the MPC's last prediction, where its next linearization starts: e_y, e_psi, slip, yaw_rate, v, delta, accel for each of 20 steps", None),
     "solver": ("controller", "OSQP: solution, multipliers and step size, where its next solve starts", None),
     "policy memory": ("controller", "the residuals of the last interval, which the policy sees", ("steer", "accel")),
+    "pushes": ("simulation", "for each push of the setup: when it began [s], and how many control intervals it still acts", None),  # written by pilot.session.core
 }
 _NONE = np.empty(0)
 
@@ -160,6 +161,7 @@ FLAGS = {  # code: (lane, level, label, meaning). "broken": a rule or a soft lim
     "spin": ("Track", "broken", "Spun", "sideslip above the spin limit, which ends the run"),
     "timeout": ("Track", "broken", "Out of time", "the time limit ends the run"),
     "policy_range": ("Policy inputs", "note", "Policy input outside its training range", "the policy sees numbers it was not trained on"),
+    "pushed": ("Push", "note", "Pushed from outside", "a side force or a yaw moment from outside acts on the car. No controller is told"),
 }
 LANES = tuple(dict.fromkeys(f[0] for f in FLAGS.values()))
 SLACK, STEER_STEP, ACCEL_STEP = 1e-4, 1e-4, 1e-3  # what counts as reached: the values of pilot.diagnostics.sector_profile
@@ -182,7 +184,7 @@ def flags_of(frame: dict, fine: dict, limits: dict, memory: dict) -> list[str]:
         plan_slip=frame["slack_max"] > SLACK, slip_front="front" in on, slip_rear="rear" in on, slide_front=top("slide_front") > 1.0, slide_rear=top("slide_rear") > 1.0,
         steer_angle=abs(frame["delta_req"]) >= limits["steer"] - STEER_STEP, steer_rate=top("steer_rate_cmd") >= limits["steer_rate"] - 1e-9,
         motor=float(np.abs(fine["accel_applied"] - frame["accel_cmd"]).max()) > 1e-9, off_line=top("e_y") > limits["e_y"], tires_off=1 <= fine["tires_in"].min() <= 3, off_track=fine["tires_in"].min() == 0,
-        policy_range=bool(frame["policy_outside"]),
+        policy_range=bool(frame["policy_outside"]), pushed=bool(frame["push_force"] or frame["push_moment"]),
     )
     if len(memory["mpc memory"]):
         steer, accel = memory["mpc memory"]

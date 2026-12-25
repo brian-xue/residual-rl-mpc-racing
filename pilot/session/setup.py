@@ -20,6 +20,7 @@ from ..closedloop import ROOT, Track
 from ..control import CONTROLLERS, SLIP_MPC, SLIP_RL, make_controller
 from ..diagnostics import InputRecorder
 from ..runner import load_config
+from .push import Push
 
 LINES = {"L0": "Phase I line", "L1": "35 cm of room where the car is fast (step 2B-0)", "L2": "35 cm of room at every wall (Phase II)"}
 DIRECTIONS = ("forward", "reverse")
@@ -30,8 +31,11 @@ MAPS = pathlib.Path.home() / ".gymkhana/maps"
 class Setup:
     """``start``: one of the three standard starts; ``start_s`` [m] is a place of your own instead. ``ey0``, ``epsi0``, ``dv0``: offsets of the start.
 
-    ``goal_m``: distance to drive instead of one lap. ``duration`` [s]: stop then. ``config``: a complete config, from a saved lap, instead of track,
-    direction, line and plan. ``a_lat``: requested level of the speed plan; None is that of the benchmark, where the plan's own cap decides."""
+    ``goal_m``: distance to drive instead of one lap. ``duration`` [s]: stop then. ``pushes``: what pushes the car on its way (``pilot.session.push``).
+    ``until_normal``: with a push, stop earlier once the car has been back in its undisturbed run for 1 s, by the rule of Phase II, step 1.5. In a branch
+    the second starts again with the change.
+    ``config``: a complete config, from a saved lap, instead of track, direction, line and plan. ``a_lat``: requested level of the speed plan; None is
+    that of the benchmark, where the plan's own cap decides."""
 
     track: str = "SaoPaulo"
     direction: str = "reverse"
@@ -47,6 +51,8 @@ class Setup:
     dv0: float = 0.0
     goal_m: float | None = None
     duration: float | None = None
+    pushes: tuple[Push, ...] = ()
+    until_normal: bool = False
     a_lat: float | None = None
     config: dict | None = None
 
@@ -69,6 +75,11 @@ class Setup:
             raise ValueError("goal_m must be positive")
         if self.duration is not None and self.duration < 0.05:
             raise ValueError(f"duration must be at least 0.05 s, one control interval; got {self.duration:g}")
+        if not isinstance(self.pushes, (tuple, list)):
+            raise ValueError(f"pushes must be a list, got {self.pushes!r}")
+        object.__setattr__(self, "pushes", tuple(p if isinstance(p, Push) else Push.of(p) for p in self.pushes))
+        if not isinstance(self.until_normal, bool) or (self.until_normal and not self.pushes):
+            raise ValueError("until_normal must be true or false, and it needs a push")
         if self.config is not None:
             return
         if self.track not in tracks():
@@ -101,7 +112,7 @@ class Setup:
 
     def label(self) -> str:
         who, p = "SlipMPC" if self.controller == SLIP_MPC else f"SlipMPC + residual, seed {self.seed}", self.place()
-        return f"{p['track']}{' reverse' if p['direction'] == 'reverse' else ''}, {p['top_speed']:g} m/s, friction {self.mu_scale:g}, {who}"
+        return f"{p['track']}{' reverse' if p['direction'] == 'reverse' else ''}, {p['top_speed']:g} m/s, friction {self.mu_scale:g}, {who}{', pushed' if self.pushes else ''}"
 
 
 # ------------------------------------------------------------------------------------------------ what there is

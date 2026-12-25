@@ -18,6 +18,7 @@ from ..checkpoints import find
 from ..control import Command, SlipMPCController, SteeringResidualController
 from . import probe
 from .core import TIMES, Session
+from .push import LARGEST
 from .setup import listen, seeds
 
 
@@ -34,6 +35,9 @@ class Change:
     accel: float | None = None  # [m/s^2] instead of the acceleration command
     accel_add: float | None = None  # [m/s^2] on top of it
     speed: float | None = None  # factor on the planned speed that the MPC follows
+    force: float | None = None  # [N] side force from outside, > 0 to the left; no controller is told (pilot.session.push)
+    moment: float | None = None  # [N m] yaw moment from outside, > 0 counter-clockwise
+    push: float | None = None  # factor on the pushes of the setup: 0 takes them away
 
     def __post_init__(self):
         for f, least in (("at", 0), ("steps", 1)):
@@ -61,6 +65,10 @@ class Change:
     def what(self) -> dict:
         return {k: v for k, v in self.as_dict().items() if k not in ("at", "steps") and v is not None}
 
+    def decides(self) -> dict:
+        """The part that is about the controller; the rest pushes the car from outside."""
+        return {k: v for k, v in self.what().items() if k not in ("force", "moment", "push")}
+
     def on(self, k: int) -> bool:
         return self.at <= k and (self.steps is None or k < self.at + self.steps)
 
@@ -75,10 +83,16 @@ class Change:
                 out.append(f"{words} {w[k]:+g} {unit}")
         if "speed" in w:
             out.append(f"planned speed x {w['speed']:g}")
+        for k, words, unit in (("force", "side force", "N"), ("moment", "yaw moment", "N m")):
+            if k in w:
+                out.append(f"{words} {w[k]:+g} {unit}")
+        if "push" in w:
+            out.append("without the push" if w["push"] == 0 else f"push x {w['push']:g}")
         return f"{', '.join(out) or 'no change'} from {self.at * ts:.2f} s" + ("" if self.steps is None else f" for {self.steps * ts:.2f} s")
 
 
-RANGES = {"residual": (-2.0, 2.0), "steer": (-0.4189, 0.4189), "steer_add": (-0.4189, 0.4189), "accel": (-9.51, 9.51), "accel_add": (-9.51, 9.51), "speed": (0.1, 1.5)}
+RANGES = {"residual": (-2.0, 2.0), "steer": (-0.4189, 0.4189), "steer_add": (-0.4189, 0.4189), "accel": (-9.51, 9.51), "accel_add": (-9.51, 9.51), "speed": (0.1, 1.5),
+          **{k: (-v, v) for k, v in LARGEST.items()}, "push": (-2.0, 2.0)}
 
 
 class _Off:
@@ -95,10 +109,10 @@ class Driver:
     def __init__(self, inner, changes, cfg: dict):
         self.inner, self.changes, self.now = inner, tuple(changes), inner
         base = probe.base_of(inner)
-        if not isinstance(base, SlipMPCController) and any(set(c.what()) - {"steer_add", "accel_add"} for c in changes):
-            raise ValueError("these changes need the SlipMPC controller; for another one only steer_add and accel_add are possible")
+        if not isinstance(base, SlipMPCController) and any(set(c.decides()) - {"steer_add", "accel_add"} for c in changes):
+            raise ValueError("these changes need the SlipMPC controller; for another one only steer_add, accel_add and pushes are possible")
         self.others = {s: listen(SteeringResidualController(base, find(s), cfg), s) for s in sorted({c.seed for c in changes if c.seed is not None})}
-        self.name = f"{inner.name}, changed" if any(c.what() for c in changes) else inner.name
+        self.name = f"{inner.name}, changed" if any(c.decides() for c in changes) else inner.name
         self.s_max = cfg["limits"]["s_max"]
         if hasattr(inner, "memory"):
             self.memory = inner.memory
@@ -119,7 +133,7 @@ class Driver:
         k, self.k, on = self.k, self.k + 1, {}
         for c in self.changes:  # where two say something about the same thing, the later one counts
             if c.on(k):
-                on.update(c.what())
+                on.update(c.decides())
         if not on and not self.touched:
             cmd = self.inner.act(obs)
             self.applied = cmd.info.get("delta_res", 0.0)

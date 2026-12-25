@@ -12,16 +12,23 @@ interface of ``pilot.control.Controller``. It is a function, because a branch ne
 
 from __future__ import annotations
 
+import dataclasses
+import functools
+import json
+
 import numpy as np
 import pandas as pd
 
 from .. import bench, telemetry
 from ..checkpoints import find, identify
 from ..closedloop import LapSim, Scenario
-from ..runner import STATE, Result, _metrics
+from ..disturb import _BackToNormal
+from ..runner import STATE, Result, _metrics, run
 from ..sim import agent
 from . import probe
+from .push import Pushes
 from .setup import Setup, controller_of, start_of, track_of
+from .verdict import verdict
 
 FINE = ("t", "x", "y", "delta", "v", "yaw", "yaw_rate", "slip", "s", "e_y", "tires_in", "steer_rate_cmd", "steer_rate")  # what the simulator does in a physics step
 TIRES = ("accel_applied", "a_lat", "alpha_front", "alpha_rear", "tire_use_front", "tire_use_rear", "slide_front", "slide_rear")
@@ -43,6 +50,8 @@ FIELDS = {  # name: (group, unit, meaning), as in pilot.telemetry.COLUMNS, whose
     "solver_primal": ("controller", "", "how far the solution is from meeting its constraints"),
     "solver_dual": ("controller", "", "how far the solution is from being optimal"),
     "slack_step": ("controller", "", "step of the prediction, 1 to 20, with the largest violation of the slip limits; 0 if there is none"),
+    "push_force": ("truth", "N", "side force from outside at the centre of gravity, positive to the left. No controller is told"),
+    "push_moment": ("truth", "N m", "yaw moment from outside, positive counter-clockwise. No controller is told"),
 }
 
 
@@ -61,6 +70,18 @@ class _Sim(LapSim):
         row[-2] = self.servo.pending[-1]
         self.fine.append([float(x) for x in row])
         return ended
+
+
+def undisturbed(setup: Setup, duration: float | None, make=None) -> Result:
+    """The run of ``setup`` without its pushes, for ``duration`` seconds (None: a whole lap): what a pushed run is compared with. Driven once and kept."""
+    return _undisturbed(json.dumps(dataclasses.replace(setup, pushes=(), until_normal=False, duration=duration).as_dict(), sort_keys=True), make)
+
+
+@functools.lru_cache(maxsize=16)
+def _undisturbed(setup: str, make) -> Result:
+    s = Setup.of(json.loads(setup))
+    track = track_of(s)
+    return run(track, make(track.cfg) if make else controller_of(s, track.cfg), s.a_lat if s.a_lat is not None else bench.requested(track), s.mu_scale, start_of(s, track), s.ey0, s.epsi0, s.dv0, s.goal_m, s.duration)
 
 
 class Session:
@@ -84,16 +105,20 @@ class Session:
         inner = controller(self.cfg) if controller else controller_of(setup, self.cfg)
         self.controller = Driver(inner, self.changes, self.cfg) if self.changes else inner
         self.a_lat = setup.a_lat if setup.a_lat is not None else bench.requested(self.track)
+        self.pushes = Pushes(setup.pushes, self.changes)
+        self._normal = None
+        if setup.until_normal:  # stops the run, as in pilot.disturb
+            self._normal = _BackToNormal(undisturbed(setup, None if setup.duration is None else setup.duration + 1.0, controller).log, self.pushes.own[0][1])
+        self.stopped = False  # by that rule
         self.sim = _Sim(self.track, Scenario(self.a_lat, setup.mu_scale, self.start_s), 0.0, self.cfg, ey0=setup.ey0, epsi0=setup.epsi0, dv0=setup.dv0, trim_init=True, controller=self.controller,
                         goal_m=setup.goal_m)  # as in pilot.runner.run
         self.steps_max = float("inf") if setup.duration is None else round(setup.duration / self.sim.Ts)
         self.car = dict(agent(self.sim.env).params)
         self.limits = probe.limits_of(self.cfg, self.car)
         self.frames: list[dict] = []
-        self.memory = [probe.snapshot(self.sim, self.controller)]
-        self.end = self._end()
+        self.memory: list[dict] = []
         self._open = True
-        self._close_if_done()
+        self._arrive()
 
     def again(self, *changes) -> Session:
         """The same run from its start, not driven yet, with further ``changes``."""
@@ -102,12 +127,17 @@ class Session:
     # ---------------------------------------------------------------- driving
     @property
     def done(self) -> bool:
-        return self.sim.done or self.sim.n_ctrl >= self.steps_max
+        return self.sim.done or self.sim.n_ctrl >= self.steps_max or self.stopped
 
     @property
     def outcome(self) -> str:
-        """completed, wall_collision, spin, timeout; running: not ended (yet), or stopped by ``duration``"""
+        """completed, wall_collision, spin, timeout; running: not ended (yet), or stopped by ``duration`` or ``until_normal``. ``verdict`` says if it was safe."""
         return self.sim.outcome or "running"
+
+    @property
+    def verdict(self) -> dict:
+        """Completed, safe, qualifying: ``pilot.session.verdict``."""
+        return verdict(self)
 
     @property
     def t(self) -> float:
@@ -124,16 +154,14 @@ class Session:
         if not self._open:
             raise RuntimeError("this session has been closed")
         sim, before = self.sim, self.memory[-1]
-        k = sim.n_ctrl
+        k, push = sim.n_ctrl, self._push
         sim.plan()
         plan, seen, info = probe.prediction(sim, self.controller, before), probe.policy_seen(self.controller), probe.solver_info(self.controller)
         sim.apply()
         sim.fine = []
-        sim.advance_interval()
+        sim.advance_interval(push)
         self.frames.append(self._frame(k, plan, seen, info))
-        self.memory.append(probe.snapshot(sim, self.controller))
-        self.end = self._end()
-        self._close_if_done()
+        self._arrive()
         return self.frames[-1]
 
     def advance(self, steps: int | None = None) -> list[dict]:
@@ -149,12 +177,20 @@ class Session:
             self.sim.close()
             self._open = False
 
-    def _close_if_done(self):
+    def _arrive(self):
+        """At a control instant, before the controller acts: what will push the car, and whether the run ends here. In the order of ``pilot.runner.run``."""
+        k = self.sim.n_ctrl
+        self._push = None if self.done else self.pushes(self.sim, k)
+        if self._normal is not None and any(c.at == k and c.what() for c in self.changes):
+            self._normal.n = 0  # back to normal for a second after the last thing that was changed, not before it could do anything
+        self.stopped = not self.done and self._normal is not None and self._normal(self.sim)
+        self.memory.append({**probe.snapshot(self.sim, self.controller), "pushes": self.pushes.memory()})
+        self.end = self._end()
         if self.done:
             self.close()
 
     # ---------------------------------------------------------------- what is kept
-    def _frame(self, k, plan, seen, info) -> dict:
+    def _frame(self, k, plan, seen, info) -> dict:  # before _arrive: self.pushes still has what acted in this interval
         sim, fine = self.sim, self.sim.fine
         row = {n: x.item() if hasattr(x, "item") else x for n, x in sim.rows[-1].items() if n != "delta_ff"}
         row["tires_in"], row["progress"] = row.pop("n_tires_in"), row["progress"] - sim.progress0
@@ -163,7 +199,7 @@ class Session:
         fine = {**dict(zip(FINE, np.array(fine).T)), **{n: np.array([g[n] for g in grip]) for n in TIRES}}
         slack = plan["slack"] if plan else np.zeros(1)
         f = dict(k=k, **{"a_mpc": np.nan, "delta_res": 0.0, "a_res": 0.0, "slack_max": 0.0, **row}, delta_req=float(sim.d_mpc), **{n: grip[0][n] for n in (*TIRES, "fy_front", "fy_rear")},
-                 x_ref=float(self.track.ref.pose_at(row["s"])[0]), y_ref=float(self.track.ref.pose_at(row["s"])[1]), **info,
+                 x_ref=float(self.track.ref.pose_at(row["s"])[0]), y_ref=float(self.track.ref.pose_at(row["s"])[1]), **info, push_force=float(self.pushes.force), push_moment=float(self.pushes.moment),
                  slack_step=int(slack.argmax()) + 1 if slack.max() > probe.SLACK else 0, fine=fine, plan=plan, policy=seen[0], policy_outside=seen[1], ended=sim.outcome or "")
         f.setdefault("delta_policy", f["delta_res"])
         f["flags"] = probe.flags_of(f, fine, self.limits, self.memory[-1])
@@ -187,6 +223,10 @@ class Session:
         """In the format of docs/telemetry.md. What a branch changed is in the metadata under ``session``."""
         own, seed = self._make is not None, self.setup.seed
         tel = telemetry.from_result(self.result(), self.track, None if own or seed is None else identify(find(seed)))
+        if self.pushes:
+            for n in ("push_force", "push_moment"):
+                tel.data[n] = [f[n] for f in self.frames]
+                tel.meta["columns"][n] = dict(zip(("group", "unit", "meaning"), FIELDS[n]))
         tel.meta["session"] = dict(setup={k: v for k, v in self.setup.as_dict().items() if k != "config"}, own_controller=own, changes=[c.as_dict() for c in self.changes if c.what()])
         return tel
 

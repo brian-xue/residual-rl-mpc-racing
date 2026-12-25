@@ -15,13 +15,16 @@ could be another. It adds nothing to the physics or the controllers. ``pilot.clo
     setup.py    what defines a run: track, line, speed profile, friction, controller, seed, start
     core.py     Session: the run, one frame per control interval
     probe.py    reads the memory of car, actuators, MPC, solver and policy; the MPC's prediction on the map; tires; limits
+    push.py     forces and moments from outside: the pushes of Phase II, at a time or place of your own
     branch.py   Change, branch, compare: another decision from a chosen moment, and proof that nothing else changed
+    verdict.py  completed, safe, qualifying: three different things, by the rules of the benchmarks
     cases.py    the saved failures of Phase II and saved laps, as setups, and whether they come out again
     check.py    python -m pilot.session: does all of this hold on this computer?
 """
 
 from .branch import Change, branch, compare
 from .core import Session
+from .push import Push
 from .setup import Setup
 
-__all__ = ["Change", "Session", "Setup", "branch", "compare"]
+__all__ = ["Change", "Push", "Session", "Setup", "branch", "compare"]
