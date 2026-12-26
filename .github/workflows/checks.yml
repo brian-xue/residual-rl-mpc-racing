@@ -91,7 +91,7 @@ jobs:
         run: sysctl -n machdep.cpu.brand_string && sw_vers -productVersion
 
       - name: Tests with the real policies (a skipped test is a failure)
-        run: uv run --no-group rust python tests/run.py --no-skips -k test_phase1. -k test_phase3_policies -k test_phase4a
+        run: uv run --no-group rust python tests/run.py --no-skips -k test_phase1. -k test_phase3_policies -k test_phase4a -k test_phase4b
 
       - name: The demo cases of the console, against their saved rows and branched without a change
         run: uv run --no-group rust python -m pilot.session --workers 3
