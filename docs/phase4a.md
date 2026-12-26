@@ -1,6 +1,6 @@
 # Phase IV-A: when does the learned residual help, and when does it hurt?
 
-**Status: analysis complete, 26 December 2026. Phase IV-B, switching the residual off or down after a push, is not justified by it.** [In short](#in-short), [recommendation](#recommendation).
+**Status: analysis complete, 26 December 2026. Phase IV-B, switching the residual off or down after a push, is not justified by it.** [In short](#in-short), [recommendation](#recommendation). The later [Phase IV-B](phase4b.md) is another question: how fast the chance to intervene goes away after a push.
 
 The controller of Phases I and II is SlipMPC plus a learned steering correction, the residual. [Phase II](phase2_summary.md) ended with a configuration in which the residual saves many cars and loses a few. This step looks at both kinds, with the [branches of Phase III](console.md#branches): the same run, driven again to the last bit up to some moment, and then with another residual. It asks whether a later controller that switches the residual off or down at the right moment, **Phase IV-B**, would be worth building.
 

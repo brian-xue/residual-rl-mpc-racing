@@ -191,7 +191,7 @@ Details: [docs/performance_profile.md](docs/performance_profile.md).
 
 ## Roadmap
 
-Phases I to III and the analysis of Phase IV-A are done. What comes after them is a direction to explore, not a commitment.
+Phases I to IV are done. What comes after them is a direction to explore, not a commitment.
 
 **Phase I: Robust racing under model mismatch (completed).** Stages 1 to 10 above.
 
@@ -200,6 +200,8 @@ Phases I to III and the analysis of Phase IV-A are done. What comes after them i
 **Phase III: A tool to debug controllers (completed).** The [debugging console](docs/console.md) shows what the MPC, the network and the car do at every moment. It drives all 5,684 saved failures of Phase II again, pushes the car, and branches a run to try another decision. A run and its branches can be kept in a file and checked again later. No controller changed. The [summary](docs/phase3_summary.md) has what was checked and what is missing.
 
 **Phase IV-A: When does the network help, and when does it hurt? (analysis completed).** 3,000 saved runs were driven again with the network's correction switched off, halved or taken from another policy from one moment on. With the best policy, it saves about eight times as many pushed cars as it loses, and most of the cars that still fail would fail without it as well. Even with perfect hindsight, switching it off or down after a push would save only a fifth of the failed ones, no more than a small nudge chosen in the same way. So a controller that does that is [not worth building now](docs/phase4a.md).
+
+**Phase IV-B: How fast does the chance to intervene go away? (analysis completed).** The same pushes with the change made 0 to 200 ms after the push. About 40% of what another correction could save is gone within 50 ms, before a controller can notice anything. Most of what could be saved at 0 ms, a small steering nudge saves as well. After that the steering is already turning as fast as it can, so another correction from the network arrives late. The danger is visible at 50 ms, but not which correction would be better. So an online choice between them is [not justified, and Phase IV ends here](docs/phase4b.md).
 
 **Later: A small racing game and simulation engine (not started).** The simulation side of the console works without its page, so a game can build on it.
 - A backend that runs in real time, on the controller interface, telemetry and replay of Phase I.
@@ -217,6 +219,7 @@ Phases I to III and the analysis of Phase IV-A are done. What comes after them i
 - [Phase III summary](docs/phase3_summary.md): what the debugging console does, how it was checked, what is missing
 - [Debugging console](docs/console.md): the guide. Watch a controller, step through a failure, push the car, branch, compare
 - [Phase IV-A](docs/phase4a.md): when the network's correction helps and when it hurts, from 28,000 branched runs
+- [Phase IV-B](docs/phase4b.md): how fast the chance to intervene goes away after a push, from 47,000 branched runs
 - [Documentation index](docs/README.md): all experiment records by stage and topic, and a glossary of controller names
 - Former READMEs: [linear tires](docs/history/linear_tire_study.md), [Pacejka stage](docs/history/pacejka_stage.md)
 
