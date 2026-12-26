@@ -43,6 +43,7 @@ flowchart LR
 | Phase II [benchmark](phase2_benchmark.md): scenarios and gate timing, scores and selection rules, policy-input and sector diagnostics, generated lines | [bench.py](../pilot/bench.py), [score.py](../pilot/score.py), [diagnostics.py](../pilot/diagnostics.py), [line.py](../pilot/line.py) |
 | Phase II experiments: [pushes while driving](phase2_step15.md), [speed plans that know the friction](phase2_step2a0.md), [a line with more room](phase2_step2b0.md), [three lines at four top speeds](phase2_step2b1.md), [recovery after a push](phase2_step2c0.md) (diagnostics only), [steering planned anew while the car skids](phase2_step2c1.md) (an experiment, no recommended controller uses it), [the final evaluation](phase2_step5.md) and the selected configuration as a file | [disturb.py](../pilot/disturb.py), [oracle.py](../pilot/oracle.py), [room.py](../pilot/room.py), [families.py](../pilot/families.py) and [fastmpc.py](../pilot/fastmpc.py), [recover.py](../pilot/recover.py), [replan.py](../pilot/replan.py), [final.py](../pilot/final.py) |
 | Phase III: a run that can be stepped, looked into, pushed, branched and saved with its branches, without a screen; the [debugging console](console.md) that shows it | [session/](../pilot/session/), [console/](../pilot/console/) |
+| Phase IV-A: [saved runs driven again with another residual from one moment on](phase4a.md). A study made with the session, so it is the one file here that knows it, and nothing depends on it | [counterfactual.py](../pilot/counterfactual.py) |
 
 ## The controller interface
 

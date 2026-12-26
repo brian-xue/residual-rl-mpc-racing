@@ -9,6 +9,7 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [reproducing.md](reproducing.md) | Install, run, compare, record, check the baseline, retrain; what a fresh clone lacks |
 | [architecture.md](architecture.md) | The parts of the code, the controller interface, design decisions |
 | [telemetry.md](telemetry.md) | The saved-lap format |
+| [phase4a.md](phase4a.md) | **Phase IV-A:** when the learned residual helps and when it hurts. The same runs with another residual from one moment on, and what an intervention could bring |
 | [phase3_summary.md](phase3_summary.md) | **Phase III as a whole:** what the debugging console does, how it was checked, what is missing |
 | [console.md](console.md) | **The debugging console**, a guide: watch a controller, step through a saved failure, push the car, try another decision, compare, keep the branches |
 | [phase2_summary.md](phase2_summary.md) | **Phase II as a whole:** the recommendation, what made the car faster, what did not work, lessons, open points |
