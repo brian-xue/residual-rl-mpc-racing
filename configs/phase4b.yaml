@@ -1,0 +1,39 @@
+# Phase IV-B: how fast does the chance for an intervention go away? (docs/phase4b.md, results/phase4b/run.py)
+# Controllers, policies, plans, lines, pushes, safety rules, cases and weights are the frozen ones of Phases I to IV-A. Nothing is trained or tuned here.
+baseline: 2                        # seed 2 at 12 m/s on L2: the best fixed policy of Phase IV-A
+delays_ms: [0, 50, 100, 150, 200]  # after the push begins. The controller decides every 50 ms, so there is nothing in between
+first_possible_ms: 50              # at 0 ms no controller has felt anything: everything there is hindsight about the push itself
+
+sample:
+  # dev, val: the pushes with seed 2 and a weight in benchmarks/phase4a/cases.csv, with that weight
+  seed: 20261227
+  strong_yaw: 100                  # dev, val: at most this many more strong yaw pushes that fail with and without a residual, for the tables of strong yaw pushes only
+  final: 30                        # historical final test, never sampled before: at most this many per kind, size and outcome. Description only
+
+changes:                           # from the delay to the end of the run
+  "off": {residual: 0.0}
+  half: {residual: 0.5}
+  seed0: {seed: 0}
+  seed1: {seed: 1}
+controls:                          # as many as there are changes. For 0.1 s, on top of the unchanged controller
+  left3: {steer_add: 0.03, steps: 2}      # the nudge of Phase IV-A
+  right3: {steer_add: -0.03, steps: 2}
+  left6: {steer_add: 0.06, steps: 2}      # and twice as much
+  right6: {steer_add: -0.06, steps: 2}
+
+limits: [delay, rate, instant, friction]  # pilot.recover.Relax, PHYSICALLY RELAXED from the delay on, seed 2 unchanged: no steering delay, no rate limit, neither, full grip
+search: {channels: steer, whole: false}   # pilot.recover.search, PRIVILEGED: the best steering of any kind on the true model of the car, for failed pushes
+
+noticed: {runs: 0.99, margin: 1.25}  # an alarm: above the largest value in 99% of the undisturbed runs on dev, times 1.25, as in step 2C-0
+wheels_rad: 0.01                     # the wheels stand differently: 0.6 degrees
+selector:                            # logistic regressions as in Phase IV-A, one setting, not tuned
+  ridge: 1.0
+  margins: [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 2.0]  # the cautious one changes something only if it gains this much chance: the smallest that keeps harm_points on dev, each track judged by the other three. 2: never
+
+rules:                             # docs/phase4b.md, "When would Phase IV-C be justified?". Pushes of the validation tracks, all three at one and the same delay from first_possible_ms on
+  room_share: 25.0                 # % of the failed pushes that hindsight saves with one of the four changes ...
+  room_over_controls: 10.0         # ... and this many points more than with one of the four nudges, the interval of the difference above 0
+  signal_share: 10.0               # % of the failed pushes that the cautious selector removes, net of new ones, the interval above 0
+  harm_points: 1.0                 # % of the safe pushes that it may lose
+  interval: 98.75                  # four delays are four chances: 95% for all of them together
+  bootstrap: 10000

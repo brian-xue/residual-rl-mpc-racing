@@ -1,0 +1,37 @@
+set,class,event,failures,happened,after_push,before_violation,violation_after
+dev,harmful,MPC plans too much slip,84,72,0.2,0.55,0.85
+dev,harmful,servo at full speed,84,84,0.05,0.785,0.85
+dev,harmful,rear slip above the MPC's limit,84,84,0.025,0.82,0.85
+dev,harmful,rear tires slide,84,61,0.35,0.61,0.85
+dev,harmful,front tires slide,84,28,0.6,0.185,0.85
+dev,harmful,steering at full lock,84,9,0.6,0.2,0.85
+dev,harmful,MPC step at its limit,84,46,0.2,0.595,0.85
+dev,harmful,input outside training,84,77,0,0.86,0.85
+dev,harmful,residual turns with the skid,84,64,0.2,0.68,0.85
+dev,no difference,MPC plans too much slip,251,173,0.1,0.4,0.59
+dev,no difference,servo at full speed,251,251,0.05,0.54,0.59
+dev,no difference,rear slip above the MPC's limit,251,251,0,0.57,0.59
+dev,no difference,rear tires slide,251,166,0.1,0.42,0.59
+dev,no difference,front tires slide,251,111,0.3,0.1,0.59
+dev,no difference,steering at full lock,251,37,0.3,0.11,0.59
+dev,no difference,MPC step at its limit,251,124,0.1,0.42,0.59
+dev,no difference,input outside training,251,232,0.05,0.475,0.59
+dev,no difference,residual turns with the skid,251,140,0.3,0.415,0.59
+val,harmful,MPC plans too much slip,75,64,0.25,0.705,1.09
+val,harmful,servo at full speed,75,75,0.05,1.03,1.09
+val,harmful,rear slip above the MPC's limit,75,75,0.05,1.04,1.09
+val,harmful,rear tires slide,75,67,0.55,0.64,1.09
+val,harmful,front tires slide,75,18,0.9,0.135,1.09
+val,harmful,steering at full lock,75,6,0.85,0.03,1.09
+val,harmful,MPC step at its limit,75,43,0.2,0.73,1.09
+val,harmful,input outside training,75,75,0,1.09,1.09
+val,harmful,residual turns with the skid,75,65,0.2,0.98,1.09
+val,no difference,MPC plans too much slip,210,192,0.1,0.515,0.715
+val,no difference,servo at full speed,210,210,0.05,0.655,0.715
+val,no difference,rear slip above the MPC's limit,210,210,0.05,0.675,0.715
+val,no difference,rear tires slide,210,173,0.35,0.48,0.715
+val,no difference,front tires slide,210,100,0.6,0.11,0.715
+val,no difference,steering at full lock,210,39,0.4,0.13,0.715
+val,no difference,MPC step at its limit,210,136,0.1,0.505,0.715
+val,no difference,input outside training,210,210,0,0.715,0.715
+val,no difference,residual turns with the skid,210,143,0.25,0.73,0.715
