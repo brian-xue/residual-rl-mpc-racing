@@ -1,0 +1,28 @@
+{
+ "room": {
+  "saved_share": 20.34858387799564,
+  "needed": 25.0,
+  "controls": 19.477124183006534,
+  "needed_over_controls": 10.0,
+  "met": false
+ },
+ "signal": {
+  "net_share": 4.814814814814814,
+  "interval": [
+   -3.7778015703415684,
+   13.328846239449845
+  ],
+  "needed": 10.0,
+  "met": false
+ },
+ "harm": {
+  "lost_share": 2.098765432098765,
+  "interval": [
+   0.42843024829915305,
+   4.696644233411218
+  ],
+  "allowed": 1.0,
+  "met": false
+ },
+ "phase_4b_justified": false
+}

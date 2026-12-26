@@ -1,0 +1,37 @@
+set,what,instant,category,cases,original,off,half,seed0,seed1,seed2,more,nudge_left,nudge_right
+dev,disturbed starts,onset,RL causes failure,4,0,4/4,4/4,0/2,0/2,4/4,0/4,0/4,0/4
+dev,disturbed starts,onset,RL rescues,53,53,0/53,37/53,32/36,32/36,32/34,51/53,52/53,52/53
+dev,disturbed starts,onset,both fail,19,0,0/19,1/19,2/12,2/12,6/14,1/19,1/19,1/19
+dev,disturbed starts,onset,both succeed,75,75,75/75,75/75,50/50,50/50,50/50,71/75,75/75,75/75
+dev,laps,lead,RL rescues,30,30,20/30,27/30,19/20,20/20,20/20,30/30,30/30,30/30
+dev,laps,lead,both fail,6,0,0/6,0/6,0/0,3/6,6/6,0/6,0/6,0/6
+dev,pushes,after,RL causes failure,123,0,85/123,72/123,30/82,36/80,53/84,9/123,53/123,17/123
+dev,pushes,after,RL rescues,216,216,60/216,161/216,138/168,129/168,83/96,168/216,201/216,197/216
+dev,pushes,after,both fail,212,0,5/212,3/212,28/164,16/164,19/96,12/212,11/212,10/212
+dev,pushes,after,both succeed,216,216,213/216,214/216,161/168,164/168,95/96,197/216,215/216,206/216
+dev,pushes,onset,RL causes failure,123,0,80/123,85/123,32/82,34/80,57/84,0/0,0/0,0/0
+dev,pushes,onset,RL rescues,216,216,55/216,155/216,118/168,112/168,72/96,0/0,0/0,0/0
+dev,pushes,onset,both fail,212,0,4/212,6/212,34/164,23/164,20/96,0/0,0/0,0/0
+dev,pushes,onset,both succeed,216,216,210/216,215/216,158/168,160/168,94/96,0/0,0/0,0/0
+final,disturbed starts,onset,RL causes failure,12,0,12/12,5/12,4/8,0/5,10/11,1/12,1/12,0/12
+final,disturbed starts,onset,RL rescues,215,215,0/215,178/215,123/149,122/151,125/130,202/215,209/215,206/215
+final,disturbed starts,onset,both fail,67,0,0/67,5/67,9/39,6/37,45/58,11/67,4/67,5/67
+final,disturbed starts,onset,both succeed,75,75,75/75,75/75,50/50,50/50,50/50,71/75,75/75,75/75
+final,laps,lead,RL causes failure,3,0,0/3,0/3,0/0,3/3,3/3,1/3,1/3,0/3
+final,laps,lead,RL rescues,30,30,18/30,29/30,19/20,18/20,20/20,30/30,30/30,30/30
+final,laps,lead,both fail,38,0,7/38,6/38,6/18,12/23,27/35,14/38,1/38,0/38
+val,disturbed starts,onset,RL causes failure,9,0,9/9,4/9,3/6,1/4,8/8,0/9,1/9,1/9
+val,disturbed starts,onset,RL rescues,74,74,0/74,56/74,45/50,45/50,46/48,71/74,72/74,71/74
+val,disturbed starts,onset,both fail,19,0,0/19,1/19,3/12,3/12,6/14,4/19,2/19,0/19
+val,disturbed starts,onset,both succeed,75,75,75/75,75/75,50/50,50/50,50/50,67/75,75/75,75/75
+val,laps,lead,RL causes failure,3,0,0/3,0/3,0/0,0/3,0/3,0/3,0/3,0/3
+val,laps,lead,RL rescues,30,30,25/30,28/30,19/20,18/20,20/20,30/30,30/30,30/30
+val,laps,lead,both fail,22,0,2/22,1/22,1/7,8/15,20/22,3/22,1/22,0/22
+val,pushes,after,RL causes failure,116,0,101/116,92/116,32/75,54/79,60/78,9/116,60/116,14/116
+val,pushes,after,RL rescues,216,216,53/216,162/216,115/168,122/168,78/96,136/216,189/216,197/216
+val,pushes,after,both fail,169,0,18/169,24/169,14/121,19/121,51/96,18/169,25/169,9/169
+val,pushes,after,both succeed,216,216,214/216,215/216,147/168,163/168,90/96,143/216,204/216,198/216
+val,pushes,onset,RL causes failure,116,0,65/116,90/116,31/75,50/79,52/78,0/0,0/0,0/0
+val,pushes,onset,RL rescues,216,216,31/216,145/216,98/168,106/168,70/96,0/0,0/0,0/0
+val,pushes,onset,both fail,169,0,10/169,23/169,21/121,30/121,49/96,0/0,0/0,0/0
+val,pushes,onset,both succeed,216,216,196/216,214/216,135/168,142/168,89/96,0/0,0/0,0/0

@@ -1,0 +1,48 @@
+set,seed,push,class,cases,stands_for
+dev,0,side,harmful,12,12
+dev,0,side,helpful,21,209.833
+dev,0,side,no difference,29,131
+dev,0,side,not needed,27,1227.17
+dev,0,yaw,harmful,20,95.0833
+dev,0,yaw,helpful,15,124.667
+dev,0,yaw,no difference,28,511.917
+dev,0,yaw,not needed,33,848.333
+dev,1,side,harmful,15,24
+dev,1,side,helpful,18,122.167
+dev,1,side,no difference,29,163
+dev,1,side,not needed,30,1266.83
+dev,1,yaw,harmful,10,12.0833
+dev,1,yaw,helpful,16,156
+dev,1,yaw,no difference,37,550.917
+dev,1,yaw,not needed,32,857
+dev,2,side,harmful,7,7
+dev,2,side,helpful,53,190.5
+dev,2,side,no difference,57,130
+dev,2,side,not needed,67,1252.5
+dev,2,yaw,harmful,20,24.5667
+dev,2,yaw,helpful,44,178.7
+dev,2,yaw,no difference,71,501.433
+dev,2,yaw,not needed,76,875.3
+val,0,side,harmful,14,16.5833
+val,0,side,helpful,23,135.667
+val,0,side,no difference,27,58.4167
+val,0,side,not needed,25,653.333
+val,0,yaw,harmful,13,75.3333
+val,0,yaw,helpful,20,118.167
+val,0,yaw,no difference,35,456.667
+val,0,yaw,not needed,28,213.833
+val,1,side,harmful,15,18.3333
+val,1,side,helpful,21,122.5
+val,1,side,no difference,25,61.6667
+val,1,side,not needed,27,661.5
+val,1,yaw,harmful,4,14.5833
+val,1,yaw,helpful,24,138.333
+val,1,yaw,no difference,41,439.417
+val,1,yaw,not needed,24,271.667
+val,2,side,helpful,56,183.6
+val,2,side,no difference,13,13
+val,2,side,not needed,64,667.4
+val,2,yaw,harmful,29,43.1333
+val,2,yaw,helpful,61,164.467
+val,2,yaw,no difference,69,402.867
+val,2,yaw,not needed,59,253.533
