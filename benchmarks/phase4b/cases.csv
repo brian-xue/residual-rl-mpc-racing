@@ -1,0 +1,1161 @@
+case,part,set,track,direction,corner,place,mu_scale,push,level,side,category,failure,weight,weight_strong
+dev-pushes-1817,reused,dev,Austin,forward,C1,apex,0.6,side,moderate,-1,both fail,wall_collision,1.0,0.0
+dev-pushes-1822,strong yaw,dev,Austin,forward,C1,apex,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-1823,reused,dev,Austin,forward,C1,apex,0.6,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-1852,reused,dev,Austin,forward,C1,apex,0.65,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-1882,reused,dev,Austin,forward,C1,apex,0.8,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-1887,reused,dev,Austin,forward,C1,apex,0.8,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-1912,reused,dev,Austin,forward,C1,apex,1.0,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-1913,reused,dev,Austin,forward,C1,apex,1.0,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-794,reused,dev,Austin,forward,C1,approach,0.6,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-795,reused,dev,Austin,forward,C1,approach,0.6,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-825,reused,dev,Austin,forward,C1,approach,0.65,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-828,reused,dev,Austin,forward,C1,approach,0.65,yaw,moderate,1,both fail,spin,5.566666666666666,0.0
+dev-pushes-829,reused,dev,Austin,forward,C1,approach,0.65,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-862,strong yaw,dev,Austin,forward,C1,approach,0.8,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-891,reused,dev,Austin,forward,C1,approach,1.0,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-894,reused,dev,Austin,forward,C1,approach,1.0,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-1310,strong yaw,dev,Austin,forward,C1,entry,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-1342,strong yaw,dev,Austin,forward,C1,entry,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-1343,reused,dev,Austin,forward,C1,entry,0.65,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-2393,reused,dev,Austin,forward,C1,exit,0.8,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-2427,reused,dev,Austin,forward,C1,exit,1.0,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-2429,reused,dev,Austin,forward,C1,exit,1.0,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-285,reused,dev,Austin,forward,C1,straight,0.6,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-316,reused,dev,Austin,forward,C1,straight,0.65,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-4410,reused,dev,Austin,forward,C3,apex,0.65,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-4440,reused,dev,Austin,forward,C3,apex,0.8,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-4478,reused,dev,Austin,forward,C3,apex,1.0,yaw,strong,1,RL causes failure,tracking,1.0,1.0
+dev-pushes-3391,reused,dev,Austin,forward,C3,approach,0.65,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-3418,reused,dev,Austin,forward,C3,approach,0.8,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-3423,reused,dev,Austin,forward,C3,approach,0.8,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-3453,reused,dev,Austin,forward,C3,approach,1.0,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-3454,reused,dev,Austin,forward,C3,approach,1.0,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-3899,reused,dev,Austin,forward,C3,entry,0.65,side,strong,-1,both fail,off_track,3.433333333333333,0.0
+dev-pushes-3935,reused,dev,Austin,forward,C3,entry,0.8,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-3966,reused,dev,Austin,forward,C3,entry,1.0,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-2878,strong yaw,dev,Austin,forward,C3,straight,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-2908,reused,dev,Austin,forward,C3,straight,0.8,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-2910,strong yaw,dev,Austin,forward,C3,straight,0.8,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-2942,reused,dev,Austin,forward,C3,straight,1.0,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-6939,reused,dev,Austin,forward,C6,apex,0.6,side,strong,-1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-6940,reused,dev,Austin,forward,C6,apex,0.6,yaw,moderate,1,both fail,spin,5.566666666666666,0.0
+dev-pushes-6942,strong yaw,dev,Austin,forward,C6,apex,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-6943,reused,dev,Austin,forward,C6,apex,0.6,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-6970,reused,dev,Austin,forward,C6,apex,0.65,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-6974,strong yaw,dev,Austin,forward,C6,apex,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-5912,reused,dev,Austin,forward,C6,approach,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-5913,reused,dev,Austin,forward,C6,approach,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-5914,reused,dev,Austin,forward,C6,approach,0.6,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-5919,strong yaw,dev,Austin,forward,C6,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-5945,reused,dev,Austin,forward,C6,approach,0.65,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-5947,reused,dev,Austin,forward,C6,approach,0.65,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-5983,strong yaw,dev,Austin,forward,C6,approach,0.8,yaw,strong,-1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-6011,reused,dev,Austin,forward,C6,approach,1.0,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-6429,reused,dev,Austin,forward,C6,entry,0.6,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-6430,strong yaw,dev,Austin,forward,C6,entry,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-6459,reused,dev,Austin,forward,C6,entry,0.65,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-6460,reused,dev,Austin,forward,C6,entry,0.65,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-7454,reused,dev,Austin,forward,C6,exit,0.6,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-7482,reused,dev,Austin,forward,C6,exit,0.65,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-7486,reused,dev,Austin,forward,C6,exit,0.65,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-7515,reused,dev,Austin,forward,C6,exit,0.8,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-7518,reused,dev,Austin,forward,C6,exit,0.8,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-5400,reused,dev,Austin,forward,C6,straight,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-5407,strong yaw,dev,Austin,forward,C6,straight,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-5434,reused,dev,Austin,forward,C6,straight,0.65,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-5435,reused,dev,Austin,forward,C6,straight,0.65,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-5439,reused,dev,Austin,forward,C6,straight,0.65,yaw,strong,-1,both fail,wall_collision,10.933333333333334,2.523076923076923
+dev-pushes-8472,reused,dev,Austin,forward,C7,approach,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-8473,reused,dev,Austin,forward,C7,approach,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-8474,reused,dev,Austin,forward,C7,approach,0.6,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-8476,reused,dev,Austin,forward,C7,approach,0.6,yaw,moderate,1,both fail,wall_collision,5.566666666666666,0.0
+dev-pushes-8478,strong yaw,dev,Austin,forward,C7,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-8479,strong yaw,dev,Austin,forward,C7,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-8511,reused,dev,Austin,forward,C7,approach,0.65,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-8540,reused,dev,Austin,forward,C7,approach,0.8,yaw,moderate,1,RL causes failure,wall_collision,1.0,0.0
+dev-pushes-8543,reused,dev,Austin,forward,C7,approach,0.8,yaw,strong,-1,both fail,wall_collision,10.933333333333334,2.523076923076923
+dev-pushes-8987,reused,dev,Austin,forward,C7,entry,0.6,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-8991,reused,dev,Austin,forward,C7,entry,0.6,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-9086,reused,dev,Austin,forward,C7,entry,1.0,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-10013,reused,dev,Austin,forward,C7,exit,0.6,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-10074,reused,dev,Austin,forward,C7,exit,0.8,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-7964,reused,dev,Austin,forward,C7,straight,0.6,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-8028,reused,dev,Austin,forward,C7,straight,0.8,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-8030,reused,dev,Austin,forward,C7,straight,0.8,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-8056,reused,dev,Austin,forward,C7,straight,1.0,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-12061,reused,dev,Catalunya,forward,C1,apex,0.6,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-12090,reused,dev,Catalunya,forward,C1,apex,0.65,side,strong,1,both fail,off_track,3.433333333333333,0.0
+dev-pushes-12095,strong yaw,dev,Catalunya,forward,C1,apex,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-11033,reused,dev,Catalunya,forward,C1,approach,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-11039,strong yaw,dev,Catalunya,forward,C1,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-11064,reused,dev,Catalunya,forward,C1,approach,0.65,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-11132,reused,dev,Catalunya,forward,C1,approach,1.0,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-11134,reused,dev,Catalunya,forward,C1,approach,1.0,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-11135,reused,dev,Catalunya,forward,C1,approach,1.0,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-11549,reused,dev,Catalunya,forward,C1,entry,0.6,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-11582,reused,dev,Catalunya,forward,C1,entry,0.65,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-11615,reused,dev,Catalunya,forward,C1,entry,0.8,yaw,strong,-1,both fail,off_track,10.933333333333334,2.523076923076923
+dev-pushes-12568,reused,dev,Catalunya,forward,C1,exit,0.6,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-12606,strong yaw,dev,Catalunya,forward,C1,exit,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-10524,reused,dev,Catalunya,forward,C1,straight,0.6,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-10525,reused,dev,Catalunya,forward,C1,straight,0.6,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-10526,strong yaw,dev,Catalunya,forward,C1,straight,0.6,yaw,strong,1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-10527,strong yaw,dev,Catalunya,forward,C1,straight,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-10556,reused,dev,Catalunya,forward,C1,straight,0.65,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-10591,reused,dev,Catalunya,forward,C1,straight,0.8,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-14621,reused,dev,Catalunya,forward,C3,apex,0.6,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-14653,reused,dev,Catalunya,forward,C3,apex,0.65,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-14685,reused,dev,Catalunya,forward,C3,apex,0.8,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-14687,reused,dev,Catalunya,forward,C3,apex,0.8,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-13595,reused,dev,Catalunya,forward,C3,approach,0.6,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-13630,strong yaw,dev,Catalunya,forward,C3,approach,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-13631,strong yaw,dev,Catalunya,forward,C3,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-13660,reused,dev,Catalunya,forward,C3,approach,0.8,yaw,moderate,1,RL causes failure,spin,1.0,0.0
+dev-pushes-14104,reused,dev,Catalunya,forward,C3,entry,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-14106,reused,dev,Catalunya,forward,C3,entry,0.6,side,strong,1,both fail,tracking,3.433333333333333,0.0
+dev-pushes-14108,reused,dev,Catalunya,forward,C3,entry,0.6,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-15128,reused,dev,Catalunya,forward,C3,exit,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-15131,reused,dev,Catalunya,forward,C3,exit,0.6,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-15135,reused,dev,Catalunya,forward,C3,exit,0.6,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-15163,reused,dev,Catalunya,forward,C3,exit,0.65,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-15199,reused,dev,Catalunya,forward,C3,exit,0.8,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-13082,reused,dev,Catalunya,forward,C3,straight,0.6,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-13083,reused,dev,Catalunya,forward,C3,straight,0.6,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-13084,reused,dev,Catalunya,forward,C3,straight,0.6,yaw,moderate,1,both fail,spin,5.566666666666666,0.0
+dev-pushes-13086,reused,dev,Catalunya,forward,C3,straight,0.6,yaw,strong,1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-13118,strong yaw,dev,Catalunya,forward,C3,straight,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-13119,strong yaw,dev,Catalunya,forward,C3,straight,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-13149,reused,dev,Catalunya,forward,C3,straight,0.8,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-13150,reused,dev,Catalunya,forward,C3,straight,0.8,yaw,strong,1,RL causes failure,spin,1.0,1.0
+dev-pushes-13178,reused,dev,Catalunya,forward,C3,straight,1.0,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-17177,reused,dev,Catalunya,forward,C5,apex,0.6,side,moderate,-1,both fail,wall_collision,1.0,0.0
+dev-pushes-17180,reused,dev,Catalunya,forward,C5,apex,0.6,yaw,moderate,1,both fail,spin,5.566666666666666,0.0
+dev-pushes-17183,reused,dev,Catalunya,forward,C5,apex,0.6,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-17242,reused,dev,Catalunya,forward,C5,apex,0.8,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-17246,strong yaw,dev,Catalunya,forward,C5,apex,0.8,yaw,strong,1,both fail,tracking,0.0,2.523076923076923
+dev-pushes-17276,reused,dev,Catalunya,forward,C5,apex,1.0,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-17277,reused,dev,Catalunya,forward,C5,apex,1.0,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-16152,reused,dev,Catalunya,forward,C5,approach,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-16155,reused,dev,Catalunya,forward,C5,approach,0.6,side,strong,-1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-16159,strong yaw,dev,Catalunya,forward,C5,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-16187,reused,dev,Catalunya,forward,C5,approach,0.65,side,strong,-1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-16191,strong yaw,dev,Catalunya,forward,C5,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-16219,reused,dev,Catalunya,forward,C5,approach,0.8,side,strong,-1,RL causes failure,wall_collision,1.0,0.0
+dev-pushes-16220,reused,dev,Catalunya,forward,C5,approach,0.8,yaw,moderate,1,both fail,spin,5.566666666666666,0.0
+dev-pushes-16251,reused,dev,Catalunya,forward,C5,approach,1.0,side,strong,-1,RL causes failure,wall_collision,1.0,0.0
+dev-pushes-16699,reused,dev,Catalunya,forward,C5,entry,0.65,side,strong,-1,RL causes failure,tracking,1.0,0.0
+dev-pushes-16700,reused,dev,Catalunya,forward,C5,entry,0.65,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-16703,reused,dev,Catalunya,forward,C5,entry,0.65,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-16734,strong yaw,dev,Catalunya,forward,C5,entry,0.8,yaw,strong,1,both fail,off_track,0.0,2.523076923076923
+dev-pushes-16767,reused,dev,Catalunya,forward,C5,entry,1.0,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-17692,reused,dev,Catalunya,forward,C5,exit,0.6,yaw,moderate,1,both fail,wall_collision,5.566666666666666,0.0
+dev-pushes-17694,strong yaw,dev,Catalunya,forward,C5,exit,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-17757,reused,dev,Catalunya,forward,C5,exit,0.8,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-15640,reused,dev,Catalunya,forward,C5,straight,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-15641,reused,dev,Catalunya,forward,C5,straight,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-15645,reused,dev,Catalunya,forward,C5,straight,0.6,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-15675,reused,dev,Catalunya,forward,C5,straight,0.65,side,strong,-1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-15707,reused,dev,Catalunya,forward,C5,straight,0.8,side,strong,-1,RL causes failure,wall_collision,1.0,0.0
+dev-pushes-15737,reused,dev,Catalunya,forward,C5,straight,1.0,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-15742,reused,dev,Catalunya,forward,C5,straight,1.0,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-19736,reused,dev,Catalunya,forward,C6,apex,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-19742,reused,dev,Catalunya,forward,C6,apex,0.6,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-19802,reused,dev,Catalunya,forward,C6,apex,0.8,side,strong,1,both fail,tracking,3.433333333333333,0.0
+dev-pushes-19807,strong yaw,dev,Catalunya,forward,C6,apex,0.8,yaw,strong,-1,both fail,tracking,0.0,2.523076923076923
+dev-pushes-18712,reused,dev,Catalunya,forward,C6,approach,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-18716,reused,dev,Catalunya,forward,C6,approach,0.6,yaw,moderate,1,RL causes failure,spin,1.0,0.0
+dev-pushes-18718,strong yaw,dev,Catalunya,forward,C6,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-18719,strong yaw,dev,Catalunya,forward,C6,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-18748,reused,dev,Catalunya,forward,C6,approach,0.65,yaw,moderate,1,RL causes failure,spin,1.0,0.0
+dev-pushes-18749,reused,dev,Catalunya,forward,C6,approach,0.65,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-18751,strong yaw,dev,Catalunya,forward,C6,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-18780,reused,dev,Catalunya,forward,C6,approach,0.8,yaw,moderate,1,RL causes failure,off_track,1.0,0.0
+dev-pushes-18782,reused,dev,Catalunya,forward,C6,approach,0.8,yaw,strong,1,RL causes failure,off_track,1.0,1.0
+dev-pushes-18783,strong yaw,dev,Catalunya,forward,C6,approach,0.8,yaw,strong,-1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-18814,reused,dev,Catalunya,forward,C6,approach,1.0,yaw,strong,1,RL causes failure,tracking,1.0,1.0
+dev-pushes-18815,reused,dev,Catalunya,forward,C6,approach,1.0,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-19226,reused,dev,Catalunya,forward,C6,entry,0.6,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-19261,reused,dev,Catalunya,forward,C6,entry,0.65,yaw,moderate,-1,RL causes failure,spin,1.0,0.0
+dev-pushes-19324,reused,dev,Catalunya,forward,C6,entry,1.0,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-20248,reused,dev,Catalunya,forward,C6,exit,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-20280,reused,dev,Catalunya,forward,C6,exit,0.65,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-20282,reused,dev,Catalunya,forward,C6,exit,0.65,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-20314,reused,dev,Catalunya,forward,C6,exit,0.8,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-18201,reused,dev,Catalunya,forward,C6,straight,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-18205,reused,dev,Catalunya,forward,C6,straight,0.6,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-18206,reused,dev,Catalunya,forward,C6,straight,0.6,yaw,strong,1,RL causes failure,spin,1.0,1.0
+dev-pushes-18236,reused,dev,Catalunya,forward,C6,straight,0.65,yaw,moderate,1,RL causes failure,wall_collision,1.0,0.0
+dev-pushes-18238,reused,dev,Catalunya,forward,C6,straight,0.65,yaw,strong,1,RL causes failure,spin,1.0,1.0
+dev-pushes-18239,strong yaw,dev,Catalunya,forward,C6,straight,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-18267,reused,dev,Catalunya,forward,C6,straight,0.8,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-18270,reused,dev,Catalunya,forward,C6,straight,0.8,yaw,strong,1,RL causes failure,wall_collision,1.0,1.0
+dev-pushes-18271,strong yaw,dev,Catalunya,forward,C6,straight,0.8,yaw,strong,-1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-22297,reused,dev,Catalunya,forward,C7,apex,0.6,side,moderate,-1,both fail,off_track,1.0,0.0
+dev-pushes-22301,reused,dev,Catalunya,forward,C7,apex,0.6,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-22302,reused,dev,Catalunya,forward,C7,apex,0.6,yaw,strong,1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-22365,reused,dev,Catalunya,forward,C7,apex,0.8,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-21273,reused,dev,Catalunya,forward,C7,approach,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-21278,reused,dev,Catalunya,forward,C7,approach,0.6,yaw,strong,1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-21340,reused,dev,Catalunya,forward,C7,approach,0.8,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-21373,reused,dev,Catalunya,forward,C7,approach,1.0,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-21784,reused,dev,Catalunya,forward,C7,entry,0.6,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-21785,reused,dev,Catalunya,forward,C7,entry,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-21789,reused,dev,Catalunya,forward,C7,entry,0.6,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-21790,reused,dev,Catalunya,forward,C7,entry,0.6,yaw,strong,1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-21822,strong yaw,dev,Catalunya,forward,C7,entry,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-22878,strong yaw,dev,Catalunya,forward,C7,exit,0.8,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-20763,reused,dev,Catalunya,forward,C7,straight,0.6,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-20766,reused,dev,Catalunya,forward,C7,straight,0.6,yaw,strong,1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-20767,strong yaw,dev,Catalunya,forward,C7,straight,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-20794,reused,dev,Catalunya,forward,C7,straight,0.65,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-20797,reused,dev,Catalunya,forward,C7,straight,0.65,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-20856,reused,dev,Catalunya,forward,C7,straight,1.0,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-24856,reused,dev,Silverstone,forward,C1,apex,0.6,side,moderate,1,both fail,tracking,1.0,0.0
+dev-pushes-24861,reused,dev,Silverstone,forward,C1,apex,0.6,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-24863,strong yaw,dev,Silverstone,forward,C1,apex,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-24893,reused,dev,Silverstone,forward,C1,apex,0.65,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-24895,reused,dev,Silverstone,forward,C1,apex,0.65,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-24925,reused,dev,Silverstone,forward,C1,apex,0.8,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-23835,reused,dev,Silverstone,forward,C1,approach,0.6,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-23839,strong yaw,dev,Silverstone,forward,C1,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-23869,reused,dev,Silverstone,forward,C1,approach,0.65,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-23871,reused,dev,Silverstone,forward,C1,approach,0.65,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-23901,reused,dev,Silverstone,forward,C1,approach,0.8,yaw,moderate,-1,RL causes failure,tracking,1.0,0.0
+dev-pushes-23930,reused,dev,Silverstone,forward,C1,approach,1.0,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-23933,reused,dev,Silverstone,forward,C1,approach,1.0,yaw,moderate,-1,RL causes failure,off_track,1.0,0.0
+dev-pushes-23935,reused,dev,Silverstone,forward,C1,approach,1.0,yaw,strong,-1,RL causes failure,off_track,1.0,1.0
+dev-pushes-24344,reused,dev,Silverstone,forward,C1,entry,0.6,side,moderate,1,both fail,tracking,1.0,0.0
+dev-pushes-24346,reused,dev,Silverstone,forward,C1,entry,0.6,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-24349,reused,dev,Silverstone,forward,C1,entry,0.6,yaw,moderate,-1,RL causes failure,spin,1.0,0.0
+dev-pushes-24351,reused,dev,Silverstone,forward,C1,entry,0.6,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-24376,reused,dev,Silverstone,forward,C1,entry,0.65,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-24415,reused,dev,Silverstone,forward,C1,entry,0.8,yaw,strong,-1,both fail,tracking,10.933333333333334,2.523076923076923
+dev-pushes-25368,reused,dev,Silverstone,forward,C1,exit,0.6,side,moderate,1,both fail,tracking,1.0,0.0
+dev-pushes-25374,reused,dev,Silverstone,forward,C1,exit,0.6,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-25375,strong yaw,dev,Silverstone,forward,C1,exit,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-25402,reused,dev,Silverstone,forward,C1,exit,0.65,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-25407,reused,dev,Silverstone,forward,C1,exit,0.65,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-25439,reused,dev,Silverstone,forward,C1,exit,0.8,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-25468,reused,dev,Silverstone,forward,C1,exit,1.0,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-23321,reused,dev,Silverstone,forward,C1,straight,0.6,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-23323,reused,dev,Silverstone,forward,C1,straight,0.6,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-23324,reused,dev,Silverstone,forward,C1,straight,0.6,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-23353,reused,dev,Silverstone,forward,C1,straight,0.65,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-23358,reused,dev,Silverstone,forward,C1,straight,0.65,yaw,strong,1,both fail,wall_collision,10.933333333333334,2.523076923076923
+dev-pushes-23359,strong yaw,dev,Silverstone,forward,C1,straight,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-23390,strong yaw,dev,Silverstone,forward,C1,straight,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-27519,reused,dev,Silverstone,forward,C4,apex,1.0,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-26394,reused,dev,Silverstone,forward,C4,approach,0.6,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-26396,reused,dev,Silverstone,forward,C4,approach,0.6,yaw,moderate,1,both fail,spin,5.566666666666666,0.0
+dev-pushes-26397,reused,dev,Silverstone,forward,C4,approach,0.6,yaw,moderate,-1,both fail,wall_collision,5.566666666666666,0.0
+dev-pushes-26399,strong yaw,dev,Silverstone,forward,C4,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-26427,reused,dev,Silverstone,forward,C4,approach,0.65,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-26430,strong yaw,dev,Silverstone,forward,C4,approach,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-26431,strong yaw,dev,Silverstone,forward,C4,approach,0.65,yaw,strong,-1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-26462,strong yaw,dev,Silverstone,forward,C4,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-26494,reused,dev,Silverstone,forward,C4,approach,1.0,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-26905,reused,dev,Silverstone,forward,C4,entry,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-26907,reused,dev,Silverstone,forward,C4,entry,0.6,side,strong,-1,both fail,spin,3.433333333333333,0.0
+dev-pushes-26937,reused,dev,Silverstone,forward,C4,entry,0.65,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-26941,reused,dev,Silverstone,forward,C4,entry,0.65,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-26943,reused,dev,Silverstone,forward,C4,entry,0.65,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-26974,strong yaw,dev,Silverstone,forward,C4,entry,0.8,yaw,strong,1,both fail,tracking,0.0,2.523076923076923
+dev-pushes-27935,reused,dev,Silverstone,forward,C4,exit,0.6,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-27965,reused,dev,Silverstone,forward,C4,exit,0.65,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-27992,reused,dev,Silverstone,forward,C4,exit,0.8,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-25882,reused,dev,Silverstone,forward,C4,straight,0.6,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-25887,strong yaw,dev,Silverstone,forward,C4,straight,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-25918,strong yaw,dev,Silverstone,forward,C4,straight,0.65,yaw,strong,1,both fail,tracking,0.0,2.523076923076923
+dev-pushes-25919,strong yaw,dev,Silverstone,forward,C4,straight,0.65,yaw,strong,-1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-25982,reused,dev,Silverstone,forward,C4,straight,1.0,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-29976,reused,dev,Silverstone,forward,C5,apex,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-29980,reused,dev,Silverstone,forward,C5,apex,0.6,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-29981,reused,dev,Silverstone,forward,C5,apex,0.6,yaw,moderate,-1,RL causes failure,spin,1.0,0.0
+dev-pushes-29982,reused,dev,Silverstone,forward,C5,apex,0.6,yaw,strong,1,both fail,wall_collision,10.933333333333334,2.523076923076923
+dev-pushes-30008,reused,dev,Silverstone,forward,C5,apex,0.65,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-30014,reused,dev,Silverstone,forward,C5,apex,0.65,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-30015,strong yaw,dev,Silverstone,forward,C5,apex,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-28952,reused,dev,Silverstone,forward,C5,approach,0.6,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-28954,reused,dev,Silverstone,forward,C5,approach,0.6,side,strong,1,both fail,tracking,3.433333333333333,0.0
+dev-pushes-28988,reused,dev,Silverstone,forward,C5,approach,0.65,yaw,moderate,1,RL causes failure,spin,1.0,0.0
+dev-pushes-28990,reused,dev,Silverstone,forward,C5,approach,0.65,yaw,strong,1,RL causes failure,spin,1.0,1.0
+dev-pushes-29022,reused,dev,Silverstone,forward,C5,approach,0.8,yaw,strong,1,RL causes failure,wall_collision,1.0,1.0
+dev-pushes-29023,reused,dev,Silverstone,forward,C5,approach,0.8,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-29464,reused,dev,Silverstone,forward,C5,entry,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-29470,reused,dev,Silverstone,forward,C5,entry,0.6,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-29503,strong yaw,dev,Silverstone,forward,C5,entry,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-30488,reused,dev,Silverstone,forward,C5,exit,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-30490,reused,dev,Silverstone,forward,C5,exit,0.6,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-30494,reused,dev,Silverstone,forward,C5,exit,0.6,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-30495,strong yaw,dev,Silverstone,forward,C5,exit,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-30520,reused,dev,Silverstone,forward,C5,exit,0.65,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-30522,reused,dev,Silverstone,forward,C5,exit,0.65,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-30552,reused,dev,Silverstone,forward,C5,exit,0.8,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-32536,reused,dev,Silverstone,forward,C6,apex,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-32540,reused,dev,Silverstone,forward,C6,apex,0.6,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-32543,strong yaw,dev,Silverstone,forward,C6,apex,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-32570,reused,dev,Silverstone,forward,C6,apex,0.65,side,strong,1,both fail,tracking,3.433333333333333,0.0
+dev-pushes-32605,reused,dev,Silverstone,forward,C6,apex,0.8,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-31517,reused,dev,Silverstone,forward,C6,approach,0.6,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-31518,strong yaw,dev,Silverstone,forward,C6,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-31519,strong yaw,dev,Silverstone,forward,C6,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-31548,reused,dev,Silverstone,forward,C6,approach,0.65,yaw,moderate,1,both fail,spin,5.566666666666666,0.0
+dev-pushes-31550,reused,dev,Silverstone,forward,C6,approach,0.65,yaw,strong,1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-31551,strong yaw,dev,Silverstone,forward,C6,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-31581,reused,dev,Silverstone,forward,C6,approach,0.8,yaw,moderate,-1,RL causes failure,spin,1.0,0.0
+dev-pushes-31583,reused,dev,Silverstone,forward,C6,approach,0.8,yaw,strong,-1,RL causes failure,spin,1.0,1.0
+dev-pushes-32026,reused,dev,Silverstone,forward,C6,entry,0.6,side,strong,1,both fail,tracking,3.433333333333333,0.0
+dev-pushes-32031,strong yaw,dev,Silverstone,forward,C6,entry,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-32095,strong yaw,dev,Silverstone,forward,C6,entry,0.8,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-32123,reused,dev,Silverstone,forward,C6,entry,1.0,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-33055,reused,dev,Silverstone,forward,C6,exit,0.6,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-33082,reused,dev,Silverstone,forward,C6,exit,0.65,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-33085,reused,dev,Silverstone,forward,C6,exit,0.65,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-33112,reused,dev,Silverstone,forward,C6,exit,0.8,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-33118,reused,dev,Silverstone,forward,C6,exit,0.8,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-31000,reused,dev,Silverstone,forward,C6,straight,0.6,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-31002,reused,dev,Silverstone,forward,C6,straight,0.6,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-31070,reused,dev,Silverstone,forward,C6,straight,0.8,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-35096,reused,dev,Silverstone,forward,C8,apex,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-35128,reused,dev,Silverstone,forward,C8,apex,0.65,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-35135,strong yaw,dev,Silverstone,forward,C8,apex,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-35162,reused,dev,Silverstone,forward,C8,apex,0.8,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-34075,reused,dev,Silverstone,forward,C8,approach,0.6,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-34078,reused,dev,Silverstone,forward,C8,approach,0.6,yaw,strong,1,both fail,wall_collision,10.933333333333334,2.523076923076923
+dev-pushes-34104,reused,dev,Silverstone,forward,C8,approach,0.65,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-34111,strong yaw,dev,Silverstone,forward,C8,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-34140,reused,dev,Silverstone,forward,C8,approach,0.8,yaw,moderate,1,RL causes failure,wall_collision,1.0,0.0
+dev-pushes-34142,strong yaw,dev,Silverstone,forward,C8,approach,0.8,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-34143,strong yaw,dev,Silverstone,forward,C8,approach,0.8,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-34175,reused,dev,Silverstone,forward,C8,approach,1.0,yaw,strong,-1,both fail,tracking,10.933333333333334,2.523076923076923
+dev-pushes-34589,reused,dev,Silverstone,forward,C8,entry,0.6,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-34618,reused,dev,Silverstone,forward,C8,entry,0.65,side,strong,1,RL causes failure,tracking,1.0,0.0
+dev-pushes-35610,reused,dev,Silverstone,forward,C8,exit,0.6,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-35612,reused,dev,Silverstone,forward,C8,exit,0.6,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-35615,reused,dev,Silverstone,forward,C8,exit,0.6,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-35642,reused,dev,Silverstone,forward,C8,exit,0.65,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-35645,reused,dev,Silverstone,forward,C8,exit,0.65,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-35677,reused,dev,Silverstone,forward,C8,exit,0.8,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-33565,reused,dev,Silverstone,forward,C8,straight,0.6,yaw,moderate,-1,RL causes failure,wall_collision,1.0,0.0
+dev-pushes-33567,strong yaw,dev,Silverstone,forward,C8,straight,0.6,yaw,strong,-1,both fail,tracking,0.0,2.523076923076923
+dev-pushes-33599,reused,dev,Silverstone,forward,C8,straight,0.65,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-33626,reused,dev,Silverstone,forward,C8,straight,0.8,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-33627,reused,dev,Silverstone,forward,C8,straight,0.8,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-33631,reused,dev,Silverstone,forward,C8,straight,0.8,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-37656,reused,dev,Silverstone,forward,C9,apex,0.6,side,moderate,1,both fail,tracking,1.0,0.0
+dev-pushes-37663,reused,dev,Silverstone,forward,C9,apex,0.6,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-37693,reused,dev,Silverstone,forward,C9,apex,0.65,yaw,moderate,-1,both fail,wall_collision,5.566666666666666,0.0
+dev-pushes-37725,reused,dev,Silverstone,forward,C9,apex,0.8,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-37754,reused,dev,Silverstone,forward,C9,apex,1.0,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-37756,reused,dev,Silverstone,forward,C9,apex,1.0,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-36633,reused,dev,Silverstone,forward,C9,approach,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-36639,strong yaw,dev,Silverstone,forward,C9,approach,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-36667,reused,dev,Silverstone,forward,C9,approach,0.65,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-36668,reused,dev,Silverstone,forward,C9,approach,0.65,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-36670,strong yaw,dev,Silverstone,forward,C9,approach,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-36700,reused,dev,Silverstone,forward,C9,approach,0.8,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-37145,reused,dev,Silverstone,forward,C9,entry,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-37146,reused,dev,Silverstone,forward,C9,entry,0.6,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-37148,reused,dev,Silverstone,forward,C9,entry,0.6,yaw,moderate,1,both fail,spin,5.566666666666666,0.0
+dev-pushes-37150,strong yaw,dev,Silverstone,forward,C9,entry,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-37180,reused,dev,Silverstone,forward,C9,entry,0.65,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-37182,strong yaw,dev,Silverstone,forward,C9,entry,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-37211,reused,dev,Silverstone,forward,C9,entry,0.8,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-37215,reused,dev,Silverstone,forward,C9,entry,0.8,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-37246,reused,dev,Silverstone,forward,C9,entry,1.0,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-38168,reused,dev,Silverstone,forward,C9,exit,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-38170,reused,dev,Silverstone,forward,C9,exit,0.6,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-38175,strong yaw,dev,Silverstone,forward,C9,exit,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-38200,reused,dev,Silverstone,forward,C9,exit,0.65,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-38202,reused,dev,Silverstone,forward,C9,exit,0.65,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-36121,reused,dev,Silverstone,forward,C9,straight,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-36125,reused,dev,Silverstone,forward,C9,straight,0.6,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-36126,strong yaw,dev,Silverstone,forward,C9,straight,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-36157,reused,dev,Silverstone,forward,C9,straight,0.65,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-36216,reused,dev,Silverstone,forward,C9,straight,1.0,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-40216,reused,dev,Spielberg,forward,C1,apex,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-40250,reused,dev,Spielberg,forward,C1,apex,0.65,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-40255,reused,dev,Spielberg,forward,C1,apex,0.65,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-40287,reused,dev,Spielberg,forward,C1,apex,0.8,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-39194,reused,dev,Spielberg,forward,C1,approach,0.6,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-39195,reused,dev,Spielberg,forward,C1,approach,0.6,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-39196,reused,dev,Spielberg,forward,C1,approach,0.6,yaw,moderate,1,both fail,wall_collision,5.566666666666666,0.0
+dev-pushes-39224,reused,dev,Spielberg,forward,C1,approach,0.65,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-39227,reused,dev,Spielberg,forward,C1,approach,0.65,side,strong,-1,RL rescues,,3.566666666666667,0.0
+dev-pushes-39228,reused,dev,Spielberg,forward,C1,approach,0.65,yaw,moderate,1,both fail,spin,5.566666666666666,0.0
+dev-pushes-39260,reused,dev,Spielberg,forward,C1,approach,0.8,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-39262,strong yaw,dev,Spielberg,forward,C1,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-39738,reused,dev,Spielberg,forward,C1,entry,0.65,side,strong,1,RL causes failure,tracking,1.0,0.0
+dev-pushes-39742,reused,dev,Spielberg,forward,C1,entry,0.65,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-39743,strong yaw,dev,Spielberg,forward,C1,entry,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-40735,strong yaw,dev,Spielberg,forward,C1,exit,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-40762,reused,dev,Spielberg,forward,C1,exit,0.65,side,strong,1,RL causes failure,wall_collision,1.0,0.0
+dev-pushes-40767,strong yaw,dev,Spielberg,forward,C1,exit,0.65,yaw,strong,-1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-40793,reused,dev,Spielberg,forward,C1,exit,0.8,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-40826,reused,dev,Spielberg,forward,C1,exit,1.0,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-38682,reused,dev,Spielberg,forward,C1,straight,0.6,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-38684,reused,dev,Spielberg,forward,C1,straight,0.6,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-38686,strong yaw,dev,Spielberg,forward,C1,straight,0.6,yaw,strong,1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-38687,reused,dev,Spielberg,forward,C1,straight,0.6,yaw,strong,-1,both fail,wall_collision,10.933333333333334,2.523076923076923
+dev-pushes-38716,reused,dev,Spielberg,forward,C1,straight,0.65,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-38719,reused,dev,Spielberg,forward,C1,straight,0.65,yaw,strong,-1,both fail,tracking,10.933333333333334,2.523076923076923
+dev-pushes-38750,reused,dev,Spielberg,forward,C1,straight,0.8,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-38751,reused,dev,Spielberg,forward,C1,straight,0.8,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-42776,reused,dev,Spielberg,forward,C2,apex,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-42777,reused,dev,Spielberg,forward,C2,apex,0.6,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-42778,reused,dev,Spielberg,forward,C2,apex,0.6,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-42808,reused,dev,Spielberg,forward,C2,apex,0.65,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-41752,reused,dev,Spielberg,forward,C2,approach,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-41786,reused,dev,Spielberg,forward,C2,approach,0.65,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-41817,reused,dev,Spielberg,forward,C2,approach,0.8,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-41822,strong yaw,dev,Spielberg,forward,C2,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-41851,reused,dev,Spielberg,forward,C2,approach,1.0,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-42264,reused,dev,Spielberg,forward,C2,entry,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-42271,strong yaw,dev,Spielberg,forward,C2,entry,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-42303,strong yaw,dev,Spielberg,forward,C2,entry,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-42365,reused,dev,Spielberg,forward,C2,entry,1.0,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-42367,reused,dev,Spielberg,forward,C2,entry,1.0,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-41245,reused,dev,Spielberg,forward,C2,straight,0.6,yaw,moderate,-1,RL causes failure,wall_collision,1.0,0.0
+dev-pushes-41246,strong yaw,dev,Spielberg,forward,C2,straight,0.6,yaw,strong,1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-41278,strong yaw,dev,Spielberg,forward,C2,straight,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-41308,reused,dev,Spielberg,forward,C2,straight,0.8,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-41310,reused,dev,Spielberg,forward,C2,straight,0.8,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-45336,reused,dev,Spielberg,forward,C3,apex,0.6,side,moderate,1,both fail,off_track,1.0,0.0
+dev-pushes-45338,reused,dev,Spielberg,forward,C3,apex,0.6,side,strong,1,both fail,off_track,3.433333333333333,0.0
+dev-pushes-45372,reused,dev,Spielberg,forward,C3,apex,0.65,yaw,moderate,1,both succeed,,16.433333333333334,0.0
+dev-pushes-45374,reused,dev,Spielberg,forward,C3,apex,0.65,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-45402,reused,dev,Spielberg,forward,C3,apex,0.8,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-44312,reused,dev,Spielberg,forward,C3,approach,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-44350,strong yaw,dev,Spielberg,forward,C3,approach,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-44826,reused,dev,Spielberg,forward,C3,entry,0.6,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-44856,reused,dev,Spielberg,forward,C3,entry,0.65,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-44859,reused,dev,Spielberg,forward,C3,entry,0.65,side,strong,-1,both succeed,,19.066666666666666,0.0
+dev-pushes-44863,strong yaw,dev,Spielberg,forward,C3,entry,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-45848,reused,dev,Spielberg,forward,C3,exit,0.6,side,moderate,1,both fail,tracking,1.0,0.0
+dev-pushes-45850,reused,dev,Spielberg,forward,C3,exit,0.6,side,strong,1,both fail,tracking,3.433333333333333,0.0
+dev-pushes-45853,reused,dev,Spielberg,forward,C3,exit,0.6,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-45855,strong yaw,dev,Spielberg,forward,C3,exit,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-45881,reused,dev,Spielberg,forward,C3,exit,0.65,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-45919,reused,dev,Spielberg,forward,C3,exit,0.8,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-45951,reused,dev,Spielberg,forward,C3,exit,1.0,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-43801,reused,dev,Spielberg,forward,C3,straight,0.6,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-43802,reused,dev,Spielberg,forward,C3,straight,0.6,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-43839,strong yaw,dev,Spielberg,forward,C3,straight,0.65,yaw,strong,-1,both fail,tracking,0.0,2.523076923076923
+dev-pushes-43871,reused,dev,Spielberg,forward,C3,straight,0.8,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-43903,reused,dev,Spielberg,forward,C3,straight,1.0,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-47897,reused,dev,Spielberg,forward,C4,apex,0.6,side,moderate,-1,both fail,wall_collision,1.0,0.0
+dev-pushes-47934,strong yaw,dev,Spielberg,forward,C4,apex,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-47966,reused,dev,Spielberg,forward,C4,apex,0.8,yaw,strong,1,RL rescues,,3.466666666666667,3.466666666666667
+dev-pushes-46877,reused,dev,Spielberg,forward,C4,approach,0.6,yaw,moderate,-1,both fail,spin,5.566666666666666,0.0
+dev-pushes-46908,reused,dev,Spielberg,forward,C4,approach,0.65,yaw,moderate,1,RL causes failure,spin,1.0,0.0
+dev-pushes-46910,strong yaw,dev,Spielberg,forward,C4,approach,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-46975,strong yaw,dev,Spielberg,forward,C4,approach,1.0,yaw,strong,-1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-47387,reused,dev,Spielberg,forward,C4,entry,0.6,side,strong,-1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-47388,reused,dev,Spielberg,forward,C4,entry,0.6,yaw,moderate,1,both fail,spin,5.566666666666666,0.0
+dev-pushes-47419,reused,dev,Spielberg,forward,C4,entry,0.65,side,strong,-1,RL causes failure,tracking,1.0,0.0
+dev-pushes-47454,strong yaw,dev,Spielberg,forward,C4,entry,0.8,yaw,strong,1,both fail,off_track,0.0,2.523076923076923
+dev-pushes-47482,reused,dev,Spielberg,forward,C4,entry,1.0,side,strong,1,both succeed,,19.066666666666666,0.0
+dev-pushes-48414,strong yaw,dev,Spielberg,forward,C4,exit,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-48444,reused,dev,Spielberg,forward,C4,exit,0.65,yaw,moderate,1,both fail,tracking,5.566666666666666,0.0
+dev-pushes-48446,strong yaw,dev,Spielberg,forward,C4,exit,0.65,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-48477,reused,dev,Spielberg,forward,C4,exit,0.8,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-46360,reused,dev,Spielberg,forward,C4,straight,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-46367,strong yaw,dev,Spielberg,forward,C4,straight,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-46394,reused,dev,Spielberg,forward,C4,straight,0.65,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-46396,reused,dev,Spielberg,forward,C4,straight,0.65,yaw,moderate,1,RL causes failure,wall_collision,1.0,0.0
+dev-pushes-46425,reused,dev,Spielberg,forward,C4,straight,0.8,side,moderate,-1,both succeed,,22.633333333333333,0.0
+dev-pushes-46430,reused,dev,Spielberg,forward,C4,straight,0.8,yaw,strong,1,RL causes failure,spin,1.0,1.0
+dev-pushes-46461,reused,dev,Spielberg,forward,C4,straight,1.0,yaw,moderate,-1,both succeed,,16.433333333333334,0.0
+dev-pushes-46462,reused,dev,Spielberg,forward,C4,straight,1.0,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-50456,reused,dev,Spielberg,forward,C6,apex,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-50461,reused,dev,Spielberg,forward,C6,apex,0.6,yaw,moderate,-1,RL causes failure,spin,1.0,0.0
+dev-pushes-50463,strong yaw,dev,Spielberg,forward,C6,apex,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-50495,strong yaw,dev,Spielberg,forward,C6,apex,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-50522,reused,dev,Spielberg,forward,C6,apex,0.8,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-49432,reused,dev,Spielberg,forward,C6,approach,0.6,side,moderate,1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-49433,reused,dev,Spielberg,forward,C6,approach,0.6,side,moderate,-1,RL rescues,,2.8333333333333335,0.0
+dev-pushes-49438,strong yaw,dev,Spielberg,forward,C6,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.523076923076923
+dev-pushes-49439,reused,dev,Spielberg,forward,C6,approach,0.6,yaw,strong,-1,both fail,spin,10.933333333333334,2.523076923076923
+dev-pushes-49466,reused,dev,Spielberg,forward,C6,approach,0.65,side,strong,1,RL rescues,,3.566666666666667,0.0
+dev-pushes-49470,strong yaw,dev,Spielberg,forward,C6,approach,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.523076923076923
+dev-pushes-49500,reused,dev,Spielberg,forward,C6,approach,0.8,yaw,moderate,1,both fail,spin,5.566666666666666,0.0
+dev-pushes-49944,reused,dev,Spielberg,forward,C6,entry,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-49951,strong yaw,dev,Spielberg,forward,C6,entry,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-49982,reused,dev,Spielberg,forward,C6,entry,0.65,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-49983,strong yaw,dev,Spielberg,forward,C6,entry,0.65,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-50015,strong yaw,dev,Spielberg,forward,C6,entry,0.8,yaw,strong,-1,both fail,tracking,0.0,2.523076923076923
+dev-pushes-50040,reused,dev,Spielberg,forward,C6,entry,1.0,side,moderate,1,both succeed,,22.633333333333333,0.0
+dev-pushes-50968,reused,dev,Spielberg,forward,C6,exit,0.6,side,moderate,1,both fail,wall_collision,1.0,0.0
+dev-pushes-50975,strong yaw,dev,Spielberg,forward,C6,exit,0.6,yaw,strong,-1,both fail,spin,0.0,2.523076923076923
+dev-pushes-51005,reused,dev,Spielberg,forward,C6,exit,0.65,yaw,moderate,-1,RL rescues,,3.7,0.0
+dev-pushes-51034,reused,dev,Spielberg,forward,C6,exit,0.8,side,strong,1,both fail,wall_collision,3.433333333333333,0.0
+dev-pushes-51039,reused,dev,Spielberg,forward,C6,exit,0.8,yaw,strong,-1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-51070,reused,dev,Spielberg,forward,C6,exit,1.0,yaw,strong,1,both succeed,,11.533333333333333,11.533333333333333
+dev-pushes-48956,reused,dev,Spielberg,forward,C6,straight,0.65,yaw,moderate,1,RL rescues,,3.7,0.0
+dev-pushes-48959,reused,dev,Spielberg,forward,C6,straight,0.65,yaw,strong,-1,RL rescues,,3.466666666666667,3.466666666666667
+final-pushes-3646,final,final,Budapest,reverse,C1,approach,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-3647,final,final,Budapest,reverse,C1,approach,1.0,yaw,strong,-1,,,10.866666666666667,10.866666666666667
+final-pushes-3520,final,final,Budapest,reverse,C1,straight,0.8,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-3525,final,final,Budapest,reverse,C1,straight,0.8,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-3886,final,final,Budapest,reverse,C10,straight,0.65,yaw,strong,1,,wall_collision,21.133333333333333,21.133333333333333
+final-pushes-3906,final,final,Budapest,reverse,C10,straight,0.8,side,strong,1,,,30.366666666666667,0.0
+final-pushes-4195,final,final,Budapest,reverse,C12,approach,0.8,side,strong,-1,,wall_collision,1.6333333333333333,0.0
+final-pushes-4216,final,final,Budapest,reverse,C12,approach,1.0,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-4052,final,final,Budapest,reverse,C12,straight,0.6,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-4075,final,final,Budapest,reverse,C12,straight,0.65,side,strong,-1,,wall_collision,1.6333333333333333,0.0
+final-pushes-3837,final,final,Budapest,reverse,C4,approach,1.0,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-3838,final,final,Budapest,reverse,C4,approach,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-3667,final,final,Budapest,reverse,C4,straight,0.6,side,strong,-1,,,30.366666666666667,0.0
+final-pushes-3718,final,final,Budapest,reverse,C4,straight,0.8,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-4366,final,final,Hockenheim,reverse,C1,approach,0.65,yaw,strong,1,,spin,21.133333333333333,21.133333333333333
+final-pushes-4414,final,final,Hockenheim,reverse,C1,approach,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-4291,final,final,Hockenheim,reverse,C1,straight,0.8,side,strong,-1,,,30.366666666666667,0.0
+final-pushes-4292,final,final,Hockenheim,reverse,C1,straight,0.8,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-4581,final,final,Hockenheim,reverse,C4,approach,0.8,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-4582,final,final,Hockenheim,reverse,C4,approach,0.8,yaw,strong,1,,tracking,21.133333333333333,21.133333333333333
+final-pushes-4606,final,final,Hockenheim,reverse,C4,approach,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-4511,final,final,Hockenheim,reverse,C4,straight,1.0,yaw,strong,-1,,,10.866666666666667,10.866666666666667
+final-pushes-4725,final,final,Hockenheim,reverse,C5,approach,0.6,yaw,moderate,-1,,wall_collision,12.166666666666666,0.0
+final-pushes-4768,final,final,Hockenheim,reverse,C5,approach,0.8,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-4798,final,final,Hockenheim,reverse,C5,approach,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-4912,final,final,Hockenheim,reverse,C6,approach,0.6,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-4917,final,final,Hockenheim,reverse,C6,approach,0.6,yaw,moderate,-1,,spin,12.166666666666666,0.0
+final-pushes-4845,final,final,Hockenheim,reverse,C6,straight,0.65,yaw,moderate,-1,,wall_collision,12.166666666666666,0.0
+final-pushes-4870,final,final,Hockenheim,reverse,C6,straight,0.8,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-4890,final,final,Hockenheim,reverse,C6,straight,1.0,side,strong,1,,,30.366666666666667,0.0
+final-pushes-5107,final,final,Hockenheim,reverse,C7,approach,0.6,side,strong,-1,,wall_collision,1.6333333333333333,0.0
+final-pushes-5110,final,final,Hockenheim,reverse,C7,approach,0.6,yaw,strong,1,,spin,21.133333333333333,21.133333333333333
+final-pushes-5111,final,final,Hockenheim,reverse,C7,approach,0.6,yaw,strong,-1,,wall_collision,21.133333333333333,21.133333333333333
+final-pushes-5130,final,final,Hockenheim,reverse,C7,approach,0.65,side,strong,1,,,30.366666666666667,0.0
+final-pushes-5182,final,final,Hockenheim,reverse,C7,approach,1.0,yaw,strong,1,,off_track,21.133333333333333,21.133333333333333
+final-pushes-5038,final,final,Hockenheim,reverse,C7,straight,0.65,yaw,strong,1,,wall_collision,21.133333333333333,21.133333333333333
+final-pushes-5085,final,final,Hockenheim,reverse,C7,straight,1.0,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-5230,final,final,Melbourne,reverse,C1,straight,0.65,yaw,strong,1,,tracking,21.133333333333333,21.133333333333333
+final-pushes-5276,final,final,Melbourne,reverse,C1,straight,1.0,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-6259,final,final,Melbourne,reverse,C10,approach,0.6,side,strong,-1,,,30.366666666666667,0.0
+final-pushes-6164,final,final,Melbourne,reverse,C10,straight,0.6,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-5541,final,final,Melbourne,reverse,C4,approach,0.8,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-5417,final,final,Melbourne,reverse,C4,straight,0.65,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-5420,final,final,Melbourne,reverse,C4,straight,0.65,yaw,moderate,1,,tracking,12.166666666666666,0.0
+final-pushes-5470,final,final,Melbourne,reverse,C4,straight,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-5681,final,final,Melbourne,reverse,C6,approach,0.6,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-5586,final,final,Melbourne,reverse,C6,straight,0.6,side,strong,1,,tracking,1.6333333333333333,0.0
+final-pushes-5610,final,final,Melbourne,reverse,C6,straight,0.65,side,strong,1,,tracking,1.6333333333333333,0.0
+final-pushes-5660,final,final,Melbourne,reverse,C6,straight,1.0,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-5873,final,final,Melbourne,reverse,C7,approach,0.6,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-5946,final,final,Melbourne,reverse,C7,approach,1.0,side,strong,1,,,30.366666666666667,0.0
+final-pushes-5777,final,final,Melbourne,reverse,C7,straight,0.6,side,moderate,-1,,tracking,1.0,0.0
+final-pushes-5779,final,final,Melbourne,reverse,C7,straight,0.6,side,strong,-1,,off_track,1.6333333333333333,0.0
+final-pushes-5801,final,final,Melbourne,reverse,C7,straight,0.65,side,moderate,-1,,tracking,1.0,0.0
+final-pushes-5803,final,final,Melbourne,reverse,C7,straight,0.65,side,strong,-1,,tracking,1.6333333333333333,0.0
+final-pushes-5824,final,final,Melbourne,reverse,C7,straight,0.8,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-5827,final,final,Melbourne,reverse,C7,straight,0.8,side,strong,-1,,tracking,1.6333333333333333,0.0
+final-pushes-6091,final,final,Melbourne,reverse,C8,approach,0.65,side,strong,-1,,wall_collision,1.6333333333333333,0.0
+final-pushes-5971,final,final,Melbourne,reverse,C8,straight,0.6,side,strong,-1,,wall_collision,1.6333333333333333,0.0
+final-pushes-6451,final,final,MexicoCity,reverse,C1,approach,0.6,side,strong,-1,,tracking,1.6333333333333333,0.0
+final-pushes-6666,final,final,MexicoCity,reverse,C2,approach,0.65,side,strong,1,,tracking,1.6333333333333333,0.0
+final-pushes-6690,final,final,MexicoCity,reverse,C2,approach,0.8,side,strong,1,,,30.366666666666667,0.0
+final-pushes-6546,final,final,MexicoCity,reverse,C2,straight,0.6,side,strong,1,,wall_collision,1.6333333333333333,0.0
+final-pushes-6570,final,final,MexicoCity,reverse,C2,straight,0.65,side,strong,1,,wall_collision,1.6333333333333333,0.0
+final-pushes-6574,final,final,MexicoCity,reverse,C2,straight,0.65,yaw,strong,1,,spin,21.133333333333333,21.133333333333333
+final-pushes-6857,final,final,MexicoCity,reverse,C6,approach,0.65,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-6812,final,final,MexicoCity,reverse,C6,straight,1.0,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-114,final,final,Montreal,forward,C1,approach,0.6,side,strong,1,,wall_collision,1.6333333333333333,0.0
+final-pushes-140,final,final,Montreal,forward,C1,approach,0.65,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-163,final,final,Montreal,forward,C1,approach,0.8,side,strong,-1,,,30.366666666666667,0.0
+final-pushes-164,final,final,Montreal,forward,C1,approach,0.8,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-17,final,final,Montreal,forward,C1,straight,0.6,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-307,final,final,Montreal,forward,C2,approach,0.6,side,strong,-1,,wall_collision,1.6333333333333333,0.0
+final-pushes-331,final,final,Montreal,forward,C2,approach,0.65,side,strong,-1,,tracking,1.6333333333333333,0.0
+final-pushes-359,final,final,Montreal,forward,C2,approach,0.8,yaw,strong,-1,,,10.866666666666667,10.866666666666667
+final-pushes-236,final,final,Montreal,forward,C2,straight,0.65,yaw,moderate,1,,wall_collision,12.166666666666666,0.0
+final-pushes-500,final,final,Montreal,forward,C3,approach,0.6,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-401,final,final,Montreal,forward,C3,straight,0.6,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-430,final,final,Montreal,forward,C3,straight,0.65,yaw,strong,1,,wall_collision,21.133333333333333,21.133333333333333
+final-pushes-454,final,final,Montreal,forward,C3,straight,0.8,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-1918,final,final,Montreal,reverse,C1,approach,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-2038,final,final,Montreal,reverse,C2,approach,0.6,yaw,strong,1,,wall_collision,21.133333333333333,21.133333333333333
+final-pushes-2085,final,final,Montreal,reverse,C2,approach,0.8,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-2087,final,final,Montreal,reverse,C2,approach,0.8,yaw,strong,-1,,spin,21.133333333333333,21.133333333333333
+final-pushes-1965,final,final,Montreal,reverse,C2,straight,0.65,yaw,moderate,-1,,spin,12.166666666666666,0.0
+final-pushes-1985,final,final,Montreal,reverse,C2,straight,0.8,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-2010,final,final,Montreal,reverse,C2,straight,1.0,side,strong,1,,,30.366666666666667,0.0
+final-pushes-2227,final,final,Montreal,reverse,C3,approach,0.6,side,strong,-1,,wall_collision,1.6333333333333333,0.0
+final-pushes-2202,final,final,Montreal,reverse,C3,straight,1.0,side,strong,1,,,30.366666666666667,0.0
+final-pushes-2206,final,final,Montreal,reverse,C3,straight,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-7025,final,final,MoscowRaceway,reverse,C1,approach,0.6,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-7028,final,final,MoscowRaceway,reverse,C1,approach,0.6,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-7072,final,final,MoscowRaceway,reverse,C1,approach,0.8,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-6928,final,final,MoscowRaceway,reverse,C1,straight,0.6,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-6929,final,final,MoscowRaceway,reverse,C1,straight,0.6,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-7145,final,final,MoscowRaceway,reverse,C3,straight,0.65,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-7198,final,final,MoscowRaceway,reverse,C3,straight,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-7433,final,final,MoscowRaceway,reverse,C7,approach,0.65,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-7340,final,final,MoscowRaceway,reverse,C7,straight,0.65,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-7341,final,final,MoscowRaceway,reverse,C7,straight,0.65,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-7603,final,final,Nuerburgring,reverse,C1,approach,0.6,side,strong,-1,,,30.366666666666667,0.0
+final-pushes-7510,final,final,Nuerburgring,reverse,C1,straight,0.6,yaw,strong,1,,wall_collision,21.133333333333333,21.133333333333333
+final-pushes-7511,final,final,Nuerburgring,reverse,C1,straight,0.6,yaw,strong,-1,,wall_collision,21.133333333333333,21.133333333333333
+final-pushes-7578,final,final,Nuerburgring,reverse,C1,straight,1.0,side,strong,1,,,30.366666666666667,0.0
+final-pushes-7793,final,final,Nuerburgring,reverse,C2,approach,0.6,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-7845,final,final,Nuerburgring,reverse,C2,approach,0.8,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-7890,final,final,Nuerburgring,reverse,C4,straight,0.6,side,strong,1,,,30.366666666666667,0.0
+final-pushes-7915,final,final,Nuerburgring,reverse,C4,straight,0.65,side,strong,-1,,tracking,1.6333333333333333,0.0
+final-pushes-8207,final,final,Nuerburgring,reverse,C5,approach,0.65,yaw,strong,-1,,spin,21.133333333333333,21.133333333333333
+final-pushes-8224,final,final,Nuerburgring,reverse,C5,approach,0.8,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-8226,final,final,Nuerburgring,reverse,C5,approach,0.8,side,strong,1,,,30.366666666666667,0.0
+final-pushes-8111,final,final,Nuerburgring,reverse,C5,straight,0.65,yaw,strong,-1,,wall_collision,21.133333333333333,21.133333333333333
+final-pushes-8372,final,final,Nuerburgring,reverse,C6,approach,0.6,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-8418,final,final,Nuerburgring,reverse,C6,approach,0.8,side,strong,1,,,30.366666666666667,0.0
+final-pushes-8325,final,final,Nuerburgring,reverse,C6,straight,0.8,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-8562,final,final,Nuerburgring,reverse,C7,approach,0.6,side,strong,1,,,30.366666666666667,0.0
+final-pushes-8567,final,final,Nuerburgring,reverse,C7,approach,0.6,yaw,strong,-1,,wall_collision,21.133333333333333,21.133333333333333
+final-pushes-8585,final,final,Nuerburgring,reverse,C7,approach,0.65,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-8635,final,final,Nuerburgring,reverse,C7,approach,1.0,side,strong,-1,,,30.366666666666667,0.0
+final-pushes-8778,final,final,SaoPaulo,reverse,C1,approach,0.65,side,strong,1,,off_track,1.6333333333333333,0.0
+final-pushes-8658,final,final,SaoPaulo,reverse,C1,straight,0.6,side,strong,1,,wall_collision,1.6333333333333333,0.0
+final-pushes-8682,final,final,SaoPaulo,reverse,C1,straight,0.65,side,strong,1,,,30.366666666666667,0.0
+final-pushes-8946,final,final,SaoPaulo,reverse,C4,approach,0.6,side,strong,1,,spin,1.6333333333333333,0.0
+final-pushes-8949,final,final,SaoPaulo,reverse,C4,approach,0.6,yaw,moderate,-1,,spin,12.166666666666666,0.0
+final-pushes-8950,final,final,SaoPaulo,reverse,C4,approach,0.6,yaw,strong,1,,spin,21.133333333333333,21.133333333333333
+final-pushes-8992,final,final,SaoPaulo,reverse,C4,approach,0.8,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-9138,final,final,SaoPaulo,reverse,C5,approach,0.6,side,strong,1,,tracking,1.6333333333333333,0.0
+final-pushes-9287,final,final,Sepang,reverse,C1,straight,0.8,yaw,strong,-1,,,10.866666666666667,10.866666666666667
+final-pushes-9306,final,final,Sepang,reverse,C1,straight,1.0,side,strong,1,,,30.366666666666667,0.0
+final-pushes-9310,final,final,Sepang,reverse,C1,straight,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-9520,final,final,Sepang,reverse,C2,approach,0.6,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-9526,final,final,Sepang,reverse,C2,approach,0.6,yaw,strong,1,,spin,21.133333333333333,21.133333333333333
+final-pushes-9500,final,final,Sepang,reverse,C2,straight,1.0,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-9503,final,final,Sepang,reverse,C2,straight,1.0,yaw,strong,-1,,,10.866666666666667,10.866666666666667
+final-pushes-9716,final,final,Sepang,reverse,C5,approach,0.6,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-9717,final,final,Sepang,reverse,C5,approach,0.6,yaw,moderate,-1,,wall_collision,12.166666666666666,0.0
+final-pushes-9952,final,final,Sepang,reverse,C6,approach,0.8,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-9980,final,final,Sepang,reverse,C6,approach,1.0,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-9838,final,final,Sepang,reverse,C6,straight,0.65,yaw,strong,1,,off_track,21.133333333333333,21.133333333333333
+final-pushes-10097,final,final,Sepang,reverse,C9,approach,0.6,side,moderate,-1,,tracking,1.0,0.0
+final-pushes-10099,final,final,Sepang,reverse,C9,approach,0.6,side,strong,-1,,tracking,1.6333333333333333,0.0
+final-pushes-10121,final,final,Sepang,reverse,C9,approach,0.65,side,moderate,-1,,tracking,1.0,0.0
+final-pushes-10126,final,final,Sepang,reverse,C9,approach,0.65,yaw,strong,1,,spin,21.133333333333333,21.133333333333333
+final-pushes-10144,final,final,Sepang,reverse,C9,approach,0.8,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-10027,final,final,Sepang,reverse,C9,straight,0.65,side,strong,-1,,tracking,1.6333333333333333,0.0
+final-pushes-10076,final,final,Sepang,reverse,C9,straight,1.0,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-616,final,final,Shanghai,forward,C1,straight,0.65,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-618,final,final,Shanghai,forward,C1,straight,0.65,side,strong,1,,,30.366666666666667,0.0
+final-pushes-670,final,final,Shanghai,forward,C1,straight,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-885,final,final,Shanghai,forward,C2,approach,0.6,yaw,moderate,-1,,spin,12.166666666666666,0.0
+final-pushes-956,final,final,Shanghai,forward,C2,approach,1.0,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-813,final,final,Shanghai,forward,C2,straight,0.65,yaw,moderate,-1,,wall_collision,12.166666666666666,0.0
+final-pushes-1075,final,final,Shanghai,forward,C3,approach,0.6,side,strong,-1,,tracking,1.6333333333333333,0.0
+final-pushes-1078,final,final,Shanghai,forward,C3,approach,0.6,yaw,strong,1,,spin,21.133333333333333,21.133333333333333
+final-pushes-1124,final,final,Shanghai,forward,C3,approach,0.8,yaw,moderate,1,,off_track,12.166666666666666,0.0
+final-pushes-1144,final,final,Shanghai,forward,C3,approach,1.0,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-1151,final,final,Shanghai,forward,C3,approach,1.0,yaw,strong,-1,,,10.866666666666667,10.866666666666667
+final-pushes-1338,final,final,Shanghai,forward,C5,approach,1.0,side,strong,1,,,30.366666666666667,0.0
+final-pushes-1342,final,final,Shanghai,forward,C5,approach,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-1220,final,final,Shanghai,forward,C5,straight,0.8,yaw,moderate,1,,wall_collision,12.166666666666666,0.0
+final-pushes-1534,final,final,Shanghai,forward,C6,approach,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-1535,final,final,Shanghai,forward,C6,approach,1.0,yaw,strong,-1,,,10.866666666666667,10.866666666666667
+final-pushes-1364,final,final,Shanghai,forward,C6,straight,0.6,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-1387,final,final,Shanghai,forward,C6,straight,0.65,side,strong,-1,,,30.366666666666667,0.0
+final-pushes-2491,final,final,Shanghai,reverse,C1,approach,1.0,side,strong,-1,,,30.366666666666667,0.0
+final-pushes-2636,final,final,Shanghai,reverse,C2,approach,0.65,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-2639,final,final,Shanghai,reverse,C2,approach,0.65,yaw,strong,-1,,spin,21.133333333333333,21.133333333333333
+final-pushes-2542,final,final,Shanghai,reverse,C2,straight,0.65,yaw,strong,1,,spin,21.133333333333333,21.133333333333333
+final-pushes-2803,final,final,Shanghai,reverse,C3,approach,0.6,side,strong,-1,,tracking,1.6333333333333333,0.0
+final-pushes-2804,final,final,Shanghai,reverse,C3,approach,0.6,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-2876,final,final,Shanghai,reverse,C3,approach,1.0,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-2759,final,final,Shanghai,reverse,C3,straight,0.8,yaw,strong,-1,,,10.866666666666667,10.866666666666667
+final-pushes-2900,final,final,Shanghai,reverse,C4,straight,0.6,yaw,moderate,1,,wall_collision,12.166666666666666,0.0
+final-pushes-2948,final,final,Shanghai,reverse,C4,straight,0.8,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-2975,final,final,Shanghai,reverse,C4,straight,1.0,yaw,strong,-1,,,10.866666666666667,10.866666666666667
+final-pushes-3189,final,final,Shanghai,reverse,C6,approach,0.6,yaw,moderate,-1,,spin,12.166666666666666,0.0
+final-pushes-3090,final,final,Shanghai,reverse,C6,straight,0.6,side,strong,1,,,30.366666666666667,0.0
+final-pushes-3380,final,final,Shanghai,reverse,C7,approach,0.6,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-3405,final,final,Shanghai,reverse,C7,approach,0.65,yaw,moderate,-1,,off_track,12.166666666666666,0.0
+final-pushes-3287,final,final,Shanghai,reverse,C7,straight,0.6,yaw,strong,-1,,wall_collision,21.133333333333333,21.133333333333333
+final-pushes-3307,final,final,Shanghai,reverse,C7,straight,0.65,side,strong,-1,,,30.366666666666667,0.0
+final-pushes-3358,final,final,Shanghai,reverse,C7,straight,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-10703,final,final,Sochi,reverse,C12,approach,0.65,yaw,strong,-1,,wall_collision,21.133333333333333,21.133333333333333
+final-pushes-10724,final,final,Sochi,reverse,C12,approach,0.8,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-10579,final,final,Sochi,reverse,C12,straight,0.6,side,strong,-1,,wall_collision,1.6333333333333333,0.0
+final-pushes-10580,final,final,Sochi,reverse,C12,straight,0.6,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-10581,final,final,Sochi,reverse,C12,straight,0.6,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-10631,final,final,Sochi,reverse,C12,straight,0.8,yaw,strong,-1,,,10.866666666666667,10.866666666666667
+final-pushes-10291,final,final,Sochi,reverse,C3,approach,0.6,side,strong,-1,,wall_collision,1.6333333333333333,0.0
+final-pushes-10294,final,final,Sochi,reverse,C3,approach,0.6,yaw,strong,1,,spin,21.133333333333333,21.133333333333333
+final-pushes-10315,final,final,Sochi,reverse,C3,approach,0.65,side,strong,-1,,wall_collision,1.6333333333333333,0.0
+final-pushes-10340,final,final,Sochi,reverse,C3,approach,0.8,yaw,moderate,1,,wall_collision,12.166666666666666,0.0
+final-pushes-10245,final,final,Sochi,reverse,C3,straight,0.8,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-10508,final,final,Sochi,reverse,C7,approach,0.65,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-10530,final,final,Sochi,reverse,C7,approach,0.8,side,strong,1,,,30.366666666666667,0.0
+final-pushes-10553,final,final,Sochi,reverse,C7,approach,1.0,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-10892,final,final,YasMarina,reverse,C1,approach,0.65,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-10916,final,final,YasMarina,reverse,C1,approach,0.8,yaw,moderate,1,,spin,12.166666666666666,0.0
+final-pushes-10940,final,final,YasMarina,reverse,C1,approach,1.0,yaw,moderate,1,,,19.833333333333332,0.0
+final-pushes-10941,final,final,YasMarina,reverse,C1,approach,1.0,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-10841,final,final,YasMarina,reverse,C1,straight,1.0,side,moderate,-1,,,31.866666666666667,0.0
+final-pushes-11062,final,final,YasMarina,reverse,C2,approach,0.6,yaw,strong,1,,spin,21.133333333333333,21.133333333333333
+final-pushes-11063,final,final,YasMarina,reverse,C2,approach,0.6,yaw,strong,-1,,spin,21.133333333333333,21.133333333333333
+final-pushes-10963,final,final,YasMarina,reverse,C2,straight,0.6,side,strong,-1,,,30.366666666666667,0.0
+final-pushes-11014,final,final,YasMarina,reverse,C2,straight,0.8,yaw,strong,1,,,10.866666666666667,10.866666666666667
+final-pushes-11032,final,final,YasMarina,reverse,C2,straight,1.0,side,moderate,1,,,31.866666666666667,0.0
+final-pushes-11302,final,final,YasMarina,reverse,C5,approach,0.8,yaw,strong,1,,spin,21.133333333333333,21.133333333333333
+final-pushes-11157,final,final,YasMarina,reverse,C5,straight,0.6,yaw,moderate,-1,,wall_collision,12.166666666666666,0.0
+final-pushes-11181,final,final,YasMarina,reverse,C5,straight,0.65,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-11202,final,final,YasMarina,reverse,C5,straight,0.8,side,strong,1,,,30.366666666666667,0.0
+final-pushes-11205,final,final,YasMarina,reverse,C5,straight,0.8,yaw,moderate,-1,,,19.833333333333332,0.0
+final-pushes-11346,final,final,YasMarina,reverse,C7,straight,0.6,side,strong,1,,,30.366666666666667,0.0
+final-pushes-11399,final,final,YasMarina,reverse,C7,straight,0.8,yaw,strong,-1,,,10.866666666666667,10.866666666666667
+final-pushes-11422,final,final,YasMarina,reverse,C7,straight,1.0,yaw,strong,1,,,10.866666666666667,10.866666666666667
+val-pushes-793,reused,val,BrandsHatch,forward,C1,approach,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-794,reused,val,BrandsHatch,forward,C1,approach,0.6,side,strong,1,both fail,tracking,1.0,0.0
+val-pushes-796,reused,val,BrandsHatch,forward,C1,approach,0.6,yaw,moderate,1,both fail,spin,4.533333333333333,0.0
+val-pushes-799,strong yaw,val,BrandsHatch,forward,C1,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-825,reused,val,BrandsHatch,forward,C1,approach,0.65,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-826,reused,val,BrandsHatch,forward,C1,approach,0.65,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-828,reused,val,BrandsHatch,forward,C1,approach,0.65,yaw,moderate,1,RL causes failure,spin,1.0,0.0
+val-pushes-830,reused,val,BrandsHatch,forward,C1,approach,0.65,yaw,strong,1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-831,strong yaw,val,BrandsHatch,forward,C1,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-858,reused,val,BrandsHatch,forward,C1,approach,0.8,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-861,reused,val,BrandsHatch,forward,C1,approach,0.8,yaw,moderate,-1,both fail,tracking,4.533333333333333,0.0
+val-pushes-862,reused,val,BrandsHatch,forward,C1,approach,0.8,yaw,strong,1,RL causes failure,spin,1.0,1.0
+val-pushes-891,reused,val,BrandsHatch,forward,C1,approach,1.0,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-280,reused,val,BrandsHatch,forward,C1,straight,0.6,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-281,reused,val,BrandsHatch,forward,C1,straight,0.6,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-285,reused,val,BrandsHatch,forward,C1,straight,0.6,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-312,reused,val,BrandsHatch,forward,C1,straight,0.65,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-381,reused,val,BrandsHatch,forward,C1,straight,1.0,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-383,reused,val,BrandsHatch,forward,C1,straight,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-1816,reused,val,BrandsHatch,forward,C4,approach,0.6,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-1817,reused,val,BrandsHatch,forward,C4,approach,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-1819,reused,val,BrandsHatch,forward,C4,approach,0.6,side,strong,-1,RL rescues,,3.933333333333333,0.0
+val-pushes-1822,strong yaw,val,BrandsHatch,forward,C4,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-1823,strong yaw,val,BrandsHatch,forward,C4,approach,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-1854,strong yaw,val,BrandsHatch,forward,C4,approach,0.65,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-1855,reused,val,BrandsHatch,forward,C4,approach,0.65,yaw,strong,-1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-1886,strong yaw,val,BrandsHatch,forward,C4,approach,0.8,yaw,strong,1,both fail,tracking,0.0,2.0923076923076924
+val-pushes-1918,reused,val,BrandsHatch,forward,C4,approach,1.0,yaw,strong,1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-1307,reused,val,BrandsHatch,forward,C4,straight,0.6,side,strong,-1,RL rescues,,3.933333333333333,0.0
+val-pushes-1308,reused,val,BrandsHatch,forward,C4,straight,0.6,yaw,moderate,1,both fail,tracking,4.533333333333333,0.0
+val-pushes-1309,reused,val,BrandsHatch,forward,C4,straight,0.6,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-1342,reused,val,BrandsHatch,forward,C4,straight,0.65,yaw,strong,1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-1371,reused,val,BrandsHatch,forward,C4,straight,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-1404,reused,val,BrandsHatch,forward,C4,straight,1.0,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-1406,reused,val,BrandsHatch,forward,C4,straight,1.0,yaw,strong,1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-2844,reused,val,BrandsHatch,forward,C5,approach,0.6,yaw,moderate,1,RL causes failure,spin,1.0,0.0
+val-pushes-2846,strong yaw,val,BrandsHatch,forward,C5,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-2847,strong yaw,val,BrandsHatch,forward,C5,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-2876,reused,val,BrandsHatch,forward,C5,approach,0.65,yaw,moderate,1,RL causes failure,wall_collision,1.0,0.0
+val-pushes-2877,reused,val,BrandsHatch,forward,C5,approach,0.65,yaw,moderate,-1,both fail,spin,4.533333333333333,0.0
+val-pushes-2879,strong yaw,val,BrandsHatch,forward,C5,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-2907,reused,val,BrandsHatch,forward,C5,approach,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-2910,reused,val,BrandsHatch,forward,C5,approach,0.8,yaw,strong,1,RL causes failure,off_track,1.0,1.0
+val-pushes-2942,reused,val,BrandsHatch,forward,C5,approach,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-2333,reused,val,BrandsHatch,forward,C5,straight,0.6,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-2335,strong yaw,val,BrandsHatch,forward,C5,straight,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-2366,strong yaw,val,BrandsHatch,forward,C5,straight,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-2367,strong yaw,val,BrandsHatch,forward,C5,straight,0.65,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-2396,reused,val,BrandsHatch,forward,C5,straight,0.8,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-3864,reused,val,BrandsHatch,forward,C6,approach,0.6,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-3870,reused,val,BrandsHatch,forward,C6,approach,0.6,yaw,strong,1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-3900,reused,val,BrandsHatch,forward,C6,approach,0.65,yaw,moderate,1,both fail,spin,4.533333333333333,0.0
+val-pushes-3901,reused,val,BrandsHatch,forward,C6,approach,0.65,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-3931,reused,val,BrandsHatch,forward,C6,approach,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-3932,reused,val,BrandsHatch,forward,C6,approach,0.8,yaw,moderate,1,RL causes failure,tracking,1.0,0.0
+val-pushes-3934,strong yaw,val,BrandsHatch,forward,C6,approach,0.8,yaw,strong,1,both fail,off_track,0.0,2.0923076923076924
+val-pushes-3935,reused,val,BrandsHatch,forward,C6,approach,0.8,yaw,strong,-1,both fail,tracking,9.066666666666666,2.0923076923076924
+val-pushes-3965,reused,val,BrandsHatch,forward,C6,approach,1.0,yaw,moderate,-1,RL causes failure,off_track,1.0,0.0
+val-pushes-3967,reused,val,BrandsHatch,forward,C6,approach,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-3353,reused,val,BrandsHatch,forward,C6,straight,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-3388,reused,val,BrandsHatch,forward,C6,straight,0.65,yaw,moderate,1,both fail,spin,4.533333333333333,0.0
+val-pushes-3389,reused,val,BrandsHatch,forward,C6,straight,0.65,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-3390,strong yaw,val,BrandsHatch,forward,C6,straight,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-3420,reused,val,BrandsHatch,forward,C6,straight,0.8,yaw,moderate,1,RL causes failure,tracking,1.0,0.0
+val-pushes-3421,reused,val,BrandsHatch,forward,C6,straight,0.8,yaw,moderate,-1,RL causes failure,wall_collision,1.0,0.0
+val-pushes-3422,strong yaw,val,BrandsHatch,forward,C6,straight,0.8,yaw,strong,1,both fail,off_track,0.0,2.0923076923076924
+val-pushes-3450,reused,val,BrandsHatch,forward,C6,straight,1.0,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-3455,reused,val,BrandsHatch,forward,C6,straight,1.0,yaw,strong,-1,RL causes failure,off_track,1.0,1.0
+val-pushes-4890,reused,val,BrandsHatch,forward,C7,approach,0.6,side,strong,1,both fail,tracking,1.0,0.0
+val-pushes-4892,reused,val,BrandsHatch,forward,C7,approach,0.6,yaw,moderate,1,RL causes failure,tracking,1.0,0.0
+val-pushes-4895,strong yaw,val,BrandsHatch,forward,C7,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-4922,reused,val,BrandsHatch,forward,C7,approach,0.65,side,strong,1,both fail,tracking,1.0,0.0
+val-pushes-4923,reused,val,BrandsHatch,forward,C7,approach,0.65,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-4925,reused,val,BrandsHatch,forward,C7,approach,0.65,yaw,moderate,-1,both fail,spin,4.533333333333333,0.0
+val-pushes-4926,reused,val,BrandsHatch,forward,C7,approach,0.65,yaw,strong,1,RL causes failure,tracking,1.0,1.0
+val-pushes-4954,reused,val,BrandsHatch,forward,C7,approach,0.8,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-4956,reused,val,BrandsHatch,forward,C7,approach,0.8,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-4957,reused,val,BrandsHatch,forward,C7,approach,0.8,yaw,moderate,-1,both fail,off_track,4.533333333333333,0.0
+val-pushes-4958,reused,val,BrandsHatch,forward,C7,approach,0.8,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-4959,strong yaw,val,BrandsHatch,forward,C7,approach,0.8,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-4985,reused,val,BrandsHatch,forward,C7,approach,1.0,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-4990,reused,val,BrandsHatch,forward,C7,approach,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-4378,reused,val,BrandsHatch,forward,C7,straight,0.6,side,strong,1,both fail,tracking,1.0,0.0
+val-pushes-4381,reused,val,BrandsHatch,forward,C7,straight,0.6,yaw,moderate,-1,both fail,spin,4.533333333333333,0.0
+val-pushes-4382,strong yaw,val,BrandsHatch,forward,C7,straight,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-4408,reused,val,BrandsHatch,forward,C7,straight,0.65,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-4412,reused,val,BrandsHatch,forward,C7,straight,0.65,yaw,moderate,1,RL causes failure,spin,1.0,0.0
+val-pushes-4415,strong yaw,val,BrandsHatch,forward,C7,straight,0.65,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-4445,reused,val,BrandsHatch,forward,C7,straight,0.8,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-4446,reused,val,BrandsHatch,forward,C7,straight,0.8,yaw,strong,1,RL causes failure,wall_collision,1.0,1.0
+val-pushes-4472,reused,val,BrandsHatch,forward,C7,straight,1.0,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-4479,reused,val,BrandsHatch,forward,C7,straight,1.0,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-5912,reused,val,BrandsHatch,forward,C9,approach,0.6,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-5913,reused,val,BrandsHatch,forward,C9,approach,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-5914,reused,val,BrandsHatch,forward,C9,approach,0.6,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-5918,reused,val,BrandsHatch,forward,C9,approach,0.6,yaw,strong,1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-5919,strong yaw,val,BrandsHatch,forward,C9,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-5948,reused,val,BrandsHatch,forward,C9,approach,0.65,yaw,moderate,1,both fail,spin,4.533333333333333,0.0
+val-pushes-5950,strong yaw,val,BrandsHatch,forward,C9,approach,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-5980,reused,val,BrandsHatch,forward,C9,approach,0.8,yaw,moderate,1,RL causes failure,off_track,1.0,0.0
+val-pushes-5982,reused,val,BrandsHatch,forward,C9,approach,0.8,yaw,strong,1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-6012,reused,val,BrandsHatch,forward,C9,approach,1.0,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-6013,reused,val,BrandsHatch,forward,C9,approach,1.0,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-6014,reused,val,BrandsHatch,forward,C9,approach,1.0,yaw,strong,1,RL causes failure,off_track,1.0,1.0
+val-pushes-6015,strong yaw,val,BrandsHatch,forward,C9,approach,1.0,yaw,strong,-1,both fail,tracking,0.0,2.0923076923076924
+val-pushes-5401,reused,val,BrandsHatch,forward,C9,straight,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-5437,reused,val,BrandsHatch,forward,C9,straight,0.65,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-5439,strong yaw,val,BrandsHatch,forward,C9,straight,0.65,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-5468,reused,val,BrandsHatch,forward,C9,straight,0.8,yaw,moderate,1,RL causes failure,wall_collision,1.0,0.0
+val-pushes-5471,strong yaw,val,BrandsHatch,forward,C9,straight,0.8,yaw,strong,-1,both fail,tracking,0.0,2.0923076923076924
+val-pushes-5497,reused,val,BrandsHatch,forward,C9,straight,1.0,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-5500,reused,val,BrandsHatch,forward,C9,straight,1.0,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-5501,reused,val,BrandsHatch,forward,C9,straight,1.0,yaw,moderate,-1,RL causes failure,off_track,1.0,0.0
+val-pushes-6937,reused,val,Monza,forward,C1,approach,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-6941,reused,val,Monza,forward,C1,approach,0.6,yaw,moderate,-1,both fail,spin,4.533333333333333,0.0
+val-pushes-6943,strong yaw,val,Monza,forward,C1,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-6968,reused,val,Monza,forward,C1,approach,0.65,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-6970,reused,val,Monza,forward,C1,approach,0.65,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-6971,reused,val,Monza,forward,C1,approach,0.65,side,strong,-1,RL rescues,,3.933333333333333,0.0
+val-pushes-6975,strong yaw,val,Monza,forward,C1,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-7006,strong yaw,val,Monza,forward,C1,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-7039,reused,val,Monza,forward,C1,approach,1.0,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-6424,reused,val,Monza,forward,C1,straight,0.6,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-6428,reused,val,Monza,forward,C1,straight,0.6,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-6431,strong yaw,val,Monza,forward,C1,straight,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-6461,reused,val,Monza,forward,C1,straight,0.65,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-6462,strong yaw,val,Monza,forward,C1,straight,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-6495,reused,val,Monza,forward,C1,straight,0.8,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-6526,reused,val,Monza,forward,C1,straight,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-6527,reused,val,Monza,forward,C1,straight,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-7961,reused,val,Monza,forward,C2,approach,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-7962,reused,val,Monza,forward,C2,approach,0.6,side,strong,1,both fail,tracking,1.0,0.0
+val-pushes-7994,reused,val,Monza,forward,C2,approach,0.65,side,strong,1,both fail,tracking,1.0,0.0
+val-pushes-7999,reused,val,Monza,forward,C2,approach,0.65,yaw,strong,-1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-8027,reused,val,Monza,forward,C2,approach,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-8029,reused,val,Monza,forward,C2,approach,0.8,yaw,moderate,-1,both fail,wall_collision,4.533333333333333,0.0
+val-pushes-8030,reused,val,Monza,forward,C2,approach,0.8,yaw,strong,1,RL causes failure,spin,1.0,1.0
+val-pushes-8057,reused,val,Monza,forward,C2,approach,1.0,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-8060,reused,val,Monza,forward,C2,approach,1.0,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-7450,reused,val,Monza,forward,C2,straight,0.6,side,strong,1,both fail,tracking,1.0,0.0
+val-pushes-7455,strong yaw,val,Monza,forward,C2,straight,0.6,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-7518,reused,val,Monza,forward,C2,straight,0.8,yaw,strong,1,RL causes failure,spin,1.0,1.0
+val-pushes-7549,reused,val,Monza,forward,C2,straight,1.0,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-7550,reused,val,Monza,forward,C2,straight,1.0,yaw,strong,1,RL causes failure,wall_collision,1.0,1.0
+val-pushes-8984,reused,val,Monza,forward,C3,approach,0.6,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-8986,reused,val,Monza,forward,C3,approach,0.6,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-8987,reused,val,Monza,forward,C3,approach,0.6,side,strong,-1,RL rescues,,3.933333333333333,0.0
+val-pushes-8990,strong yaw,val,Monza,forward,C3,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-9016,reused,val,Monza,forward,C3,approach,0.65,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-9021,reused,val,Monza,forward,C3,approach,0.65,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-9052,reused,val,Monza,forward,C3,approach,0.8,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-9054,strong yaw,val,Monza,forward,C3,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-9055,reused,val,Monza,forward,C3,approach,0.8,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-9084,reused,val,Monza,forward,C3,approach,1.0,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-9087,reused,val,Monza,forward,C3,approach,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-8473,reused,val,Monza,forward,C3,straight,0.6,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-8475,reused,val,Monza,forward,C3,straight,0.6,side,strong,-1,RL rescues,,3.933333333333333,0.0
+val-pushes-8478,strong yaw,val,Monza,forward,C3,straight,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-8510,reused,val,Monza,forward,C3,straight,0.65,yaw,strong,1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-8540,reused,val,Monza,forward,C3,straight,0.8,yaw,moderate,1,both fail,spin,4.533333333333333,0.0
+val-pushes-8572,reused,val,Monza,forward,C3,straight,1.0,yaw,moderate,1,RL causes failure,wall_collision,1.0,0.0
+val-pushes-8574,reused,val,Monza,forward,C3,straight,1.0,yaw,strong,1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-10008,reused,val,Monza,forward,C5,approach,0.6,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-10015,strong yaw,val,Monza,forward,C5,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-10047,strong yaw,val,Monza,forward,C5,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-10076,reused,val,Monza,forward,C5,approach,0.8,yaw,moderate,1,RL causes failure,spin,1.0,0.0
+val-pushes-10111,reused,val,Monza,forward,C5,approach,1.0,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-9503,strong yaw,val,Monza,forward,C5,straight,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-9532,reused,val,Monza,forward,C5,straight,0.65,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-9563,reused,val,Monza,forward,C5,straight,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-9564,reused,val,Monza,forward,C5,straight,0.8,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-9565,reused,val,Monza,forward,C5,straight,0.8,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-11032,reused,val,Monza,forward,C6,approach,0.6,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-11033,reused,val,Monza,forward,C6,approach,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-11036,reused,val,Monza,forward,C6,approach,0.6,yaw,moderate,1,both fail,wall_collision,4.533333333333333,0.0
+val-pushes-11038,strong yaw,val,Monza,forward,C6,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-11064,reused,val,Monza,forward,C6,approach,0.65,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-11070,strong yaw,val,Monza,forward,C6,approach,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-11097,reused,val,Monza,forward,C6,approach,0.8,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-11101,reused,val,Monza,forward,C6,approach,0.8,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-11102,strong yaw,val,Monza,forward,C6,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-11103,strong yaw,val,Monza,forward,C6,approach,0.8,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-10520,reused,val,Monza,forward,C6,straight,0.6,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-10523,reused,val,Monza,forward,C6,straight,0.6,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-10525,reused,val,Monza,forward,C6,straight,0.6,yaw,moderate,-1,RL causes failure,wall_collision,1.0,0.0
+val-pushes-10527,strong yaw,val,Monza,forward,C6,straight,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-10557,reused,val,Monza,forward,C6,straight,0.65,yaw,moderate,-1,RL causes failure,tracking,1.0,0.0
+val-pushes-10558,strong yaw,val,Monza,forward,C6,straight,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-10591,reused,val,Monza,forward,C6,straight,0.8,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-10616,reused,val,Monza,forward,C6,straight,1.0,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-10622,reused,val,Monza,forward,C6,straight,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-10623,reused,val,Monza,forward,C6,straight,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-12062,strong yaw,val,Oschersleben,forward,C1,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-12092,reused,val,Oschersleben,forward,C1,approach,0.65,yaw,moderate,1,RL causes failure,spin,1.0,0.0
+val-pushes-12122,reused,val,Oschersleben,forward,C1,approach,0.8,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-12127,strong yaw,val,Oschersleben,forward,C1,approach,0.8,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-12159,reused,val,Oschersleben,forward,C1,approach,1.0,yaw,strong,-1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-11548,reused,val,Oschersleben,forward,C1,straight,0.6,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-11549,reused,val,Oschersleben,forward,C1,straight,0.6,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-11550,strong yaw,val,Oschersleben,forward,C1,straight,0.6,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-11551,strong yaw,val,Oschersleben,forward,C1,straight,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-11615,reused,val,Oschersleben,forward,C1,straight,0.8,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-11646,reused,val,Oschersleben,forward,C1,straight,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-11647,reused,val,Oschersleben,forward,C1,straight,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-13080,reused,val,Oschersleben,forward,C3,approach,0.6,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-13150,reused,val,Oschersleben,forward,C3,approach,0.8,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-13183,strong yaw,val,Oschersleben,forward,C3,approach,1.0,yaw,strong,-1,both fail,tracking,0.0,2.0923076923076924
+val-pushes-12575,reused,val,Oschersleben,forward,C3,straight,0.6,yaw,strong,-1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-12604,reused,val,Oschersleben,forward,C3,straight,0.65,yaw,moderate,1,RL causes failure,spin,1.0,0.0
+val-pushes-12607,reused,val,Oschersleben,forward,C3,straight,0.65,yaw,strong,-1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-12634,reused,val,Oschersleben,forward,C3,straight,0.8,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-12636,reused,val,Oschersleben,forward,C3,straight,0.8,yaw,moderate,1,RL causes failure,off_track,1.0,0.0
+val-pushes-12638,reused,val,Oschersleben,forward,C3,straight,0.8,yaw,strong,1,RL causes failure,off_track,1.0,1.0
+val-pushes-12668,reused,val,Oschersleben,forward,C3,straight,1.0,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-12669,reused,val,Oschersleben,forward,C3,straight,1.0,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-12670,reused,val,Oschersleben,forward,C3,straight,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-14105,reused,val,Oschersleben,forward,C5,approach,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-14106,reused,val,Oschersleben,forward,C5,approach,0.6,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-14138,reused,val,Oschersleben,forward,C5,approach,0.65,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-14142,reused,val,Oschersleben,forward,C5,approach,0.65,yaw,strong,1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-14170,reused,val,Oschersleben,forward,C5,approach,0.8,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-14172,reused,val,Oschersleben,forward,C5,approach,0.8,yaw,moderate,1,RL causes failure,off_track,1.0,0.0
+val-pushes-14174,strong yaw,val,Oschersleben,forward,C5,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-13592,reused,val,Oschersleben,forward,C5,straight,0.6,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-13593,reused,val,Oschersleben,forward,C5,straight,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-13594,reused,val,Oschersleben,forward,C5,straight,0.6,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-13596,reused,val,Oschersleben,forward,C5,straight,0.6,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-13626,reused,val,Oschersleben,forward,C5,straight,0.65,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-13630,strong yaw,val,Oschersleben,forward,C5,straight,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-13631,strong yaw,val,Oschersleben,forward,C5,straight,0.65,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-13662,reused,val,Oschersleben,forward,C5,straight,0.8,yaw,strong,1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-13663,reused,val,Oschersleben,forward,C5,straight,0.8,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-15132,reused,val,Sakhir,forward,C1,approach,0.6,yaw,moderate,1,both fail,wall_collision,4.533333333333333,0.0
+val-pushes-15165,reused,val,Sakhir,forward,C1,approach,0.65,yaw,moderate,-1,both fail,spin,4.533333333333333,0.0
+val-pushes-15166,strong yaw,val,Sakhir,forward,C1,approach,0.65,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-15167,strong yaw,val,Sakhir,forward,C1,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-15195,reused,val,Sakhir,forward,C1,approach,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-15196,reused,val,Sakhir,forward,C1,approach,0.8,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-15198,reused,val,Sakhir,forward,C1,approach,0.8,yaw,strong,1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-15230,reused,val,Sakhir,forward,C1,approach,1.0,yaw,strong,1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-14621,reused,val,Sakhir,forward,C1,straight,0.6,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-14650,reused,val,Sakhir,forward,C1,straight,0.65,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-14654,strong yaw,val,Sakhir,forward,C1,straight,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-14655,reused,val,Sakhir,forward,C1,straight,0.65,yaw,strong,-1,both fail,tracking,9.066666666666666,2.0923076923076924
+val-pushes-14681,reused,val,Sakhir,forward,C1,straight,0.8,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-14686,reused,val,Sakhir,forward,C1,straight,0.8,yaw,strong,1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-14687,reused,val,Sakhir,forward,C1,straight,0.8,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-14713,reused,val,Sakhir,forward,C1,straight,1.0,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-14714,reused,val,Sakhir,forward,C1,straight,1.0,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-16157,reused,val,Sakhir,forward,C2,approach,0.6,yaw,moderate,-1,both fail,wall_collision,4.533333333333333,0.0
+val-pushes-16158,strong yaw,val,Sakhir,forward,C2,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-16186,reused,val,Sakhir,forward,C2,approach,0.65,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-16187,reused,val,Sakhir,forward,C2,approach,0.65,side,strong,-1,RL rescues,,3.933333333333333,0.0
+val-pushes-16188,reused,val,Sakhir,forward,C2,approach,0.65,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-16222,strong yaw,val,Sakhir,forward,C2,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-16254,reused,val,Sakhir,forward,C2,approach,1.0,yaw,strong,1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-15642,reused,val,Sakhir,forward,C2,straight,0.6,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-15646,strong yaw,val,Sakhir,forward,C2,straight,0.6,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-15673,reused,val,Sakhir,forward,C2,straight,0.65,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-15676,reused,val,Sakhir,forward,C2,straight,0.65,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-15707,reused,val,Sakhir,forward,C2,straight,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-15738,reused,val,Sakhir,forward,C2,straight,1.0,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-15742,reused,val,Sakhir,forward,C2,straight,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-17176,reused,val,Sakhir,forward,C5,approach,0.6,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-17177,reused,val,Sakhir,forward,C5,approach,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-17178,reused,val,Sakhir,forward,C5,approach,0.6,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-17181,reused,val,Sakhir,forward,C5,approach,0.6,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-17182,strong yaw,val,Sakhir,forward,C5,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-17183,strong yaw,val,Sakhir,forward,C5,approach,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-17211,reused,val,Sakhir,forward,C5,approach,0.65,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-17213,reused,val,Sakhir,forward,C5,approach,0.65,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-17214,strong yaw,val,Sakhir,forward,C5,approach,0.65,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-17215,reused,val,Sakhir,forward,C5,approach,0.65,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-17246,strong yaw,val,Sakhir,forward,C5,approach,0.8,yaw,strong,1,both fail,tracking,0.0,2.0923076923076924
+val-pushes-17247,reused,val,Sakhir,forward,C5,approach,0.8,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-16665,reused,val,Sakhir,forward,C5,straight,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-16669,reused,val,Sakhir,forward,C5,straight,0.6,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-16670,strong yaw,val,Sakhir,forward,C5,straight,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-16700,reused,val,Sakhir,forward,C5,straight,0.65,yaw,moderate,1,both fail,spin,4.533333333333333,0.0
+val-pushes-16702,strong yaw,val,Sakhir,forward,C5,straight,0.65,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-16703,reused,val,Sakhir,forward,C5,straight,0.65,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-16735,reused,val,Sakhir,forward,C5,straight,0.8,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-16766,reused,val,Sakhir,forward,C5,straight,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-18207,strong yaw,val,Sakhir,forward,C6,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-18236,reused,val,Sakhir,forward,C6,approach,0.65,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-18238,strong yaw,val,Sakhir,forward,C6,approach,0.65,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-18239,strong yaw,val,Sakhir,forward,C6,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-18271,reused,val,Sakhir,forward,C6,approach,0.8,yaw,strong,-1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-17690,reused,val,Sakhir,forward,C6,straight,0.6,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-17691,reused,val,Sakhir,forward,C6,straight,0.6,side,strong,-1,RL rescues,,3.933333333333333,0.0
+val-pushes-17694,reused,val,Sakhir,forward,C6,straight,0.6,yaw,strong,1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-17720,reused,val,Sakhir,forward,C6,straight,0.65,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-17725,reused,val,Sakhir,forward,C6,straight,0.65,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-17790,reused,val,Sakhir,forward,C6,straight,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-17791,reused,val,Sakhir,forward,C6,straight,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-19227,reused,val,Sakhir,forward,C9,approach,0.6,side,strong,-1,RL rescues,,3.933333333333333,0.0
+val-pushes-19262,reused,val,Sakhir,forward,C9,approach,0.65,yaw,strong,1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-19263,reused,val,Sakhir,forward,C9,approach,0.65,yaw,strong,-1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-19294,strong yaw,val,Sakhir,forward,C9,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-19295,reused,val,Sakhir,forward,C9,approach,0.8,yaw,strong,-1,both fail,tracking,9.066666666666666,2.0923076923076924
+val-pushes-19327,reused,val,Sakhir,forward,C9,approach,1.0,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-18715,reused,val,Sakhir,forward,C9,straight,0.6,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-18716,reused,val,Sakhir,forward,C9,straight,0.6,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-18718,strong yaw,val,Sakhir,forward,C9,straight,0.6,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-18748,reused,val,Sakhir,forward,C9,straight,0.65,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-18750,strong yaw,val,Sakhir,forward,C9,straight,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-18751,reused,val,Sakhir,forward,C9,straight,0.65,yaw,strong,-1,both fail,tracking,9.066666666666666,2.0923076923076924
+val-pushes-18778,reused,val,Sakhir,forward,C9,straight,0.8,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-18782,reused,val,Sakhir,forward,C9,straight,0.8,yaw,strong,1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-20251,reused,val,Spa,forward,C1,approach,0.6,side,strong,-1,RL rescues,,3.933333333333333,0.0
+val-pushes-20253,reused,val,Spa,forward,C1,approach,0.6,yaw,moderate,-1,both fail,spin,4.533333333333333,0.0
+val-pushes-20254,strong yaw,val,Spa,forward,C1,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-20286,reused,val,Spa,forward,C1,approach,0.65,yaw,strong,1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-20316,reused,val,Spa,forward,C1,approach,0.8,yaw,moderate,1,RL causes failure,tracking,1.0,0.0
+val-pushes-20319,reused,val,Spa,forward,C1,approach,0.8,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-20348,reused,val,Spa,forward,C1,approach,1.0,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-20350,reused,val,Spa,forward,C1,approach,1.0,yaw,strong,1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-20351,reused,val,Spa,forward,C1,approach,1.0,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-19736,reused,val,Spa,forward,C1,straight,0.6,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-19737,reused,val,Spa,forward,C1,straight,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-19739,reused,val,Spa,forward,C1,straight,0.6,side,strong,-1,RL rescues,,3.933333333333333,0.0
+val-pushes-19742,strong yaw,val,Spa,forward,C1,straight,0.6,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-19772,reused,val,Spa,forward,C1,straight,0.65,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-19773,reused,val,Spa,forward,C1,straight,0.65,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-19774,reused,val,Spa,forward,C1,straight,0.65,yaw,strong,1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-19803,reused,val,Spa,forward,C1,straight,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-19805,reused,val,Spa,forward,C1,straight,0.8,yaw,moderate,-1,RL causes failure,spin,1.0,0.0
+val-pushes-19806,reused,val,Spa,forward,C1,straight,0.8,yaw,strong,1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-19807,reused,val,Spa,forward,C1,straight,0.8,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-19837,reused,val,Spa,forward,C1,straight,1.0,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-21274,reused,val,Spa,forward,C2,approach,0.6,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-21278,strong yaw,val,Spa,forward,C2,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-21308,reused,val,Spa,forward,C2,approach,0.65,yaw,moderate,1,both fail,wall_collision,4.533333333333333,0.0
+val-pushes-21310,reused,val,Spa,forward,C2,approach,0.65,yaw,strong,1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-21339,reused,val,Spa,forward,C2,approach,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-21340,reused,val,Spa,forward,C2,approach,0.8,yaw,moderate,1,both fail,off_track,4.533333333333333,0.0
+val-pushes-21341,reused,val,Spa,forward,C2,approach,0.8,yaw,moderate,-1,RL causes failure,spin,1.0,0.0
+val-pushes-21368,reused,val,Spa,forward,C2,approach,1.0,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-20796,reused,val,Spa,forward,C2,straight,0.65,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-20798,strong yaw,val,Spa,forward,C2,straight,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-20799,strong yaw,val,Spa,forward,C2,straight,0.65,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-20830,reused,val,Spa,forward,C2,straight,0.8,yaw,strong,1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-20860,reused,val,Spa,forward,C2,straight,1.0,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-20861,reused,val,Spa,forward,C2,straight,1.0,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-20862,reused,val,Spa,forward,C2,straight,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-20863,reused,val,Spa,forward,C2,straight,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-22298,reused,val,Spa,forward,C6,approach,0.6,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-22303,reused,val,Spa,forward,C6,approach,0.6,yaw,strong,-1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-22332,reused,val,Spa,forward,C6,approach,0.65,yaw,moderate,1,both fail,spin,4.533333333333333,0.0
+val-pushes-22333,reused,val,Spa,forward,C6,approach,0.65,yaw,moderate,-1,both fail,wall_collision,4.533333333333333,0.0
+val-pushes-22335,strong yaw,val,Spa,forward,C6,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-22360,reused,val,Spa,forward,C6,approach,0.8,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-22364,reused,val,Spa,forward,C6,approach,0.8,yaw,moderate,1,RL causes failure,off_track,1.0,0.0
+val-pushes-22365,reused,val,Spa,forward,C6,approach,0.8,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-22367,strong yaw,val,Spa,forward,C6,approach,0.8,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-21785,reused,val,Spa,forward,C6,straight,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-21789,reused,val,Spa,forward,C6,straight,0.6,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-21790,strong yaw,val,Spa,forward,C6,straight,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-21791,reused,val,Spa,forward,C6,straight,0.6,yaw,strong,-1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-21823,reused,val,Spa,forward,C6,straight,0.65,yaw,strong,-1,both fail,wall_collision,9.066666666666666,2.0923076923076924
+val-pushes-21851,reused,val,Spa,forward,C6,straight,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-21854,strong yaw,val,Spa,forward,C6,straight,0.8,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-21855,reused,val,Spa,forward,C6,straight,0.8,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-21886,reused,val,Spa,forward,C6,straight,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-23320,reused,val,Spa,forward,C7,approach,0.6,side,moderate,1,RL rescues,,2.3333333333333335,0.0
+val-pushes-23322,reused,val,Spa,forward,C7,approach,0.6,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-23324,reused,val,Spa,forward,C7,approach,0.6,yaw,moderate,1,both fail,spin,4.533333333333333,0.0
+val-pushes-23326,strong yaw,val,Spa,forward,C7,approach,0.6,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-23357,reused,val,Spa,forward,C7,approach,0.65,yaw,moderate,-1,both fail,wall_collision,4.533333333333333,0.0
+val-pushes-23358,strong yaw,val,Spa,forward,C7,approach,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-23359,strong yaw,val,Spa,forward,C7,approach,0.65,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-23387,reused,val,Spa,forward,C7,approach,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-23388,reused,val,Spa,forward,C7,approach,0.8,yaw,moderate,1,both fail,spin,4.533333333333333,0.0
+val-pushes-23390,strong yaw,val,Spa,forward,C7,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-23391,strong yaw,val,Spa,forward,C7,approach,0.8,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-23421,reused,val,Spa,forward,C7,approach,1.0,yaw,moderate,-1,RL causes failure,off_track,1.0,0.0
+val-pushes-23422,strong yaw,val,Spa,forward,C7,approach,1.0,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-23423,reused,val,Spa,forward,C7,approach,1.0,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-22808,reused,val,Spa,forward,C7,straight,0.6,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-22809,reused,val,Spa,forward,C7,straight,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-22814,strong yaw,val,Spa,forward,C7,straight,0.6,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-22844,reused,val,Spa,forward,C7,straight,0.65,yaw,moderate,1,both fail,spin,4.533333333333333,0.0
+val-pushes-22879,reused,val,Spa,forward,C7,straight,0.8,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-22908,reused,val,Spa,forward,C7,straight,1.0,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-24345,reused,val,Spa,forward,C9,approach,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-24349,reused,val,Spa,forward,C9,approach,0.6,yaw,moderate,-1,both fail,spin,4.533333333333333,0.0
+val-pushes-24350,strong yaw,val,Spa,forward,C9,approach,0.6,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-24351,strong yaw,val,Spa,forward,C9,approach,0.6,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-24414,strong yaw,val,Spa,forward,C9,approach,0.8,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-24415,strong yaw,val,Spa,forward,C9,approach,0.8,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-23835,reused,val,Spa,forward,C9,straight,0.6,side,strong,-1,both fail,wall_collision,1.0,0.0
+val-pushes-23838,reused,val,Spa,forward,C9,straight,0.6,yaw,strong,1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-23839,reused,val,Spa,forward,C9,straight,0.6,yaw,strong,-1,RL causes failure,tracking,1.0,1.0
+val-pushes-23864,reused,val,Spa,forward,C9,straight,0.65,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-23867,reused,val,Spa,forward,C9,straight,0.65,side,strong,-1,both fail,wall_collision,1.0,0.0
+val-pushes-23871,reused,val,Spa,forward,C9,straight,0.65,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-23901,reused,val,Spa,forward,C9,straight,0.8,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-23902,strong yaw,val,Spa,forward,C9,straight,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-23930,reused,val,Spa,forward,C9,straight,1.0,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-23933,reused,val,Spa,forward,C9,straight,1.0,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-25405,reused,val,Zandvoort,forward,C1,approach,0.65,yaw,moderate,-1,both fail,spin,4.533333333333333,0.0
+val-pushes-25406,strong yaw,val,Zandvoort,forward,C1,approach,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-25433,reused,val,Zandvoort,forward,C1,approach,0.8,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-25435,reused,val,Zandvoort,forward,C1,approach,0.8,side,strong,-1,both succeed,,10.033333333333333,0.0
+val-pushes-25436,reused,val,Zandvoort,forward,C1,approach,0.8,yaw,moderate,1,RL causes failure,tracking,1.0,0.0
+val-pushes-25438,strong yaw,val,Zandvoort,forward,C1,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-25439,strong yaw,val,Zandvoort,forward,C1,approach,0.8,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-24860,reused,val,Zandvoort,forward,C1,straight,0.6,yaw,moderate,1,RL rescues,,2.466666666666667,0.0
+val-pushes-24861,reused,val,Zandvoort,forward,C1,straight,0.6,yaw,moderate,-1,RL rescues,,2.466666666666667,0.0
+val-pushes-24863,strong yaw,val,Zandvoort,forward,C1,straight,0.6,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-24922,reused,val,Zandvoort,forward,C1,straight,0.8,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-24927,reused,val,Zandvoort,forward,C1,straight,0.8,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-24956,reused,val,Zandvoort,forward,C1,straight,1.0,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-24958,reused,val,Zandvoort,forward,C1,straight,1.0,yaw,strong,1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-24959,reused,val,Zandvoort,forward,C1,straight,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-26393,reused,val,Zandvoort,forward,C3,approach,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-26394,reused,val,Zandvoort,forward,C3,approach,0.6,side,strong,1,both fail,wall_collision,1.0,0.0
+val-pushes-26397,reused,val,Zandvoort,forward,C3,approach,0.6,yaw,moderate,-1,both fail,spin,4.533333333333333,0.0
+val-pushes-26398,strong yaw,val,Zandvoort,forward,C3,approach,0.6,yaw,strong,1,both fail,spin,0.0,2.0923076923076924
+val-pushes-26424,reused,val,Zandvoort,forward,C3,approach,0.65,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-26426,reused,val,Zandvoort,forward,C3,approach,0.65,side,strong,1,both fail,wall_collision,1.0,0.0
+val-pushes-26460,reused,val,Zandvoort,forward,C3,approach,0.8,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-26462,reused,val,Zandvoort,forward,C3,approach,0.8,yaw,strong,1,RL causes failure,off_track,1.0,1.0
+val-pushes-26489,reused,val,Zandvoort,forward,C3,approach,1.0,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-26490,reused,val,Zandvoort,forward,C3,approach,1.0,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-26495,strong yaw,val,Zandvoort,forward,C3,approach,1.0,yaw,strong,-1,both fail,off_track,0.0,2.0923076923076924
+val-pushes-25883,reused,val,Zandvoort,forward,C3,straight,0.6,side,strong,-1,both fail,off_track,1.0,0.0
+val-pushes-25887,reused,val,Zandvoort,forward,C3,straight,0.6,yaw,strong,-1,RL rescues,,2.566666666666667,2.566666666666667
+val-pushes-25915,reused,val,Zandvoort,forward,C3,straight,0.65,side,strong,-1,both fail,off_track,1.0,0.0
+val-pushes-25949,reused,val,Zandvoort,forward,C3,straight,0.8,yaw,moderate,-1,both succeed,,6.533333333333333,0.0
+val-pushes-25980,reused,val,Zandvoort,forward,C3,straight,1.0,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-25983,reused,val,Zandvoort,forward,C3,straight,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-27417,reused,val,Zandvoort,forward,C6,approach,0.6,side,moderate,-1,RL rescues,,2.3333333333333335,0.0
+val-pushes-27418,reused,val,Zandvoort,forward,C6,approach,0.6,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-27422,reused,val,Zandvoort,forward,C6,approach,0.6,yaw,strong,1,both fail,spin,9.066666666666666,2.0923076923076924
+val-pushes-27450,reused,val,Zandvoort,forward,C6,approach,0.65,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-27455,strong yaw,val,Zandvoort,forward,C6,approach,0.65,yaw,strong,-1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-27480,reused,val,Zandvoort,forward,C6,approach,0.8,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-27486,strong yaw,val,Zandvoort,forward,C6,approach,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-27513,reused,val,Zandvoort,forward,C6,approach,1.0,side,moderate,-1,both succeed,,12.066666666666666,0.0
+val-pushes-27514,reused,val,Zandvoort,forward,C6,approach,1.0,side,strong,1,both succeed,,10.033333333333333,0.0
+val-pushes-27516,reused,val,Zandvoort,forward,C6,approach,1.0,yaw,moderate,1,both succeed,,6.533333333333333,0.0
+val-pushes-27519,reused,val,Zandvoort,forward,C6,approach,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-26907,reused,val,Zandvoort,forward,C6,straight,0.6,side,strong,-1,RL rescues,,3.933333333333333,0.0
+val-pushes-26938,reused,val,Zandvoort,forward,C6,straight,0.65,side,strong,1,RL rescues,,3.933333333333333,0.0
+val-pushes-26942,strong yaw,val,Zandvoort,forward,C6,straight,0.65,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-26943,strong yaw,val,Zandvoort,forward,C6,straight,0.65,yaw,strong,-1,both fail,spin,0.0,2.0923076923076924
+val-pushes-26974,strong yaw,val,Zandvoort,forward,C6,straight,0.8,yaw,strong,1,both fail,wall_collision,0.0,2.0923076923076924
+val-pushes-26975,reused,val,Zandvoort,forward,C6,straight,0.8,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
+val-pushes-27000,reused,val,Zandvoort,forward,C6,straight,1.0,side,moderate,1,both succeed,,12.066666666666666,0.0
+val-pushes-27007,reused,val,Zandvoort,forward,C6,straight,1.0,yaw,strong,-1,both succeed,,2.3666666666666667,2.3666666666666667
