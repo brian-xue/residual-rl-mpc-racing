@@ -1,0 +1,18 @@
+{
+ "part": "val",
+ "git": {
+  "commit": "82d72664cbcfa5633f9ae7dcd7aed540a2a95dd5",
+  "modified": true
+ },
+ "protocol": "3674aafba7ca9be9f153316af378b13e6efad5fd2b9bae6a8d7a7c89f4714ce8",
+ "cases": 451,
+ "runs": 18491,
+ "too_late": 0,
+ "not_same_before_the_branch": 0,
+ "not_as_undisturbed_at_the_onset": 0,
+ "largest_difference_to_saved_row": 4.47416530853809e-09,
+ "seconds": 2709,
+ "workers": 3,
+ "solver": "pilot.fastmpc",
+ "finished": "2026-12-26T03:35:11"
+}
