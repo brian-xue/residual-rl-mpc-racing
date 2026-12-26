@@ -1,6 +1,6 @@
 # Phase IV-A: when does the learned residual help, and when does it hurt?
 
-**Status: analysis complete, 26 December 2026. Phase IV-B, switching the residual off or down after a push, is not justified by it.** [In short](#in-short), [recommendation](#recommendation). [In short](#in-short), [recommendation](#recommendation). [In short](#in-short), [recommendation](#recommendation). [In short](#in-short), [recommendation](#recommendation). [In short](#in-short), [recommendation](#recommendation).
+**Status: analysis complete, 26 December 2026. Phase IV-B, switching the residual off or down after a push, is not justified by it.** [In short](#in-short), [recommendation](#recommendation).
 
 The controller of Phases I and II is SlipMPC plus a learned steering correction, the residual. [Phase II](phase2_summary.md) ended with a configuration in which the residual saves many cars and loses a few. This step looks at both kinds, with the [branches of Phase III](console.md#branches): the same run, driven again to the last bit up to some moment, and then with another residual. It asks whether a later controller that switches the residual off or down at the right moment, **Phase IV-B**, would be worth building.
 
@@ -209,6 +209,14 @@ All pushes, seed 2, changed 0.1 s after the push begins. The upper five options 
 
 There are about three times as many safe pushes as failed ones, so a small share of them outweighs a larger share of the failed.
 
+**Disturbed starts in this part are P2-raw and P2-screened together, each draw once.** The two sets share most of their draws, and P2-screened replaces those that fail its [fixed-action screen](phase2_benchmark.md). The table of the pairs above shows P2-raw alone, so the numbers from here on are slightly larger:
+
+| Disturbed starts, all seeds | Draws per seed: raw / screened / together | RL rescues: raw / together | RL causes failure: raw / together | Both fail: raw / together |
+| --- | --- | --- | --- | --- |
+| Development | 400 / 400 / 433 | 53 / 53 | 4 / 4 | 19 / 19 |
+| Validation | 600 / 600 / 632 | 68 / 74 | 8 / 9 | 19 / 19 |
+| Historical final test | 1,400 / 1,400 / 1,440 | 211 / 215 | 12 / 12 | 62 / 67 |
+
 **By group of the saved runs** (validation, all seeds, driven cases that are safe after the change):
 
 | Group in the saved runs | As it was | Off | Half | Seed 0 | Seed 1 | Seed 2 | Nudge left | Nudge right |
@@ -217,8 +225,8 @@ There are about three times as many safe pushes as failed ones, so a small share
 | Pushes: RL rescues | 216/216 | 53/216 | 162/216 | 115/168 | 122/168 | 78/96 | 189/216 | 197/216 |
 | Pushes: both fail | 0/169 | 18/169 | 24/169 | 14/121 | 19/121 | 51/96 | 25/169 | 9/169 |
 | Pushes: both succeed | 216/216 | 214/216 | 215/216 | 147/168 | 163/168 | 90/96 | 204/216 | 198/216 |
-| Disturbed starts: RL causes failure | 0/9 | 9/9 | 4/9 | 3/6 | 1/4 | 8/8 | 1/9 | 1/9 |
-| Disturbed starts: RL rescues | 74/74 | 0/74 | 56/74 | 45/50 | 45/50 | 46/48 | 72/74 | 71/74 |
+| Disturbed starts, raw and screened: RL causes failure | 0/9 | 9/9 | 4/9 | 3/6 | 1/4 | 8/8 | 1/9 | 1/9 |
+| Disturbed starts, raw and screened: RL rescues | 74/74 | 0/74 | 56/74 | 45/50 | 45/50 | 46/48 | 72/74 | 71/74 |
 
 - What the saved runs only suggest holds for more than half of these pushes: from the same state, the car is safe without the residual. Switched off at the *begin* of the push, that is so in 80 of 123 on the development and 65 of 116 on the validation tracks. In the others, the state in which the car arrives matters as well.
 - Another seed is not a safe exchange. Seed 2 saves the most of what the others lose, but the others lose much of what seed 2 holds.
@@ -236,7 +244,7 @@ Close to a failure, off loses about twice as many safe runs as it saves failed o
 
 **Laps.** Two seconds before the first violation, off saves 2 of the 25 failed laps on the validation tracks and none of 6 on the development tracks. Nearly all of these laps are at friction 0.55. Off there also loses 22 of 25 of the laps that another seed gets through at the same place, and seed 2, taken over at that moment, gets through 20 of the 22 laps that another seed and SlipMPC both lose.
 
-**Historical final test** (description only). Off at the start is SlipMPC alone. So for disturbed starts it only gives back what the pairs say: it saves the 12 that the residual loses and loses the 215 that it rescues. Half keeps 178 of those 215 and saves 5 of the 12. Of the 67 that fail with the residual and without it, half saves 5, and seed 2 saves 45 of the 58 that belong to the other seeds. Of the 41 failed laps, 35 at friction 0.55, off saves 7 two seconds before the first violation and loses 18 of 32 matching laps. The two laps at SaoPaulo and YasMarina that Phase III had shown are among them.
+**Historical final test** (description only). Off at the start is SlipMPC alone. So for disturbed starts, raw and screened together, it only gives back what the pairs say: it saves the 12 that the residual loses and loses the 215 that it rescues. Half keeps 178 of those 215 and saves 5 of the 12. Of the 67 that fail with the residual and without it, half saves 5, and seed 2 saves 45 of the 58 that belong to the other seeds. Of the 41 failed laps, 35 at friction 0.55, off saves 7 two seconds before the first violation and loses 18 of 32 matching laps. The two laps at SaoPaulo and YasMarina that Phase III had shown are among them.
 
 ### Helpful and harmful
 
