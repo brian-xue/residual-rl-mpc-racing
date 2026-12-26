@@ -7,8 +7,9 @@ name: checks
 # - released-policies: the three Phase I policies of the release v1.0.0 are downloaded, their SHA-256 are compared, and everything that
 #   needs them is tested: the packaged controller, the saved failures of Phase II, branches, pushes and saved experiments. No skipped test
 #   is accepted there. On macOS arm64 too, because the results were saved there. GitHub's processor still rounds the policy network in another
-#   way than the one that saved them, so the saved numbers come out within a thousandth and not with every digit (CLOSE in
-#   pilot/session/cases.py). The log says how many do and how large the differences are. Another ending is a failure.
+#   way than the one that saved them, so the saved values come out within a thousandth and not with every digit (CLOSE in
+#   pilot/session/cases.py). The log says how many do and how large the differences are. Another outcome or safety verdict is a failure.
+#   Phase II saved no trajectories of these runs, so none are compared.
 # - install-without-rust: the project installs without a Rust toolchain (uv sync --no-group rust) and a
 #   `kernel: rust` lap falls back to the Python loop.
 #

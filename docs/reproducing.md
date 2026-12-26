@@ -72,7 +72,7 @@ The [debugging console](console.md) shows a run on a page in the browser: track,
 uv run python -m pilot.console
 ```
 
-This checks on your computer that the demo cases and their branches come out the same (about 10 s). Cases whose policy file is missing are skipped, and it says so:
+This checks on your computer that the demo cases end as they were saved, and that branches without a change are the same to the last bit (about 10 s). Cases whose policy file is missing are skipped, and it says so:
 
 ```bash
 uv run python -m pilot.session
@@ -211,4 +211,4 @@ The exact commands of each study are at the end of its report. Those for the uns
 
 On an Apple M4 under macOS, with the original local policies: every command above except the training commands and a download from a real address. CI does that one, from the release. `pilot.sim_checks`, `pilot.kernel_check` and `pilot.eval_residual` with a committed checkpoint were run as well. The training commands were **not** rerun.
 
-The commands for the Phase II configuration and the analysis of its final evaluation were run on 25 December. From the published runs, the analysis gives the same 18 tables again. The evaluation itself was driven once and not repeated as a whole. 14 of its laps were, with the same results. For the debugging console, all 5,684 failed runs of the evaluation were driven again on the same computer, 4,802 of them after a push. Every compared value came out the same. On GitHub's Mac a sample ended in the same way, with [small differences](phase3_summary.md#on-another-computer).
+The commands for the Phase II configuration and the analysis of its final evaluation were run on 25 December. From the published runs, the analysis gives the same 18 tables again. The evaluation itself was driven once and not repeated as a whole. 14 of its laps were, with the same results. For the debugging console, all 5,684 failed runs of the evaluation were driven again on the same computer, 4,802 of them after a push. Each ended as it was saved, with the same outcome, safety verdict and other values. Their trajectories had not been saved and could not be compared. On GitHub's Mac a sample ended in the same way, with [small differences](phase3_summary.md#on-another-computer).

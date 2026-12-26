@@ -24,7 +24,7 @@ Any tool that reads CSV and JSON can use them. Numbers survive saving and loadin
 | `columns` | group, unit and meaning of every column |
 | `privileged` | the true friction coefficient, and which fields are simulator-only |
 | `source`, `versions` | git commit, whether files were modified, package versions |
-| `session` | only in laps saved by the [debugging console](console.md): the setup with its pushes, and what a branch changed. With it the console can open the lap again, also that of a branch |
+| `session` | only in laps saved by the [debugging console](console.md): the setup with its pushes, what a branch changed, and the first broken rule of a safe run with its time. With it the console can open the lap again, also that of a branch |
 
 ## Columns
 
