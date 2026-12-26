@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control console</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11L13 8z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></symbol>
+  <symbol id="i-reverse" viewBox="0 0 16 16"><path d="M12 2.5v11L3 8z" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M3 2.5h2v11H3zM13 2.5v11L6 8z" fill="currentColor"/></symbol>
+  <symbol id="i-step" viewBox="0 0 16 16"><path d="M11 2.5h2v11h-2zM3 2.5v11L10 8z" fill="currentColor"/></symbol>
+  <symbol id="i-start" viewBox="0 0 16 16"><path d="M1.5 2.5h1.8v11H1.5zM9 2.5v11L4 8zM14.5 2.5v11L9.5 8z" fill="currentColor"/></symbol>
+  <symbol id="i-end" viewBox="0 0 16 16"><path d="M12.7 2.5h1.8v11h-1.8zM7 2.5v11L12 8zM1.5 2.5v11L6.5 8z" fill="currentColor"/></symbol>
+  <symbol id="i-good" viewBox="0 0 16 16"><path d="M3 8.5l3.3 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-critical" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 16 16"><path d="M8 2.2l6.3 11.3H1.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.3v3.5M8 11.2v1.3" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-note" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4M8 4.5v1.5" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-none" viewBox="0 0 16 16"><path d="M4 8h8" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-busy" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.5" cy="8" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 16 16"><path d="M4 2v12M4 10c0-3.5 7-2 7-6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="11" cy="3.5" r="1.7" fill="currentColor"/></symbol>
+</svg>
+
+<header id="top">
+  <button id="menu" class="plain" aria-label="Runs and setup" aria-expanded="false" aria-controls="side"></button>
+  <strong class="brand">Control console</strong>
+  <h1 id="name">No run yet</h1>
+  <span id="badges"></span>
+  <span class="grow"></span>
+  <button id="again" title="Drives the whole run once more from its start and compares every number to the last bit" disabled>Check reproduction</button>
+  <button id="save" title="Writes a telemetry file to runs/console/" disabled>Save run</button>
+  <button id="keys" class="plain" aria-label="Keyboard shortcuts">?</button>
+</header>
+
+<aside id="side" aria-label="Runs and setup">
+  <section>
+    <h2>Runs</h2>
+    <ul id="runs"></ul>
+    <p id="no-runs" class="quiet">Load a failure or start a run.</p>
+  </section>
+  <section>
+    <h2>Saved failures</h2>
+    <div id="demo" class="stack"></div>
+    <button id="all-cases">All saved failures…</button>
+  </section>
+  <section>
+    <h2>Experiments</h2>
+    <form id="experiment" autocomplete="off">
+      <input name="name" maxlength="80" placeholder="name" aria-label="Name of the experiment" required>
+      <button title="Writes the run that is shown, what it was branched from and all other branches to one file in runs/console/" disabled>Save with branches</button>
+    </form>
+    <div id="experiments" class="stack"></div>
+  </section>
+  <section>
+    <h2>New run</h2>
+    <p id="own" class="quiet" hidden></p>
+    <form id="setup" autocomplete="off">
+      <label>Track <select name="track"></select></label>
+      <label>Direction <select name="direction"></select></label>
+      <label>Line <select name="line"></select></label>
+      <label>Speed profile <select name="plan"></select></label>
+      <label>Friction <span class="pair"><select name="mu"></select><input name="mu_other" type="number" min="0.3" max="1.5" step="0.01" value="0.7" aria-label="Friction, of nominal" hidden></span></label>
+      <label>Controller <select name="controller"></select></label>
+      <label>RL seed <select name="seed"></select></label>
+      <label>Start <select name="start"></select></label>
+      <details id="where">
+        <summary>Start and length</summary>
+        <label>Start at [m] <input name="start_s" type="number" min="0" step="any" placeholder="standard start"></label>
+        <label>Lateral offset [m] <input name="ey0" type="number" min="-1" max="1" step="any" placeholder="0"></label>
+        <label>Heading offset [rad] <input name="epsi0" type="number" min="-1" max="1" step="any" placeholder="0"></label>
+        <label>Speed offset [m/s] <input name="dv0" type="number" min="-5" max="5" step="any" placeholder="0"></label>
+        <label>Stop after [s] <input name="duration" type="number" min="0.05" step="any" placeholder="no limit"></label>
+        <label>Drive [m] <input name="goal_m" type="number" min="1" step="any" placeholder="one lap"></label>
+      </details>
+      <details id="push">
+        <summary>Push from outside</summary>
+        <label>Side force [N] <input name="force" type="number" step="any" placeholder="0, left is +"></label>
+        <label>Yaw moment [N m] <input name="moment" type="number" step="any" placeholder="0, left turn is +"></label>
+        <label>Begins at <span class="pair"><input name="push_at" type="number" min="0" step="0.05" aria-label="Begin of the push" required><select name="push_unit" aria-label="Unit"><option value="s">s</option><option value="m">m</option></select></span></label>
+        <label>Lasts [s] <input name="push_for" type="number" min="0.05" step="0.05" value="0.1" required></label>
+        <label title="Ends the run when it has been back in the undisturbed run for 1 s, by the rule of Phase II, step 1.5">Stop when normal <input name="until_normal" type="checkbox"></label>
+      </details>
+      <button class="main">Start run</button>
+    </form>
+  </section>
+  <section>
+    <h2>Saved lap</h2>
+    <form id="lap" autocomplete="off">
+      <input name="lap" list="laps" placeholder="runs/….csv.gz" aria-label="Saved lap, path in the repository" required>
+      <datalist id="laps"></datalist>
+      <button>Open and drive again</button>
+    </form>
+  </section>
+</aside>
+
+<main id="main">
+  <section id="map" aria-label="Track">
+    <canvas id="track" role="img" aria-label="Track from above, with the car, the reference line and the MPC's prediction"></canvas>
+    <div class="tools">
+      <button id="follow" aria-pressed="true">Follow car</button><button id="whole" aria-pressed="false">Whole track</button><button id="closer" aria-label="Zoom in">+</button><button id="wider" aria-label="Zoom out">−</button>
+    </div>
+    <div id="map-legend" class="legend"></div>
+  </section>
+  <form id="branch" autocomplete="off" aria-label="Branch from here">
+    <span class="lead"></span>
+    <select name="what" aria-label="What to change"></select>
+    <input name="value" type="number" step="any" aria-label="Value" hidden>
+    <select name="seed" aria-label="Seed of the policy" hidden></select>
+    <select name="steps" aria-label="For how long"><option value="">to the end</option><option value="1">for 1 step</option><option value="2">for 0.1 s</option><option value="4">for 0.2 s</option><option value="10">for 0.5 s</option><option value="20">for 1 s</option><option value="40">for 2 s</option></select>
+    <button class="main" disabled>Branch</button>
+  </form>
+  <div id="tabs" role="tablist">
+    <button role="tab" data-tab="now" aria-selected="true">Now</button><button role="tab" data-tab="compare">Compare</button><button role="tab" data-tab="inside">Internal state</button><button role="tab" data-tab="table">All numbers</button>
+  </div>
+  <div id="pane" role="tabpanel" tabindex="0"></div>
+</main>
+
+<section id="plots" aria-label="Telemetry"></section>
+
+<footer id="bar">
+  <div class="buttons">
+    <button id="to-start" aria-label="To the start"></button><button id="reverse" aria-label="Play backwards" aria-pressed="false"></button><button id="step-back" aria-label="One control step back"></button><button id="play" aria-label="Play" aria-pressed="false"></button><button id="step" aria-label="One control step on"></button><button id="to-end" aria-label="To the end of what has been driven"></button>
+  </div>
+  <label class="speed">Speed <select id="speed"><option>0.1</option><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select></label>
+  <output id="clock"></output>
+  <canvas id="overview" role="slider" tabindex="0" aria-label="Time in the run"></canvas>
+  <button id="run-on" disabled>Run to the end</button>
+</footer>
+
+<dialog id="cases">
+  <form method="dialog"><h2>Failed runs of the final evaluation</h2><button aria-label="Close" class="plain" data-icon="critical"></button></form>
+  <p class="quiet">Every failed run that Phase II saved. A click drives it again and compares it with the saved row. For a push while driving, time and distance count from the push.</p>
+  <div id="filters"></div>
+  <div class="scroll"><table id="case-table"></table></div>
+</dialog>
+<dialog id="help">
+  <form method="dialog"><h2>Keyboard</h2><button aria-label="Close" class="plain" data-icon="critical"></button></form>
+  <table class="plain-table"><tbody>
+    <tr><td><kbd>Space</kbd></td><td>play, pause</td></tr>
+    <tr><td><kbd>R</kbd></td><td>play backwards</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>one control step, 50 ms</td></tr>
+    <tr><td><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></td><td>one physics step, 10 ms</td></tr>
+    <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>start, end of what has been driven</td></tr>
+    <tr><td><kbd>B</kbd></td><td>to the branch form</td></tr>
+    <tr><td><kbd>F</kbd></td><td>follow the car or show the whole track</td></tr>
+    <tr><td>Plots</td><td>drag to move in time, pinch or <kbd>Ctrl</kbd> + wheel to zoom, wheel sideways to pan, double click for the whole run</td></tr>
+  </tbody></table>
+</dialog>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -64,6 +64,22 @@ uv run python -m pilot.compare --track Austin --controllers slip-mpc slip-rl --m
 
 With the default `--a-lat 8` a finished lap is reported as **not qualifying**. That is the rule of the experiments: a qualifying lap may be at most 5% slower than the *requested* plan, and the cap makes the driven plan about 11% slower than that on Austin. *Safe* is the relevant line then.
 
+## Step through a run
+
+The [debugging console](console.md) shows a run on a page in the browser: track, commands, telemetry, and what the controller remembers. It drives the saved failures of Phase II again, those after a push included. It can branch a run at any moment, for example to switch the residual off or to push the car, and it keeps a run with its branches in a file.
+
+```bash
+uv run python -m pilot.console
+```
+
+This checks on your computer that the demo cases end as they were saved, and that branches without a change are the same to the last bit (about 10 s). Cases whose policy file is missing are skipped, and it says so:
+
+```bash
+uv run python -m pilot.session
+```
+
+With `--all laps p2 recovery stints pushes` it drives all 5,684 failed runs of the final evaluation again and compares them with the saved rows (about 13 min on 6 cores). `--every 50` takes every 50th of each kind.
+
 ## Get the policy
 
 The three policy files (about 0.5 MB each) are listed with their SHA-256 in [checkpoints.json](../baselines/phase1/checkpoints.json). They are files of the [v1.0.0 release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0). To download them into `checkpoints/`:
@@ -102,7 +118,7 @@ Use `--t0`, `--t1`, `--rate` and `--window` for a slow close-up, or `--still 7.9
 The [Phase I baseline](../baselines/phase1/manifest.json) records the commit, config, policies, maps, versions and 352 reference laps. Three checks, from quick to thorough:
 
 ```bash
-uv run python -m unittest discover -s tests
+uv run python tests/run.py
 ```
 
 ```bash
@@ -115,11 +131,19 @@ uv run python -m pilot.baseline check --full
 
 | Check | What it covers | Time |
 | --- | --- | --- |
-| unit tests (also in CI) | equality with the original experiment on a few Austin laps, resets, zero acceleration residual, equal starts, bad checkpoints, telemetry. For Phase II: starts, lines, pushes, the rules, and that the reports say what their tables say | about 3 min |
+| unit tests (also in CI) | equality with the original experiment on a few Austin laps, resets, zero acceleration residual, equal starts, bad checkpoints, telemetry. For Phase II: starts, lines, pushes, the rules, and that the reports say what their tables say. For Phase III: that a session is an ordinary run, that branches, pushes and saved experiments are what they say, and what may be called safe | about 4 min |
 | `check` | 8 laps on Austin, driven by the packaged code and by the original [common.py](../results/analysis/generalization/common.py) | about 25 s |
 | `check --full` | 352 laps: four tracks, seven conditions, three starts, all policies, plus disturbed starts | about 5 min on 8 cores |
 
 The two programs must agree **exactly**: start state, speed plan, policy inputs, commands, every logged state, outcome and errors. The checks also compare with saved laps. Those were made on one Mac; on other hardware or library versions small differences are likely there, and `--tolerance` sets what is accepted. Without the policy files, `check` skips those controllers and says so, and the unit tests use an untrained stand-in.
+
+**Skipped is not passed.** Ten unit tests need the real policy files. Without them they are skipped, and `tests/run.py` lists each of them with the reason at the end. `--no-skips` makes a skipped test a failure. With the files in place, this drives the [failures and branches of Phase III](console.md#a-first-tour) with the real policies (about 75 s):
+
+```bash
+uv run python tests/run.py --no-skips -k test_phase1. -k test_phase3_policies
+```
+
+CI does both: one job runs all tests as in a fresh clone, another one downloads the three policy files of the [release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0), compares their SHA-256 and accepts no skipped test.
 
 ## Drive the Phase II configuration
 
@@ -185,6 +209,6 @@ The exact commands of each study are at the end of its report. Those for the uns
 
 ## Verified in December 2026
 
-On an Apple M4 under macOS, with the original local policies: every command above except the training commands and a download from a real address (that code was tested with local files). `pilot.sim_checks`, `pilot.kernel_check` and `pilot.eval_residual` with a committed checkpoint were run as well. The training commands were **not** rerun.
+On an Apple M4 under macOS, with the original local policies: every command above except the training commands and a download from a real address. CI does that one, from the release. `pilot.sim_checks`, `pilot.kernel_check` and `pilot.eval_residual` with a committed checkpoint were run as well. The training commands were **not** rerun.
 
-The commands for the Phase II configuration and the analysis of its final evaluation were run on 25 December. From the published runs, the analysis gives the same 18 tables again. The evaluation itself was driven once and not repeated as a whole. 14 of its laps were, with the same results.
+The commands for the Phase II configuration and the analysis of its final evaluation were run on 25 December. From the published runs, the analysis gives the same 18 tables again. The evaluation itself was driven once and not repeated as a whole. 14 of its laps were, with the same results. For the debugging console, all 5,684 failed runs of the evaluation were driven again on the same computer, 4,802 of them after a push. Each ended as it was saved, with the same outcome, safety verdict and other values. Their trajectories had not been saved and could not be compared. On GitHub's Mac a sample ended in the same way, with [small differences](phase3_summary.md#on-another-computer).
