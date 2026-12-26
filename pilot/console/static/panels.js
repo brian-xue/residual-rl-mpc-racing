@@ -9,15 +9,16 @@ const DEG = 180 / Math.PI, TS = 0.05; // [s] one control interval
 
 // What may be said about a run is decided by the server, with the rules of the benchmarks (pilot.session.verdict). Here it only gets an icon.
 export const outcome = (run) => [run.d.verdict.level, run.d.verdict.text];
+const early = (run) => { const f = run.d.verdict.first_violation; return f && f.rule !== run.d.outcome ? f : null; }; // the first broken rule, if it is not what ended the run
 const LEVELS = [["completed", "Completed"], ["safe", "Safe"], ["qualifying", "Qualifying"]], SAID = new Map([[true, ["good", "yes"]], [false, ["critical", "no"]], [null, ["none", "not known or not asked"]]]);
 const levels = (v) => h("span", { class: "badge levels" }, LEVELS.map(([k, name]) => { const [kind, word] = SAID.get(v[k]); return h("span", { class: kind, title: `${name}: ${v.why[k]}`, "aria-label": `${name}: ${word}, ${v.why[k]}` }, icon(kind), name); }));
 
 // ------------------------------------------------------------------------------------------------ run list and header
 export function runList(app) {
   const items = [...app.runs.values()].map((r) => {
-    const [kind, text] = outcome(r), now = r === app.run;
+    const [kind, text] = outcome(r), first = early(r), now = r === app.run;
     return h("li", { "aria-current": now ? "true" : null },
-      h("button", { type: "button", onclick: () => app.select(r.id) }, `${r.id}. ${r.d.name}`, h("div", { class: `sub ${kind}` }, icon(kind), text), r.d.parent && h("div", { class: "sub" }, icon("branch"), `from run ${r.d.parent}`)),
+      h("button", { type: "button", onclick: () => app.select(r.id) }, `${r.id}. ${r.d.name}`, h("div", { class: `sub ${kind}` }, icon(kind), text), first && h("div", { class: "sub critical" }, icon("critical"), `First violation: ${first.text}`), r.d.parent && h("div", { class: "sub" }, icon("branch"), `from run ${r.d.parent}`)),
       h("button", { type: "button", class: "plain", title: "Remove this run", "aria-label": `Remove run ${r.id}`, onclick: () => app.drop(r.id) }, icon("critical")));
   });
   $("#runs").replaceChildren(...items);
@@ -29,11 +30,12 @@ export function header(app) {
   $("#name").textContent = run ? `${run.id}. ${run.d.parent ? `${run.d.name} (${run.d.label})` : run.d.source ? `${run.d.label}, ${run.d.source.text}` : run.d.label}` : "No run yet";
   $("#name").title = $("#name").textContent;
   if (run) {
-    out.push(badge(...outcome(run)), levels(run.d.verdict));
+    const [kind, text] = outcome(run), first = early(run);
+    out.push(badge(kind, first ? `${text} · first violation at ${num(first.t)} s` : text, first && `First violation: ${first.text}`), levels(run.d.verdict));
     const rep = run.found("reproduced"), checked = run.found("checked"), { same } = run.d; // the first two are gone as soon as the run has gone on
     if (rep) out.push(badge(...saved(rep), rep.text));
     if (same && !same.identical) out.push(badge("critical", "Not a branch: differs before the change", where(same.first)));
-    if (checked) out.push(checked.identical ? badge("good", run.d.done ? "Reproduced" : `Reproduced up to ${num(run.tEnd)} s`, `${count(total(checked))} numbers are the same to the last bit`) : badge("critical", "Not reproduced", where(checked.first)));
+    if (checked) out.push(checked.identical ? badge("good", `Rerun: exact trajectory${run.d.done ? "" : ` up to ${num(run.tEnd)} s`}`, `${count(total(checked))} numbers are the same to the last bit`) : badge("critical", "Rerun: not reproduced", where(checked.first)));
   }
   $("#badges").replaceChildren(...out);
   $("#again").disabled = !run?.n || run.busy;
@@ -41,7 +43,8 @@ export function header(app) {
   document.title = run ? `${outcome(run)[1]} · ${run.d.setup.track} · Control console` : "Control console";
 }
 
-const saved = (rep) => (rep.same ? ["good", "Same as saved"] : rep.close ? ["note", `As saved, within ${num(100 * rep.limit, 1)}%`] : ["critical", "Not the saved run"]);
+// How much of the saved run came out again. The server decides that (pilot.session.cases.judge): only a trajectory that was saved and compared can be exact.
+const saved = (rep) => ({ exact: ["good", "Saved run: exact trajectory"], endpoint: ["note", "Saved run: endpoint only"], failed: ["critical", "Saved run: not reproduced"] })[rep.level];
 const total = (c) => Object.values(c.numbers).reduce((a, b) => a + b, 0);
 const where = (f) => `first difference at ${num(f.t)} s (control step ${f.step}), ${f.group}: ${f.name}, ${full(f.a)} and ${full(f.b)}`;
 
@@ -134,6 +137,7 @@ export class Pane {
     const steps = (r, code) => r.flags.reduce((n, f) => n + f.includes(code), 0), top = (a) => (a ?? []).reduce((m, x) => Math.max(m, Math.abs(x ?? 0)), 0), median = (a) => (a?.length ? [...a].sort((p, q) => p - q)[a.length >> 1] : null);
     const rows = [
       ["Decision", (r) => r.d.change || (r.d.changes.length ? "changed" : "as set up")], ["Controller", (r) => (r.d.setup.seed == null ? "SlipMPC" : `SlipMPC + residual, seed ${r.d.setup.seed}`)], ["Outcome", (r) => r.d.verdict.text],
+      ["First violation", (r) => { const f = r.d.verdict.first_violation; return !f ? (r.done ? "none" : "none so far") : !early(r) ? `${f.text}, which ended the run` : r.done ? `${f.text}, ${num(r.tEnd - f.t)} s before the end` : f.text; }],
       ...LEVELS.map(([k, name]) => [name, (r) => { const [kind, word] = SAID.get(r.d.verdict[k]); return h("span", { class: kind }, icon(kind), ` ${kind === "none" ? "" : `${word}: `}${r.d.verdict.why[k]}`); }]),
       ...([run, other].some((r) => r?.d.pushed) ? [["Pushed from outside", (r) => r.pushes.map((f) => `${pushed(f)}, ${num(f.from * r.ts)} to ${num(f.to * r.ts)} s`).join("; ") || "no"]] : []),
       ["Driven", (r) => `${num(r.d.end.progress, 1)} of ${num(r.d.goal, 1)} m`], ["Largest lateral error", (r) => `${num(r.d.max_ey, 3)} m`], ["Largest sideslip", (r) => `${num(r.d.max_slip, 3)} rad`], ["Largest residual applied", (r) => `${num(top(r.col.delta_res), 3)} rad`],
@@ -144,7 +148,7 @@ export class Pane {
     if (same) say.push(same.identical ? h("p", { class: "say" }, icon("good", "good"), `Up to the branch at ${num(run.d.at * run.ts)} s this is ${parent} to the last bit: ${count(same.steps)} control steps, ${count(same.physics_steps)} physics steps, ${count(total(same))} numbers of car, actuators, MPC, solver and policy.`) : h("p", { class: "say" }, icon("critical", "critical"), `This is not a branch of ${parent}: ${where(same.first)}.`));
     if (run.whole) say.push(run.whole.identical ? h("p", { class: "say" }, icon("good", "good"), `The whole run is the same as ${parent} to the last bit: ${count(run.whole.steps)} control steps, ${count(total(run.whole))} numbers, and the same end.`) : h("p", { class: "say" }, icon("note", "note"), `Against ${parent}, ${where(run.whole.first)}.`));
     if (checked) say.push(h("p", { class: "say" }, icon(checked.identical ? "good" : "critical", checked.identical ? "good" : "critical"), checked.identical ? `Driven again from its start, all ${count(checked.steps)} control steps are the same to the last bit (${count(total(checked))} numbers).` : `Driven again it is different: ${where(checked.first)}.`));
-    if (rep) say.push(h("p", { class: "say" }, icon(saved(rep)[0], saved(rep)[0]), `Against what was saved: ${rep.text}.`));
+    if (rep) say.push(h("p", { class: "say" }, icon(saved(rep)[0], saved(rep)[0]), `Against the saved run: ${rep.text}.`));
     if (other && t <= Math.min(run.tEnd, other.tEnd)) { const a = run.pose(t), b = other.pose(t); say.push(h("p", { class: "say quiet" }, `At ${num(t)} s the two cars are ${num(Math.hypot(a.x - b.x, a.y - b.y), 3)} m apart, the speeds differ by ${num(a.v - b.v)} m/s.`)); }
     this.el.replaceChildren(h("p", { class: "say" }, h("label", {}, "Compare with ", pick)), ...say,
       h("table", {}, h("thead", {}, h("tr", {}, h("th", {}), h("th", {}, `Run ${run.id}`), other && h("th", {}, `Run ${other.id}`))), h("tbody", {}, rows.map(([name, f]) => h("tr", {}, h("td", { class: "quiet" }, name), h("td", {}, f(run)), other && h("td", {}, f(other)))))));

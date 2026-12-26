@@ -66,9 +66,9 @@ const app = {
       await this.select(r.id, { t: 0, other: null });
       if (what.setup) return;
       await drive(r, Infinity);
-      const at = r.d.verdict.failed_at, rep = r.found("reproduced");
+      const at = r.d.verdict.first_violation?.t, rep = r.found("reproduced");
       if (this.run === r) this.seek(at == null ? 0 : at - 2); // two seconds before the first rule is broken
-      if (rep) toast(rep.same || rep.close ? `Driven again: ${rep.text}.` : `This is not the saved run: ${rep.text}`, rep.same ? 5000 : 15000);
+      if (rep) toast(`Against the saved run: ${rep.text}.`, rep.level === "exact" ? 5000 : 12000);
     } catch (e) { toast(e.message, 9000); }
   },
 
@@ -78,11 +78,11 @@ const app = {
       await this.sync();
       closeSide();
       await this.select(runs[0].id, { t: 0, other: null });
-      for (const r of runs) await drive(r, r.d.saved * r.ts);
-      const n = runs.length, is = (what) => runs.filter((r) => r.d.reproduced?.[what]), bad = runs.filter((r) => !r.d.reproduced?.same && !r.d.reproduced?.close);
+      for (const r of runs) { await drive(r, r.d.saved * r.ts); if (!r.found("reproduced")) await drive(r, Infinity); } // one that had ended is compared at its end, also if that is later now
+      const n = runs.length, those = (level) => runs.filter((r) => (r.d.reproduced?.level ?? "failed") === level).map((r) => r.id), end = those("endpoint"), bad = those("failed");
       this.refresh();
-      if (is("same").length === n) toast(`${n === 1 ? "The run is" : `All ${n} runs are`} the same as saved, to the last bit.`, 7000);
-      else toast(`${bad.length ? `Not as saved: ${bad.map((r) => `run ${r.id}, ${r.d.reproduced?.text ?? "not driven"}`).join("; ")}.` : `The runs end as saved, within ${100 * runs[0].d.reproduced.limit}%, but not every digit is the same. Compare says more.`}${x.changed.length ? ` Changed since: ${x.changed.join(", ")}.` : ""}`, 20000);
+      if (!end.length && !bad.length) toast(`Exactly the saved trajectory, to the last bit, in ${n === 1 ? "this run" : `all ${n} runs`}.`, 7000);
+      else toast(`Exactly the saved trajectory: ${n - end.length - bad.length} of ${n} runs.${end.length ? ` Another trajectory with a similar end: run ${end.join(", ")}.` : ""}${bad.length ? ` Not reproduced: run ${bad.join(", ")}.` : ""} Compare says more.${x.changed.length ? ` Changed since: ${x.changed.join(", ")}.` : ""}`, 20000);
     } catch (e) { toast(e.message, 9000); }
   },
 
@@ -162,7 +162,7 @@ function buttons() {
   $("#branch .main").disabled = !run;
 }
 
-function overview() { // the whole run: what was reached or broken, the window of the plots, the playhead
+function overview() { // the whole run: what was reached or broken, the first violation of a rule, the window of the plots, the playhead
   const { run, other, t } = app, c = $("#overview"), [g, w, ht] = sheet(c), [, end] = plots.all, x = (s) => (s / end) * w;
   g.fillStyle = color.raise; g.fillRect(0, 6, w, ht - 12);
   if (!run) return;
@@ -176,6 +176,8 @@ function overview() { // the whole run: what was reached or broken, the window o
   for (const { from } of run.pushes) { const q = x(from * run.ts); g.beginPath(); g.moveTo(q - 4, ht); g.lineTo(q + 4, ht); g.lineTo(q, ht - 7); g.closePath(); g.fill(); }
   if (other?.done) { g.fillStyle = color.ink2; g.fillRect(x(other.tEnd) - 1, 2, 2, ht - 4); }
   if (run.d.at != null) { g.strokeStyle = color.ink; g.setLineDash([2, 2]); g.beginPath(); g.moveTo(x(run.d.at * run.ts), 1); g.lineTo(x(run.d.at * run.ts), ht - 1); g.stroke(); g.setLineDash([]); }
+  const first = run.d.verdict.first_violation;
+  if (first) { const q = clamp(x(first.t), 4, w - 4); g.fillStyle = color.surface; g.fillRect(q - 2.5, 0, 5, ht); g.fillStyle = color.critical; g.fillRect(q - 1, 0, 2, ht); g.beginPath(); g.arc(q, 4, 4, 0, 7); g.fill(); }
   if (plots.win) { const [a, b] = plots.win; g.strokeStyle = color.ink; g.lineWidth = 1.5; g.strokeRect(x(a), 3, x(b) - x(a), ht - 6); }
   g.fillStyle = color.ink; g.fillRect(clamp(x(t) - 1, 0, w - 2), 0, 2, ht); g.beginPath(); g.arc(clamp(x(t), 5, w - 5), 5, 5, 0, 7); g.fill();
   c.setAttribute("aria-valuemin", 0); c.setAttribute("aria-valuemax", num(run.tEnd)); c.setAttribute("aria-valuenow", num(t)); c.setAttribute("aria-valuetext", `${num(t)} s of ${num(run.tEnd)} s`);

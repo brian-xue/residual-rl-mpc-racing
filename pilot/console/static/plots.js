@@ -45,7 +45,7 @@ export class Plots {
       h("div", { class: "head" },
         h("div", { class: "tools" }, h("strong", {}, "Telemetry"), this.when = h("span", { class: "quiet" }), h("span", { class: "grow" }), ...this.span,
           h("details", {}, h("summary", { class: "button" }, "Plots"), h("div", {}, PANELS.map((p) => h("label", { class: "pair" }, h("input", { type: "checkbox", checked: !this.off.has(p.id), onchange: (e) => this.toggle(p.id, e.target.checked) }), p.title))))),
-        h("div", { class: "row lanes" }, h("div", { class: "gutter" }, Run.lanes.map((l) => h("div", {}, l))), area)),
+        h("div", { class: "row lanes" }, h("div", { class: "gutter" }, Run.lanes.map((l) => h("div", {}, l)), this.first = h("div", { class: "key", hidden: true }, mark("first"), "first violation")), area)),
       ...this.panels.map((p) => p.el));
     this.listen(area, null);
     for (const p of this.panels) this.listen(p.area, p);
@@ -153,12 +153,14 @@ export class Plots {
     });
     c.fillStyle = color.ink2; c.font = "11px system-ui"; c.textBaseline = "middle";
     for (const t of ticks) { const q = x(t); c.textAlign = q < 14 ? "left" : q > w - 20 ? "right" : "center"; c.fillText(`${num(t, step < 0.1 ? 2 : step < 1 ? 1 : 0)}${t === ticks[ticks.length - 1] ? " s" : ""}`, clamp(q, 1, w - 1), n * LANE + AXIS / 2 + 1); }
-    this.branchLine(c, run, x, ht - AXIS);
+    this.moments(c, run, x, ht - AXIS);
+    this.first.hidden = !run?.d.verdict.first_violation;
   }
 
-  branchLine(c, run, x, ht) {
-    if (run?.d.at == null) return;
-    c.strokeStyle = color.ink; c.lineWidth = 1; c.setLineDash([2, 3]); c.beginPath(); c.moveTo(x(run.d.at * run.ts), 0); c.lineTo(x(run.d.at * run.ts), ht); c.stroke(); c.setLineDash([]);
+  moments(c, run, x, ht) { // where the run was branched, dashed, and where its first rule was broken, red
+    const line = (t, col, width, dash) => { c.strokeStyle = col; c.lineWidth = width; c.setLineDash(dash); c.beginPath(); c.moveTo(x(t), 0); c.lineTo(x(t), ht); c.stroke(); c.setLineDash([]); };
+    if (run?.d.at != null) line(run.d.at * run.ts, color.ink, 1, [2, 3]);
+    if (run?.d.verdict.first_violation) line(run.d.verdict.first_violation.t, color.critical, 1.5, []);
   }
 
   drawPanel(p, run, other, a, b, x, ticks) {
@@ -188,7 +190,7 @@ export class Plots {
       trace(c, q, l, a, b, x, y);
     }
     c.setLineDash([]);
-    this.branchLine(c, run, x, ht);
+    this.moments(c, run, x, ht);
     c.lineWidth = 3; c.strokeStyle = color.surface; c.fillStyle = color.ink2;
     for (const [text, q] of labels) if (q > 12) { c.strokeText(text, 2, q - 1); c.fillText(text, 2, q - 1); }
   }

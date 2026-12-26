@@ -6,8 +6,9 @@ minute. They need the three policy files of the release:
 
 Without the files every test here is skipped, and ``tests/run.py`` says so. CI downloads them and accepts no skip.
 
-Two runs on one computer have to be the same to the last bit. Against numbers that were saved on another one, a thousandth is allowed, if the run ends in the
-same way: ``pilot.session.cases.CLOSE``, and ``test_another_rounding_of_the_network`` below.
+Two runs on one computer have to be the same to the last bit, at every control step. Phase II saved no trajectories, only how a run ended and about thirty
+values. A run that is compared with those has to have the same outcome, the same safety verdict, and values within a thousandth: ``pilot.session.cases.judge``,
+and ``test_another_rounding_of_the_network`` below.
 """
 
 import contextlib
@@ -65,9 +66,10 @@ class Rounded:
 
 @unittest.skipIf(missing(), HOW)
 class WithTheReleasedPolicies(unittest.TestCase):
-    def assertSaved(self, row, run):
+    def assertEndsAsSaved(self, row, run):
         r = cases.reproduced(row, run)
-        self.assertTrue(r["same"] or r["close"], f"{row['case']}: {r['text']}")
+        self.assertEqual((r["level"], r["trajectory"]), ("endpoint", "not saved"), f"{row['case']}: {r['text']}")
+        return r
 
     def test_the_files_are_the_released_ones(self):
         self.assertEqual(SEEDS, [0, 1, 2])
@@ -78,13 +80,16 @@ class WithTheReleasedPolicies(unittest.TestCase):
                 (pathlib.Path(tmp) / e["asset"]).write_bytes(data[:999] + bytes([data[999] ^ 1]) + data[1000:])
                 checkpoints.find(e["seed"], tmp)
 
-    def story(self, name, end, *branches):
-        """A saved failure comes out again, a branch without a change is the same run, and the residual switched off from some moments on ends as told."""
+    def story(self, name, end, first, *branches):
+        """A saved failure ends as it did, a branch without a change is the same run, and the residual switched off from some moments on ends as told.
+        ``first``: the rule that was broken first, and when."""
         row = cases.row_of(name)
         self.assertEqual((row["controller"], row["direction"], row["line"], row["mu_scale"]), ("slip-rl:0", "reverse", "L2", 0.6))
         a = finished(cases.setup_of(row))
         self.assertEqual((a.verdict["completed"], a.verdict["safe"], a.verdict["qualifying"]), (False, False, False))
-        self.assertSaved(row, a)
+        self.assertEndsAsSaved(row, a)
+        self.assertEqual((a.verdict["failure"], a.first_violation["rule"]), (row["failure"], first[0]))
+        self.assertAlmostEqual(a.first_violation["t"], first[1], delta=0.011)
         self.assertGreater(a.memory[5]["policy memory"].size, 0)
         same, before = branch(a, Change(len(a.frames) // 2))
         same.advance()
@@ -104,11 +109,11 @@ class WithTheReleasedPolicies(unittest.TestCase):
 
     def test_saopaulo(self):
         """Without the residual the lap is completed and safe, unless it is switched off too late. It is too slow to qualify, as the plan is."""
-        self.story("saopaulo", ("spin", 7.98), (0, ("completed", 43.35)), (79, ("completed", 43.34)), (119, ("spin", 7.77)))
+        self.story("saopaulo", ("spin", 7.98), ("spin", 7.98), (0, ("completed", 43.35)), (79, ("completed", 43.34)), (119, ("spin", 7.77)))
 
     def test_yasmarina(self):
-        """Without the residual it fails too, in other places."""
-        self.story("yasmarina", ("wall_collision", 4.39), (0, ("wall_collision", 25.57)), (44, ("spin", 6.00)), (60, ("spin", 4.26)))
+        """The car is too far from the line a quarter of a second before it hits the wall. Without the residual it fails too, in other places."""
+        self.story("yasmarina", ("wall_collision", 4.39), ("tracking", 4.15), (0, ("wall_collision", 25.57)), (44, ("spin", 6.00)), (60, ("spin", 4.26)))
 
     def test_another_seed(self):
         short = dataclasses.replace(cases.setup_of(cases.row_of("saopaulo")), duration=2.0)
@@ -118,18 +123,22 @@ class WithTheReleasedPolicies(unittest.TestCase):
         self.assertEqual(yaw(finished(dataclasses.replace(short, controller="slip-mpc"), Change(0, seed=0))).tobytes(), yaw(finished(short)).tobytes())  # a residual where there was none
 
     def test_another_rounding_of_the_network(self):
-        """Then hardly a number is the same any more, but the failure is, and the differences are small. That is why a run can be "as saved" without being
-        the same. A branch without a change has the same rounding and stays the same to the last bit, on every computer."""
+        """Then hardly a number is the same any more, but the failure is, and the saved values are close. The trajectory is another one, and is called that.
+        A branch without a change has the same rounding and stays the same to the last bit, on every computer."""
         for name in ("saopaulo", "yasmarina"):
             with self.subTest(name):
                 row = cases.row_of(name)
                 a = Session(cases.setup_of(row))
                 a.controller.policy.model.model = Rounded(a.controller.policy.model.model)
                 a.advance()
-                r = cases.reproduced(row, a)
-                self.assertEqual((r["same"], r["close"]), (False, True), r["text"])
-                self.assertTrue(0 < r["largest"] < cases.CLOSE)
+                self.assertTrue(0 < self.assertEndsAsSaved(row, a)["largest"] < cases.CLOSE)
                 self.assertEqual((a.outcome, f"{a.t:.2f}"), (row["outcome"], f"{row['time_s']:.2f}"))
+                with tempfile.TemporaryDirectory() as tmp:
+                    x = experiment.load(experiment.save(pathlib.Path(tmp) / "x", [finished(a.setup)])).runs[0]
+                x.session = a
+                r = x.reproduced()
+                self.assertEqual((r["level"], r["trajectory"]), ("endpoint", "different"), r["text"])
+                self.assertLess(r["first"], 5)
 
     def test_recorded_pushes(self):
         """One saved failure for each line, seed and kind of push, and one where the undisturbed run fails as well. All 4,802:
@@ -144,7 +153,7 @@ class WithTheReleasedPolicies(unittest.TestCase):
                 s = cases.setup_of(row)
                 self.assertEqual((len(s.pushes), s.pushes[0].steps, s.until_normal), (1, 2, row["twin_failure"] is None))
                 a = finished(s)
-                self.assertSaved(row, a)
+                self.assertEndsAsSaved(row, a)
                 self.assertFalse(a.verdict["safe"])
                 self.assertEqual(sum("pushed" in f["flags"] for f in a.frames), 2)
 
@@ -152,7 +161,7 @@ class WithTheReleasedPolicies(unittest.TestCase):
         row = cases.row_of("pushed")
         self.assertEqual((row["push"], row["value"], row["side"]), ("side", 35.0, 1))
         a = finished(cases.setup_of(row))
-        self.assertSaved(row, a)
+        self.assertEndsAsSaved(row, a)
         self.assertEqual([f["k"] for f in a.frames if f["push_force"]], [40, 41])
         b, before = branch(a, Change(at=40, push=0.0))
         b.advance()
@@ -174,7 +183,7 @@ class WithTheReleasedPolicies(unittest.TestCase):
             f = experiment.save(pathlib.Path(tmp) / "nested", [d, b, a, c], "nested", "yasmarina")
             r = subprocess.run([sys.executable, "-W", "ignore", "-m", "pilot.session", "--experiment", str(f)], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertEqual(re.findall(r"(\d+)\. (?:from (\d))?.*all (\d+) control steps are the same to the last bit", r.stdout), [("0", "", "88"), ("1", "0", str(len(b.frames))), ("2", "1", str(len(c.frames))), ("3", "2", "78")])
+        self.assertEqual(re.findall(r"(\d+)\. (?:from (\d))?.*: exact trajectory\. .* All (\d+) control steps of the trajectory are the same to the last bit", r.stdout), [("0", "", "88"), ("1", "0", str(len(b.frames))), ("2", "1", str(len(c.frames))), ("3", "2", "78")])
 
     def test_the_examples_of_the_guide(self):
         """The Python code in docs/console.md that uses a policy, as it is written there."""
@@ -184,7 +193,7 @@ class WithTheReleasedPolicies(unittest.TestCase):
             for code in blocks:
                 exec(code.replace("runs/console/", f"{tmp}/"), {})
         self.assertRegex(out.getvalue(), r"(?m)^Spun at 7\.98 s\nCompleted and safe, 43\.34 s\n\{'step': 79, ")
-        self.assertRegex(out.getvalue(), r"(?m)^Spun at 3\.37 s\nSafe, stopped after 3\.05 s, back to normal\nSpun at 3\.54 s\n(True .*\n){3}")
+        self.assertRegex(out.getvalue(), r"(?m)^Spun at 3\.37 s\nSafe, stopped after 3\.05 s, back to normal\nSpun at 3\.54 s\n(exact trajectory\. .*\n){3}")
 
 
 if __name__ == "__main__":

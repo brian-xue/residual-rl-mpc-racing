@@ -76,6 +76,7 @@ form details { margin: 6px 0; } summary { cursor: pointer; margin-bottom: 4px; }
 .mark.mpc { border-color: var(--mpc); } .mark.cmd { border-color: var(--cmd); } .mark.res { border-color: var(--res); } .mark.asked { border-color: var(--res); border-top-style: dashed; }
 .mark.plan, .mark.limit { border-color: var(--ink2); border-top-style: dashed; } .mark.other { border-color: var(--other); } .mark.next { border-top-width: 1px; }
 .mark.dots { border-top-style: dotted; border-top-width: 3px; }
+.mark.first { width: 0; height: 11px; border-top: 0; border-left: 2px solid var(--critical); margin-inline: 6px; }
 .mark.slide { width: 9px; height: 5px; border: 0; background: var(--critical); }
 
 #branch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 10px; background: var(--surface); border-block: 1px solid var(--grid); }

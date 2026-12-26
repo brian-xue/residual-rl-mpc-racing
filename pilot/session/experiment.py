@@ -3,7 +3,7 @@
     experiment.save("runs/console/why.experiment.json", [run, other, third], name="why does it spin?")   # branches, and branches of branches
     again = experiment.load("runs/console/why.experiment.json")
     for r in again.drive():                                # every run once more from its start, to where it was when it was saved
-        print(r["label"], r["same"], r["text"])
+        print(r["label"], r["text"])                       # "exact trajectory. ...": the same to the last bit at every control step
     again.runs[1].session                                  # an ordinary Session: drive on, branch again, compare
 
 The file holds what defines the runs, not what they did: the setup, and for every run its changes, the ones it took over from the run it was branched from
@@ -28,7 +28,7 @@ import numpy as np
 from .. import telemetry
 from ..checkpoints import entry
 from .branch import Change
-from .cases import CLOSE, apart
+from .cases import VERDICT, judge
 from .core import TIMES, Session
 from .setup import Setup
 
@@ -96,8 +96,8 @@ def label_of(run: Session) -> str:
 
 def _record(r: Session, parent: int | None, names) -> dict:
     v = r.verdict
-    return dict(label=label_of(r), parent=parent, changes=[c.as_dict() for c in r.changes], steps=len(r.frames), done=r.done, outcome=r.outcome, verdict={k: v[k] for k in ("completed", "safe", "qualifying", "text")},
-                end=r.end, digests=" ".join(digests(r, names)))
+    return dict(label=label_of(r), parent=parent, changes=[c.as_dict() for c in r.changes], steps=len(r.frames), done=r.done, outcome=r.outcome, verdict={k: v[k] for k in ("completed", "safe", "qualifying", "failure", "text")},
+                first_violation=r.first_violation, end=r.end, digests=" ".join(digests(r, names)))
 
 
 def read(path) -> dict:
@@ -170,26 +170,25 @@ class Saved:
     parent = property(lambda self: self.record["parent"])
     at = property(lambda self: self.session.changes[-1].at if self.session.changes else None)
 
+    @property
+    def arrived(self) -> bool:
+        """Is it where it can be compared? One that had ended when it was saved: at its end, whenever that is now. Otherwise after as many control steps."""
+        n, over = len(self.session.frames), self.session.done
+        return over if self.record["done"] else n == self.steps or (over and n < self.steps)
+
     def reproduced(self) -> dict:
-        """Is it the same run, up to where it was saved? ``same``: to the last bit. ``close``: not that, but it is where it was saved to be, and in the same
-        state, within ``cases.CLOSE``. ``first``: the first control step that is different, or None. ``largest``, ``worst``: the largest difference there."""
+        """Is it the same run, up to where it was saved? As in ``cases.judge``: the checksum of every control step, and the end, the outcome and the verdict.
+        ``first``: the first control step that is different, or None. The file has no numbers of the trajectory, only their checksums: after that step nothing
+        is known about how far apart the two are, except at the end."""
         s, r, old = self.session, self.record, self.record["digests"].split()
-        if len(s.frames) > r["steps"] or (len(s.frames) < r["steps"] and not s.done):  # one that ends earlier than it did can be compared: it is different
+        if not self.arrived:
             raise ValueError(f"this run was saved after {r['steps']} control steps and has been driven for {len(s.frames)}")
         new = digests(s, self.names)
         first = next((k for k, (a, b) in enumerate(zip(old, new)) if a != b), None if len(old) == len(new) else min(len(old), len(new)))
-        end = {k: apart(r["end"][k] or "", s.end[k] or "") if k == "outcome" else apart(r["end"][k], s.end[k]) for k in r["end"]}
-        worst = max(end, key=end.get)
-        same = first is None and end[worst] == 0.0
-        close = not same and len(s.frames) == r["steps"] and end[worst] <= CLOSE
-        since = f"{(first or 0) * s.sim.Ts:.2f} s"
-        if same:
-            text = f"all {r['steps']} control steps are the same to the last bit"
-        elif close:
-            text = f"{f'the same to the last bit up to {since}' if first else 'not every digit is the same, from the start on'}, but it ends as saved, with differences of {end[worst]:.0e} at most ({worst})"
-        else:
-            text = f"different from {since} on: {r['outcome']} at {r['end']['t']:.2f} s → {s.outcome} at {s.end['t']:.2f} s" + ("" if worst in ("outcome", "t") else f", {worst} {r['end'][worst]:.6g} → {s.end[worst]:.6g}")
-        return dict(same=same, close=close, limit=CLOSE, largest=end[worst], worst="" if same else worst, first=first, compared=r["steps"], different=[] if same else [f"from {since} on"], text=text, rows=[])
+        was = {"outcome": r["outcome"]} | {k: r["verdict"][k] for k in VERDICT if k in r["verdict"]}  # files from before ``failure`` was in them can be read
+        now = {k: s.outcome if k == "outcome" else s.verdict[k] for k in was}
+        way = "" if first is None else f"from {first * s.sim.Ts:.2f} s on (how far is not known, only checksums of it were saved)"
+        return judge(was, now, {k: (v, s.end[k]) for k, v in r["end"].items() if k != "outcome"}, way, r["steps"]) | dict(first=first)
 
 
 @dataclass
@@ -202,9 +201,9 @@ class Experiment:
     changed: list[str]  # packages or code that differ from those with which it was saved
 
     def drive(self) -> list[dict]:
-        """Drives every run again to where it was saved and compares."""
+        """Drives every run again to where it was saved, or to its end if it had ended, and compares."""
         out = []
         for r in self.runs:
-            r.session.advance(r.steps - len(r.session.frames))
+            r.session.advance(None if r.record["done"] else r.steps - len(r.session.frames))
             out.append(dict(label=r.record["label"], parent=r.parent, **r.reproduced()))
         return out

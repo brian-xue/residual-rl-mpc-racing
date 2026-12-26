@@ -1,15 +1,16 @@
 """Drives saved failures of Phase II again and checks everything that the console relies on. No window, no server.
 
-    uv run python -m pilot.session                       # the demo cases: same as saved? same when branched without a change? (about 10 s)
+    uv run python -m pilot.session                       # the demo cases: do they end as saved? same when branched without a change? (about 10 s)
     uv run python -m pilot.session --all laps            # every failed single lap of the final evaluation, compared with its saved row
     uv run python -m pilot.session --all p2 --lines L2   # the same for disturbed starts, on one line
     uv run python -m pilot.session --all pushes          # every push while driving that ended badly, 4,802 of them (about 10 min)
     uv run python -m pilot.session --all laps p2 recovery stints pushes --every 50     # every 50th of each kind
-    uv run python -m pilot.session --experiment runs/console/NAME.experiment.json   # a saved run with its branches: the same as when it was saved?
+    uv run python -m pilot.session --experiment runs/console/NAME.experiment.json   # a saved run with its branches: the same trajectories?
 
-Exit code 1 if anything is different. On another computer the last digits are, because its processor rounds the policy network in another way. A run that ends
-as it was saved, with every number within a thousandth, is accepted, and how many there are and how large the largest difference is, is said. A branch without a
-change, and every run of a saved experiment, has to be the same to the last bit. Cases that need a policy file are skipped without it, and that is said too.
+Exit code 1 if anything is not as it has to be. A saved failure has to end as it did: the same outcome, the same safety verdict, and about thirty saved values
+within a thousandth. Its trajectory was not saved, so nothing is said about that. On another computer the last digits differ, because its processor rounds the
+policy network in another way; how many do and how large the largest difference is, is said. A branch without a change, and every run of a saved experiment, has
+to be the same to the last bit at every control step. Cases that need a policy file are skipped without it, and that is said too.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from concurrent.futures import ProcessPoolExecutor
 from ..checkpoints import CheckpointError
 from . import experiment
 from .branch import Change, branch, compare
-from .cases import DEMO, KINDS, reproduced, row_of, setup_of, table, title
+from .cases import CLOSE, DEMO, KINDS, LEVELS, reproduced, row_of, setup_of, table, title
 from .core import Session
 from .setup import available_seeds
 
@@ -34,7 +35,7 @@ def again(job) -> dict:
     run = Session(setup_of(row))
     run.advance()
     r = reproduced(row, run)
-    out = dict(case=row["case"], title=title(row), network=":" in row["controller"], **{k: r[k] for k in ("same", "close", "largest", "worst", "text")}, branches=[])
+    out = dict(case=row["case"], title=title(row), network=":" in row["controller"], **{k: r[k] for k in ("level", "largest", "worst", "text")}, branches=[])
     for share in places:
         k = round(share * len(run.frames))
         b, before = branch(run, Change(at=k))
@@ -45,23 +46,24 @@ def again(job) -> dict:
 
 
 def as_saved(r: dict) -> bool:
-    """Did a case pass? It came out as saved, with every digit or nearly, and its branches without a change are the same to the last bit."""
-    return (r["same"] or r["close"]) and all(b["same"] for b in r["branches"])
+    """Did a case pass? It ends as saved, more cannot be asked of a row without a trajectory, and its branches without a change are the same to the last bit."""
+    return r["level"] != "failed" and all(b["same"] for b in r["branches"])
 
 
 def summary(done: list[dict], seconds: float) -> str:
-    """What came out, in one line, or in three where digits differ. ``done``: from ``again``."""
-    near, most = sorted((r for r in done if r["close"]), key=lambda r: -r["largest"]), 1e-6
-    out = [f"{sum(map(as_saved, done))} of {len(done)} cases are as saved{'' if near else ', with every digit'}. {seconds:.0f} s"]
+    """What was compared and what came out. ``done``: from ``again``."""
+    near, most = sorted((r for r in done if r["level"] != "failed" and r["largest"]), key=lambda r: -r["largest"]), 1e-6
+    out = [f"{sum(map(as_saved, done))} of {len(done)} cases end as saved: same outcome, same safety verdict, {f'other values within {CLOSE:g}' if near else 'every other value the same'}. {seconds:.0f} s",
+           "    their trajectories were not saved, so they were not compared"]
     if near:
-        exact = [f"{sum(r['same'] for r in d)} of {len(d)}" for d in ([r for r in done if r["network"] == x] for x in (False, True))]
-        out.append(f"    every digit is the same in {exact[0]} cases without the policy network and in {exact[1]} with it")
+        exact = [f"{sum(r['level'] != 'failed' and not r['largest'] for r in d)} of {len(d)}" for d in ([r for r in done if r["network"] == x] for x in (False, True))]
+        out.append(f"    every saved value is the same in {exact[0]} cases without the policy network and in {exact[1]} with it")
         out.append(f"    {sum(r['largest'] <= most for r in near)} of the {len(near)} others are within {most:.0e}. The largest differences: " + ", ".join(f"{r['largest']:.0e} ({r['worst']} in {r['case']})" for r in near[:5]))
     return "\n".join(out)
 
 
 def opened(path) -> int:
-    """A saved experiment, driven again. Returns the exit code: 0 only if every run is the same to the last bit."""
+    """A saved experiment, driven again. Returns the exit code: 0 only if every run has exactly the saved trajectory."""
     try:
         x = experiment.load(path)
     except (ValueError, CheckpointError) as e:
@@ -71,8 +73,8 @@ def opened(path) -> int:
     for i, r in enumerate(done):
         came = "" if r["parent"] is None else f"from {r['parent']}: "
         print(f"  {i}. {came}{r['label']}: {r['text']}")
-    print(f"{sum(r['same'] for r in done)} of {len(done)} runs are the same to the last bit")
-    return int(not all(r["same"] for r in done))
+    print(f"{len(done)} runs. " + ", ".join(f"{words}: {sum(r['level'] == k for r in done)}" for k, words in LEVELS.items()))
+    return int(any(r["level"] != "exact" for r in done))
 
 
 def main() -> int:

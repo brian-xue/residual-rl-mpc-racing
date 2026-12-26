@@ -147,23 +147,22 @@ class ASessionIsAnOrdinaryRun(Base):
             again, changes, tel = cases.open_lap(f)
             self.assertEqual((again, changes), (dataclasses.replace(MOSCOW, start=0, start_s=s.start_s), ()))  # recognized as the benchmark's config
             r = cases.same_as_lap(tel, finished(again))
-            self.assertTrue(r["same"], r["text"])
-            self.assertGreater(r["compared"], 2000)
-            self.assertFalse(cases.same_as_lap(tel, finished(again, Change(at=90, steer_add=1e-9)))["same"])
+            self.assertEqual((r["level"], r["trajectory"], r["steps"]), ("exact", "same", 94), r["text"])
+            self.assertEqual(tel.meta["session"]["first_violation"], s.first_violation)
             other = finished(MOSCOW, Change(at=40, steer_add=0.01), Change(at=50, steps=2, force=12.5))  # a branch of a branch, with a push
             again, changes, tel = cases.open_lap(other.save(pathlib.Path(tmp) / "changed"))
             self.assertEqual(changes, other.changes)
             self.assertEqual(np.flatnonzero(tel.data.push_force).tolist(), [50, 51])
             self.assertEqual(tel.meta["columns"]["push_force"]["unit"], "N")
             r = cases.same_as_lap(tel, finished(again, *changes))
-            self.assertTrue(r["same"], r["text"])
+            self.assertEqual(r["level"], "exact", r["text"])
             self.assertNotIn("push_force", s.telemetry().data)
             cfg = copy.deepcopy(track_of(MONZA).cfg)
             cfg["mpc"]["r_du"] *= 2
             own = finished(Setup(config=cfg, controller="slip-mpc", mu_scale=0.8, start_s=100.0, duration=1.0))
             again, _, tel = cases.open_lap(own.save(pathlib.Path(tmp) / "own"))
             self.assertEqual((again.config, again.duration, again.place()["track"]), (cfg, 1.0, "Monza"))
-            self.assertTrue(cases.same_as_lap(tel, finished(again))["same"])
+            self.assertEqual(cases.same_as_lap(tel, finished(again))["level"], "exact")
             self.assertFalse(np.array_equal(car(own), car(finished(dataclasses.replace(MONZA, ey0=0.0, epsi0=0.0, dv0=0.0, start_s=100.0, duration=1.0)))))
             mine = finished(MONZA, controller=Follow)
             with self.assertRaisesRegex(ValueError, "follow"):
@@ -324,7 +323,7 @@ class Verdicts(Base):
                     self.assertEqual((v["safe"], v["qualifying"]), (m["safe"], m["qualifying"]))
                 self.assertEqual(v["level"], "good" if v["safe"] else "critical")
                 self.assertIn(text or "Completed and safe", v["text"])
-                self.assertEqual(v["failed_at"] is None, v["safe"])
+                self.assertEqual(v["first_violation"] is None, v["safe"])
 
     def test_a_completed_lap_that_is_not_safe(self):
         """A saved lap that finished 81 cm from the line. It is never called a success: not by the core, not by the server, and not before its end."""
@@ -337,10 +336,54 @@ class Verdicts(Base):
         self.assertEqual([v[k] for k in verdict.LEVELS], [True, False, False])
         self.assertEqual((v["level"], v["failure"], v["text"]), ("critical", "tracking", "Completed but unsafe: 0.81 m from the line, 0.5 m allowed"))
         self.assertEqual([x["level"] for x in seen], ["note", "critical", "critical", "critical"])  # 20, 40, 60 and 69.6 s
-        self.assertTrue(20 < v["failed_at"] < 40)
-        self.assertTrue(c.describe(c.run(i))["reproduced"]["same"] or c.describe(c.run(i))["reproduced"]["close"])
+        self.assertIsNone(seen[0]["first_violation"])
+        self.assertEqual({(x["first_violation"]["rule"], f"{x['first_violation']['t']:.2f}") for x in seen[1:]}, {("tracking", "28.27")})  # 41 s before the end, and it stays
+        self.assertEqual(c.describe(c.run(i))["reproduced"]["level"], "endpoint")
         run = c.run(i).session
         self.assertEqual((run.outcome, run.result().metrics["safe"]), ("completed", False))
+
+    def test_since_when_a_run_is_not_safe(self):
+        """The earliest broken rule, by time and to the physics step, whatever ended the run later. Here it is found in another way: each rule for itself, over
+        the whole run. The benchmark's reason goes by the order of its list. It stays what was saved."""
+        for case, first, reason, end in (
+            ("L0-p2-5524", ("tracking", 2.23), "off_track", 3.0), ("L2-p2-5623", ("tracking", 2.03), "off_track", 3.0),  # off the track at 2.53 s, and at 2.04 s, in the same control interval
+            ("L2-p2-4863", ("off_track", 2.18), "off_track", 3.0), ("L2-p2-4785", ("tracking", 1.75), "tracking", 3.0),
+            ("L2-p2-4867", ("spin", 0.89), "spin", 0.89), ("moscow", ("spin", 4.70), "spin", 4.70),  # nothing before the end; in the first the car is too far from the line in the same step
+        ):
+            with self.subTest(case):
+                row = cases.row_of(case)
+                s = finished(cases.setup_of(row))
+                got, v = s.first_violation, s.verdict
+                self.assertEqual(got["rule"], first[0])
+                self.assertAlmostEqual(got["t"], first[1], delta=0.011)
+                self.assertAlmostEqual(s.t, end, delta=0.011)
+                self.assertEqual((v["failure"], row["failure"]), (reason, reason))
+                t, e_y, tires = (np.concatenate([f["fine"][n] for f in s.frames]) for n in ("t", "e_y", "tires_in"))
+                broken = [t[tires == 0], t[np.abs(e_y) > 0.5], [s.t] if s.outcome != "running" else []]
+                self.assertEqual(got["t"], min(float(x[0]) for x in broken if len(x)))
+                self.assertTrue(s.frames[got["step"]]["t"] < got["t"] <= s.frames[got["step"]]["fine"]["t"][-1])
+                self.assertEqual((v["first_violation"]["t"], v["first_violation"]["text"]), (got["t"], f"{verdict.WHY[first[0]]} at {got['t']:.2f} s"))
+
+    def test_the_first_of_several_rules(self):
+        """In one control interval: the earliest, and of two in the same physics step the one that the benchmark names. A solver that failed did so at the start."""
+        t = np.array([1.0, 1.01, 1.02, 1.03, 1.04, 1.05])
+        frame = lambda ended="", tires=(4,) * 6, e_y=(0.0,) * 6, ok=1: dict(k=20, ended=ended, solver_ok=ok, fine=dict(t=t, tires_in=np.array(tires), e_y=np.array(e_y)))  # noqa: E731
+        far = (0.1, 0.4, -0.6, -0.7, 0.2, 0.0)
+        for f, want in ((frame(), None), (frame("completed"), None), (frame(e_y=(0.5,) * 6), None), (frame(e_y=far), ("tracking", 1.02)), (frame("spin", e_y=far), ("tracking", 1.02)), (frame("spin", ok=0, e_y=far), ("solver", 1.0)),
+                        (frame(tires=(4, 2, 0, 0, 1, 4), e_y=far), ("off_track", 1.02)), (frame(tires=(4, 2, 1, 0, 1, 4), e_y=far), ("tracking", 1.02)), (frame("wall_collision", (4, 4, 4, 4, 1, 0), (0, 0, 0, 0, 0, 0.6)), ("wall_collision", 1.05)),
+                        (frame(tires=(0,) * 6, ok=0), ("off_track", 1.0)), (frame("timeout"), ("timeout", 1.05)), (frame("completed", e_y=far), ("tracking", 1.02))):
+            got = verdict.first_violation(f, 0.5)
+            self.assertEqual(got, want and dict(rule=want[0], t=want[1], step=20))
+
+    def test_a_start_too_far_from_the_line(self):
+        """The benchmark counts the start as well: such a run is not safe before it has driven. To the right it goes on, to the left there is a wall."""
+        for ey0, end in ((-0.6, "tracking"), (0.6, "wall_collision")):
+            s = Session(dataclasses.replace(MONZA, ey0=ey0, duration=0.5))
+            want = dict(rule="tracking", t=0.0, step=0)
+            self.assertEqual((s.first_violation, s.verdict["failure"], s.verdict["level"]), (want, "tracking", "critical"))
+            s.advance()
+            self.assertEqual((s.first_violation, s.verdict["failure"]), (want, end))
+        self.assertIsNone(finished(dataclasses.replace(MONZA, ey0=-0.45, duration=0.05)).first_violation)
 
     def test_the_rules_are_those_of_the_benchmark(self):
         q = track_of(MONZA).cfg["qualifying"]
@@ -466,11 +509,11 @@ class Experiments(Base):
         self.assertEqual((x.name, x.setup), ("nested", runs[0].setup))  # with every digit
         self.assertEqual({r.session.changes: r.parent and x.runs[r.parent].session.changes for r in x.runs}, {r.changes: r.changes[:-1] if r.changes else None for r in runs} | {runs[1].changes: 0, runs[2].changes: 0})
         done = x.drive()
-        self.assertTrue(all(r["same"] for r in done), done)
+        self.assertEqual({r["level"] for r in done}, {"exact"}, done)
         for r in x.runs:
             old = next(o for o in runs if o.changes == r.session.changes)
             self.assertTrue(compare(old, r.session)["identical"])
-            self.assertEqual((r.record["verdict"]["text"], r.steps), (old.verdict["text"], len(old.frames)))
+            self.assertEqual((r.record["verdict"]["text"], r.record["first_violation"], r.steps), (old.verdict["text"], old.first_violation, len(old.frames)))
         last = next(r.session for r in x.runs if r.steps == 34)  # an ordinary run: it can go on
         last.advance()
         self.assertEqual(len(last.frames), 40)
@@ -481,15 +524,16 @@ class Experiments(Base):
         f = experiment.save(self.tmp / "x", self.family()[:4], "x")
         ask = lambda: subprocess.run([sys.executable, "-W", "ignore", "-m", "pilot.session", "--experiment", str(f)], cwd=ROOT, capture_output=True, text=True)  # noqa: E731
         r = ask()
-        self.assertEqual((r.returncode, r.stdout.count("control steps are the same to the last bit")), (0, 4), r.stdout + r.stderr)
-        self.assertIn("4 of 4 runs are the same to the last bit", r.stdout)
+        self.assertEqual((r.returncode, r.stdout.count(": exact trajectory. Same outcome and safety verdict (running, safe). ")), (0, 4), r.stdout + r.stderr)
+        self.assertIn("4 runs. exact trajectory: 4, endpoint only: 0, not reproduced: 0", r.stdout)
         d = json.loads(f.read_text())
-        for steer, text in ((0.0123, "the same to the last bit up to 0.60 s, but it ends as saved"), (0.03, "different from 0.60 s on")):  # it is not the same, even if it ends within a thousandth
+        for steer, level, count in ((0.0123, "endpoint only", "exact trajectory: 3, endpoint only: 1, not reproduced: 0"), (0.03, "not reproduced", "exact trajectory: 3, endpoint only: 0, not reproduced: 1")):
             d["runs"][1]["changes"][0]["steer_add"] = steer
             f.write_text(json.dumps(d))
             r = ask()
-            self.assertEqual((r.returncode, r.stdout.count("control steps are the same to the last bit"), r.stdout.count(text)), (1, 3, 1), r.stdout + r.stderr)
-            self.assertIn("3 of 4 runs are the same to the last bit", r.stdout)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)  # also if only the way is another one
+            self.assertRegex(r.stdout, rf": {level}\. .*\. The trajectory is different from 0\.60 s on ")
+            self.assertIn(count, r.stdout)
 
     def test_any_difference_is_found(self):
         a = finished(MONZA)
@@ -498,31 +542,60 @@ class Experiments(Base):
                               (lambda s: s.frames[11].__setitem__("delta_cmd", s.frames[11]["delta_cmd"] + 1e-15), 11), (lambda s: s.memory[40]["car"].__setitem__(2, np.nextafter(s.memory[40]["car"][2], 9.0)), 40)):
             x = experiment.load(f).runs[0]
             x.session.advance()
-            self.assertTrue(x.reproduced()["same"])
-            change(x.session)
             r = x.reproduced()
-            self.assertEqual((r["same"], r["close"], r["first"]), (False, True, first))  # it still ends in the same way, place and moment
-            self.assertRegex(r["text"], rf"^the same to the last bit up to {0.05 * first:.2f} s, but it ends as saved, with differences of \S+ at most")
+            self.assertEqual((r["level"], r["trajectory"], r["steps"], r["first"]), ("exact", "same", 40, None))
+            change(x.session)
+            r = x.reproduced()  # the same end, every value of it, does not make it the same trajectory
+            self.assertEqual((r["level"], r["trajectory"], r["first"], r["largest"]), ("endpoint", "different", first, 0.0))
+            self.assertRegex(r["text"], rf"^endpoint only\. .* All 11 other saved values are the same\. The trajectory is different from {0.05 * first:.2f} s on \(how far is not known, ")
         x = experiment.load(f).runs[0]
         x.session = finished(MONZA, Change(30, steer_add=0.01))
         r = x.reproduced()
-        self.assertEqual((r["same"], r["close"], r["first"]), (False, False, 30))
-        self.assertRegex(r["text"], r"^different from 1\.50 s on: running at 2\.00 s → running at 2\.00 s, \w+ \S+ → \S+$")
+        self.assertEqual((r["level"], r["first"]), ("failed", 30))
+        self.assertRegex(r["text"], r"^not reproduced\. Same outcome and safety verdict \(running, safe\)\. \d+ of 11 other saved values are further away than 0\.001: \w+ \(\S+ → \S+\), .*\. The trajectory is different from 1\.50 s on ")
         x.session = finished(MONZA, Change(30, force=150.0, steps=10))
-        self.assertRegex(x.reproduced()["text"], r"^different from 1\.50 s on: running at 2\.00 s → \w+ at 1\.\d\d s$")
+        self.assertRegex(x.reproduced()["text"], r"^not reproduced\. Another outcome or safety verdict \(outcome: running → \w+, failure: none → \w+, safe: yes → no\)\. ")
+
+    def test_another_verdict_is_another_run(self):
+        """However good the numbers are: outcome and safety verdict are compared for themselves. A file from before the reason was saved can still be read."""
+        f = experiment.save(self.tmp / "x", [finished(MONZA)], "x")
+        good = json.loads(f.read_text())
+        for change, level, words in ((dict(outcome="spin"), "failed", "outcome: spin → running"), (dict(verdict={**good["runs"][0]["verdict"], "safe": False, "failure": "tracking"}), "failed", "failure: tracking → none, safe: no → yes"),
+                                     (dict(verdict=dict(completed=None, safe=True, qualifying=None, text="")), "exact", "Same outcome and safety verdict (running, safe)")):
+            with self.subTest(change):
+                f.write_text(json.dumps({**good, "runs": [{**good["runs"][0], **change}]}))
+                r = experiment.load(f).drive()[0]
+                self.assertEqual((r["level"], r["trajectory"], r["largest"]), (level, "same", 0.0))
+                self.assertIn(words, r["text"])
+
+    def test_a_run_that_had_ended_is_compared_at_its_end(self):
+        """Also if it ends later now than it did, or earlier. Stopped after as many steps it would only be "running", and that says nothing about its outcome."""
+        f = experiment.save(self.tmp / "x", [finished(MOSCOW)], "x")
+        d = json.loads(f.read_text())
+        for steer, steps, t in ((0.01, 98, "4.87"), (-0.01, 91, "4.54")):
+            d["runs"][0]["changes"] = [Change(60, steer_add=steer).as_dict()]
+            f.write_text(json.dumps(d))
+            x = experiment.load(f)
+            c = server.Console(save_to=self.tmp)
+            i = c.open_experiment(str(f))["runs"][0]["id"]
+            for r, run in ((x.drive()[0], x.runs[0].session), (c.advance(i)["state"]["reproduced"], c.run(i).session)):
+                self.assertEqual((len(run.frames), f"{run.t:.2f}", run.outcome), (steps, t, "spin"))
+                self.assertEqual((r["level"], r["trajectory"], r["first"]), ("failed", "different", 60))
+                self.assertIn("Same outcome and safety verdict (spin, not safe). ", r["text"])
+                self.assertIn("t", r["different"])
 
     def test_controllers_and_configs_of_ones_own(self):
         a = finished(dataclasses.replace(MONZA, duration=0.5), controller=Follow)
         f = experiment.save(self.tmp / "own", [a, branched(a, Change(3, force=5.0))])
         with self.assertRaisesRegex(ValueError, "controller=make"):
             experiment.load(f)
-        self.assertTrue(all(r["same"] for r in experiment.load(f, controller=Follow).drive()))
+        self.assertEqual({r["level"] for r in experiment.load(f, controller=Follow).drive()}, {"exact"})
         cfg = copy.deepcopy(track_of(MONZA).cfg)
         cfg["mpc"]["r_du"] *= 2
         a = finished(Setup(config=cfg, controller="slip-mpc", mu_scale=0.8, start_s=100.0, duration=0.5))
         x = experiment.load(experiment.save(self.tmp / "config", [a, branched(a, Change(3, speed=0.9))]))
         self.assertEqual(x.setup.config, cfg)
-        self.assertTrue(all(r["same"] for r in x.drive()))
+        self.assertEqual({r["level"] for r in x.drive()}, {"exact"})
 
     def test_what_is_refused(self):
         a = finished(dataclasses.replace(MONZA, duration=0.2))
@@ -637,6 +710,7 @@ class SavedFailures(Base):
         self.assertEqual(cases.setup_of(row), MOSCOW)
         s = finished(cases.setup_of(row))
         r = cases.reproduced(row, s)
+        self.assertEqual((r["level"], r["trajectory"], r["steps"]), ("endpoint", "not saved", 0), r["text"])
         self.assertGreater(r["compared"], 20)
         for x in r["rows"]:  # to all nine digits on the computer that saved them; another one may round differently
             a, b = x["saved"], x["now"]
@@ -646,23 +720,68 @@ class SavedFailures(Base):
                 self.assertEqual(a, b, x["name"])
         s = finished(cases.setup_of(row), Change(at=60, steer_add=0.01))
         r = cases.reproduced(row, s)
-        self.assertEqual((r["same"], r["close"]), (False, False))
-        self.assertRegex(r["text"], r"^different: \w+ \(\S+ → \S+\), .* and \d+ more$")
+        self.assertEqual(r["level"], "failed")
+        self.assertRegex(r["text"], r"^not reproduced\. Same outcome and safety verdict \(spin, not safe\)\. \d+ of 24 other saved values are further away than 0\.001: \w+ \(\S+ → \S+\), .*, …\. No trajectory was saved, so none was compared$")
+
+    def test_only_a_compared_trajectory_can_be_exact(self):
+        """The three levels, for everything that can be compared. The same outcome, verdict and end are never enough."""
+        was, end = dict(outcome="spin", failure="spin", safe=False), dict(t=4.7, x=-23.5)
+        near, off = {**end, "x": -23.5001}, {**end, "x": -24.0}
+        for now, there, way, level, trajectory in (
+            (was, end, "", "exact", "same"), (was, end, None, "endpoint", "not saved"), (was, end, "from 1.00 s on", "endpoint", "different"),
+            (was, near, "", "endpoint", "different"), (was, near, None, "endpoint", "not saved"), (was, near, "from 1.00 s on", "endpoint", "different"),  # where it ended belongs to the trajectory
+            *((n, e, w, "failed", {None: "not saved", "": "same" if e is end else "different"}.get(w, "different")) for w in ("", None, "from 1.00 s on")
+              for n, e in ((was, off), (dict(outcome="completed", failure="tracking", safe=False), end), (dict(outcome="spin", failure="spin", safe=True), end), (dict(outcome="spin", failure="", safe=True), near))),
+        ):
+            with self.subTest(now=now, there=there, way=way):
+                r = cases.judge(was, now, {k: (v, there[k]) for k, v in end.items()}, way, 94)
+                self.assertEqual((r["level"], r["trajectory"]), (level, trajectory), r["text"])
+                self.assertTrue(r["text"].startswith(f"{cases.LEVELS[level]}. {'Same' if now is was else 'Another'} outcome "))
+                self.assertEqual("the same to the last bit" in r["text"], trajectory == "same")
+                self.assertEqual("No trajectory was saved, so none was compared" in r["text"], way is None)
+
+    def test_a_lap_that_only_ends_like_the_saved_one(self):
+        """A saved lap holds the way, so differences are found and measured there. The file is changed here, not the run."""
+        with tempfile.TemporaryDirectory() as tmp:
+            s = finished(MOSCOW)
+            f = s.save(pathlib.Path(tmp) / "lap")
+            for change, level, trajectory, text in (
+                (lambda tel: None, "exact", "same", "All 94 control steps of the trajectory are the same to the last bit"),
+                (lambda tel: tel.data.loc.__setitem__((40, "e_y"), tel.data.e_y[40] + 0.3), "endpoint", "different", "The trajectory is different from 2.00 s on, by 3e-01 at most (e_y at 2.00 s)"),
+                (lambda tel: tel.data.loc.__setitem__((40, "e_y"), np.nextafter(tel.data.e_y[40], 9.0)), "endpoint", "different", "The trajectory is different from 2.00 s on, by "),
+                (lambda tel: tel.data.drop(index=93, inplace=True), "endpoint", "different", "The trajectory is different in length: 93 → 94 control steps"),
+                (lambda tel: tel.meta["end"].__setitem__("x", np.nextafter(tel.meta["end"]["x"], 99.0)), "endpoint", "different", "The trajectory is different after its last control step"),
+                (lambda tel: tel.meta["end"].__setitem__("x", tel.meta["end"]["x"] + 0.1), "failed", "different", "1 of 11 other saved values are further away than 0.001: x ("),
+                (lambda tel: tel.meta["metrics"].update(outcome="completed"), "failed", "same", "Another outcome or safety verdict (outcome: completed → spin, failure: none → spin, safe: yes → no)"),
+            ):
+                with self.subTest(text):
+                    tel = cases.open_lap(f)[2]
+                    change(tel)
+                    r = cases.same_as_lap(tel, s)
+                    self.assertEqual((r["level"], r["trajectory"]), (level, trajectory), r["text"])
+                    self.assertIn(text, r["text"])
+            tel = cases.open_lap(f)[2]
+            r = cases.same_as_lap(tel, finished(MOSCOW, Change(at=90, steer_add=1e-9)))
+            self.assertEqual((r["level"], r["trajectory"]), ("endpoint", "different"))
+            self.assertIn("The trajectory is different from 4.50 s on, by ", r["text"])
 
     def test_how_far_a_run_is_from_the_saved_one(self):
-        """The same, or as saved with the size of the largest difference, or different. Another ending is another run, however small the numbers."""
+        """With the size of the largest difference. Another outcome or another verdict is another run, however small the numbers."""
         row = cases.row_of("moscow")
         s = finished(cases.setup_of(row))
-        for changed, close, text in (({"max_ey": row["max_ey"] + 2e-5}, True, r"^it ends as saved, 26 of 27 saved values are the same, and the others differ by 2e-05 at most \(max_ey\)$"),
-                                     ({"max_ey": row["max_ey"] + 2e-3}, False, r"^different: max_ey \(\S+ → \S+\)$"), ({"failure": "wall_collision"}, False, r"^different: failure \(wall_collision → spin\)$")):
+        for changed, level, text in (({}, "endpoint", "Same outcome and safety verdict (spin, not safe). All 24 other saved values are the same."), ({"max_ey": row["max_ey"] + 2e-5}, "endpoint", "23 of 24 other saved values are the same, the rest differ by 2e-05 at most (max_ey)."),
+                                     ({"max_ey": row["max_ey"] + 2e-3}, "failed", "1 of 24 other saved values are further away than 0.001: max_ey ("), ({"failure": "wall_collision"}, "failed", "(failure: wall_collision → spin). All 24 other saved values are the same."),
+                                     ({"failure": "", "safe": True}, "failed", "(failure: none → spin, safe: yes → no). All 24 other saved values are the same."), ({"outcome": "completed"}, "failed", "(outcome: completed → spin). All 24 ")):
             with self.subTest(changed):
                 r = cases.reproduced({**row, **changed}, s)
-                self.assertEqual((r["same"], r["close"], [r["worst"]]), (False, close, list(changed)))
-                self.assertRegex(r["text"], text)
-        r = lambda case, network, largest, branches=(): dict(case=case, network=network, same=largest == 0, close=0 < largest <= cases.CLOSE, largest=largest, worst="v", branches=[dict(same=x) for x in branches])  # noqa: E731
-        self.assertEqual(check.summary([r("a", False, 0.0, (True,)), r("b", True, 0.0), r("c", True, 0.0, (True, False))], 3.2), "2 of 3 cases are as saved, with every digit. 3 s")
-        self.assertEqual(check.summary([r("a", False, 0.0), r("b", True, 0.0), r("c", True, 4e-7), r("d", True, 2e-5), r("e", True, 0.5)], 3.2).split("\n"), [
-            "4 of 5 cases are as saved. 3 s", "    every digit is the same in 1 of 1 cases without the policy network and in 1 of 4 with it", "    1 of the 2 others are within 1e-06. The largest differences: 2e-05 (v in d), 4e-07 (v in c)"])
+                self.assertEqual((r["level"], r["different"], r["trajectory"]), (level, list(changed), "not saved"))
+                self.assertIn(text, r["text"])
+        r = lambda case, network, largest, branches=(), level="endpoint": dict(case=case, network=network, level=level, largest=largest, worst="v", branches=[dict(same=x) for x in branches])  # noqa: E731
+        self.assertEqual(check.summary([r("a", False, 0.0, (True,)), r("b", True, 0.0), r("c", True, 0.0, (True, False)), r("d", True, 0.0, level="failed")], 3.2).split("\n"), [
+            "2 of 4 cases end as saved: same outcome, same safety verdict, every other value the same. 3 s", "    their trajectories were not saved, so they were not compared"])
+        self.assertEqual(check.summary([r("a", False, 0.0), r("b", True, 0.0), r("c", True, 4e-7), r("d", True, 2e-5), r("e", True, 0.5, level="failed")], 3.2).split("\n"), [
+            "4 of 5 cases end as saved: same outcome, same safety verdict, other values within 0.001. 3 s", "    their trajectories were not saved, so they were not compared",
+            "    every saved value is the same in 1 of 1 cases without the policy network and in 1 of 4 with it", "    1 of the 2 others are within 1e-06. The largest differences: 2e-05 (v in d), 4e-07 (v in c)"])
         self.assertEqual([cases.apart(*x) for x in ((2000.0, 2001.0), (0.001, 0.002), ("spin", "spin"), ("spin", "wall"), ("", 1.0), (math.nan, math.nan), (math.nan, 1.0))], [1 / 2001, 0.001, 0.0, math.inf, math.inf, 0.0, math.inf])
 
     def test_the_catalog(self):
@@ -734,6 +853,7 @@ class TheServer(Base):
         self.assertEqual((rest["count"], rest["state"]["outcome"]), (len(want.frames) - 10, "spin"))
         self.assertEqual(rest["state"]["reproduced"]["different"], cases.reproduced(cases.row_of("moscow"), want)["different"])
         self.assertEqual((first["state"]["verdict"]["level"], rest["state"]["verdict"]["level"], rest["state"]["verdict"]["text"]), ("note", "critical", "Spun at 4.70 s"))
+        self.assertEqual((first["state"]["verdict"]["first_violation"], rest["state"]["verdict"]["first_violation"]), (None, dict(rule="spin", t=4.7, step=93, text="spun at 4.70 s")))
         np.testing.assert_allclose(first["columns"]["delta_cmd"] + rest["columns"]["delta_cmd"], [f["delta_cmd"] for f in want.frames], atol=5.1e-7)
         np.testing.assert_allclose(first["fine"]["yaw_rate"] + rest["fine"]["yaw_rate"] + [rest["last"]["yaw_rate"]], np.r_[np.concatenate([f["fine"]["yaw_rate"][:-1] for f in want.frames]), want.end["yaw_rate"]], atol=5.1e-7)
         self.assertEqual(rest["flags"], [f["flags"] for f in want.frames[10:]])
@@ -753,7 +873,10 @@ class TheServer(Base):
         self.assertEqual(len(track["line"]["x"]), len(want.track.ref.x))
         saved = self.good("POST", f"/api/runs/{i}/save")
         self.assertEqual(saved["rows"], len(want.frames))
-        self.assertTrue(cases.same_as_lap(cases.open_lap(saved["file"])[2], want)["same"])
+        self.assertEqual(cases.same_as_lap(cases.open_lap(saved["file"])[2], want)["level"], "exact")
+        lap = self.good("POST", "/api/runs", dict(lap=saved["file"]))["id"]
+        levels = [self.good("POST", f"/api/runs/{k}/advance")["state"]["reproduced"]["level"] for k in (lap, i)]
+        self.assertEqual(levels, ["exact", "endpoint"])  # the same run twice: against a file with its trajectory, and against a row without one
         self.assertEqual({x["id"] for x in self.good("GET", "/api/runs")["runs"]} & {i, b["id"], n["id"]}, {i, b["id"], n["id"]})
         self.good("DELETE", f"/api/runs/{n['id']}")
         self.assertEqual(self.ask("GET", f"/api/runs/{n['id']}")[0], 404)
@@ -803,7 +926,7 @@ class TheServer(Base):
         for r in x["runs"]:
             self.assertIsNone(r["reproduced"])
             s = self.good("POST", f"/api/runs/{r['id']}/advance")["state"]  # asks for more, and stops where it was saved
-            self.assertEqual((s["steps"], s["reproduced"]["same"], s["same"] and s["same"]["identical"]), (r["saved"], True, r["parent"] and True), s["reproduced"])
+            self.assertEqual((s["steps"], s["reproduced"]["level"], s["same"] and s["same"]["identical"]), (r["saved"], "exact", r["parent"] and True), s["reproduced"])
         s = self.good("POST", f"/api/runs/{ids[2]}/advance", dict(steps=1))["state"]
         self.assertEqual((s["steps"], s["reproduced"]), (21, None))  # it is more than what was saved now
         for bad in (dict(file="README.md"), dict(file="../../etc/hosts"), dict(file="runs/none.experiment.json"), {}):
@@ -875,6 +998,10 @@ class TheServer(Base):
         for path in asked:  # every address that the page asks for exists
             self.assertTrue(any(re.fullmatch(r[1], re.sub(r"\$\{[^}]+\}", "1", path)) for r in server.ROUTES), path)
         self.assertNotRegex("".join(js.values()), r"outcome\s*[!=]==?")  # whether a run was a success is not decided on the page: pilot.session.verdict does
+        said = {m for t in js.values() for m in re.findall(r"verdict\.(\w+)", t)}
+        self.assertIn("first_violation", said)
+        self.assertEqual(said - set(finished(dataclasses.replace(MONZA, duration=0.05)).verdict), set())
+        self.assertEqual(dict(re.findall(r'(\w+): \["\w+", "Saved run: ([^"]+)"\]', js["panels.js"])), cases.LEVELS)  # nor how much of a saved run came out again
 
 
 class TheGuide(unittest.TestCase):

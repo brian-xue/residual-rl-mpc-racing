@@ -89,7 +89,7 @@ export class TrackView {
     if (other) this.car(c, other, other.pose(t), px, color.other, t);
     this.car(c, run, now, px, color.ink, t);
     screen();
-    for (const q of [other, run]) if (q?.d.verdict.failed_at != null && t >= Math.min(q.d.verdict.failed_at, q.tEnd) - 1e-6) this.broke(c, q, z, w, ht);
+    for (const q of [other, run]) if (q) this.broken(c, q, t, w, ht);
     this.ruler(c, z, ht);
     this.explain(other, plan);
   }
@@ -135,16 +135,22 @@ export class TrackView {
     return [p.x - away * Math.sin(p.yaw), p.y + away * Math.cos(p.yaw)];
   }
 
-  say(c, text, [X, Y], w, ht, quiet, bold = false) {
-    const z = this.zoom, x = w / 2 + (X - this.at[0]) * z, y = ht / 2 - (Y - this.at[1]) * z;
+  say(c, text, [X, Y], w, ht, quiet, bold = false, up = 12) {
+    const z = this.zoom, x = w / 2 + (X - this.at[0]) * z, y = ht / 2 - (Y - this.at[1]) * z + 12 - up;
     c.font = `${bold ? 600 : 400} 12px system-ui`; c.textAlign = "left"; c.textBaseline = "middle"; c.lineJoin = "round";
-    c.lineWidth = 4; c.strokeStyle = color.surface; c.strokeText(text, x + 12, y - 12); c.fillStyle = quiet ? color.ink2 : color.ink; c.fillText(text, x + 12, y - 12);
+    const long = c.measureText(text).width, q = x > w || x + 16 + long < w ? x + 12 : Math.max(x - 12 - long, 4); // on the other side if it does not fit
+    c.lineWidth = 4; c.strokeStyle = color.surface; c.strokeText(text, q, y - 12); c.fillStyle = quiet ? color.ink2 : color.ink; c.fillText(text, q, y - 12);
   }
 
-  broke(c, q, z, w, ht) { // where the first rule was broken, also if the run went on, or even finished
-    const { failure, failed_at: at } = q.d.verdict, p = q.pose(at), x = w / 2 + (p.x - this.at[0]) * z, y = ht / 2 - (p.y - this.at[1]) * z, why = this.app.options.why[failure];
-    c.strokeStyle = color.critical; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x - 6, y - 6); c.lineTo(x + 6, y + 6); c.moveTo(x + 6, y - 6); c.lineTo(x - 6, y + 6); c.stroke();
-    this.say(c, `${why[0].toUpperCase()}${why.slice(1)}, ${at.toFixed(2)} s`, [p.x, p.y], w, ht, q !== this.app.run, true);
+  // A ring where the first rule was broken, also if the run went on or even finished. A cross where a broken rule ended the run. Often that is one place.
+  broken(c, q, t, w, ht) {
+    const first = q.d.verdict.first_violation, end = q.done && t >= q.tEnd - 1e-6 && this.app.options.why[q.d.outcome], z = this.zoom, quiet = q !== this.app.run;
+    if (!first || t < first.t - 1e-6) return;
+    const at = (p) => [w / 2 + (p.x - this.at[0]) * z, ht / 2 - (p.y - this.at[1]) * z], a = q.pose(first.t), b = q.pose(q.tEnd), [x, y] = at(a), [u, v] = at(b), both = first.rule !== q.d.outcome;
+    c.strokeStyle = color.critical; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, 8, 0, 7); c.stroke();
+    if (end) { c.beginPath(); c.moveTo(u - 5, v - 5); c.lineTo(u + 5, v + 5); c.moveTo(u + 5, v - 5); c.lineTo(u - 5, v + 5); c.stroke(); }
+    if (both) this.say(c, `First violation: ${first.text}`, [a.x, a.y], w, ht, quiet, true);
+    if (end) this.say(c, `${both ? "End: " : ""}${both ? end : `${end[0].toUpperCase()}${end.slice(1)}`} at ${q.tEnd.toFixed(2)} s`, [b.x, b.y], w, ht, quiet, true, both && Math.abs(v - y) < 15 ? 12 + v - y + (v < y ? 16 : -16) : 12); // not on top of the other words
   }
 
   ruler(c, z) {

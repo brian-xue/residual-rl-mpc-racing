@@ -1,14 +1,15 @@
-"""The failures that Phase II recorded, as setups that drive them again, and whether they come out the same.
+"""The failures that Phase II recorded, as setups that drive them again, and how much of them comes out again.
 
 The final evaluation (docs/phase2_step5.md) saved one row per run: how it ended, and about thirty numbers with 9 digits. ``setup_of`` takes the start from
-the frozen tables, because the 9 digits of the row are not enough to drive the same run. ``reproduced`` compares a finished run with its row.
+the frozen tables, because the 9 digits of the row are not enough to drive the same run. ``reproduced`` compares a finished run with its row. No trajectory was
+saved, so this can show that a run ends as it did, not that it went the same way: ``judge`` keeps the two apart.
 
 A push while driving is a run that starts about two seconds before a place on the track, is pushed there, and ends when the car has failed, when it has been
 back to normal for a second, or four seconds later. Its start was searched so that a control instant falls on the place. That search, and the undisturbed
 run beside it, are done again here with the same code (``pilot.recover.start_of``, ``pilot.disturb``).
 
-A saved lap (docs/telemetry.md) can be opened too, also that of a branch. It holds every control interval with all digits, so ``same_as_lap`` compares to the
-last bit. For a run with its branches see ``pilot.session.experiment``.
+A saved lap (docs/telemetry.md) can be opened too, also that of a branch. It holds every control interval with all digits, so ``same_as_lap`` compares the
+trajectory to the last bit. For a run with its branches see ``pilot.session.experiment``.
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ from .branch import Change
 from .core import TIMES, Session, undisturbed
 from .push import Push
 from .setup import Setup, _final_tables, controller_of, named, track_of
-from .verdict import FLAG, WHY
+from .verdict import FLAG, WHY, failure
 
 RESULTS = ROOT / "results/phase2/step5"
 KINDS = {"laps": "single lap", "p2": "3 s from a disturbed start", "recovery": "lap from a disturbed start", "stints": "six laps in one run", "pushes": "push while driving"}
@@ -147,11 +148,9 @@ def _pushed_row(row: dict, run: Session) -> dict:
 
 
 def reproduced(row: dict, run: Session) -> dict:
-    """Does a finished run give the saved row again? Every number that the benchmark computes from one run, to all 9 digits that were saved.
-
-    ``same``: every digit. ``close``: not that, but it ended in the same way and every number is within ``CLOSE``. ``largest``: the largest difference, and
-    ``worst``: where it is. ``text`` says it. Not compared: what needs a second run (recovery of a disturbed start against the undisturbed lap) or the gates of
-    whole stints."""
+    """A finished run against its saved row, as in ``judge``: outcome, verdict and every number that the benchmark computes from one run, to all 9 digits that
+    were saved. ``endpoint`` is the best that can come out, because the row has no trajectory. Not compared: what needs a second run (recovery of a disturbed
+    start against the undisturbed lap) or the gates of whole stints."""
     if not run.done:
         raise ValueError("the run is not over yet")
     if row["kind"] == "pushes":
@@ -163,16 +162,59 @@ def reproduced(row: dict, run: Session) -> dict:
         if row["kind"] == "stints":
             now.update(lap_time=None, lap_time_exact=None)
     text = lambda x: "" if x is None or (isinstance(x, float) and math.isnan(x)) else f"{x:.9g}" if isinstance(x, (float, np.floating)) else str(x)  # noqa: E731
-    rows = [dict(name=k, saved=text(row[k]), now=text(v)) for k, v in now.items() if k in row]
-    bad = {r["name"]: apart(r["saved"], r["now"]) for r in rows if r["saved"] != r["now"]}
-    return _said(len(rows), len(bad), bad, "saved values", rows)
+    was, is_ = ({k: d[k] for k in VERDICT if k in now and row.get(k) is not None} for d in (row, now))
+    return judge(was, is_, {k: (text(row[k]), text(v)) for k, v in now.items() if k in row and k not in was})
 
 
-# A thousandth of the size of a number, or of 1 where it is smaller: a run that ends as it was saved and is nowhere further away is called "as saved". It is
-# not called "the same". There has to be such a limit because the policy network computes in single precision, and another processor rounds its last digit in
-# another way. A car that is about to spin makes that grow: noise of this size (6e-8) on the network's output moved the saved numbers of 116 failures by up to
-# 2e-4, on the computer that had saved them, and changed no ending (docs/phase3_summary.md).
+# ------------------------------------------------------------------------------------------------ how much of a saved run came out again
+VERDICT = ("outcome", "failure", "safe", "qualifying")
+LEVELS = {
+    "exact": "exact trajectory",  # every control step of the saved trajectory, the end, the outcome and the verdict are the same to the last bit
+    "endpoint": "endpoint only",  # the same outcome and verdict, and no other saved value further away than CLOSE. But the trajectory is another one, or was not saved
+    "failed": "not reproduced",  # another outcome or verdict, or a value further away
+}
+# A thousandth of the size of a number, or of 1 where it is smaller. There has to be such a limit because the policy network computes in single precision, and
+# another processor rounds its last digit in another way. A car that is about to spin makes that grow: noise of this size (6e-8) on the network's output moved
+# the saved values of 116 failures by up to 2e-4, on the computer that had saved them, and changed no ending (docs/phase3_summary.md).
 CLOSE = 1e-3
+
+
+def judge(was: dict, now: dict, values: dict[str, tuple], way: str | None = None, steps: int = 0) -> dict:
+    """How much of a saved run came out again: ``level``, one of ``LEVELS``, and ``text``, which says what was compared and what was found.
+
+    ``was``, ``now``: outcome and verdict, as saved and of this run. ``values``: {name: (saved, now)}, about the end or the run as a whole. ``way``: '' if all
+    ``steps`` of the saved trajectory are the same to the last bit, words for where they are not, None if none was saved. Only '' can be ``exact``: two runs
+    can go different ways and end alike. ``largest`` and ``worst``: the largest difference among ``values``, and where it is."""
+    flips, bad = [k for k in was if was[k] != now[k]], {k: d for k, (a, b) in values.items() if (d := apart(a, b))}
+    names, n = sorted(bad, key=bad.get, reverse=True), len(values)
+    worst = names[0] if names else ""
+    largest = bad.get(worst, 0.0)
+    if way == "" and bad:
+        way = "after its last control step"  # where it ended is part of it
+    level = "failed" if flips or largest > CLOSE else "exact" if way == "" else "endpoint"
+
+    verdict = f"Same outcome and safety verdict ({_ending(was)})" if not flips else "Another outcome or safety verdict (" + ", ".join(f"{k}: {_word(was[k])} → {_word(now[k])}" for k in flips) + ")"
+    if not bad:
+        rest = f"All {n} other saved values are the same"
+    elif largest <= CLOSE:
+        rest = f"{n - len(bad)} of {n} other saved values are the same, the rest differ by {largest:.0e} at most ({worst})"
+    else:
+        far = [f"{k} ({_word(values[k][0])} → {_word(values[k][1])})" for k in names if bad[k] > CLOSE]
+        rest = f"{len(far)} of {n} other saved values are further away than {CLOSE:g}: {', '.join(far[:3])}{', …' if len(far) > 3 else ''}"
+    path = "No trajectory was saved, so none was compared" if way is None else f"The trajectory is different {way}" if way else f"All {steps} control steps of the trajectory are the same to the last bit"
+    return dict(level=level, trajectory="not saved" if way is None else "different" if way else "same", steps=steps, limit=CLOSE, largest=largest, worst=worst, compared=len(was) + n, different=flips + names,
+                text=". ".join([LEVELS[level], verdict, rest, path]), rows=[dict(name=k, saved=_word(a), now=_word(b)) for k, (a, b) in ({k: (was[k], now[k]) for k in was} | values).items()])
+
+
+def _ending(d: dict) -> str:
+    """Outcome and safety verdict in words: 'completed, not safe: off_track'. The rows of pushes have no outcome."""
+    why, outcome = d.get("failure"), d.get("outcome")
+    safe = {True: "safe", False: "not safe", None: "safe so far"}[d["safe"]] + (f": {why}" if why and why != outcome else "")
+    return f"{outcome}, {safe}" if outcome else safe
+
+
+def _word(x) -> str:
+    return "none" if x is None or x == "" else ("yes" if x else "no") if isinstance(x, (bool, np.bool_)) else f"{x:.9g}" if isinstance(x, float) else str(x)
 
 
 def apart(a, b) -> float:
@@ -185,20 +227,6 @@ def apart(a, b) -> float:
         return math.inf
     d = abs(x - y) / max(abs(x), abs(y), 1.0)
     return 0.0 if math.isnan(x) and math.isnan(y) else math.inf if math.isnan(d) else d
-
-
-def _said(n: int, off: int, bad: dict[str, float], what: str, rows: list) -> dict:
-    """``off`` of ``n`` numbers and words are not the same. ``bad``: {name: how far apart}, infinite for another word."""
-    names = sorted(bad, key=lambda k: -bad[k])
-    largest, worst = (bad[names[0]], names[0]) if names else (0.0, "")
-    if not names:
-        text = f"all {n:,} {what} are the same"
-    elif largest <= CLOSE:
-        text = f"it ends as saved, {n - off:,} of {n:,} {what} are the same, and the others differ by {largest:.0e} at most ({worst})"
-    else:
-        words = {r["name"]: f" ({r['saved'] or 'none'} → {r['now'] or 'none'})" for r in rows}
-        text = f"different: {', '.join(k + words.get(k, '') for k in names[:4])}{f' and {len(names) - 4} more' if len(names) > 4 else ''}"
-    return dict(same=not names, close=bool(names) and largest <= CLOSE, limit=CLOSE, largest=largest, worst=worst, compared=n, different=names, text=text, rows=rows)
 
 
 # ------------------------------------------------------------------------------------------------ saved laps
@@ -230,13 +258,16 @@ def track_length(meta: dict) -> float:
 
 
 def same_as_lap(tel: telemetry.Telemetry, run: Session) -> dict:
-    """Every column of the file against the run, to the last bit. Computing times are left out."""
-    now, old = run.telemetry().data, tel.data
-    cols, off, bad = [c for c in old if c not in TIMES], 0, {}
-    if len(now) != len(old):
-        return _said(len(cols) * len(old), len(cols) * len(old), {"control intervals": math.inf}, "saved numbers", [dict(name="control intervals", saved=str(len(old)), now=str(len(now)))])
-    for c in cols:
-        x, y = old[c].to_numpy(float), now[c].to_numpy(float) if c in now else np.full(len(old), math.nan)
-        if other := int((x.view(np.int64) != y.view(np.int64)).sum()) if c in now else len(old):
-            off, bad[c] = off + other, max(map(apart, x.tolist(), y.tolist())) if c in now else math.inf
-    return _said(len(cols) * len(old), off, bad, "saved numbers", [])
+    """The file against the run, as in ``judge``: every column at every control step to the last bit, and the end, the outcome and the verdict. Computing times
+    are left out. Where the trajectories differ, the largest difference is the largest on the whole way, not at the end."""
+    new, cols, limit = run.telemetry(), [c for c in tel.data if c not in TIMES], tel.meta["config"]["qualifying"]["max_abs_ey_m"]
+    n, way = min(len(tel.data), len(new.data)), ""
+    a, b = (d.reindex(columns=cols).to_numpy(float)[:n] for d in (tel.data, new.data))
+    if len(off := np.argwhere(a.view(np.int64) != b.view(np.int64))):
+        far = [apart(a[i, j], b[i, j]) for i, j in off]
+        i, j = off[int(np.argmax(far))]
+        way = f"from {tel.data.t[off[0][0]]:.2f} s on, by {max(far):.0e} at most ({cols[j]} at {tel.data.t[i]:.2f} s)"
+    elif len(tel.data) != len(new.data):
+        way = f"in length: {len(tel.data)} → {len(new.data)} control steps"
+    was, now = (dict(outcome=m["outcome"] or "running", failure=(why := failure(m, limit)), safe=not why, qualifying=m["qualifying"]) for m in (tel.meta["metrics"], new.meta["metrics"]))
+    return judge(was, now, {k: (v, new.meta["end"][k]) for k, v in tel.meta["end"].items() if k != "outcome"}, way, n)

@@ -83,7 +83,7 @@ class Run:
     source: dict | None = None  # the saved case, lap or experiment it comes from
     lap: object = field(default=None, repr=False)  # the opened telemetry file
     saved: experiment.Saved | None = field(default=None, repr=False)  # the record in the opened experiment
-    results: dict = field(default_factory=dict)  # "reproduced": against what was saved; "checked": against a second run. With the number of steps it holds for
+    results: dict = field(default_factory=dict)  # "reproduced": against what was saved (cases.judge); "checked": against a second run (compare). With the number of steps it holds for
 
     def found(self, name: str, result: dict):
         self.results[name] = dict(result, driven=len(self.session.frames))
@@ -193,8 +193,8 @@ class Console:
         with self.lock:
             r = self.run(i)
             n, steps = len(r.session.frames), AT_ONCE if steps is None else min(steps, AT_ONCE)
-            if r.saved and n < r.saved.steps:
-                steps = min(steps, r.saved.steps - n)  # stop where it was saved, to compare there
+            if r.saved and not r.saved.record["done"] and n < r.saved.steps:
+                steps = min(steps, r.saved.steps - n)  # stop where it was saved, to compare there. One that had ended is compared at its end
             r.session.advance(steps)
             self._against_saved(r)
             return self.frames(i, n if first is None else first)
@@ -204,7 +204,7 @@ class Console:
         s = r.session
         if "reproduced" in r.results or not r.source:
             return
-        if r.saved and (s.done or len(s.frames) == r.saved.steps):
+        if r.saved and r.saved.arrived:
             r.found("reproduced", r.saved.reproduced())
             if r.parent in self.runs and r.same is None:
                 r.same = compare(self.run(r.parent).session, s, r.at)
@@ -276,8 +276,8 @@ class Console:
             return dict(file=_short(f), name=name, runs=[r.id for r in best.values()])
 
     def open_experiment(self, file: str) -> dict:
-        """The runs of a saved experiment, set up again but not driven. ``advance`` each of them, in this order, to its ``saved`` number of steps: there it
-        is compared with what was saved, and with the run it was branched from."""
+        """The runs of a saved experiment, set up again but not driven. ``advance`` each of them, in this order, to its ``saved`` number of steps, or to its
+        end if it had ended: there it is compared with what was saved, and with the run it was branched from."""
         with self.lock:
             f = self._file(file)
             x, ids = experiment.load(f), []

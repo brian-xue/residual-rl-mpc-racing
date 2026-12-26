@@ -28,7 +28,7 @@ from ..sim import agent
 from . import probe
 from .push import Pushes
 from .setup import Setup, controller_of, start_of, track_of
-from .verdict import verdict
+from .verdict import first_violation, verdict
 
 FINE = ("t", "x", "y", "delta", "v", "yaw", "yaw_rate", "slip", "s", "e_y", "tires_in", "steer_rate_cmd", "steer_rate")  # what the simulator does in a physics step
 TIRES = ("accel_applied", "a_lat", "alpha_front", "alpha_rear", "tire_use_front", "tire_use_rear", "slide_front", "slide_rear")
@@ -86,7 +86,8 @@ def _undisturbed(setup: str, make) -> Result:
 
 class Session:
     """``frames``: one dict per control interval (``FIELDS``, and the keys below). ``memory``: what was remembered at every control instant
-    (``probe.MEMORY``), one more than there are frames, because it includes now.
+    (``probe.MEMORY``), one more than there are frames, because it includes now. ``first_violation``: the earliest rule for a safe run that was broken, and
+    when, or None (``verdict.first_violation``). It does not depend on how the run goes on or ends: that is ``outcome`` and ``end``.
 
     A frame describes the control instant at which the interval starts and what the controller decided there. Also in it:
 
@@ -117,6 +118,7 @@ class Session:
         self.limits = probe.limits_of(self.cfg, self.car)
         self.frames: list[dict] = []
         self.memory: list[dict] = []
+        self.first_violation = dict(rule="tracking", t=0.0, step=0) if abs(self.sim.e_y) > self.limits["e_y"] else None  # only a start too far from the line
         self._open = True
         self._arrive()
 
@@ -161,6 +163,7 @@ class Session:
         sim.fine = []
         sim.advance_interval(push)
         self.frames.append(self._frame(k, plan, seen, info))
+        self.first_violation = self.first_violation or first_violation(self.frames[-1], self.limits["e_y"])
         self._arrive()
         return self.frames[-1]
 
@@ -227,7 +230,7 @@ class Session:
             for n in ("push_force", "push_moment"):
                 tel.data[n] = [f[n] for f in self.frames]
                 tel.meta["columns"][n] = dict(zip(("group", "unit", "meaning"), FIELDS[n]))
-        tel.meta["session"] = dict(setup={k: v for k, v in self.setup.as_dict().items() if k != "config"}, own_controller=own, changes=[c.as_dict() for c in self.changes if c.what()])
+        tel.meta["session"] = dict(setup={k: v for k, v in self.setup.as_dict().items() if k != "config"}, own_controller=own, changes=[c.as_dict() for c in self.changes if c.what()], first_violation=self.first_violation)
         return tel
 
     def save(self, path):
