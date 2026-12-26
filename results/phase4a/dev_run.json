@@ -1,0 +1,16 @@
+{
+ "part": "dev",
+ "git": {
+  "commit": "9be6b242f7fdcc9ea2d72fef4b1440a902e10fcb",
+  "modified": true
+ },
+ "protocol": "dce0bb36d0175a820abc4760e8a32a26190f3e7ce50f97a2d7e6cd8a8fec0ac1",
+ "cases": 1282,
+ "runs": 12340,
+ "seconds": 811,
+ "workers": 8,
+ "solver": "pilot.fastmpc",
+ "finished": "2026-12-26T00:31:04",
+ "not_same_before_the_branch": 0,
+ "largest_difference_to_saved_row": 4.46408699165361e-09
+}
