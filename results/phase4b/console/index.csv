@@ -1,0 +1,8 @@
+file,case,set,track,direction,friction,what,variant,change,change_key,push_begins_s,safe_at_ms,as_it_was
+window-closes.experiment.json,val-pushes-14654,val,Sakhir,forward,0.65,"yaw push, strong, to the left, C1 straight",seed1,residual of seed 1,seed,2.0,0,Hit a wall at 2.38 s
+window-open-at-50-ms.experiment.json,val-pushes-1886,val,BrandsHatch,forward,0.8,"yaw push, strong, to the left, C4 approach",seed0,residual of seed 0,seed,2.0,50,"Unsafe: 0.71 m from the line, 0.5 m allowed, stopped after 5.15 s, back to normal"
+late-change-saves.experiment.json,val-pushes-20799,val,Spa,forward,0.65,"yaw push, strong, to the right, C2 straight",seed1,residual of seed 1,seed,2.0,50 100 150 200,Hit a wall at 3.64 s
+only-a-nudge-saves.experiment.json,val-pushes-10527,val,Monza,forward,0.6,"yaw push, strong, to the right, C6 straight",left3,0.03 rad to the left for 0.1 s,steer_add,2.0,50,Hit a wall at 2.59 s
+too-late-for-the-residual.experiment.json,val-pushes-5950,val,BrandsHatch,forward,0.65,"yaw push, strong, to the left, C9 approach",seed1,residual of seed 1,seed,2.0,,Hit a wall at 2.55 s
+change-loses-a-safe-one.experiment.json,val-pushes-9021,val,Monza,forward,0.65,"yaw push, moderate, to the right, C3 approach",off,residual off,residual,2.0,100 150 200,"Safe, stopped after 3.60 s, back to normal"
+historical-final.experiment.json,final-pushes-5111,final,Hockenheim,reverse,0.6,"yaw push, strong, to the right, C7 approach",seed0,residual of seed 0,seed,2.0,0,Hit a wall at 2.56 s
