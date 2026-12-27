@@ -1,0 +1,38 @@
+# Phase IV-A: when does the learned steering residual help, and when does it hurt? (docs/phase4a.md, pilot/counterfactual.py)
+# Controllers, policies, plans, lines, starts, pushes and safety rules are the frozen ones of Phases I and II. Nothing is trained or tuned here.
+configuration: {line: L2, plan: v12_a4_b4}
+seeds: [0, 1, 2]
+sets:                              # never added up. "final" was driven once in step 5 and is looked at again here: it is history, not a test
+  dev: results/phase2/step2b1/dev_L2
+  val: results/phase2/step2b1/val_L2
+  final: results/phase2/step5/L2   # no pushes with SlipMPC alone were driven there, so its pushes cannot be classified
+stress_mu: 0.55                    # below the training range; on its own everywhere, as in Phase II
+
+sample:                            # which saved runs with the residual are driven again and branched
+  seed: 20261226
+  best_fixed: 2                    # the policy with the fewest failed pushes and raw starts on dev
+  pushes: {best: 30, other: 12}    # at random, at most this many per set (dev, val), kind, size, policy and category
+  p2: {both_succeed: 25}           # at random per set and policy; every other category completely
+  laps: {rl_rescues: 10}           # at random per set and policy; every failed lap completely
+branch:
+  after_steps: 2                   # pushes: at their begin, and again after them, 0.1 s later. Disturbed starts: at the start
+  lead_steps: 40                   # laps: 2 s before the first violation
+  past_s: 3.0                      # laps: a place counts as passed if nothing is broken until 3 s after the violation it is about
+variants:                          # what changes, from the branch to the end of the run
+  "off": {residual: 0.0}
+  half: {residual: 0.5}
+  # and the residual of each of the two other seeds
+controls:                          # changes that nobody would call an intervention: how much does just any change save or lose?
+  more: {residual: 1.5}
+  nudge_left: {steer_add: 0.03, steps: 2}       # for 0.1 s, about as large as the residual is on average (smoke test, dev)
+  nudge_right: {steer_add: -0.03, steps: 2}
+
+window_s: 0.3                      # the response that is looked at: the first 0.3 s after the branch
+selector: {ridge: 1.0}             # logistic regression on standardized inputs, penalty as in textbooks; one setting, not tuned
+
+rules:                             # docs/phase4a.md, "When would Phase IV-B be justified?". Pushes of the validation tracks, best fixed policy
+  room_share: 25.0                 # % of its failed pushes that hindsight saves with off or half ...
+  room_over_controls: 10.0         # ... and this many points more than hindsight saves with the two nudges
+  signal_share: 10.0               # % of its failed pushes that the selector removes, net of new ones, with a 95% interval above 0
+  harm_points: 1.0                 # % of its safe pushes that the selector may lose
+  bootstrap: 10000

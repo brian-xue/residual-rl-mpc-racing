@@ -1,0 +1,210 @@
+set,kind,option,hindsight,runs,failed,best_fixed_failed,saved,lost
+dev,normal laps,seed 0,False,48,0,0,0,0
+dev,normal laps,seed 1,False,48,0,0,0,0
+dev,normal laps,seed 2,False,48,0,0,0,0
+dev,normal laps,SlipMPC,False,48,3,0,0,3
+dev,normal laps,best of SlipMPC and the best seed,True,48,0,0,0,0
+dev,normal laps,best of SlipMPC and all seeds,True,48,0,0,0,0
+dev,normal laps,best of all seeds,True,48,0,0,0,0
+final,normal laps,seed 0,False,168,6,0,0,6
+final,normal laps,seed 1,False,168,0,0,0,0
+final,normal laps,seed 2,False,168,0,0,0,0
+final,normal laps,SlipMPC,False,168,12,0,0,12
+final,normal laps,best of SlipMPC and the best seed,True,168,0,0,0,0
+final,normal laps,best of SlipMPC and all seeds,True,168,0,0,0,0
+final,normal laps,best of all seeds,True,168,0,0,0,0
+val,normal laps,seed 0,False,72,0,0,0,0
+val,normal laps,seed 1,False,72,0,0,0,0
+val,normal laps,seed 2,False,72,0,0,0,0
+val,normal laps,SlipMPC,False,72,4,0,0,4
+val,normal laps,best of SlipMPC and the best seed,True,72,0,0,0,0
+val,normal laps,best of SlipMPC and all seeds,True,72,0,0,0,0
+val,normal laps,best of all seeds,True,72,0,0,0,0
+dev,"normal laps, friction 0.55",seed 0,False,12,6,0,0,6
+dev,"normal laps, friction 0.55",seed 1,False,12,0,0,0,0
+dev,"normal laps, friction 0.55",seed 2,False,12,0,0,0,0
+dev,"normal laps, friction 0.55",SlipMPC,False,12,10,0,0,10
+dev,"normal laps, friction 0.55",best of SlipMPC and the best seed,True,12,0,0,0,0
+dev,"normal laps, friction 0.55",best of SlipMPC and all seeds,True,12,0,0,0,0
+dev,"normal laps, friction 0.55",best of all seeds,True,12,0,0,0,0
+final,"normal laps, friction 0.55",seed 0,False,42,17,3,0,14
+final,"normal laps, friction 0.55",seed 1,False,42,15,3,0,12
+final,"normal laps, friction 0.55",seed 2,False,42,3,3,0,0
+final,"normal laps, friction 0.55",SlipMPC,False,42,41,3,0,38
+final,"normal laps, friction 0.55",best of SlipMPC and the best seed,True,42,3,3,0,0
+final,"normal laps, friction 0.55",best of SlipMPC and all seeds,True,42,3,3,0,0
+final,"normal laps, friction 0.55",best of all seeds,True,42,3,3,0,0
+val,"normal laps, friction 0.55",seed 0,False,18,18,0,0,18
+val,"normal laps, friction 0.55",seed 1,False,18,6,0,0,6
+val,"normal laps, friction 0.55",seed 2,False,18,0,0,0,0
+val,"normal laps, friction 0.55",SlipMPC,False,18,15,0,0,15
+val,"normal laps, friction 0.55",best of SlipMPC and the best seed,True,18,0,0,0,0
+val,"normal laps, friction 0.55",best of SlipMPC and all seeds,True,18,0,0,0,0
+val,"normal laps, friction 0.55",best of all seeds,True,18,0,0,0,0
+dev,"16 more starts, friction 0.6",seed 0,False,64,0,0,0,0
+dev,"16 more starts, friction 0.6",seed 1,False,64,0,0,0,0
+dev,"16 more starts, friction 0.6",seed 2,False,64,0,0,0,0
+dev,"16 more starts, friction 0.6",SlipMPC,False,64,15,0,0,15
+dev,"16 more starts, friction 0.6",best of SlipMPC and the best seed,True,64,0,0,0,0
+dev,"16 more starts, friction 0.6",best of SlipMPC and all seeds,True,64,0,0,0,0
+dev,"16 more starts, friction 0.6",best of all seeds,True,64,0,0,0,0
+val,"16 more starts, friction 0.6",seed 0,False,96,0,0,0,0
+val,"16 more starts, friction 0.6",seed 1,False,96,1,0,0,1
+val,"16 more starts, friction 0.6",seed 2,False,96,0,0,0,0
+val,"16 more starts, friction 0.6",SlipMPC,False,96,17,0,0,17
+val,"16 more starts, friction 0.6",best of SlipMPC and the best seed,True,96,0,0,0,0
+val,"16 more starts, friction 0.6",best of SlipMPC and all seeds,True,96,0,0,0,0
+val,"16 more starts, friction 0.6",best of all seeds,True,96,0,0,0,0
+dev,flying-lap runs,seed 0,False,16,0,0,0,0
+dev,flying-lap runs,seed 1,False,16,0,0,0,0
+dev,flying-lap runs,seed 2,False,16,0,0,0,0
+dev,flying-lap runs,SlipMPC,False,16,1,0,0,1
+dev,flying-lap runs,best of SlipMPC and the best seed,True,16,0,0,0,0
+dev,flying-lap runs,best of SlipMPC and all seeds,True,16,0,0,0,0
+dev,flying-lap runs,best of all seeds,True,16,0,0,0,0
+final,flying-lap runs,seed 0,False,56,2,0,0,2
+final,flying-lap runs,seed 1,False,56,0,0,0,0
+final,flying-lap runs,seed 2,False,56,0,0,0,0
+final,flying-lap runs,SlipMPC,False,56,4,0,0,4
+final,flying-lap runs,best of SlipMPC and the best seed,True,56,0,0,0,0
+final,flying-lap runs,best of SlipMPC and all seeds,True,56,0,0,0,0
+final,flying-lap runs,best of all seeds,True,56,0,0,0,0
+val,flying-lap runs,seed 0,False,24,0,0,0,0
+val,flying-lap runs,seed 1,False,24,0,0,0,0
+val,flying-lap runs,seed 2,False,24,0,0,0,0
+val,flying-lap runs,SlipMPC,False,24,1,0,0,1
+val,flying-lap runs,best of SlipMPC and the best seed,True,24,0,0,0,0
+val,flying-lap runs,best of SlipMPC and all seeds,True,24,0,0,0,0
+val,flying-lap runs,best of all seeds,True,24,0,0,0,0
+dev,P2-raw,seed 0,False,400,9,5,1,5
+dev,P2-raw,seed 1,False,400,9,5,1,5
+dev,P2-raw,seed 2,False,400,5,5,0,0
+dev,P2-raw,SlipMPC,False,400,24,5,0,19
+dev,P2-raw,best of SlipMPC and the best seed,True,400,5,5,0,0
+dev,P2-raw,best of SlipMPC and all seeds,True,400,4,5,1,0
+dev,P2-raw,best of all seeds,True,400,4,5,1,0
+final,P2-raw,seed 0,False,1400,30,9,4,25
+final,P2-raw,seed 1,False,1400,35,9,2,28
+final,P2-raw,seed 2,False,1400,9,9,0,0
+final,P2-raw,SlipMPC,False,1400,91,9,1,83
+final,P2-raw,best of SlipMPC and the best seed,True,1400,8,9,1,0
+final,P2-raw,best of SlipMPC and all seeds,True,1400,5,9,4,0
+final,P2-raw,best of all seeds,True,1400,5,9,4,0
+val,P2-raw,seed 0,False,600,10,6,2,6
+val,P2-raw,seed 1,False,600,11,6,2,7
+val,P2-raw,seed 2,False,600,6,6,0,0
+val,P2-raw,SlipMPC,False,600,29,6,1,24
+val,P2-raw,best of SlipMPC and the best seed,True,600,5,6,1,0
+val,P2-raw,best of SlipMPC and all seeds,True,600,4,6,2,0
+val,P2-raw,best of all seeds,True,600,4,6,2,0
+dev,P2-screened,seed 0,False,400,4,2,0,2
+dev,P2-screened,seed 1,False,400,3,2,0,1
+dev,P2-screened,seed 2,False,400,2,2,0,0
+dev,P2-screened,SlipMPC,False,400,17,2,0,15
+dev,P2-screened,best of SlipMPC and the best seed,True,400,2,2,0,0
+dev,P2-screened,best of SlipMPC and all seeds,True,400,2,2,0,0
+dev,P2-screened,best of all seeds,True,400,2,2,0,0
+final,P2-screened,seed 0,False,1400,28,8,4,24
+final,P2-screened,seed 1,False,1400,33,8,2,27
+final,P2-screened,seed 2,False,1400,8,8,0,0
+final,P2-screened,SlipMPC,False,1400,83,8,1,76
+final,P2-screened,best of SlipMPC and the best seed,True,1400,7,8,1,0
+final,P2-screened,best of SlipMPC and all seeds,True,1400,4,8,4,0
+final,P2-screened,best of all seeds,True,1400,4,8,4,0
+val,P2-screened,seed 0,False,600,8,4,2,6
+val,P2-screened,seed 1,False,600,10,4,2,8
+val,P2-screened,seed 2,False,600,4,4,0,0
+val,P2-screened,SlipMPC,False,600,26,4,1,23
+val,P2-screened,best of SlipMPC and the best seed,True,600,3,4,1,0
+val,P2-screened,best of SlipMPC and all seeds,True,600,2,4,2,0
+val,P2-screened,best of all seeds,True,600,2,4,2,0
+dev,"side pushes, moderate",seed 0,False,800,22,26,22,18
+dev,"side pushes, moderate",seed 1,False,800,44,26,8,26
+dev,"side pushes, moderate",seed 2,False,800,26,26,0,0
+dev,"side pushes, moderate",SlipMPC,False,800,119,26,0,93
+dev,"side pushes, moderate",best of SlipMPC and the best seed,True,800,26,26,0,0
+dev,"side pushes, moderate",best of SlipMPC and all seeds,True,800,4,26,22,0
+dev,"side pushes, moderate",best of all seeds,True,800,4,26,22,0
+final,"side pushes, moderate",seed 0,False,960,34,4,2,32
+final,"side pushes, moderate",seed 1,False,960,53,4,0,49
+final,"side pushes, moderate",seed 2,False,960,4,4,0,0
+final,"side pushes, moderate",best of all seeds,True,960,2,4,2,0
+val,"side pushes, moderate",seed 0,False,432,24,0,0,24
+val,"side pushes, moderate",seed 1,False,432,21,0,0,21
+val,"side pushes, moderate",seed 2,False,432,0,0,0,0
+val,"side pushes, moderate",SlipMPC,False,432,70,0,0,70
+val,"side pushes, moderate",best of SlipMPC and the best seed,True,432,0,0,0,0
+val,"side pushes, moderate",best of SlipMPC and all seeds,True,432,0,0,0,0
+val,"side pushes, moderate",best of all seeds,True,432,0,0,0,0
+dev,"side pushes, strong",seed 0,False,800,125,114,25,36
+dev,"side pushes, strong",seed 1,False,800,154,114,11,51
+dev,"side pushes, strong",seed 2,False,800,114,114,0,0
+dev,"side pushes, strong",SlipMPC,False,800,219,114,8,113
+dev,"side pushes, strong",best of SlipMPC and the best seed,True,800,106,114,8,0
+dev,"side pushes, strong",best of SlipMPC and all seeds,True,800,86,114,28,0
+dev,"side pushes, strong",best of all seeds,True,800,89,114,25,0
+final,"side pushes, strong",seed 0,False,960,95,49,16,62
+final,"side pushes, strong",seed 1,False,960,146,49,3,100
+final,"side pushes, strong",seed 2,False,960,49,49,0,0
+final,"side pushes, strong",best of all seeds,True,960,32,49,17,0
+val,"side pushes, strong",seed 0,False,432,51,13,1,39
+val,"side pushes, strong",seed 1,False,432,59,13,1,47
+val,"side pushes, strong",seed 2,False,432,13,13,0,0
+val,"side pushes, strong",SlipMPC,False,432,131,13,0,118
+val,"side pushes, strong",best of SlipMPC and the best seed,True,432,13,13,0,0
+val,"side pushes, strong",best of SlipMPC and all seeds,True,432,11,13,2,0
+val,"side pushes, strong",best of all seeds,True,432,11,13,2,0
+dev,"yaw pushes, moderate",seed 0,False,800,247,192,42,97
+dev,"yaw pushes, moderate",seed 1,False,800,203,192,31,42
+dev,"yaw pushes, moderate",seed 2,False,800,192,192,0,0
+dev,"yaw pushes, moderate",SlipMPC,False,800,288,192,19,115
+dev,"yaw pushes, moderate",best of SlipMPC and the best seed,True,800,173,192,19,0
+dev,"yaw pushes, moderate",best of SlipMPC and all seeds,True,800,128,192,64,0
+dev,"yaw pushes, moderate",best of all seeds,True,800,135,192,57,0
+final,"yaw pushes, moderate",seed 0,False,960,432,365,94,161
+final,"yaw pushes, moderate",seed 1,False,960,326,365,92,53
+final,"yaw pushes, moderate",seed 2,False,960,365,365,0,0
+final,"yaw pushes, moderate",best of all seeds,True,960,230,365,135,0
+val,"yaw pushes, moderate",seed 0,False,432,219,162,38,95
+val,"yaw pushes, moderate",seed 1,False,432,151,162,42,31
+val,"yaw pushes, moderate",seed 2,False,432,162,162,0,0
+val,"yaw pushes, moderate",SlipMPC,False,432,210,162,26,74
+val,"yaw pushes, moderate",best of SlipMPC and the best seed,True,432,136,162,26,0
+val,"yaw pushes, moderate",best of SlipMPC and all seeds,True,432,102,162,60,0
+val,"yaw pushes, moderate",best of all seeds,True,432,109,162,53,0
+dev,"yaw pushes, strong",seed 0,False,800,373,348,26,51
+dev,"yaw pushes, strong",seed 1,False,800,377,348,21,50
+dev,"yaw pushes, strong",seed 2,False,800,348,348,0,0
+dev,"yaw pushes, strong",SlipMPC,False,800,442,348,12,106
+dev,"yaw pushes, strong",best of SlipMPC and the best seed,True,800,336,348,12,0
+dev,"yaw pushes, strong",best of SlipMPC and all seeds,True,800,306,348,42,0
+dev,"yaw pushes, strong",best of all seeds,True,800,312,348,36,0
+final,"yaw pushes, strong",seed 0,False,960,664,634,55,85
+final,"yaw pushes, strong",seed 1,False,960,678,634,43,87
+final,"yaw pushes, strong",seed 2,False,960,634,634,0,0
+final,"yaw pushes, strong",best of all seeds,True,960,555,634,79,0
+val,"yaw pushes, strong",seed 0,False,432,313,284,20,49
+val,"yaw pushes, strong",seed 1,False,432,303,284,18,37
+val,"yaw pushes, strong",seed 2,False,432,284,284,0,0
+val,"yaw pushes, strong",SlipMPC,False,432,349,284,12,77
+val,"yaw pushes, strong",best of SlipMPC and the best seed,True,432,272,284,12,0
+val,"yaw pushes, strong",best of SlipMPC and all seeds,True,432,249,284,35,0
+val,"yaw pushes, strong",best of all seeds,True,432,256,284,28,0
+dev,all pushes,seed 0,False,3200,767,680,115,202
+dev,all pushes,seed 1,False,3200,778,680,71,169
+dev,all pushes,seed 2,False,3200,680,680,0,0
+dev,all pushes,SlipMPC,False,3200,1068,680,39,427
+dev,all pushes,best of SlipMPC and the best seed,True,3200,641,680,39,0
+dev,all pushes,best of SlipMPC and all seeds,True,3200,524,680,156,0
+dev,all pushes,best of all seeds,True,3200,540,680,140,0
+final,all pushes,seed 0,False,3840,1225,1052,167,340
+final,all pushes,seed 1,False,3840,1203,1052,138,289
+final,all pushes,seed 2,False,3840,1052,1052,0,0
+final,all pushes,best of all seeds,True,3840,819,1052,233,0
+val,all pushes,seed 0,False,1728,607,459,59,207
+val,all pushes,seed 1,False,1728,534,459,61,136
+val,all pushes,seed 2,False,1728,459,459,0,0
+val,all pushes,SlipMPC,False,1728,760,459,38,339
+val,all pushes,best of SlipMPC and the best seed,True,1728,421,459,38,0
+val,all pushes,best of SlipMPC and all seeds,True,1728,362,459,97,0
+val,all pushes,best of all seeds,True,1728,376,459,83,0

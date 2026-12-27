@@ -1,0 +1,109 @@
+set,delay_ms,question,arm,cases,auc,lo,hi
+dev,50,will it fail as it is?,,395,0.884976,0.844376,0.926463
+dev,50,"does this save it or lose it, if it matters?",off,133,0.349352,0.169307,0.600681
+dev,50,"does this save it or lose it, if it matters?",half,66,0.596169,0.379107,0.774229
+dev,50,"does this save it or lose it, if it matters?",seed0,69,0.634743,0.463267,0.808384
+dev,50,"does this save it or lose it, if it matters?",seed1,63,0.480626,0.245803,0.694846
+final,50,will it fail as it is?,,214,0.860682,0.807902,0.90506
+final,50,"does this save it or lose it, if it matters?",off,45,0.638473,0.331031,0.83585
+final,50,"does this save it or lose it, if it matters?",half,23,0.89783,0.689403,0.995718
+final,50,"does this save it or lose it, if it matters?",seed0,34,0.514689,0.302494,0.795501
+final,50,"does this save it or lose it, if it matters?",seed1,13,0.797313,0.263195,0.988863
+val,50,will it fail as it is?,,351,0.89052,0.856637,0.920342
+val,50,"does this save it or lose it, if it matters?",off,158,0.62605,0.498569,0.728273
+val,50,"does this save it or lose it, if it matters?",half,82,0.718241,0.540511,0.846888
+val,50,"does this save it or lose it, if it matters?",seed0,79,0.56527,0.379616,0.744198
+val,50,"does this save it or lose it, if it matters?",seed1,76,0.488905,0.335235,0.630693
+dev,50,"does this save it or lose it, if it matters?",against 0.03,10,0.887978,0.426783,1
+dev,50,"does this save it or lose it, if it matters?",along 0.03,31,0.602068,0.404165,0.766863
+dev,50,"does this save it or lose it, if it matters?",against 0.06,13,0.964318,0.831709,1
+dev,50,"does this save it or lose it, if it matters?",along 0.06,49,0.542456,0.338073,0.851502
+final,50,"does this save it or lose it, if it matters?",against 0.03,6,0.621806,0,0.979866
+final,50,"does this save it or lose it, if it matters?",along 0.03,14,1,1,1
+final,50,"does this save it or lose it, if it matters?",against 0.06,9,0.533094,0,0.978821
+final,50,"does this save it or lose it, if it matters?",along 0.06,29,0.940398,0.780056,1
+val,50,"does this save it or lose it, if it matters?",against 0.03,19,0.870779,0.689427,0.982016
+val,50,"does this save it or lose it, if it matters?",along 0.03,35,0.681807,0.48516,0.87962
+val,50,"does this save it or lose it, if it matters?",against 0.06,25,0.837564,0.644809,0.97556
+val,50,"does this save it or lose it, if it matters?",along 0.06,55,0.634817,0.401372,0.874776
+dev,100,will it fail as it is?,,395,0.909061,0.871689,0.941773
+dev,100,"does this save it or lose it, if it matters?",off,122,0.359483,0.159126,0.583722
+dev,100,"does this save it or lose it, if it matters?",half,59,0.608459,0.40474,0.810038
+dev,100,"does this save it or lose it, if it matters?",seed0,66,0.655856,0.459199,0.83221
+dev,100,"does this save it or lose it, if it matters?",seed1,60,0.54174,0.348699,0.785583
+final,100,will it fail as it is?,,214,0.914429,0.871779,0.94684
+final,100,"does this save it or lose it, if it matters?",off,37,0.563456,0.291178,0.799604
+final,100,"does this save it or lose it, if it matters?",half,20,0.909993,0.740384,0.986832
+final,100,"does this save it or lose it, if it matters?",seed0,33,0.459933,0.275732,0.722622
+final,100,"does this save it or lose it, if it matters?",seed1,13,0.844906,0.353645,0.980594
+val,100,will it fail as it is?,,351,0.933082,0.910926,0.952457
+val,100,"does this save it or lose it, if it matters?",off,140,0.577088,0.436999,0.692022
+val,100,"does this save it or lose it, if it matters?",half,71,0.634925,0.467147,0.849214
+val,100,"does this save it or lose it, if it matters?",seed0,76,0.29989,0.157166,0.513655
+val,100,"does this save it or lose it, if it matters?",seed1,69,0.542028,0.407135,0.682895
+dev,100,"does this save it or lose it, if it matters?",against 0.03,21,0.575158,0.285922,0.972263
+dev,100,"does this save it or lose it, if it matters?",along 0.03,37,0.57928,0.286112,0.945344
+dev,100,"does this save it or lose it, if it matters?",against 0.06,45,0.687464,0.575117,0.974414
+dev,100,"does this save it or lose it, if it matters?",along 0.06,55,0.627305,0.460537,0.857542
+final,100,"does this save it or lose it, if it matters?",against 0.03,16,0.811785,0.538138,1
+final,100,"does this save it or lose it, if it matters?",along 0.03,14,0.605582,0,1
+final,100,"does this save it or lose it, if it matters?",against 0.06,41,0.851349,0.623582,0.987319
+final,100,"does this save it or lose it, if it matters?",along 0.06,23,0.680778,0.334812,0.989455
+val,100,"does this save it or lose it, if it matters?",against 0.03,47,0.971926,0.894264,1
+val,100,"does this save it or lose it, if it matters?",along 0.03,52,0.548686,0.325131,0.803331
+val,100,"does this save it or lose it, if it matters?",against 0.06,88,0.92236,0.798433,0.985229
+val,100,"does this save it or lose it, if it matters?",along 0.06,61,0.718024,0.528008,0.905914
+dev,150,will it fail as it is?,,395,0.932666,0.900583,0.962211
+dev,150,"does this save it or lose it, if it matters?",off,112,0.527113,0.350761,0.684052
+dev,150,"does this save it or lose it, if it matters?",half,54,0.765782,0.594387,0.910771
+dev,150,"does this save it or lose it, if it matters?",seed0,64,0.625056,0.430755,0.791221
+dev,150,"does this save it or lose it, if it matters?",seed1,59,0.609477,0.440187,0.773776
+final,150,will it fail as it is?,,214,0.950275,0.915362,0.97597
+final,150,"does this save it or lose it, if it matters?",off,37,0.818533,0.574584,0.981077
+final,150,"does this save it or lose it, if it matters?",half,17,0.911365,0.756641,0.998192
+final,150,"does this save it or lose it, if it matters?",seed0,34,0.694582,0.481225,0.933221
+final,150,"does this save it or lose it, if it matters?",seed1,12,0.786225,0.295127,0.992261
+val,150,will it fail as it is?,,351,0.953623,0.936322,0.969072
+val,150,"does this save it or lose it, if it matters?",off,137,0.600815,0.476017,0.694815
+val,150,"does this save it or lose it, if it matters?",half,70,0.755323,0.619618,0.89897
+val,150,"does this save it or lose it, if it matters?",seed0,73,0.406769,0.270243,0.574191
+val,150,"does this save it or lose it, if it matters?",seed1,67,0.429248,0.289319,0.611411
+dev,150,"does this save it or lose it, if it matters?",against 0.03,39,0.861584,0.765551,0.948729
+dev,150,"does this save it or lose it, if it matters?",along 0.03,45,0.494113,0.30734,0.72249
+dev,150,"does this save it or lose it, if it matters?",against 0.06,58,0.798629,0.572978,0.965078
+dev,150,"does this save it or lose it, if it matters?",along 0.06,55,0.820648,0.655849,0.941793
+final,150,"does this save it or lose it, if it matters?",against 0.03,37,0.899802,0.729921,1
+final,150,"does this save it or lose it, if it matters?",along 0.03,17,0.743945,0.19072,1
+final,150,"does this save it or lose it, if it matters?",against 0.06,59,0.977674,0.939941,1
+final,150,"does this save it or lose it, if it matters?",along 0.06,27,0.802459,0.572381,0.998002
+val,150,"does this save it or lose it, if it matters?",against 0.03,78,0.945209,0.869441,0.99377
+val,150,"does this save it or lose it, if it matters?",along 0.03,60,0.798688,0.575878,0.983247
+val,150,"does this save it or lose it, if it matters?",against 0.06,117,0.980284,0.956626,0.996289
+val,150,"does this save it or lose it, if it matters?",along 0.06,69,0.860613,0.6923,0.983082
+dev,200,will it fail as it is?,,395,0.957895,0.935095,0.975645
+dev,200,"does this save it or lose it, if it matters?",off,89,0.614891,0.436081,0.809646
+dev,200,"does this save it or lose it, if it matters?",half,34,0.686488,0.439014,0.882622
+dev,200,"does this save it or lose it, if it matters?",seed0,53,0.527272,0.318385,0.741926
+dev,200,"does this save it or lose it, if it matters?",seed1,52,0.669796,0.500199,0.84754
+final,200,will it fail as it is?,,214,0.951537,0.91687,0.976457
+final,200,"does this save it or lose it, if it matters?",off,25,0.871933,0.0343358,1
+final,200,"does this save it or lose it, if it matters?",half,13,0.883232,0.366017,1
+final,200,"does this save it or lose it, if it matters?",seed0,19,0.558375,0.151979,0.843577
+final,200,"does this save it or lose it, if it matters?",seed1,10,0.787678,0.279188,1
+val,200,will it fail as it is?,,351,0.945744,0.920536,0.967475
+val,200,"does this save it or lose it, if it matters?",off,113,0.724818,0.536095,0.858722
+val,200,"does this save it or lose it, if it matters?",half,47,0.656972,0.436474,0.846879
+val,200,"does this save it or lose it, if it matters?",seed0,52,0.68119,0.452606,0.896889
+val,200,"does this save it or lose it, if it matters?",seed1,58,0.606215,0.378051,0.851382
+dev,200,"does this save it or lose it, if it matters?",against 0.03,26,0.888157,0.715292,0.987756
+dev,200,"does this save it or lose it, if it matters?",along 0.03,27,0.917617,0.755611,1
+dev,200,"does this save it or lose it, if it matters?",against 0.06,34,0.510551,0.23941,0.856368
+dev,200,"does this save it or lose it, if it matters?",along 0.06,47,0.915881,0.649831,0.965174
+final,200,"does this save it or lose it, if it matters?",against 0.03,17,0.963638,0.846824,1
+final,200,"does this save it or lose it, if it matters?",along 0.03,29,0.935541,0.746538,1
+final,200,"does this save it or lose it, if it matters?",against 0.06,25,0.838997,0.59525,1
+final,200,"does this save it or lose it, if it matters?",along 0.06,38,0.982481,0.940482,1
+val,200,"does this save it or lose it, if it matters?",against 0.03,47,0.836334,0.589878,1
+val,200,"does this save it or lose it, if it matters?",along 0.03,55,0.847684,0.670526,1
+val,200,"does this save it or lose it, if it matters?",against 0.06,56,0.884525,0.728786,0.987533
+val,200,"does this save it or lose it, if it matters?",along 0.06,79,0.883742,0.831459,0.970507

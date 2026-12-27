@@ -1029,8 +1029,12 @@ class Apart(unittest.TestCase):
         return out
 
     def test_who_knows_whom(self):
+        study = "counterfactual"  # Phase IV-A is a study made with the tool, so it knows the tool. Nothing may depend on the study
         for f in (ROOT / "pilot").glob("*.py"):
-            self.assertFalse({x for x in self.imports(f) if re.search(r"\b(session|console)\b", x)}, f.name)
+            if f.stem != study:
+                self.assertFalse({x for x in self.imports(f) if re.search(rf"\b(session|console|{study})\b", x)}, f.name)
+        for f in [*(ROOT / "pilot/session").glob("*.py"), *(ROOT / "pilot/console").glob("*.py")]:
+            self.assertFalse({x for x in self.imports(f) if re.search(rf"\b{study}\b", x)}, f.name)
         for f in (ROOT / "pilot/session").glob("*.py"):
             self.assertFalse({x for x in self.imports(f) if re.search(r"console|http|socket|webbrowser|matplotlib", x)}, f.name)
 

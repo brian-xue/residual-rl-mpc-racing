@@ -1,0 +1,21 @@
+set,what,change,pairs,failure_saved,match_lost
+dev,disturbed starts,off,23,4,5
+dev,laps,off,6,0,5
+dev,side pushes,off,149,34,49
+dev,yaw pushes,off,186,50,95
+final,disturbed starts,off,79,12,23
+final,laps,off,32,7,18
+val,disturbed starts,off,28,9,5
+val,laps,off,25,2,22
+val,side pushes,off,94,29,59
+val,yaw pushes,off,178,46,108
+dev,disturbed starts,half,23,5,3
+dev,laps,half,6,0,0
+dev,side pushes,half,149,32,19
+dev,yaw pushes,half,186,59,32
+final,disturbed starts,half,79,10,4
+final,laps,half,32,6,6
+val,disturbed starts,half,28,5,3
+val,laps,half,25,1,11
+val,side pushes,half,94,25,19
+val,yaw pushes,half,178,88,55

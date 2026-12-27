@@ -1,0 +1,343 @@
+{
+ "format": "pilot-experiment",
+ "version": 1,
+ "name": "only-a-nudge-saves, C6 straight",
+ "created": "2026-12-26T03:56:28-05:00",
+ "case": null,
+ "setup": {
+  "track": "Monza",
+  "direction": "forward",
+  "line": "L2",
+  "plan": "v12_a4_b4",
+  "mu_scale": 0.6,
+  "controller": "slip-rl",
+  "seed": 2,
+  "start": 0,
+  "start_s": 318.82159891883987,
+  "ey0": 0.0,
+  "epsi0": 0.0,
+  "dv0": 0.0,
+  "goal_m": null,
+  "duration": 6.0,
+  "pushes": [
+   {
+    "force": 0.0,
+    "moment": -2.7,
+    "steps": 2,
+    "at": null,
+    "at_m": 23.903984101006365
+   }
+  ],
+  "until_normal": true,
+  "a_lat": null,
+  "config": null
+ },
+ "own_controller": false,
+ "policies": {
+  "2": "3c24fff969057582cab815636ab0564906e550b645d83770bd0e979b0bd8d61c"
+ },
+ "source": {
+  "commit": "82d72664cbcfa5633f9ae7dcd7aed540a2a95dd5",
+  "modified": true
+ },
+ "versions": {
+  "gymkhana": "1.2.0",
+  "gymnasium": "0.29.1",
+  "numpy": "2.4.6",
+  "osqp": "1.1.3",
+  "scipy": "1.17.1",
+  "shapely": "2.2.0",
+  "stable-baselines3": "2.9.2",
+  "torch": "2.15.0",
+  "pilot-core": "0.1.0"
+ },
+ "numbers": {
+  "memory": "car, steering delay, servo, commands, lap, mpc memory, mpc plan, solver, policy memory, pushes",
+  "frame": "a_lat, a_mpc, a_res, accel_applied, accel_cmd, alpha_front, alpha_rear, delta, delta_cmd, delta_mpc, delta_policy, delta_req, delta_res, e_psi, e_y, fy_front, fy_rear, k, kappa, progress, push_force, push_moment, s, slack_max, slack_step, slide_front, slide_rear, slip, solver_dual, solver_iterations, solver_ok, solver_primal, solver_rho_updates, t, tire_use_front, tire_use_rear, tires_in, v, v_plan, x, x_ref, y, y_ref, yaw, yaw_rate",
+  "fine": "t, x, y, delta, v, yaw, yaw_rate, slip, s, e_y, tires_in, steer_rate_cmd, steer_rate, accel_applied, a_lat, alpha_front, alpha_rear, tire_use_front, tire_use_rear, slide_front, slide_rear",
+  "plan": "t, s, x, y, e_y, e_psi, slip, yaw_rate, v, delta, accel, alpha_front, alpha_rear, slack"
+ },
+ "runs": [
+  {
+   "label": "as set up",
+   "parent": null,
+   "changes": [],
+   "steps": 52,
+   "done": true,
+   "outcome": "wall_collision",
+   "verdict": {
+    "completed": false,
+    "safe": false,
+    "qualifying": null,
+    "failure": "wall_collision",
+    "text": "Hit a wall at 2.59 s"
+   },
+   "first_violation": {
+    "rule": "tracking",
+    "t": 2.5499999999999896,
+    "step": 50
+   },
+   "end": {
+    "t": 2.5899999999999888,
+    "s": 349.8253924667759,
+    "progress": 30.89755453148433,
+    "e_y": -0.5622399722537382,
+    "outcome": "wall_collision",
+    "x": 20.62083959762926,
+    "y": 6.2495916752163625,
+    "delta": -0.21525847746187507,
+    "v": 12.049194424301533,
+    "yaw": 4.894812178925733,
+    "yaw_rate": 2.2214541808166075,
+    "slip": -0.3483247769578621
+   },
+   "digests": "a49d7b746e0c3f26 aca411e7292d4f63 071daf1b15a50343 959fb5d1e80a1719 5b2e5719f34d2c1b 9486b6f0d3f2f03d 915e1b898180d207 7c908aa16cda53cf 5b20e3a70765e0ce 8609b57146eb4202 d28779c576d02527 b7bc9d9dc581a8d8 2cdc72bdb7fc0fbf daca948f05d08f85 82c2a9c7d3a7c20c 8946e38f139f8a69 6c719fd8df64ca70 026e8e6158babb5f db923118ade7f68c fc8d72ed521a027a 342f1e103f3fcc5a 6f547e93f689de79 57e229577bf9322f 03c2a401cad5f3a4 70cd6b6f05702eb9 40a5c74d449a68cf a23981ad1c71ac07 fd6e404b231a4bf2 2dd1a50c81a2106d ce94cb6a4d69c1c7 df93b26487b819b1 74276c35b046d091 99acab202949c0c5 4a640cd84036128f 391215542ce10409 368cb31eefc2a38f 30af6612654e470c 67ec3a077ce14289 0f3f66285f538bb4 6643417d72ee7eaf 3b6beba953551d04 c588566d643a9c09 7529dbae2e924e7e 849021832b0d35da a9bd14a5c40d8013 57f833c05820d801 5d635f9a69d690b4 66224bcba36e86c1 451623721167c0e6 71daca6f3ddca0be 910243fcce1c264c 86ec3c64878da506 9b2c81733b219f78"
+  },
+  {
+   "label": "steering +0.03 rad from 2.00 s for 0.10 s",
+   "parent": 0,
+   "changes": [
+    {
+     "at": 40,
+     "steps": 2,
+     "residual": null,
+     "seed": null,
+     "steer": null,
+     "steer_add": 0.03,
+     "accel": null,
+     "accel_add": null,
+     "speed": null,
+     "force": null,
+     "moment": null,
+     "push": null
+    }
+   ],
+   "steps": 61,
+   "done": true,
+   "outcome": "wall_collision",
+   "verdict": {
+    "completed": false,
+    "safe": false,
+    "qualifying": null,
+    "failure": "wall_collision",
+    "text": "Hit a wall at 3.04 s"
+   },
+   "first_violation": {
+    "rule": "tracking",
+    "t": 2.899999999999982,
+    "step": 57
+   },
+   "end": {
+    "t": 3.039999999999979,
+    "s": 355.2853649679116,
+    "progress": 36.358532705108416,
+    "e_y": 0.8261315609533764,
+    "outcome": "wall_collision",
+    "x": 21.670503197964663,
+    "y": 0.7139626177421505,
+    "delta": 0.03459542440424271,
+    "v": 12.051019701733846,
+    "yaw": 4.553298001511149,
+    "yaw_rate": -4.191800401830454,
+    "slip": 0.2694014048519614
+   },
+   "digests": "a49d7b746e0c3f26 aca411e7292d4f63 071daf1b15a50343 959fb5d1e80a1719 5b2e5719f34d2c1b 9486b6f0d3f2f03d 915e1b898180d207 7c908aa16cda53cf 5b20e3a70765e0ce 8609b57146eb4202 d28779c576d02527 b7bc9d9dc581a8d8 2cdc72bdb7fc0fbf daca948f05d08f85 82c2a9c7d3a7c20c 8946e38f139f8a69 6c719fd8df64ca70 026e8e6158babb5f db923118ade7f68c fc8d72ed521a027a 342f1e103f3fcc5a 6f547e93f689de79 57e229577bf9322f 03c2a401cad5f3a4 70cd6b6f05702eb9 40a5c74d449a68cf a23981ad1c71ac07 fd6e404b231a4bf2 2dd1a50c81a2106d ce94cb6a4d69c1c7 df93b26487b819b1 74276c35b046d091 99acab202949c0c5 4a640cd84036128f 391215542ce10409 368cb31eefc2a38f 30af6612654e470c 67ec3a077ce14289 0f3f66285f538bb4 6643417d72ee7eaf 0f7d4eefb822723d 50ec75879929e2be da4550ecd44c4de0 e5b9b109826bf10d cc984b156aee08a0 b0549d7e4780c90f 545411b95826fb05 ef39ff8d3efedea4 5eafdc5109c23ea5 d3b3537a4d654e8c 63732e955d0fb730 d45486be8f3ed233 bd08f2b01f685b95 39f68fcdf8c69246 da8ad8949fc7be30 fd5fd2ec041f5f54 03e14dcd2ba56283 369b6b1d8cbf6771 8d9618e88afd5ed2 f58d32bf26ea30ee 660237830da7a3a8 e6273352dac9b519"
+  },
+  {
+   "label": "steering +0.03 rad from 2.05 s for 0.10 s",
+   "parent": 0,
+   "changes": [
+    {
+     "at": 41,
+     "steps": 2,
+     "residual": null,
+     "seed": null,
+     "steer": null,
+     "steer_add": 0.03,
+     "accel": null,
+     "accel_add": null,
+     "speed": null,
+     "force": null,
+     "moment": null,
+     "push": null
+    }
+   ],
+   "steps": 100,
+   "done": true,
+   "outcome": "running",
+   "verdict": {
+    "completed": null,
+    "safe": true,
+    "qualifying": null,
+    "failure": "",
+    "text": "Safe, stopped after 5.00 s, back to normal"
+   },
+   "first_violation": null,
+   "end": {
+    "t": 4.999999999999938,
+    "s": 378.58328228098884,
+    "progress": 59.775134817761455,
+    "e_y": -0.001980111368001503,
+    "outcome": null,
+    "x": 18.94784546339572,
+    "y": -22.45450108718529,
+    "delta": -0.0061189802929151275,
+    "v": 10.37424521486335,
+    "yaw": 4.6123295099789114,
+    "yaw_rate": 0.01839063012884613,
+    "slip": -0.007858594265995092
+   },
+   "digests": "a49d7b746e0c3f26 aca411e7292d4f63 071daf1b15a50343 959fb5d1e80a1719 5b2e5719f34d2c1b 9486b6f0d3f2f03d 915e1b898180d207 7c908aa16cda53cf 5b20e3a70765e0ce 8609b57146eb4202 d28779c576d02527 b7bc9d9dc581a8d8 2cdc72bdb7fc0fbf daca948f05d08f85 82c2a9c7d3a7c20c 8946e38f139f8a69 6c719fd8df64ca70 026e8e6158babb5f db923118ade7f68c fc8d72ed521a027a 342f1e103f3fcc5a 6f547e93f689de79 57e229577bf9322f 03c2a401cad5f3a4 70cd6b6f05702eb9 40a5c74d449a68cf a23981ad1c71ac07 fd6e404b231a4bf2 2dd1a50c81a2106d ce94cb6a4d69c1c7 df93b26487b819b1 74276c35b046d091 99acab202949c0c5 4a640cd84036128f 391215542ce10409 368cb31eefc2a38f 30af6612654e470c 67ec3a077ce14289 0f3f66285f538bb4 6643417d72ee7eaf 3b6beba953551d04 1ef23cb67518c578 9fcdbaaae5d19a0e 6e147a8bcf1b473a 4d28e6374ebc6b6e 593cbde6c9e2331e f27933ef80a99004 63f69c74de9aad59 cec1afd1a210cbd8 de45f03ff1c05265 bf317af6c61e3c9a 3899c9944026151f 42f2db21c7fe3216 e670de4bd42bb199 627f3b460e90bbe2 1b81ed5b4f59307a a2041da71be694fb 2ad7474c4806d1f9 5ab73e3137e15d01 e1e4a858f46798a1 e865ec83e4c3054b e85e370b9b455dae 6f1745988c21b7c1 5501befe0fcd41dd c2510a30e11e4645 5939cdfdff2feb42 2e89b034115465cf 9d3e7fcdbef521b6 70cc00ca5f3b75a6 eeeb155d7a7933ed 16d8a877f47e8ed0 05b7edf9302130a0 0c5e9438f04a2316 700ff9e1b92716ba b6ae4e0feaf04479 2d51b5d4499f6cab 058ddf570f9b276e 8311eed37e8edc8c b99db93cad54c0b2 3233fe3a20684658 5d5272ad4b0b6527 d3d800e72ff7b1b3 d65578da66783ac7 88d4d955b4e1f131 c1f0e1c33250537f 96cc251e48296742 e8f6f50eea430329 b03ccf9000d11722 d5bd0f4739e79cc1 6e97c7137f1e472e ab01d879492bfe3c 7b7cc194e4ba79b7 36112c25d9f3dc78 4ffd3cf7f21f357f 0bc357e662159b8f 0e811be9360b03ff ae1b843147056568 3c9f53fd104b2717 998366899fc3396c 80229565377af5a7 a5983fd02e431a16"
+  },
+  {
+   "label": "steering +0.03 rad from 2.10 s for 0.10 s",
+   "parent": 0,
+   "changes": [
+    {
+     "at": 42,
+     "steps": 2,
+     "residual": null,
+     "seed": null,
+     "steer": null,
+     "steer_add": 0.03,
+     "accel": null,
+     "accel_add": null,
+     "speed": null,
+     "force": null,
+     "moment": null,
+     "push": null
+    }
+   ],
+   "steps": 54,
+   "done": true,
+   "outcome": "wall_collision",
+   "verdict": {
+    "completed": false,
+    "safe": false,
+    "qualifying": null,
+    "failure": "wall_collision",
+    "text": "Hit a wall at 2.68 s"
+   },
+   "first_violation": {
+    "rule": "tracking",
+    "t": 2.6099999999999883,
+    "step": 52
+   },
+   "end": {
+    "t": 2.679999999999987,
+    "s": 350.9235566853321,
+    "progress": 31.993522201208634,
+    "e_y": -0.5409545458284465,
+    "outcome": "wall_collision",
+    "x": 20.57087433006647,
+    "y": 5.151068968689199,
+    "delta": -0.2727024741754205,
+    "v": 12.212181581553843,
+    "yaw": 5.09692203387992,
+    "yaw_rate": 0.8519996753240775,
+    "slip": -0.4763164810040662
+   },
+   "digests": "a49d7b746e0c3f26 aca411e7292d4f63 071daf1b15a50343 959fb5d1e80a1719 5b2e5719f34d2c1b 9486b6f0d3f2f03d 915e1b898180d207 7c908aa16cda53cf 5b20e3a70765e0ce 8609b57146eb4202 d28779c576d02527 b7bc9d9dc581a8d8 2cdc72bdb7fc0fbf daca948f05d08f85 82c2a9c7d3a7c20c 8946e38f139f8a69 6c719fd8df64ca70 026e8e6158babb5f db923118ade7f68c fc8d72ed521a027a 342f1e103f3fcc5a 6f547e93f689de79 57e229577bf9322f 03c2a401cad5f3a4 70cd6b6f05702eb9 40a5c74d449a68cf a23981ad1c71ac07 fd6e404b231a4bf2 2dd1a50c81a2106d ce94cb6a4d69c1c7 df93b26487b819b1 74276c35b046d091 99acab202949c0c5 4a640cd84036128f 391215542ce10409 368cb31eefc2a38f 30af6612654e470c 67ec3a077ce14289 0f3f66285f538bb4 6643417d72ee7eaf 3b6beba953551d04 c588566d643a9c09 31a7257f13f3257e e6915925870a52ac 570667399bc22c91 948f3d498035d45f 107d0a1718c5f0d8 d746ca45089ef1e9 abc245107485a661 60f3bac87eb2a352 e17875fe54896b2c 087f209ca49bbc74 ade003e9a6711d3f a97f9500b138b588 0905decc85665022"
+  },
+  {
+   "label": "steering +0.03 rad from 2.15 s for 0.10 s",
+   "parent": 0,
+   "changes": [
+    {
+     "at": 43,
+     "steps": 2,
+     "residual": null,
+     "seed": null,
+     "steer": null,
+     "steer_add": 0.03,
+     "accel": null,
+     "accel_add": null,
+     "speed": null,
+     "force": null,
+     "moment": null,
+     "push": null
+    }
+   ],
+   "steps": 96,
+   "done": true,
+   "outcome": "running",
+   "verdict": {
+    "completed": null,
+    "safe": false,
+    "qualifying": null,
+    "failure": "tracking",
+    "text": "Unsafe: 0.50 m from the line, 0.5 m allowed, stopped after 4.80 s, back to normal"
+   },
+   "first_violation": {
+    "rule": "tracking",
+    "t": 2.709999999999986,
+    "step": 54
+   },
+   "end": {
+    "t": 4.799999999999942,
+    "s": 376.39454605611104,
+    "progress": 57.586398592883654,
+    "e_y": 0.012407224153235497,
+    "outcome": null,
+    "x": 19.186380680092917,
+    "y": -20.278786010535615,
+    "delta": 0.0078124715792368404,
+    "v": 11.130086443173791,
+    "yaw": 4.591830718890691,
+    "yaw_rate": -0.10157464838721075,
+    "slip": 0.012364519721765548
+   },
+   "digests": "a49d7b746e0c3f26 aca411e7292d4f63 071daf1b15a50343 959fb5d1e80a1719 5b2e5719f34d2c1b 9486b6f0d3f2f03d 915e1b898180d207 7c908aa16cda53cf 5b20e3a70765e0ce 8609b57146eb4202 d28779c576d02527 b7bc9d9dc581a8d8 2cdc72bdb7fc0fbf daca948f05d08f85 82c2a9c7d3a7c20c 8946e38f139f8a69 6c719fd8df64ca70 026e8e6158babb5f db923118ade7f68c fc8d72ed521a027a 342f1e103f3fcc5a 6f547e93f689de79 57e229577bf9322f 03c2a401cad5f3a4 70cd6b6f05702eb9 40a5c74d449a68cf a23981ad1c71ac07 fd6e404b231a4bf2 2dd1a50c81a2106d ce94cb6a4d69c1c7 df93b26487b819b1 74276c35b046d091 99acab202949c0c5 4a640cd84036128f 391215542ce10409 368cb31eefc2a38f 30af6612654e470c 67ec3a077ce14289 0f3f66285f538bb4 6643417d72ee7eaf 3b6beba953551d04 c588566d643a9c09 7529dbae2e924e7e 453ee9ecbcc7007c 3e583b6ba9b52915 f13187793027a837 48d90fdd25def5f6 5a7c38b6dae6e16f 379bb8aadf539b56 120650654af959af f79c0dc8bf1cd3d1 0f12fb6e46e2fb78 cbce4e15c237af9c 9986d530fd784637 a864572444366291 bef37f81d4ecdaae 9a23cab98b69df9d f91228be23e29f9f 03c9897c25b8931d e2e67007fb0b0777 fed906a288894b4c 35c55351a227240a 2f4e564b65d990e4 e8e446a8fccc1218 439fe9d346fff7dd 0e7e88da116899c0 95bdc8037042ac0f 9c2f8276b8f0435e 11480a2406d2ead2 d27fd64aa9c60c2d 6c64e7d533131350 bb864637530b63b2 5123065142a8ebe0 1833f89ee2b7bcf2 59c7c0af8a0b85a8 0ea4d13ab81dc89f a9235ba91b2b1571 b839477b7161f794 486d9ff94a4c73e1 6becf2c1af49a756 fd184dc24f814152 857f691b2011e3c6 ea8ce6540b379e7e 8946d6b4c84f3b59 31f05e69ac40b6c9 14df6b6b686e4353 86e54817cca2186a 13e7d29d3baf55ae c53580ae866aa8a3 c54c379d108343be 349c1dffbbb6dce9 9a1ec581acc07374 ae780c890a76f678 83f475842200e88e a2c1f9cb303e01e5 19cbfd1650248d66 dacc3c03cc59822b"
+  },
+  {
+   "label": "steering +0.03 rad from 2.20 s for 0.10 s",
+   "parent": 0,
+   "changes": [
+    {
+     "at": 44,
+     "steps": 2,
+     "residual": null,
+     "seed": null,
+     "steer": null,
+     "steer_add": 0.03,
+     "accel": null,
+     "accel_add": null,
+     "speed": null,
+     "force": null,
+     "moment": null,
+     "push": null
+    }
+   ],
+   "steps": 53,
+   "done": true,
+   "outcome": "wall_collision",
+   "verdict": {
+    "completed": false,
+    "safe": false,
+    "qualifying": null,
+    "failure": "wall_collision",
+    "text": "Hit a wall at 2.61 s"
+   },
+   "first_violation": {
+    "rule": "tracking",
+    "t": 2.5899999999999888,
+    "step": 51
+   },
+   "end": {
+    "t": 2.6099999999999883,
+    "s": 350.07480401069535,
+    "progress": 31.146242238052025,
+    "e_y": -0.5236735826548683,
+    "outcome": "wall_collision",
+    "x": 20.642917325750577,
+    "y": 5.997820033790492,
+    "delta": -0.23384593143372465,
+    "v": 12.100004570919518,
+    "yaw": 4.9796735757981905,
+    "yaw_rate": 1.3309397088059514,
+    "slip": -0.39980684468179456
+   },
+   "digests": "a49d7b746e0c3f26 aca411e7292d4f63 071daf1b15a50343 959fb5d1e80a1719 5b2e5719f34d2c1b 9486b6f0d3f2f03d 915e1b898180d207 7c908aa16cda53cf 5b20e3a70765e0ce 8609b57146eb4202 d28779c576d02527 b7bc9d9dc581a8d8 2cdc72bdb7fc0fbf daca948f05d08f85 82c2a9c7d3a7c20c 8946e38f139f8a69 6c719fd8df64ca70 026e8e6158babb5f db923118ade7f68c fc8d72ed521a027a 342f1e103f3fcc5a 6f547e93f689de79 57e229577bf9322f 03c2a401cad5f3a4 70cd6b6f05702eb9 40a5c74d449a68cf a23981ad1c71ac07 fd6e404b231a4bf2 2dd1a50c81a2106d ce94cb6a4d69c1c7 df93b26487b819b1 74276c35b046d091 99acab202949c0c5 4a640cd84036128f 391215542ce10409 368cb31eefc2a38f 30af6612654e470c 67ec3a077ce14289 0f3f66285f538bb4 6643417d72ee7eaf 3b6beba953551d04 c588566d643a9c09 7529dbae2e924e7e 849021832b0d35da 7d0ce483fb1c905f f456c9f42eddaea1 03486b33bc1872c4 43a6d70b41cc45b5 9c027a8dec4f8e34 2dec3a91cada50c7 e54b34baee7f19e7 192c9f3df3c36f87 9767cc17253f688e 90e042f270217cc7"
+  }
+ ]
+}

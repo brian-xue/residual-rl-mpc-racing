@@ -1,0 +1,25 @@
+set,seed,push,side,both succeed,RL rescues,RL causes failure,both fail,runs
+dev,0,side,right,657,97,8,38,800
+dev,0,side,left,588,111,9,92,800
+dev,0,yaw,right,397,104,16,283,800
+dev,0,yaw,left,377,102,80,241,800
+dev,1,side,right,645,74,20,61,800
+dev,1,side,left,585,98,12,105,800
+dev,1,yaw,right,400,82,13,305,800
+dev,1,yaw,left,441,97,16,246,800
+dev,2,side,right,660,96,5,39,800
+dev,2,side,left,594,110,3,93,800
+dev,2,yaw,right,402,111,11,276,800
+dev,2,yaw,left,437,110,20,233,800
+val,0,side,right,332,76,8,16,432
+val,0,side,left,314,67,9,42,432
+val,0,yaw,right,145,87,1,199,432
+val,0,yaw,left,62,38,97,235,432
+val,1,side,right,336,73,4,19,432
+val,1,side,left,311,64,12,45,432
+val,1,yaw,right,144,69,2,217,432
+val,1,yaw,left,140,57,19,216,432
+val,2,side,right,340,88,0,4,432
+val,2,side,left,323,100,0,9,432
+val,2,yaw,right,136,83,10,203,432
+val,2,yaw,left,131,68,28,205,432

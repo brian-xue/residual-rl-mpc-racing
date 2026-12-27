@@ -1,0 +1,9 @@
+set,push,side,off,half,nudge_left,nudge_right,failed
+dev,side,right,17,13,13,5,51
+dev,side,left,19,11,9,5,98
+dev,yaw,right,9,9,6,7,90
+dev,yaw,left,45,42,36,10,96
+val,side,right,7,8,5,5,29
+val,side,left,26,16,12,3,65
+val,yaw,right,10,11,7,10,61
+val,yaw,left,76,81,61,5,130

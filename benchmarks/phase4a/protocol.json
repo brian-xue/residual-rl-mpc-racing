@@ -1,0 +1,148 @@
+{
+ "name": "phase4a",
+ "created": "2026-12-26T00:17:25",
+ "git": {
+  "commit": "1836cec3db604a6e1ba6567f600040a979903f18",
+  "modified": true
+ },
+ "settings": {
+  "configuration": {
+   "line": "L2",
+   "plan": "v12_a4_b4"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "sets": {
+   "dev": "results/phase2/step2b1/dev_L2",
+   "val": "results/phase2/step2b1/val_L2",
+   "final": "results/phase2/step5/L2"
+  },
+  "stress_mu": 0.55,
+  "sample": {
+   "seed": 20261226,
+   "best_fixed": 2,
+   "pushes": {
+    "best": 30,
+    "other": 12
+   },
+   "p2": {
+    "both_succeed": 25
+   },
+   "laps": {
+    "rl_rescues": 10
+   }
+  },
+  "branch": {
+   "after_steps": 2,
+   "lead_steps": 40,
+   "past_s": 3.0
+  },
+  "variants": {
+   "off": {
+    "residual": 0.0
+   },
+   "half": {
+    "residual": 0.5
+   }
+  },
+  "controls": {
+   "more": {
+    "residual": 1.5
+   },
+   "nudge_left": {
+    "steer_add": 0.03,
+    "steps": 2
+   },
+   "nudge_right": {
+    "steer_add": -0.03,
+    "steps": 2
+   }
+  },
+  "window_s": 0.3,
+  "selector": {
+   "ridge": 1.0
+  },
+  "rules": {
+   "room_share": 25.0,
+   "room_over_controls": 10.0,
+   "signal_share": 10.0,
+   "harm_points": 1.0,
+   "bootstrap": 10000
+  }
+ },
+ "protocol_sha256": "e75ff00e403dfb5bc2e64897fc03d837ad4141b35d9be941628bd295651ef312",
+ "sha256": {
+  "benchmarks/phase4a/cases.csv": "bf3a43c144bdf9e4590873e54ffcfe1a88476aa7ab38427bbb3a5feb5d5bba16",
+  "configs/phase4a.yaml": "8f4fdf6d805d91308592c991d8aa052c6ce2460db97ace31a4dbf347a90533c1",
+  "pilot/counterfactual.py": "c80a9e8d98a6332664d3714de3744201e18759b584a0d6f10e7d990797e972b0",
+  "results/phase4a/analysis.py": "dbb92a2ef01370600e56765fefbb04455191e3dc5054ecb390b3fce241e65019",
+  "pilot/session/branch.py": "eb246e1f0174debf5b85cda98cea9040be9af1154d2094a754e62d8021b48960",
+  "pilot/session/core.py": "d2b5640e3e59e14b322019e251d3e7a1adf451a854ef02ebd8c70db266840e58",
+  "pilot/session/probe.py": "85adce99018901721329b546f8f65446173cc51ec9e6dd9b42f0120b2fac7f57",
+  "pilot/session/push.py": "e6e96b12d6f807dc80e2da3639bc3b0ddd46c2f9b7706dee8332b5c075c82e57",
+  "pilot/session/setup.py": "e842c4ab2907bedafa764f0184b8ce26eb2e5795e5d3b4bd11620e6ec09d9fc0",
+  "pilot/session/verdict.py": "8f680d35a2d3eaeceafd695b15227717be283a997cdd5a9b9d3b82edefdfb022",
+  "pilot/fastmpc.py": "7d5b0a87d2880573aeaf0f493f4d1e7225edcb8ab19d26bf8bf17dfc2001821e",
+  "configs/phase2_step15.yaml": "26a20a1fd3e34bfbfe167744c0c4830637577d00ae39e00d5c479920c8417767",
+  "configs/phase2.yaml": "ff4bfa6c495bfd7a50f9bf7d1b547e9588a202d7cd9e019db191ec39838970a6",
+  "configs/phase1.yaml": "b0f33d265c03e442ae85226edc63db7e82325c32a9f1ef26fa577d179f19899a",
+  "pilot/disturb.py": "4f4e42f27320f413b656faf38e4f88aae902d92583a33fb5d9813aade9b9b69d",
+  "pilot/bench.py": "78e1f4e6e7fccb4930d3165f770580b0b733b29075950f107abc2c4a75041a30",
+  "pilot/closedloop.py": "e81a0169b589b036cdf76c3242655b9b6fee23c7acd41493a6dfed0a243593df",
+  "pilot/control.py": "ae8f77d73d057c86f0cca2a4d757f88d105c60e79890cf8957e6810450949048",
+  "pilot/diagnostics.py": "2358b646bdc784a59bbb9d1ee301d2c963fe5a1508a2d5650114574b541223ba",
+  "pilot/mpc.py": "da12ed99f3571074a2e53a748b4776c89db0d05e06b53d80629ce583dcc5b860",
+  "pilot/reference.py": "b9f7a105d4e76f8e2d17378b3ec3625ec855cd3aafa5a2fa60ac2149911a8c25",
+  "pilot/residual_env.py": "e1f85d5e83235649c6fc837843874e52fdfd65079340fc6d9660525d9bfab828",
+  "pilot/runner.py": "c67d3fa6d2204262c2f0fbea50b8b2e429b779b3bdbe8f7dfd496830a5ced69b",
+  "pilot/tires.py": "817ca2577cb8d300f0eea929ebf3e3d458de2730804c84ba356e9d7c461a033d",
+  "pilot/trim.py": "ab19ef82cf482d7bba5238152ca1b49b85590d240762bd09849ae5a51fbed656",
+  "pilot_core/src/kernel.rs": "fef2dd38dd9693693f3c273ddc9230e5bdc64c92680295fa0ce47c1a30b5c959",
+  "uv.lock": "3f2781b0f203375f8495d5bb46924e67e584d5bd9a2ba568399ddec05735ee70",
+  "results/phase2/step2b1/dev_L2/laps.csv.gz": "a810e4ffb0f961bd327bd9f00832961e634c4180cd8413e922622b0fffc3a131",
+  "results/phase2/step2b1/dev_L2/laps_more_starts.csv.gz": "e1ed4ce74b304ce82cae5e1ee00580d1bb6f89f979767d6e803845b303598b66",
+  "results/phase2/step2b1/dev_L2/stints.csv.gz": "08c7b1c43c1645defb0321bfb909831ebe6da5ac57ee83b2d862ed857605782e",
+  "results/phase2/step2b1/dev_L2/p2.csv.gz": "81ac38c61f9ff7c607e12121649f81b42678b9cef0db91e9b74a23a88dd83b08",
+  "results/phase2/step2b1/dev_L2/pushes.csv.gz": "c8b13f91fb90d246d76118803524684fe9bf57b221f67c147e8ecc2056b5d805",
+  "results/phase2/step2b1/val_L2/laps.csv.gz": "29df9989ccfb10c40795119851aac541af22ddb85cff46b1b1d4383034ade6e3",
+  "results/phase2/step2b1/val_L2/laps_more_starts.csv.gz": "ffba3c0c58e8c70ab470204002c75bd5c283a8625f2192007f39a704bab657c1",
+  "results/phase2/step2b1/val_L2/stints.csv.gz": "a7acfc70761cf0a9ff4f7b18cffea35d80fa2da4c4e919c75de9aff38db5cd1c",
+  "results/phase2/step2b1/val_L2/p2.csv.gz": "e9f76e08221e31264a248dbb693ad4f4cc45103ea0fae45c82b872ddae8dcf7b",
+  "results/phase2/step2b1/val_L2/pushes.csv.gz": "fe9385c52fdbb5d4a69e0cd51f3ab3bf3e54b790e0aeea6ed15236bee8c76b8c",
+  "results/phase2/step5/L2/laps.csv.gz": "481d7fb248dd94c817e057521c4e96bd740de47f152a1ac6b753c7eb4c0d96a0",
+  "results/phase2/step5/L2/stints.csv.gz": "00aea23917503ad9fde652043db5c0ec7de29f10cfbd068a875dcfdd7e1441cc",
+  "results/phase2/step5/L2/p2.csv.gz": "220ade9e077b9c740683e0f8d07a664ca6a78741abeec0755cd05cc3db276667",
+  "results/phase2/step5/L2/pushes.csv.gz": "ed7f72a634197515ac48f2a071f9b02c5a8799d97baaa5a8ee3901f653fd3e98"
+ },
+ "checkpoints": [
+  {
+   "seed": 0,
+   "asset": "arm-r-seed0.zip",
+   "sha256": "1ea34b2a1c3a4a52481f02eafead6e64d5e118c862d3d2c9182f06b6198b9f97"
+  },
+  {
+   "seed": 1,
+   "asset": "arm-r-seed1.zip",
+   "sha256": "d109b7701aca57931e1a95f1494fbea6eec087875d2b2281d53978a3af0259c8"
+  },
+  {
+   "seed": 2,
+   "asset": "arm-r-seed2.zip",
+   "sha256": "3c24fff969057582cab815636ab0564906e550b645d83770bd0e979b0bd8d61c"
+  }
+ ],
+ "versions": {
+  "gymkhana": "1.2.0",
+  "gymnasium": "0.29.1",
+  "numpy": "2.4.6",
+  "osqp": "1.1.3",
+  "scipy": "1.17.1",
+  "shapely": "2.2.0",
+  "stable-baselines3": "2.9.2",
+  "torch": "2.15.0",
+  "pilot-core": "0.1.0"
+ }
+}

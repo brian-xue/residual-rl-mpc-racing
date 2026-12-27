@@ -1,0 +1,349 @@
+{
+ "format": "pilot-experiment",
+ "version": 1,
+ "name": "push-no-difference, C3 straight",
+ "created": "2026-12-26T01:03:52-05:00",
+ "case": null,
+ "setup": {
+  "track": "Zandvoort",
+  "direction": "forward",
+  "line": "L2",
+  "plan": "v12_a4_b4",
+  "mu_scale": 0.65,
+  "controller": "slip-rl",
+  "seed": 2,
+  "start": 0,
+  "start_s": 94.93949050820996,
+  "ey0": 0.0,
+  "epsi0": 0.0,
+  "dv0": 0.0,
+  "goal_m": null,
+  "duration": 6.0,
+  "pushes": [
+   {
+    "force": -55.0,
+    "moment": 0.0,
+    "steps": 2,
+    "at": null,
+    "at_m": 20.37803882247263
+   }
+  ],
+  "until_normal": true,
+  "a_lat": null,
+  "config": null
+ },
+ "own_controller": false,
+ "policies": {
+  "0": "1ea34b2a1c3a4a52481f02eafead6e64d5e118c862d3d2c9182f06b6198b9f97",
+  "1": "d109b7701aca57931e1a95f1494fbea6eec087875d2b2281d53978a3af0259c8",
+  "2": "3c24fff969057582cab815636ab0564906e550b645d83770bd0e979b0bd8d61c"
+ },
+ "source": {
+  "commit": "9be6b242f7fdcc9ea2d72fef4b1440a902e10fcb",
+  "modified": true
+ },
+ "versions": {
+  "gymkhana": "1.2.0",
+  "gymnasium": "0.29.1",
+  "numpy": "2.4.6",
+  "osqp": "1.1.3",
+  "scipy": "1.17.1",
+  "shapely": "2.2.0",
+  "stable-baselines3": "2.9.2",
+  "torch": "2.15.0",
+  "pilot-core": "0.1.0"
+ },
+ "numbers": {
+  "memory": "car, steering delay, servo, commands, lap, mpc memory, mpc plan, solver, policy memory, pushes",
+  "frame": "a_lat, a_mpc, a_res, accel_applied, accel_cmd, alpha_front, alpha_rear, delta, delta_cmd, delta_mpc, delta_policy, delta_req, delta_res, e_psi, e_y, fy_front, fy_rear, k, kappa, progress, push_force, push_moment, s, slack_max, slack_step, slide_front, slide_rear, slip, solver_dual, solver_iterations, solver_ok, solver_primal, solver_rho_updates, t, tire_use_front, tire_use_rear, tires_in, v, v_plan, x, x_ref, y, y_ref, yaw, yaw_rate",
+  "fine": "t, x, y, delta, v, yaw, yaw_rate, slip, s, e_y, tires_in, steer_rate_cmd, steer_rate, accel_applied, a_lat, alpha_front, alpha_rear, tire_use_front, tire_use_rear, slide_front, slide_rear",
+  "plan": "t, s, x, y, e_y, e_psi, slip, yaw_rate, v, delta, accel, alpha_front, alpha_rear, slack"
+ },
+ "runs": [
+  {
+   "label": "as set up",
+   "parent": null,
+   "changes": [],
+   "steps": 116,
+   "done": true,
+   "outcome": "running",
+   "verdict": {
+    "completed": null,
+    "safe": false,
+    "qualifying": null,
+    "failure": "off_track",
+    "text": "Unsafe: left the track, stopped after 5.80 s, back to normal"
+   },
+   "first_violation": {
+    "rule": "tracking",
+    "t": 2.439999999999992,
+    "step": 48
+   },
+   "end": {
+    "t": 5.799999999999921,
+    "s": 152.20434026030102,
+    "progress": 57.29363121882636,
+    "e_y": -0.033596305333655,
+    "outcome": null,
+    "x": 73.54352586984042,
+    "y": -0.8860859748477975,
+    "delta": -0.037574659228667255,
+    "v": 6.498619362541574,
+    "yaw": 5.265862534488444,
+    "yaw_rate": -0.698179623158124,
+    "slip": 0.101761819279087
+   },
+   "digests": "efb43429a606df2a 97af71f06e441484 77a844452e11375e 1b018620a03e5c60 a57afe1d16641981 81022b8d8f8fb215 24cdebd4e42cc688 9c726cf4f9b8b1c7 c3fcc5b0fdae61a5 2ab20352410378ff aa92491e32e93917 517c610346ce1ef5 1dc7f23a5795db31 d7f77a4c77dc5f0c f2c0a385b3a03987 b2564781b5cc67d3 1abb1332086688a9 78d9335eb5ccdf01 7e00c10faa63890a b2d443553eceb86f 4a9163f754ace44a 10f9ef3fffb9f36e 389cb34217505752 fd6f8f020d911d86 7de6e7c61116bb7b 61eaae8337962037 c1b0b577f423f985 d7be1e7c2e221d48 08480ccb5a00eaca ca71888d6c68e1de 3adac1eca963e39c 7228880ff978c81c fd99abcbfa71c5bc c168e8fdbb14e928 bb44cf6358fa26a3 b1e0731e21dde943 f809883e87bca30c 371fed01a8bbc534 d87c8857cc01a543 e62ad19fb120fb03 6c50ff040741b60b 315f7f55e2d1cf85 094e11e00b28ac26 7980363178c1cb8d 590b20e589d96c1d f65eb3a88ff92e28 144d260526144504 22b542ff83b427ea d8de4650390ca2ae 862666f3261424c1 22ae31d360434a87 7091cd6d6703bf5f 91dd4e753f6ed5b1 ae1355e7a9287248 7b4493da39202a3e d897f40085a1b303 08de85f107487694 4754d0f1d8618dc4 a196250051ed44f1 b4a7456c35d287fe 1ab85782cf5ba7f9 1bd27010f6ff0cdf 62ce4e0a9ec7127c 3193ba3d8c2fb48c c9baf3cff2cc4df4 75a312facbd1f97c 3dc6361737b17622 a25307ac7fc7726f 9cdce68713348f78 4b96f28f777f85cb c931010d447fdf82 5f65bddd834e8cf2 e385006e43ac4267 4a83589d89a7690d 654e116a26854691 93289b98202d7eb7 55f98cf0bfa53fb6 8160b9c27e21c0db 6260cb06d1a79540 279f16d9cbdd8bb4 d89394ea0c91f824 97ad59f1dbc722db e8aa36928dd17942 718131b6a3f78050 3fc652864cab3c04 43bc60f7cd2d7473 882c3e6e54c043e6 c36368098aee660b 1345aa13498922d0 b3e4ee31801a8605 2a6e45c56baa6773 978ecc4ab3fa8360 b160ec51d571212c 2a52c71b8b6be7f2 6022df2ab9a4e64a d4d4228e961c3e4a b9b3f879247c702a 787d1b4ae6fa009f 858540cccab803d7 a7a81c6203b0a1fd 55b9ebf05e75fe73 c5696ab3ac6423e8 f36357230f938e38 896413b7cec96aeb 62df07ff128755a7 57706305be86bb07 c6e6743efe751514 2e57294ea34d0312 1fb306708c5373e3 1bc0a4f2c4f24ea2 e174657a1638c148 2a04a879c73d694a 1c02c379e6f7d06d 87a8b31b2e3a853c 34c360d81148ec1d 365f8b0f33d1fa92 e9cc04a2c58510ce"
+  },
+  {
+   "label": "residual off from 2.00 s",
+   "parent": 0,
+   "changes": [
+    {
+     "at": 40,
+     "steps": null,
+     "residual": 0.0,
+     "seed": null,
+     "steer": null,
+     "steer_add": null,
+     "accel": null,
+     "accel_add": null,
+     "speed": null,
+     "force": null,
+     "moment": null,
+     "push": null
+    }
+   ],
+   "steps": 84,
+   "done": true,
+   "outcome": "wall_collision",
+   "verdict": {
+    "completed": false,
+    "safe": false,
+    "qualifying": null,
+    "failure": "wall_collision",
+    "text": "Hit a wall at 4.16 s"
+   },
+   "first_violation": {
+    "rule": "tracking",
+    "t": 2.429999999999992,
+    "step": 48
+   },
+   "end": {
+    "t": 4.159999999999956,
+    "s": 139.25659020658117,
+    "progress": 44.25048881855821,
+    "e_y": 0.4150400147762164,
+    "outcome": "wall_collision",
+    "x": 61.950668538925235,
+    "y": 4.163411049051911,
+    "delta": 0.05149349509672335,
+    "v": 9.68977937488395,
+    "yaw": 6.099187095996917,
+    "yaw_rate": -0.6065376857870113,
+    "slip": 0.1967546926102077
+   },
+   "digests": "efb43429a606df2a 97af71f06e441484 77a844452e11375e 1b018620a03e5c60 a57afe1d16641981 81022b8d8f8fb215 24cdebd4e42cc688 9c726cf4f9b8b1c7 c3fcc5b0fdae61a5 2ab20352410378ff aa92491e32e93917 517c610346ce1ef5 1dc7f23a5795db31 d7f77a4c77dc5f0c f2c0a385b3a03987 b2564781b5cc67d3 1abb1332086688a9 78d9335eb5ccdf01 7e00c10faa63890a b2d443553eceb86f 4a9163f754ace44a 10f9ef3fffb9f36e 389cb34217505752 fd6f8f020d911d86 7de6e7c61116bb7b 61eaae8337962037 c1b0b577f423f985 d7be1e7c2e221d48 08480ccb5a00eaca ca71888d6c68e1de 3adac1eca963e39c 7228880ff978c81c fd99abcbfa71c5bc c168e8fdbb14e928 bb44cf6358fa26a3 b1e0731e21dde943 f809883e87bca30c 371fed01a8bbc534 d87c8857cc01a543 e62ad19fb120fb03 aba0081bac3ee99c 846882a2c5bda050 707ddb5b752512e5 2a275a7eed4da0c1 a27978a0238cf808 cda1368079666b61 1fa00b39c4800c23 5b8c9e51f950ff71 f5b597f74bcec515 9a1e7020c5b9d61f 0335e02f6192f7a6 336621eca500c957 89db467cdcc64e89 774d08a42e27a765 3482e22b97d5785e 6af661d8533910b5 b8afae2621e49344 522b10d671045380 70a1bcaca06463c0 fffc5a00f1485d53 86a78442865672f1 0735aeefc3644f91 99ae8383c2bd265f 87f2d7e94e9270b8 022bcbf0c1f90444 f9138e1c597fb65c adade0179d5354f3 937b0d979d89c54c d54e0f067f08ca7f cd25c39eed57266a 5c5522c2948a4b96 09dc16a4d7dc10c8 6a63ddf3c2846c39 9bc6cc1e6158742a 34f225ead80d33bd 0cc858d6afb63b0b d350e13fcd907da4 815eeb2b0e8e34a5 0e0872e7fc72e491 99386f1524bbdeb4 cf3568f1d520f6ee 16541d85063a3a1c d57d3d818241f5ba 1a434b2ae3893715 0ed6d2434f3b36a1"
+  },
+  {
+   "label": "residual x 0.5 from 2.00 s",
+   "parent": 0,
+   "changes": [
+    {
+     "at": 40,
+     "steps": null,
+     "residual": 0.5,
+     "seed": null,
+     "steer": null,
+     "steer_add": null,
+     "accel": null,
+     "accel_add": null,
+     "speed": null,
+     "force": null,
+     "moment": null,
+     "push": null
+    }
+   ],
+   "steps": 118,
+   "done": true,
+   "outcome": "running",
+   "verdict": {
+    "completed": null,
+    "safe": false,
+    "qualifying": null,
+    "failure": "off_track",
+    "text": "Unsafe: left the track, stopped after 5.90 s, back to normal"
+   },
+   "first_violation": {
+    "rule": "tracking",
+    "t": 2.439999999999992,
+    "step": 48
+   },
+   "end": {
+    "t": 5.899999999999919,
+    "s": 152.8017705316232,
+    "progress": 57.89106149014867,
+    "e_y": -0.00613702576197331,
+    "outcome": null,
+    "x": 73.91347394108948,
+    "y": -1.3541786007060237,
+    "delta": -0.04682542265236114,
+    "v": 6.404135909722834,
+    "yaw": 5.209134980560843,
+    "yaw_rate": -0.6521711191556351,
+    "slip": 0.08886411754649438
+   },
+   "digests": "efb43429a606df2a 97af71f06e441484 77a844452e11375e 1b018620a03e5c60 a57afe1d16641981 81022b8d8f8fb215 24cdebd4e42cc688 9c726cf4f9b8b1c7 c3fcc5b0fdae61a5 2ab20352410378ff aa92491e32e93917 517c610346ce1ef5 1dc7f23a5795db31 d7f77a4c77dc5f0c f2c0a385b3a03987 b2564781b5cc67d3 1abb1332086688a9 78d9335eb5ccdf01 7e00c10faa63890a b2d443553eceb86f 4a9163f754ace44a 10f9ef3fffb9f36e 389cb34217505752 fd6f8f020d911d86 7de6e7c61116bb7b 61eaae8337962037 c1b0b577f423f985 d7be1e7c2e221d48 08480ccb5a00eaca ca71888d6c68e1de 3adac1eca963e39c 7228880ff978c81c fd99abcbfa71c5bc c168e8fdbb14e928 bb44cf6358fa26a3 b1e0731e21dde943 f809883e87bca30c 371fed01a8bbc534 d87c8857cc01a543 e62ad19fb120fb03 2183e85f0904df75 bc0fb710cc94f10d bd4fe5b550688988 43455b5bdad1426a 84d9e0c0f0468c35 db8994fb7b7565ab 743f0b166f3087aa c0c7c6dafcfc6f77 df93b8d0cff85ddc b7315440d009e58a 33953c772f109931 6eb3dd0ce5cdd43b e80f9d5b0cf1663a 0819c267497ab7e3 226fc2298cf55763 8574595917178328 f3956f7f9081ba36 2a0b950cd1ed9ece 45b28eebbd0c65a2 27d6f9a284b6f93d 9e95e5db4487860c 6d01cdba5997019f 3256d9f52ca8ae3d 710ac22a78bee75c 085243a318f495e3 7f79e92e81593627 214c823f1fc5a89e 37f557673b19a05c 8e4f8488d12f65f2 6bcac135fd9496e9 d2ee74388799bba2 4a9e31ede63ab038 428966e45ae5f9fd bb76c9c8f4271d7c 26a7dcc79002cfa2 d474804893ee887a 55b6476658b08b82 19123e5c0ee11564 ff3d5dea823f6050 7e8342b811fb110a ecfe47115fb86159 ff267dd8e645f441 9aa4cd19b307f54e 7ea9005768bf2405 3e6e83d9dfc3e6c3 d5dbd0fd451c589e 0e956096a55ea6c6 c6f7addd897d977a dc50316d0250d4e1 7448c724629edf83 c9f7d658da46ef85 a1dad9a994867655 e879b8379fab14d4 4c70da3634b0add8 0213f930e8c259fc d084f3255acf54c0 63ffe70f7c428b00 0170db58ba2e3837 4038050163b2359b 91e2cd81994838dd 5af4ab2a493347d3 6819528ca862091f 03820dddd0093f03 d967177e4fdff70c 64c36b9317ce2a0c f0069c7d172a7b61 86332a615e506b06 def7b072e217ad13 347b3197f380e2a2 ea4f546e31677049 e97069f810de3930 5beb1af9e37954a2 4599b0a79dc1d65e 8f88fefbadbe48f5 18524663a8c53440 43d84553d8b34dd7 1a4e8847cbd062d5 08d1197c396c6e8a aa6e94bc160ad2e4"
+  },
+  {
+   "label": "residual of seed 0 from 2.00 s",
+   "parent": 0,
+   "changes": [
+    {
+     "at": 40,
+     "steps": null,
+     "residual": null,
+     "seed": 0,
+     "steer": null,
+     "steer_add": null,
+     "accel": null,
+     "accel_add": null,
+     "speed": null,
+     "force": null,
+     "moment": null,
+     "push": null
+    }
+   ],
+   "steps": 120,
+   "done": true,
+   "outcome": "running",
+   "verdict": {
+    "completed": null,
+    "safe": false,
+    "qualifying": null,
+    "failure": "off_track",
+    "text": "Unsafe: left the track, stopped after 6.00 s, as set"
+   },
+   "first_violation": {
+    "rule": "tracking",
+    "t": 2.4499999999999917,
+    "step": 48
+   },
+   "end": {
+    "t": 5.9999999999999165,
+    "s": 156.80482355851865,
+    "progress": 61.89411451704399,
+    "e_y": -1.534365554512484,
+    "outcome": null,
+    "x": 73.7172242586337,
+    "y": -5.239613329953399,
+    "delta": 0.32876352657351193,
+    "v": 8.958946189609298,
+    "yaw": 4.251989130853861,
+    "yaw_rate": -0.267244716316771,
+    "slip": 0.6749547313316662
+   },
+   "digests": "efb43429a606df2a 97af71f06e441484 77a844452e11375e 1b018620a03e5c60 a57afe1d16641981 81022b8d8f8fb215 24cdebd4e42cc688 9c726cf4f9b8b1c7 c3fcc5b0fdae61a5 2ab20352410378ff aa92491e32e93917 517c610346ce1ef5 1dc7f23a5795db31 d7f77a4c77dc5f0c f2c0a385b3a03987 b2564781b5cc67d3 1abb1332086688a9 78d9335eb5ccdf01 7e00c10faa63890a b2d443553eceb86f 4a9163f754ace44a 10f9ef3fffb9f36e 389cb34217505752 fd6f8f020d911d86 7de6e7c61116bb7b 61eaae8337962037 c1b0b577f423f985 d7be1e7c2e221d48 08480ccb5a00eaca ca71888d6c68e1de 3adac1eca963e39c 7228880ff978c81c fd99abcbfa71c5bc c168e8fdbb14e928 bb44cf6358fa26a3 b1e0731e21dde943 f809883e87bca30c 371fed01a8bbc534 d87c8857cc01a543 e62ad19fb120fb03 459d20103125e76e 411a1a7b9370039a 4e975584e9a3ad2f 0464feb35d69c258 f2374a5077b98830 d855857ee726a902 a4cf1156c6a99e0c ebe2a1e7b1629a42 3fa89676eb6c7436 82f283e1d40888c1 10b614dad59833f0 6527d93787408f5a 62073392beb999d1 473d99376daaf9e6 de458778c9ce4528 f7c46e1c73902040 dd4d9b306f9e78ae 64419113dece4e46 8d97097cb8917eeb 0ab14fbd2d3e267e ea2523db945cc434 506aa9eddf6546a1 332fb9d0fc4dc6da d0899800ec84ea63 2e12f770fcb0b0cf 8d4ab27f72e60d8b 9a3ef1bf01bbf223 a5dc36208d522c1c d8db20ff5d51733e b3f877961d104c60 c4b424547a8bd4f2 24bf3aabd2d261a2 c77bf3661fa22596 4230498472782c8e d5d4096aeb43caba bdc4a0114d650ada 0fb3bc6eb8ae9dc1 540dcd6e82328eee 3930bca4b51a9594 a456b65cd0dedaa6 4208f52d41b6f8fb 89b340fd83610b75 51324a850738a44a 2d64760a2b5000b7 2c4c199dab8f8c83 f4e59867140fcda1 30cf22070e229896 6850c15492c8a1eb b3a44c88225998ee beb9380f4bacba38 4bb7949f644c5627 841136e8ac10e5d9 87ba0aead463e47e d13bb1f1b9023ab8 91ecb94aba0468af 1f3450e5a138874d c1350b6b63cddece 9d28269af59d23de d36433448f6753db d000add2bce68749 4b4b650a4313c2bf bc1241e9a352e0ca 1bc3039a6caf536c acb80ecad7c12e48 f83fcfc66d5c2714 0ac9703174145439 0dde0b44a5504976 c6ea70381836adcd 778058cdd6873cb5 3586a64d0a7a0604 34c50089ac13efd7 24257bd8a23a3329 1a6089b0bdc34a14 4280b2866083a901 ea9a1adf5d1ec553 9fb458958d6b507c 0d0127b8f69b1cdf 8ce26dd19b88abb3 3afcec67d5a5b4bf aa340893f71a913d 7772d2ee20ac42d7"
+  },
+  {
+   "label": "residual of seed 1 from 2.00 s",
+   "parent": 0,
+   "changes": [
+    {
+     "at": 40,
+     "steps": null,
+     "residual": null,
+     "seed": 1,
+     "steer": null,
+     "steer_add": null,
+     "accel": null,
+     "accel_add": null,
+     "speed": null,
+     "force": null,
+     "moment": null,
+     "push": null
+    }
+   ],
+   "steps": 92,
+   "done": true,
+   "outcome": "spin",
+   "verdict": {
+    "completed": false,
+    "safe": false,
+    "qualifying": null,
+    "failure": "spin",
+    "text": "Spun at 4.59 s"
+   },
+   "first_violation": {
+    "rule": "tracking",
+    "t": 2.439999999999992,
+    "step": 48
+   },
+   "end": {
+    "t": 4.589999999999947,
+    "s": 143.99477587199,
+    "progress": 48.97497863403757,
+    "e_y": -0.5263458319727506,
+    "outcome": "spin",
+    "x": 66.53124264794577,
+    "y": 2.745571615783509,
+    "delta": 0.2772329403132757,
+    "v": 10.638359451409427,
+    "yaw": 4.939666174826176,
+    "yaw_rate": -0.8077039458916837,
+    "slip": 1.0010740472726538
+   },
+   "digests": "efb43429a606df2a 97af71f06e441484 77a844452e11375e 1b018620a03e5c60 a57afe1d16641981 81022b8d8f8fb215 24cdebd4e42cc688 9c726cf4f9b8b1c7 c3fcc5b0fdae61a5 2ab20352410378ff aa92491e32e93917 517c610346ce1ef5 1dc7f23a5795db31 d7f77a4c77dc5f0c f2c0a385b3a03987 b2564781b5cc67d3 1abb1332086688a9 78d9335eb5ccdf01 7e00c10faa63890a b2d443553eceb86f 4a9163f754ace44a 10f9ef3fffb9f36e 389cb34217505752 fd6f8f020d911d86 7de6e7c61116bb7b 61eaae8337962037 c1b0b577f423f985 d7be1e7c2e221d48 08480ccb5a00eaca ca71888d6c68e1de 3adac1eca963e39c 7228880ff978c81c fd99abcbfa71c5bc c168e8fdbb14e928 bb44cf6358fa26a3 b1e0731e21dde943 f809883e87bca30c 371fed01a8bbc534 d87c8857cc01a543 e62ad19fb120fb03 296cff641e52bba6 3661490c59ed60ed 73bc8baf1e62af2b e1ddf53d22329f9a 2c9699c0d13d46e1 83988c19c0600c9b da67f98aacd173f8 f55f9063a9262821 9ca5beac31abfbfc 8f306db594921f4d d5f2b4894ffa1871 66649dace0a874b7 3fdabf5b413e2e50 585591ec69ec84ae b551ddab9c89b10b 159cc8484dfb1ebf dd651609a79f53db a6b02ac1eafc1a50 b6833823c59a0072 6cd646a3916050ab 4ca2e7c865183f0e e13bebd6112094fc 9099eef0c821486e b6d292bf40936f4b 684f46a0b6ad9c99 13ee9cbfb23a1114 04f68bab8b5701a0 b1a294088cc321c1 840917be407a7ed9 cef6dbe4cf196a00 f149501aed17e6f3 a0706695832f7030 fa1101c490ae313f f19f20ab6c7ff31b de196016bb8db00b 46b94f8c60df2543 46df96a69fd753f1 d22a5c526f016171 29da73c12ac842ca 5a76a47f50fd077c 24e44a668a0566c7 3a095e15565c5bda 4e9268963b1fa143 197b5c9711ce61df 92b7d5b29ed2c098 11f8062aa7dde451 e4741b6cb2b23840 e0d3e1b7e4588fc2 1f334001ae592c9a 2e76e08628d83e57 ce321b8aa5856d52 279b6674948c7990 f958b8b0427c3159"
+  },
+  {
+   "label": "residual off from 2.10 s",
+   "parent": 0,
+   "changes": [
+    {
+     "at": 42,
+     "steps": null,
+     "residual": 0.0,
+     "seed": null,
+     "steer": null,
+     "steer_add": null,
+     "accel": null,
+     "accel_add": null,
+     "speed": null,
+     "force": null,
+     "moment": null,
+     "push": null
+    }
+   ],
+   "steps": 84,
+   "done": true,
+   "outcome": "wall_collision",
+   "verdict": {
+    "completed": false,
+    "safe": false,
+    "qualifying": null,
+    "failure": "wall_collision",
+    "text": "Hit a wall at 4.17 s"
+   },
+   "first_violation": {
+    "rule": "tracking",
+    "t": 2.439999999999992,
+    "step": 48
+   },
+   "end": {
+    "t": 4.1699999999999555,
+    "s": 139.3604223753296,
+    "progress": 44.35452039496178,
+    "e_y": 0.37527879688153437,
+    "outcome": "wall_collision",
+    "x": 62.05619981775683,
+    "y": 4.1238408531478035,
+    "delta": 0.06282077225848867,
+    "v": 9.654945956317887,
+    "yaw": 6.0773700121736605,
+    "yaw_rate": -0.6091428317604672,
+    "slip": 0.2054442882335832
+   },
+   "digests": "efb43429a606df2a 97af71f06e441484 77a844452e11375e 1b018620a03e5c60 a57afe1d16641981 81022b8d8f8fb215 24cdebd4e42cc688 9c726cf4f9b8b1c7 c3fcc5b0fdae61a5 2ab20352410378ff aa92491e32e93917 517c610346ce1ef5 1dc7f23a5795db31 d7f77a4c77dc5f0c f2c0a385b3a03987 b2564781b5cc67d3 1abb1332086688a9 78d9335eb5ccdf01 7e00c10faa63890a b2d443553eceb86f 4a9163f754ace44a 10f9ef3fffb9f36e 389cb34217505752 fd6f8f020d911d86 7de6e7c61116bb7b 61eaae8337962037 c1b0b577f423f985 d7be1e7c2e221d48 08480ccb5a00eaca ca71888d6c68e1de 3adac1eca963e39c 7228880ff978c81c fd99abcbfa71c5bc c168e8fdbb14e928 bb44cf6358fa26a3 b1e0731e21dde943 f809883e87bca30c 371fed01a8bbc534 d87c8857cc01a543 e62ad19fb120fb03 6c50ff040741b60b 315f7f55e2d1cf85 a43ca1e2be2e7fc9 c9b8cbf08696751e 9b5a149fcdfecd33 8c9f93978143c443 398eeaf14c031923 02e17a57571e88fb b13d333cb3ff0018 c6c4b8a780857b7b 3db5ad22cc467915 b734476f533765f0 a5b1e8c58fa256cb 4f817d4158d363a6 0d1acf94279915d9 fa1b22402e346c39 a924f1009866c8ad 3e2baddb861752e0 2129655e0eeb292c cb71eb7a33855533 4c7bcab45cca8d91 f2079f5cefd31770 e73c7483c825a16f 6d349217e195a8a2 2abac9a775538367 8c464df42caca0b1 982d7aa5fc79af21 732098a3819ea215 6cb1be792c96afbf bd88265a79a73eb4 4a839b64953950c0 afe089419ba7eef2 08e67ee1fb8a03c9 d6ff6c2ee69e72a1 cf126b5dc7cb414a 06f5dec0d94ae17f 297ec785303e1235 e48c2da424e69423 a277cce9fc4ff76e 2d0e189fadae3169 6000a88fd4547a22 0b0156c99a0025d3 f06719dd7b2e65f2 4b1c3e2e561b083a b06de6c933b7f34d"
+  }
+ ]
+}
