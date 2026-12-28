@@ -779,6 +779,35 @@ class Phase5aResults(unittest.TestCase):
             self.assertEqual(g.digest.nunique(), 1, (v, n))
             (self.assertNotEqual if v in ("numpy", "all") else self.assertEqual)(g.digest.iloc[0], old[not v.startswith("mpc_"), n], (v, n))
 
+    def test_every_run_had_noise_of_its_own(self):
+        """The control with noise after the review: all runs, each with the seed of its name, and what noise.py checked on the way."""
+        d, run = self.D["noise_again"], json.loads((self.HERE / "raw/machine_noise.json").read_text())[-1]
+        self.assertEqual((len(d), d.case.nunique()), (noise.N["runs"], noise.N["runs"]))
+        self.assertEqual(d.noise_seed.tolist(), [noise.seed_of(c) for c in d.case])
+        self.assertFalse(run["few"])
+        self.assertEqual({k: v for k, v in run["checks"].items() if k.endswith("_differ")}, dict(reference_that_differ=[], groups_that_differ=[]))
+        self.assertGreater(run["checks"]["sample"], 200)
+
+    def test_the_runs_looked_at_are_those_of_the_comparisons(self):
+        """Every value and every seed, and no run is missing that differs in anything."""
+        d, first, again = (self.D[k] for k in ("differences_again", "same_recorded", "noise_again"))
+        self.assertEqual(program("afterwards").not_the_same(d, first, again), [])
+        self.assertEqual(set(d.case), set(first.case[(first.variant == "all") & self.an.what_differs(first).any(axis=1)]))
+        self.assertIn("L2-pushes-9950", set(d.case))
+        shared = noise.first_seeds()
+        for v, seed in (("noise", shared.get), ("noise_again", noise.seed_of)):
+            x = d[d.variant == v]
+            self.assertEqual((len(x), x.noise_seed.tolist()), (d.case.nunique(), [seed(c) for c in x.case]), v)
+        x = d[d.stop_t <= d.apart_t]
+        self.assertEqual(sorted(x.case[x.variant == "all"]), ["L2-pushes-10927", "L2-pushes-7876", "L2-pushes-9950"])
+        np.testing.assert_allclose(x.stop_wheel, x.stop_sixth, rtol=1e-4)  # what the last stage of a step of the plant counts
+
+    def test_the_first_version_is_kept(self):
+        """differences.csv is from before the review. It has ten runs, and in eight of them the noise is not that of the comparison. The report does not use it."""
+        d, first = (self.D[k].set_index(["case", "variant"]).steer_off for k in ("differences", "same_recorded"))
+        self.assertEqual((d.index.unique("case").size, "L2-pushes-9950" in d.index.unique("case")), (10, False))
+        self.assertEqual({v: int((d.xs(v, level="variant") != first.loc[d.index].xs(v, level="variant")).sum()) for v in ("original", "all", "noise")}, dict(original=0, all=0, noise=8))
+
     def test_the_tables_and_the_report_come_out_of_the_raw_results(self):
         tables, verdicts, text = self.an.everything(self.D)
         for name, t in tables.items():

@@ -2,6 +2,8 @@
 
 **Answer: a lap with the recommended controller is computed 1.76 times as fast, the first control step takes 2.4 instead of 95 ms, and driving no longer needs PyTorch.** FastSlipMPC and the early wall distances change no bit. NumPy changes the last digits: one of 6,496 recorded hard cases ends differently with it, and it is a failure both times.
 
+*Corrected on 28 December 2026 after an independent review. The conclusions are the same, and [this is what changed](#corrections-after-the-review).*
+
 |  | Before | All three changes |  |
 | --- | --- | --- | --- |
 | Control step, median | 1.57 ms | 0.94 ms | 1.67× |
@@ -45,35 +47,57 @@ Every variant drove the same laps as the reference, SlipMPC with SB3. Compared w
 | 1: FastSlipMPC | recorded runs that came close | 1,130 of 1,130 | 0 | 0 | 0 |
 | 1 + 2 + 3 | recorded runs that failed | 10 of 5,417 | 1 | 2.4e-03 | 2.0e-03 |
 | 1 + 2 + 3 | recorded runs that came close | 0 of 1,079 | 0 | 2.1e-02 | 3.1e-03 |
-| 1, with noise in SB3's action | recorded runs that failed | 2 of 5,417 | 1 | 1.4e-02 | 5.4e-03 |
-| 1, with noise in SB3's action | recorded runs that came close | 0 of 1,079 | 0 | 3.4e-02 | 2.6e-02 |
+| 1, with noise in SB3's action, first run | recorded runs that failed | 2 of 5,417 | 1 | 1.4e-02 | 5.4e-03 |
+| 1, with noise in SB3's action, first run | recorded runs that came close | 0 of 1,079 | 0 | 3.4e-02 | 2.6e-02 |
+| 1, with noise, each run its own | recorded runs that failed | 0 of 5,417 | 1 | 3.0e-02 | 8.6e-03 |
+| 1, with noise, each run its own | recorded runs that came close | 0 of 1,079 | 0 | 5.4e-04 | 3.0e-04 |
 
 - **FastSlipMPC and the early wall distances change nothing.** Every logged number is the same, in the laps, in all recorded runs, and in the 352 laps of Phase I.
 - **NumPy changes the last digits.** It rounds differently, so the network's output differs by up to 1.8e-7, where 1 is the full residual. In the 36 laps the steering then differs by at most 1.7e-7 rad and the position by 0.03 µm. Outcomes, safety verdicts, solver failures and lap times are the same.
-- **In one of 6,496 recorded runs with the residual, NumPy changes the end:** a spin becomes a spin that reaches the wall. It is a failure both times. No safety verdict changes, no lap time, and no run has a solver failure.
-- **Any rounding does this, not only that of NumPy.** Random changes of SB3's own action by at most 6e-8 change the end of the same run. Over all runs they move the steering further than NumPy does: in 99% of them by up to 2.2e-5 rad, with NumPy by up to 7e-6 rad.
+- **In one of 6,496 recorded runs with the residual, NumPy changes the end:** a spin becomes a spin that reaches the wall. It is a failure both times. Two other runs end as before, but 10 and 50 ms earlier. No safety verdict changes, no lap time, and no run has a solver failure.
+- **Any rounding does this, not only that of NumPy.** Random changes of SB3's own action by at most 6e-8 change the end of the same run. Over all runs they move the steering further than NumPy does: in 99% of them by up to 2.2e-5 rad, with NumPy by up to 7e-6 rad. The noise was driven twice, the second time with noise of its own for every run ([why](#corrections-after-the-review)). Both say the same.
 
 ### The runs that drift apart
 
-In half of the recorded runs NumPy changes no steering command by more than 2.2e-8 rad, and in 99% none by more than 7e-6 rad. These are the ten in which it changes the end, the length, or a steering command by more than 1e-4 rad:
+In half of the recorded runs NumPy changes no steering command by more than 2.2e-8 rad, and in 99% none by more than 7e-6 rad. Each run was compared with that of SB3 in seven ways, each by itself. Times count as different if they are more than 5 ms apart, half a step of the simulation:
 
-| Recorded run | Track | Policy | End with SB3 | with NumPy | Largest steering difference, rad | the same with noise | Largest distance, m | Largest slip angle with SB3, rad | with NumPy |
+| Recorded runs that differ from SB3 in | FastSlipMPC, of 6,814 | with NumPy, of 6,496 | with noise, first run, of 6,496 | with noise, each run its own, of 6,496 |
+| --- | --- | --- | --- | --- |
+| Outcome, or kind of failure | 0 | 1 | 1 | 1 |
+| Safety verdict | 0 | 0 | 0 | 0 |
+| Solver failures | 0 | 0 | 0 | 0 |
+| Number of control steps | 0 | 2 | 1 | 1 |
+| Time at the end | 0 | 3 | 2 | 1 |
+| Lap time | 0 | 0 | 0 | 0 |
+| A steering command, by more than 1e-04 rad | 0 | 9 | 14 | 19 |
+| **At least one of them** | **0** | **11** | **16** | **20** |
+
+These are the eleven that NumPy changes. They were driven again and followed step by step, to see where a rounding error becomes a larger difference:
+
+| Recorded run | Track | Policy | End with SB3 | with NumPy | Largest steering difference, rad | the same with noise of its own | Largest distance, m | Largest slip angle, rad | Set apart by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| L2-pushes-11469 | YasMarina, reverse | 2 | safe, 6.00 s | safe, 5.95 s | 2.1e-02 | 3.1e-05 | 3.1e-03 | 0.4627 | 0.4627 |
-| L2-pushes-11180 | YasMarina, reverse | 2 | over 0.5 m off the line, 6.00 s | the same | 2.4e-03 | 4.4e-03 | 2.0e-03 | 0.7944 | 0.7942 |
-| L2-pushes-10927 | YasMarina, reverse | 0 | spin, 3.29 s | the same | 1.3e-03 | 3.4e-07 | 2.9e-04 | 1.0539 | 1.0548 |
-| L2-pushes-1941 | Montreal, reverse | 2 | safe, 5.30 s | the same | 5.1e-04 | 3.9e-06 | 1.7e-04 | 0.4542 | 0.4542 |
-| L2-pushes-8180 | Nuerburgring, reverse | 2 | spin, 3.99 s | the same | 4.5e-04 | 4.5e-04 | 1.9e-03 | 1.0091 | 1.0090 |
-| L2-pushes-7654 | Nuerburgring, reverse | 2 | over 0.5 m off the line, 5.50 s | the same | 4.3e-04 | 8.1e-04 | 1.7e-04 | 0.5147 | 0.5147 |
-| L0-pushes-868 | Shanghai | 0 | over 0.5 m off the line, 6.00 s | the same | 3.0e-04 | 2.7e-03 | 7.2e-05 | 0.6980 | 0.6980 |
-| L2-pushes-8924 | SaoPaulo, reverse | 2 | safe, 4.90 s | the same | 1.5e-04 | 4.3e-04 | 2.1e-05 | 0.4767 | 0.4767 |
-| L2-pushes-5702 | Melbourne, reverse | 1 | spin, 2.77 s | the same | 1.3e-04 | 1.3e-04 | 3.1e-04 | 1.0053 | 1.0055 |
-| L2-pushes-7876 | Nuerburgring, reverse | 0 | spin, 3.38 s | wall, 3.97 s | 1.8e-08 | 2.3e-08 | 3.4e-04 | 1.0001 | 0.9994 |
+| L2-pushes-11469 | YasMarina, reverse | 2 | safe, 6.00 s | safe, 5.95 s | 2.1e-02 | 1.1e-05 | 3.1e-03 | 0.46 | – |
+| L2-pushes-11180 | YasMarina, reverse | 2 | over 0.5 m off the line, 6.00 s | the same | 2.4e-03 | 4.8e-04 | 2.0e-03 | 0.79 | – |
+| L2-pushes-10927 | YasMarina, reverse | 0 | spin, 3.29 s | the same | 1.3e-03 | 1.3e-03 | 2.9e-04 | 1.05 | steering stop, 2.64 s |
+| L2-pushes-1941 | Montreal, reverse | 2 | safe, 5.30 s | the same | 5.1e-04 | 5.4e-04 | 1.7e-04 | 0.45 | OSQP, 3.35 s |
+| L2-pushes-8180 | Nuerburgring, reverse | 2 | spin, 3.99 s | the same | 4.5e-04 | 4.5e-04 | 1.9e-03 | 1.01 | OSQP, 2.30 s |
+| L2-pushes-7654 | Nuerburgring, reverse | 2 | over 0.5 m off the line, 5.50 s | the same | 4.3e-04 | 8.1e-04 | 1.7e-04 | 0.51 | – |
+| L0-pushes-868 | Shanghai | 0 | over 0.5 m off the line, 6.00 s | the same | 3.0e-04 | 3.3e-04 | 7.2e-05 | 0.70 | – |
+| L2-pushes-8924 | SaoPaulo, reverse | 2 | safe, 4.90 s | the same | 1.5e-04 | 3.3e-04 | 2.1e-05 | 0.48 | – |
+| L2-pushes-5702 | Melbourne, reverse | 1 | spin, 2.77 s | the same | 1.3e-04 | 1.3e-04 | 3.1e-04 | 1.01 | OSQP, 2.30 s |
+| L2-pushes-9950 | Sepang, reverse | 1 | spin, 4.60 s | spin, 4.59 s | 1.0e-07 | 4.1e-07 | 7.7e-04 | 1.00 | steering stop, 4.24 s |
+| L2-pushes-7876 | Nuerburgring, reverse | 0 | spin, 3.38 s | wall, 3.97 s | 1.8e-08 | 7.1e-08 | 3.4e-04 | 1.00 | steering stop, 2.89 s |
 
-- **L2-pushes-7876 is the run with another end.** The car is already spinning. A slip angle above 1 rad ends a run as a spin. With SB3 the angle reaches 1.0001 rad, with NumPy it turns back at 0.9994 rad, and the car slides on into the wall.
-- **L2-pushes-11469 has the largest difference.** Progress along the racing line is counted from the nearest of its points, which are 10 cm apart. In one step the car is equally far from two of them, to within 0.03 mm, and the two runs take different ones. The MPC then gets the line from another point on and steers 0.02 rad differently. The cars are never more than 3.1 mm apart, and both runs are safe.
-- **In the other eight the car slides after the push,** with slip angles of 0.45 rad and more, and the difference builds up over several steps. Both runs always count from the same points of the line.
-- **OSQP is not the reason.** At the step with the largest difference, its solution was exact to within 1e-13 rad in all ten runs, with SB3 and with NumPy.
+All eleven cars slide after a push, with slip angles of 0.45 rad and more. The last column says what set the two runs apart at once, if anything did before their slip angles were 1e-5 rad apart.
+
+- **Three were set apart by the steering stop.** The MPC steers as far as the car can, 0.4189 rad, with SB3 and with NumPy. The servo turns the wheel so that it reaches the stop just at the end of a 10 ms step. The simulation computes such a step in four stages, and a wheel at the stop turns no further. Rounding decides whether the wheel counts as being there in the last stage. If it does, the step ends a sixth short: by 0.0038 rad in L2-pushes-9950, by 0.0006 rad in L2-pushes-7876.
+- **L2-pushes-9950 ends 10 ms earlier.** A slip angle above 1 rad ends a run as a spin. 0.35 s after the steering stop, the car with NumPy gets there one step of the simulation sooner. The first version of this report missed this run.
+- **L2-pushes-7876 is the run with another end.** With SB3 its slip angle reaches 1.0001 rad, a spin. With NumPy it turns back at 0.9994 rad, and the car slides on into the wall.
+- **Three were set apart by OSQP.** It stops as soon as its solution is good enough. In one control step, two almost equal problems got solutions that are up to 5.6e-5 rad apart. The exact ones are at most 1.4e-7 rad apart.
+- **In the other five nothing stands out.** While the car slides, the difference grows by 27 to 37% per control step, on average over half a second.
+- **L2-pushes-11469 has the largest difference** because of a later step. Progress along the racing line is counted from the nearest of its points, which are 10 cm apart. In that step the car is equally far from two of them, to within 0.03 mm, and the two runs take different ones. The MPC then gets the line from another point on and steers 0.02 rad differently. The cars are never more than 3.1 mm apart, and both runs are safe.
+
+None of this is special to NumPy. Each of these steps turns any small difference into a larger one. With the noise of its own for every run, five of the six runs were set apart by the same step.
 
 ### NumPy against SB3, action by action
 
@@ -284,7 +308,34 @@ Both were committed before anything was implemented ([configs/phase5a.yaml](../c
 
 **H7 was wrong.** No recorded run was expected to end differently, because noise of this size had changed none of 116 failures in Phase III. Among 6,496 runs there is one.
 
-**What changed after the plan was committed.** Before the timed run: the marks of the baseline are used in one part only, and more variants drive the twelve untimed laps. One error message was reworded between the comparison and the timed run. After the timed run: the ten runs above were looked at, and the starts were measured a second time.
+**What changed after the plan was committed.** Before the timed run: the marks of the baseline are used in one part only, and more variants drive the twelve untimed laps. One error message was reworded between the comparison and the timed run. After the timed run: the runs that drift apart were looked at, and the starts were measured a second time. After the review: the noise was driven again, and the look at the runs that drift apart was corrected and extended ([corrections](#corrections-after-the-review)).
+
+## Corrections after the review
+
+An independent review of the first version found three mistakes. A fourth turned up while they were being corrected. **None of them changes the verdict on a criterion or an expectation, or a measured time.** What changes is the explanation of the runs that drift apart, and the numbers of the noise.
+
+| What was wrong | What it affected | Now |
+| --- | --- | --- |
+| **A replaced policy file was not noticed.** Loaded policies were kept by the name of their file. Another file under the same name was neither used nor checked, not even a damaged one | no result of this report. Its programs get every policy from `checkpoints.find`, which compares the SHA-256 of the file each time | the content of the file is compared whenever a controller is made, and never while it drives |
+| **The noise was not the same in both programs.** The comparison gave a whole group of runs the noise of its first run. The closer look gave each run its own | eight of the ten runs in the closer look had other noise than in the comparison. This report took its numbers from the comparison | the seed comes from the name of the run. All 6,496 runs were driven again with it, and the closer look repeats the noise of both comparisons |
+| **A run was missed.** The closer look asked for the number of control steps, but not for the time at the end | L2-pushes-9950 was missing | seven things are asked, each by itself |
+| **"OSQP is not the reason" was wrong.** Only the step with the largest difference had been looked at, and there OSQP was exact | the explanation of the ten runs | the step is looked for at which the runs part. In three of eleven it was OSQP |
+
+The plan for this was committed before the noise was driven again ([configs/phase5a_review.yaml](../configs/phase5a_review.yaml)). The three checks have to come out as 0, E1 to E4 are expectations:
+
+|  | Expected | Measured |  |
+| --- | --- | --- | --- |
+| Runs looked at again that are not those of the comparisons | 0 | 0 of 44 | met |
+| Runs that come out differently when driven alone, in another order | 0 | 0 of 260 | met |
+| Runs without noise that are not those of the first run | 0 | 0 of 6,496 | met |
+| E1 | noise changes the outcome, the kind of failure or the verdict of at most 6 of the 6,496 runs (0.1%, the limit for NumPy). First comparison 1, NumPy 1 | 1 | holds |
+| E2 | noise changes a steering command by more than 1e-4 rad in 5 to 30 runs. First comparison 14, NumPy 9 | 19 | holds |
+| E3 | the 99th percentile of the largest steering difference is between 1e-5 and 5e-5 rad. First comparison 2.2e-5, NumPy 6.7e-6 | 2.2e-05 rad | holds |
+| E4 | no criterion and no hypothesis of the phase changes its verdict. None of them uses the noise | none changes | holds |
+
+**The corrected noise says the same as the first.** It changes the end of one run, the same one as before and as with NumPy. It changes a steering command by more than 1e-4 rad in 19 runs (first run 14, NumPy 9). In 99% of the runs it moves the steering by up to 2.2e-5 rad, as before, and NumPy by up to 7e-6 rad.
+
+**What stays.** The plan of the phase, its programs and all raw results are as they were. The new results are [files of their own](../results/phase5a/README.md#corrected-after-the-review), and the old noise is still in the tables above. The times were measured before the policy files were compared by content. That adds one reading of the file per controller, about 0.04 ms with a NumPy file and 0.2 ms with one of SB3. A control step runs the same code as before, and a test makes sure that a lap neither reads nor compares the file. The twelve laps with all three changes were timed once more, in turns with the code from before the correction and with three processes each. They took the same time per control step to within 0.3%, in the median and in the 99th percentile. These times were not saved.
 
 ## For the game
 
@@ -296,7 +347,7 @@ apex-rc was not touched. It makes its controllers with `make_controller`, `check
 
 ## Limits
 
-- **One computer.** All times are from one Apple M4. FastSlipMPC and SlipMPC were compared bit by bit on Apple Silicon only. On other computers their last digits may differ, as those of NumPy and SB3 do here. The automatic checks on Linux accept up to 1e-6.
+- **One computer.** All times are from one Apple M4. Whole laps and the recorded runs were compared on Apple Silicon only. On Linux, the automatic checks compare FastSlipMPC with SlipMPC in six drives of 6 to 12 seconds. These were the same to the last bit too, but the checks accept up to 1e-6 there, because another computer may round differently.
 - **The recorded runs are not a sample of normal driving.** They were picked because they failed or came close. One changed end in 6,496 says how sensitive these cases are, not how often it happens in normal laps.
 - **The console and the studies still evaluate the policy with SB3.** Only `pilot.demo`, `pilot.compare` and programs that ask for it use NumPy.
 - **Programs of finished studies stop on this code, or print a warning.** Those of Phase II and Phase IV compare their frozen files by SHA-256 and notice that `pilot/control.py`, `pilot/fastmpc.py`, `pilot/residual_env.py`, `pilot/checkpoints.py` and `uv.lock` have changed. Their results are untouched, and they still run on [the code they were frozen with](reproducing.md#repeat-the-final-evaluation-of-phase-ii).
@@ -307,6 +358,16 @@ The comparisons, about 40 minutes with 8 processes. The SB3 policies have to be 
 
 ```bash
 PYTHONPATH=. uv run python results/phase5a/same.py --out runs/phase5a
+```
+
+After it, the control with noise once more, each run with noise of its own (about 18 minutes), and the closer look at the runs that drift apart (about half a minute):
+
+```bash
+PYTHONPATH=. uv run python results/phase5a/noise.py --out runs/phase5a
+```
+
+```bash
+PYTHONPATH=. uv run python results/phase5a/afterwards.py --out runs/phase5a
 ```
 
 The times need the old code and an installation without PyTorch next to this one. Then about 32 minutes, in which the computer should do nothing else:

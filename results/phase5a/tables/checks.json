@@ -113,5 +113,54 @@
    "memory_percent": 33.5657989830697,
    "holds": true
   }
+ },
+ "review": {
+  "replay": {
+   "runs": 44,
+   "differ": 0,
+   "limit": 0,
+   "met": true
+  },
+  "groups": {
+   "runs": 260,
+   "differ": 0,
+   "limit": 0,
+   "met": true
+  },
+  "reference": {
+   "runs": 6496,
+   "differ": 0,
+   "limit": 0,
+   "met": true
+  },
+  "E1": {
+   "runs": 1,
+   "first": 1,
+   "numpy": 1,
+   "holds": true
+  },
+  "E2": {
+   "runs": 19,
+   "first": 14,
+   "numpy": 9,
+   "holds": true
+  },
+  "E3": {
+   "rad": 2.1709915000000096e-05,
+   "first": 2.1994980000000065e-05,
+   "numpy": 6.73169900000002e-06,
+   "holds": true
+  },
+  "E4": {
+   "now": {
+    "criteria": [
+     "spread_percent"
+    ],
+    "hypotheses": [
+     "H7"
+    ]
+   },
+   "holds": true
+  }
  }
 }

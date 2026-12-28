@@ -1,9 +1,9 @@
-"""Tables of docs/phase5a.md, from the raw results of same.py and measure.py.
+"""Tables of docs/phase5a.md, from the raw results of same.py, measure.py, noise.py and afterwards.py.
 
     PYTHONPATH=. uv run python results/phase5a/analysis.py                        # raw/ -> tables/
     PYTHONPATH=. uv run python results/phase5a/analysis.py --raw runs/phase5a     # a run of your own, printed only
 
-The rules for the criteria and the hypotheses are those of configs/phase5a.yaml. Everything here is measured, except the sizes of downloads, which are added up
+The rules for the criteria and the hypotheses are those of configs/phase5a.yaml, those for the corrections after the review are in configs/phase5a_review.yaml. Everything here is measured, except the sizes of downloads, which are added up
 from uv.lock. Statistics and names of the stages come from the analysis of the performance baseline.
 """
 
@@ -38,6 +38,7 @@ GROUPS = {  # what the report calls the stages of the baseline
     "Rest of the control step": ["act/enter", "act/command"], "Plant, in Rust": ["plant"], "Simulation loop, log": B.REST}
 LOADING = ["interpreter", "import numpy", "import scipy", "import pilot", "config", "track", "import torch", "import SB3", "controller", "wall distances", "simulation"]  # before the first control step
 OFF = ["steer_off", "accel_off", "position_off", "v_off", "e_y_off", "end_t_off"]
+PUBLISHED = dict(criteria=["spread_percent"], hypotheses=["H7"])  # what was not met and did not hold in the report before the review, commit cb654a6
 ENDS = {"": "safe", "spin": "spin", "tracking": "over 0.5 m off the line", "wall_collision": "wall"}  # how a recorded run ended, by the rules of Phase II
 
 
@@ -50,8 +51,10 @@ def read(raw: pathlib.Path) -> dict:
     g = D["stages"]
     g[[*B.INTERVAL, "probe", *[c for c in g if c.startswith("osqp_") and c.endswith("_time")]]] *= US
     g["step_us"], g["interval_us"] = g[B.STEP].sum(axis=1), g[B.INTERVAL].sum(axis=1)
-    for k in ("same_recorded", "same_laps"):
-        D[k][[c for c in ("failure", "saved_failure") if c in D[k]]] = D[k][[c for c in ("failure", "saved_failure") if c in D[k]]].fillna("")
+    for k in ("same_recorded", "same_laps", "noise_again", "differences_again"):  # the last two are from after the review. A run of your own may not have them
+        if k in D:
+            c = [c for c in ("failure", "saved_failure") if c in D[k]]
+            D[k][c] = D[k][c].fillna("")
     return D
 
 
@@ -178,7 +181,7 @@ def same_recorded(D) -> tuple[pd.DataFrame, pd.DataFrame]:
     d = d.join(o[["failure", "safe", "outcome", "solver_failures", "max_ey", "time_s"]], on="case", rsuffix="_original").join(f.add_prefix("other_"))
     d["other_end"], d["different"], d["as_saved"] = f.outcome | f.verdict, f.any(axis=1), d.failure == d.saved_failure
     rows = []
-    for v in d.variant.unique()[np.argsort([[*C["same_driving"]["recorded"]["variants"], "noise_again"].index(v) for v in d.variant.unique()])]:
+    for v in [v for v in (*C["same_driving"]["recorded"]["variants"], "noise_again") if (d.variant == v).any()]:
         for which in ("failed", "close", "all"):
             x = d[(d.variant == v) & ((d.set == which) | (which == "all"))]
             rows.append(dict(variant=v, set=which, runs=len(x), as_saved=int(x.as_saved.sum()), same_bits=int(x.same_bits.sum()), other_end=int(x.other_end.sum()), **{f"other_{k}": int(x[f"other_{k}"].sum()) for k in f}, different=int(x.different.sum()),
@@ -243,6 +246,25 @@ def hypotheses(D, T) -> dict:
     out["H7"] = dict(runs=len(r), other_end=n, holds=n == 0)
     q = float(g.loc[("laps", "all", "before"), "step_p99"])
     out["H8"] = dict(p99=q, holds=q >= 1.3)
+    return out
+
+
+def review(D, T, J) -> dict:
+    """Checks and expectations of the corrections after the review."""
+    c, d, again, e = REVIEW["criteria"], D["differences_again"], D["noise_again"], T["same_recorded"].set_index(["variant", "set"])
+    saved = pd.concat([D["same_recorded"], again]).set_index(["case", "variant"])
+    x, columns = d.set_index(["case", "variant"]), [k for k in D["same_recorded"] if k not in ("case", "variant")]
+    a, b = x[columns], saved.loc[x.index, columns]
+    other = int((~((a == b) | (a.isna() & b.isna())).all(axis=1)).sum())
+    said, (n, o, p) = D["machine_noise"][-1]["checks"], (e.loc[(v, "all")] for v in ("noise_again", "noise", "all"))
+    out = {"replay": dict(runs=len(x), differ=other), "groups": dict(runs=said["sample"], differ=len(said["groups_that_differ"])), "reference": dict(runs=said["runs"], differ=len(said["reference_that_differ"]))}
+    for k, v in out.items():
+        v.update(limit=c[k], met=v["differ"] <= c[k])
+    out["E1"] = dict(runs=int(n.other_end), first=int(o.other_end), numpy=int(p.other_end), holds=bool(n.other_end <= 6))
+    out["E2"] = dict(runs=int(n.other_steering), first=int(o.other_steering), numpy=int(p.other_steering), holds=bool(5 <= n.other_steering <= 30))
+    out["E3"] = dict(rad=n.steer_off_p99, first=o.steer_off_p99, numpy=p.steer_off_p99, holds=bool(1e-5 <= n.steer_off_p99 <= 5e-5))
+    now = dict(criteria=[k for k, v in J["criteria"].items() if not v["met"]], hypotheses=[k for k, v in J["hypotheses"].items() if not v["holds"]])
+    out["E4"] = dict(now=now, holds=now == PUBLISHED)
     return out
 
 
@@ -351,19 +373,33 @@ def report(T, J) -> dict:
             if (v, w) in l.index:
                 y = l.loc[(v, w)]
                 rows.append([NAMES[v], f"12 laps {'with each policy' if w == 'with' else 'without the residual'}", f"{y.same_bits:.0f} of {y.laps:.0f}", f"{y.other_outcome + y.other_safe + y.other_lap_time + y.other_solver_failures:.0f}", *(f"{y[k]:.1e}" if y[k] else "0" for k in ("steer_off", "position_off"))])
-    for v in ("fast", "all", "noise"):
+    noises = {"noise": "1, with noise in SB3's action, first run", "noise_again": "1, with noise, each run its own"}
+    for v in ("fast", "all", *(v for v in noises if (v, "all") in r.index)):
         for w, n in (("failed", "recorded runs that failed"), ("close", "recorded runs that came close")):
             y = r.loc[(v, w)]
-            rows.append([{**NAMES, "noise": "1, with noise in SB3's action"}[v], n, f"{y.same_bits:,.0f} of {y.runs:,.0f}", f"{y.other_end:.0f}", *(f"{y[f'{k}_max']:.1e}" if y[f"{k}_max"] else "0" for k in ("steer_off", "position_off"))])
+            rows.append([{**NAMES, **noises}[v], n, f"{y.same_bits:,.0f} of {y.runs:,.0f}", f"{y.other_end:.0f}", *(f"{y[f'{k}_max']:.1e}" if y[f"{k}_max"] else "0" for k in ("steer_off", "position_off"))])
     out["same"] = md(["Against SlipMPC and SB3", "Compared", "Same to the last bit", "Other ending, verdict or lap time", "Largest steering difference, rad", "Largest distance, m"], rows)
 
     if "differences" in T:
+        kinds = dict(outcome="Outcome, or kind of failure", verdict="Safety verdict", solver_failures="Solver failures", steps="Number of control steps", end_time="Time at the end", lap_time="Lap time", steering=f"A steering command, by more than {REVIEW['different']['steering_rad']:.0e} rad")
+        who = {"fast": "FastSlipMPC", "all": "with NumPy", "noise": "with noise, first run", "noise_again": "with noise, each run its own"}
+        rows = [[name, *(f"{r.loc[(v, 'all')][f'other_{k}']:.0f}" for v in who)] for k, name in kinds.items()] + [["**At least one of them**", *(f"**{r.loc[(v, 'all')].different:.0f}**" for v in who)]]
+        out["different"] = md(["Recorded runs that differ from SB3 in", *(f"{n}, of {r.loc[(v, 'all')].runs:,.0f}" for v, n in who.items())], rows)
+
         rows, y = [], T["differences"].set_index(["case", "variant"])
-        end = lambda x: f"{ENDS.get(x.failure, x.failure)}, {x.end_t:.2f} s"  # noqa: E731
+        end = lambda x: f"{ENDS.get(x.failure, x.failure)}, {x.time_s:.2f} s"  # noqa: E731
         for case in sorted(y.index.unique("case"), key=lambda k: -y.loc[(k, "all"), "steer_off"]):
-            o, a, n = (y.loc[(case, v)] for v in ("original", "all", "noise"))
-            rows.append([case, f"{o.track}{', reverse' if o.direction == 'reverse' else ''}", str(o.seed), end(o), end(a) if end(a) != end(o) else "the same", f"{a.steer_off:.1e}", f"{n.steer_off:.1e}", f"{a.position_off:.1e}", *(f"{max(x.beta_max, x.beta_end):.4f}" for x in (o, a))])
-        out["differences"] = md(["Recorded run", "Track", "Policy", "End with SB3", "with NumPy", "Largest steering difference, rad", "the same with noise", "Largest distance, m", "Largest slip angle with SB3, rad", "with NumPy"], rows)
+            o, a, n = (y.loc[(case, v)] for v in ("original", "all", "noise_again"))
+            by = set_apart(a)
+            rows.append([case, f"{o.track}{', reverse' if o.direction == 'reverse' else ''}", o.controller.partition(":")[2], end(o), end(a) if end(a) != end(o) else "the same", f"{a.steer_off:.1e}", f"{n.steer_off:.1e}", f"{a.position_off:.1e}", f"{max(o.beta_max, o.beta_end):.2f}", by])
+        out["differences"] = md(["Recorded run", "Track", "Policy", "End with SB3", "with NumPy", "Largest steering difference, rad", "the same with noise of its own", "Largest distance, m", "Largest slip angle, rad", "Set apart by"], rows)
+
+        w = J["review"]
+        out["review"] = md(["", "Expected", "Measured", ""], [
+            ["Runs looked at again that are not those of the comparisons", "0", f"{w['replay']['differ']} of {w['replay']['runs']}", "met" if w["replay"]["met"] else "**not met**"],
+            ["Runs that come out differently when driven alone, in another order", "0", f"{w['groups']['differ']} of {w['groups']['runs']}", "met" if w["groups"]["met"] else "**not met**"],
+            ["Runs without noise that are not those of the first run", "0", f"{w['reference']['differ']} of {w['reference']['runs']:,}", "met" if w["reference"]["met"] else "**not met**"],
+            *([k, REVIEW["expected"][k], v, "holds" if w[k]["holds"] else "**does not hold**"] for k, v in dict(E1=f"{w['E1']['runs']}", E2=f"{w['E2']['runs']}", E3=f"{w['E3']['rad']:.1e} rad", E4="none changes" if w["E4"]["holds"] else "changed").items())])
 
     c, h, met = J["criteria"], J["hypotheses"], lambda v: "met" if v["met"] else "**not met**"  # noqa: E731
     n = {v: int(T["same_laps"][T["same_laps"].variant.isin(v)].laps.sum()) for v in (("fast",), ("wall", "default"))}
@@ -398,8 +434,8 @@ def everything(D) -> tuple[dict, dict, dict]:
         T["cold_again"], T["starts_again"] = cold(D["cold_again"])
         t = {**T, "starts": T["starts_again"]}
         J["starts_again"] = {**{k: v for k, v in checks(D, t).items() if k == "first_step_ms"}, **{k: v for k, v in hypotheses(D, t).items() if k in ("H4", "H5")}}
-    if "differences" in D:  # of afterwards.py. A run of your own may not have it
-        T["differences"] = D["differences"].drop(columns="steer_off").join(D["same_recorded"].set_index(["case", "variant"])[["failure", "steer_off", "position_off"]], on=["case", "variant"])
+    if "differences_again" in D and "noise_again" in D:  # of afterwards.py and noise.py, after the review. "differences" is the first version, kept as it was
+        T["differences"], J["review"] = D["differences_again"], review(D, T, J)
     T.update(sizes=D["sizes"], load=D["load"])
     return T, J, report(T, J)
 
