@@ -1,0 +1,97 @@
+seed,inputs,way,n,max_difference,mean_difference,max_steering_rad,equal_percent,clipped_percent,dtype,same_outcome,same_lap_time,same_safe,bitwise,max_e_y,max_v,max_steer
+0,driving,sb3,13332,0,0,0,100,0,float32,,,,,,,
+0,driving,torch_policy,13332,0,0,0,100,0,float32,,,,,,,
+0,driving,torch_direct,13332,0,0,0,100,0,float32,,,,,,,
+0,driving,numpy,13332,1.19209e-07,1.67833e-08,1.78814e-08,9.75098,0,float32,,,,,,,
+0,random,sb3,13332,0,0,0,100,2.85779,float32,,,,,,,
+0,random,torch_policy,13332,0,0,0,100,2.85779,float32,,,,,,,
+0,random,torch_direct,13332,0,0,0,100,2.85779,float32,,,,,,,
+0,random,numpy,13332,2.38419e-07,1.84712e-08,2.38419e-08,21.9472,2.85779,float32,,,,,,,
+0,lap: Austin normal,torch_direct,1203,0,,,,,,True,True,True,True,0,0,0
+0,lap: Austin low,torch_direct,1205,0,,,,,,True,True,True,True,0,0,0
+0,lap: Austin pushes,torch_direct,1204,0,,,,,,True,True,True,True,0,0,0
+0,lap: Catalunya normal,torch_direct,1128,0,,,,,,True,True,True,True,0,0,0
+0,lap: Catalunya low,torch_direct,1129,0,,,,,,True,True,True,True,0,0,0
+0,lap: Catalunya pushes,torch_direct,1129,0,,,,,,True,True,True,True,0,0,0
+0,lap: Silverstone normal,torch_direct,1211,0,,,,,,True,True,True,True,0,0,0
+0,lap: Silverstone low,torch_direct,1212,0,,,,,,True,True,True,True,0,0,0
+0,lap: Silverstone pushes,torch_direct,1213,0,,,,,,True,True,True,True,0,0,0
+0,lap: Spielberg normal,torch_direct,899,0,,,,,,True,True,True,True,0,0,0
+0,lap: Spielberg low,torch_direct,900,0,,,,,,True,True,True,True,0,0,0
+0,lap: Spielberg pushes,torch_direct,899,0,,,,,,True,True,True,True,0,0,0
+0,lap: Austin normal,numpy,1203,6.70552e-08,,,,,,True,True,True,False,8.48979e-09,3.72069e-09,1.76106e-08
+0,lap: Austin low,numpy,1205,5.96046e-08,,,,,,True,True,True,False,9.09548e-09,3.89662e-09,1.53316e-08
+0,lap: Austin pushes,numpy,1204,8.9407e-08,,,,,,True,True,True,False,8.39371e-09,2.40814e-09,3.13977e-08
+0,lap: Catalunya normal,numpy,1128,7.45058e-08,,,,,,True,True,True,False,9.41663e-09,1.29278e-09,2.21194e-08
+0,lap: Catalunya low,numpy,1129,7.45058e-08,,,,,,True,True,True,False,1.31112e-08,1.97457e-09,2.41931e-08
+0,lap: Catalunya pushes,numpy,1129,5.66244e-07,,,,,,True,True,True,False,2.60458e-08,4.03282e-08,1.72919e-07
+0,lap: Silverstone normal,numpy,1211,1.04308e-07,,,,,,True,True,True,False,9.06208e-09,3.0817e-09,2.36895e-08
+0,lap: Silverstone low,numpy,1212,8.19564e-08,,,,,,True,True,True,False,7.91534e-09,2.57517e-09,1.94685e-08
+0,lap: Silverstone pushes,numpy,1213,2.23517e-07,,,,,,True,True,True,False,2.47096e-08,7.04444e-09,6.70846e-08
+0,lap: Spielberg normal,numpy,899,8.9407e-08,,,,,,True,True,True,False,9.16302e-09,1.81277e-09,2.36038e-08
+0,lap: Spielberg low,numpy,900,1.2666e-07,,,,,,True,True,True,False,8.82698e-09,1.17537e-09,3.08537e-08
+0,lap: Spielberg pushes,numpy,899,1.49012e-07,,,,,,True,True,True,False,1.40336e-08,4.88495e-09,5.22886e-08
+1,driving,sb3,13343,0,0,0,100,0,float32,,,,,,,
+1,driving,torch_policy,13343,0,0,0,100,0,float32,,,,,,,
+1,driving,torch_direct,13343,0,0,0,100,0,float32,,,,,,,
+1,driving,numpy,13343,1.04308e-07,1.29506e-08,1.78814e-08,14.6294,0,float32,,,,,,,
+1,random,sb3,13343,0,0,0,100,0,float32,,,,,,,
+1,random,torch_policy,13343,0,0,0,100,0,float32,,,,,,,
+1,random,torch_direct,13343,0,0,0,100,0,float32,,,,,,,
+1,random,numpy,13343,1.19209e-07,1.38451e-08,1.78814e-08,15.3863,0,float32,,,,,,,
+1,lap: Austin normal,torch_direct,1205,0,,,,,,True,True,True,True,0,0,0
+1,lap: Austin low,torch_direct,1207,0,,,,,,True,True,True,True,0,0,0
+1,lap: Austin pushes,torch_direct,1206,0,,,,,,True,True,True,True,0,0,0
+1,lap: Catalunya normal,torch_direct,1128,0,,,,,,True,True,True,True,0,0,0
+1,lap: Catalunya low,torch_direct,1130,0,,,,,,True,True,True,True,0,0,0
+1,lap: Catalunya pushes,torch_direct,1130,0,,,,,,True,True,True,True,0,0,0
+1,lap: Silverstone normal,torch_direct,1212,0,,,,,,True,True,True,True,0,0,0
+1,lap: Silverstone low,torch_direct,1213,0,,,,,,True,True,True,True,0,0,0
+1,lap: Silverstone pushes,torch_direct,1214,0,,,,,,True,True,True,True,0,0,0
+1,lap: Spielberg normal,torch_direct,899,0,,,,,,True,True,True,True,0,0,0
+1,lap: Spielberg low,torch_direct,900,0,,,,,,True,True,True,True,0,0,0
+1,lap: Spielberg pushes,torch_direct,899,0,,,,,,True,True,True,True,0,0,0
+1,lap: Austin normal,numpy,1205,5.96046e-08,,,,,,True,True,True,False,6.02692e-09,1.59515e-09,1.5171e-08
+1,lap: Austin low,numpy,1207,5.96046e-08,,,,,,True,True,True,False,9.14155e-09,2.46284e-09,1.53853e-08
+1,lap: Austin pushes,numpy,1206,5.96046e-08,,,,,,True,True,True,False,7.65786e-09,3.59388e-09,2.12398e-08
+1,lap: Catalunya normal,numpy,1128,8.9407e-08,,,,,,True,True,True,False,1.07926e-08,1.83652e-09,2.21831e-08
+1,lap: Catalunya low,numpy,1130,5.96046e-08,,,,,,True,True,True,False,1.27083e-08,1.59989e-09,2.09043e-08
+1,lap: Catalunya pushes,numpy,1130,7.45058e-08,,,,,,True,True,True,False,1.3695e-08,9.28868e-09,2.34481e-08
+1,lap: Silverstone normal,numpy,1212,8.9407e-08,,,,,,True,True,True,False,9.29217e-09,2.32411e-09,1.89297e-08
+1,lap: Silverstone low,numpy,1213,5.96046e-08,,,,,,True,True,True,False,1.91163e-08,6.01128e-09,1.78328e-08
+1,lap: Silverstone pushes,numpy,1214,7.45058e-08,,,,,,True,True,True,False,1.79107e-08,3.54951e-09,2.21567e-08
+1,lap: Spielberg normal,numpy,899,8.9407e-08,,,,,,True,True,True,False,7.25169e-09,1.20948e-09,1.7915e-08
+1,lap: Spielberg low,numpy,900,5.96046e-08,,,,,,True,True,True,False,3.01458e-08,6.26469e-09,2.65665e-08
+1,lap: Spielberg pushes,numpy,899,7.45058e-08,,,,,,True,True,True,False,1.66172e-08,3.42978e-09,1.92944e-08
+2,driving,sb3,13334,0,0,0,100,0,float32,,,,,,,
+2,driving,torch_policy,13334,0,0,0,100,0,float32,,,,,,,
+2,driving,torch_direct,13334,0,0,0,100,0,float32,,,,,,,
+2,driving,numpy,13334,1.19209e-07,1.513e-08,1.49012e-08,9.15704,0,float32,,,,,,,
+2,random,sb3,13334,0,0,0,100,3.75731,float32,,,,,,,
+2,random,torch_policy,13334,0,0,0,100,3.75731,float32,,,,,,,
+2,random,torch_direct,13334,0,0,0,100,3.75731,float32,,,,,,,
+2,random,numpy,13334,2.38419e-07,1.67835e-08,1.19209e-08,19.754,3.75731,float32,,,,,,,
+2,lap: Austin normal,torch_direct,1203,0,,,,,,True,True,True,True,0,0,0
+2,lap: Austin low,torch_direct,1205,0,,,,,,True,True,True,True,0,0,0
+2,lap: Austin pushes,torch_direct,1203,0,,,,,,True,True,True,True,0,0,0
+2,lap: Catalunya normal,torch_direct,1128,0,,,,,,True,True,True,True,0,0,0
+2,lap: Catalunya low,torch_direct,1130,0,,,,,,True,True,True,True,0,0,0
+2,lap: Catalunya pushes,torch_direct,1130,0,,,,,,True,True,True,True,0,0,0
+2,lap: Silverstone normal,torch_direct,1211,0,,,,,,True,True,True,True,0,0,0
+2,lap: Silverstone low,torch_direct,1213,0,,,,,,True,True,True,True,0,0,0
+2,lap: Silverstone pushes,torch_direct,1213,0,,,,,,True,True,True,True,0,0,0
+2,lap: Spielberg normal,torch_direct,899,0,,,,,,True,True,True,True,0,0,0
+2,lap: Spielberg low,torch_direct,900,0,,,,,,True,True,True,True,0,0,0
+2,lap: Spielberg pushes,torch_direct,899,0,,,,,,True,True,True,True,0,0,0
+2,lap: Austin normal,numpy,1203,5.96046e-08,,,,,,True,True,True,False,5.35502e-09,3.60508e-09,1.54162e-08
+2,lap: Austin low,numpy,1205,5.96046e-08,,,,,,True,True,True,False,4.8206e-09,2.91285e-09,1.55639e-08
+2,lap: Austin pushes,numpy,1203,4.47035e-08,,,,,,True,True,True,False,4.91897e-09,1.42343e-09,1.86077e-08
+2,lap: Catalunya normal,numpy,1128,4.47035e-08,,,,,,True,True,True,False,6.39978e-09,1.75019e-09,1.19367e-08
+2,lap: Catalunya low,numpy,1130,5.21541e-08,,,,,,True,True,True,False,5.83753e-09,1.29775e-09,1.36449e-08
+2,lap: Catalunya pushes,numpy,1130,8.9407e-08,,,,,,True,True,True,False,1.1026e-08,3.66494e-09,4.44474e-08
+2,lap: Silverstone normal,numpy,1211,5.96046e-08,,,,,,True,True,True,False,5.60769e-09,3.15165e-09,1.37238e-08
+2,lap: Silverstone low,numpy,1213,5.96046e-08,,,,,,True,True,True,False,5.73615e-09,2.77515e-09,1.80035e-08
+2,lap: Silverstone pushes,numpy,1213,8.9407e-08,,,,,,True,True,True,False,1.5952e-08,3.46244e-09,6.57334e-08
+2,lap: Spielberg normal,numpy,899,5.96046e-08,,,,,,True,True,True,False,5.63787e-09,3.58539e-09,1.30361e-08
+2,lap: Spielberg low,numpy,900,4.84288e-08,,,,,,True,True,True,False,6.13135e-09,4.3526e-09,1.60227e-08
+2,lap: Spielberg pushes,numpy,899,5.96046e-08,,,,,,True,True,True,False,6.30308e-09,1.59334e-09,2.87208e-08

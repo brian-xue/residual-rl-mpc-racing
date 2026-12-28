@@ -1,0 +1,62 @@
+{
+ "cond": {
+  "track": "Austin",
+  "a_lat": 4.0,
+  "mu": 1.0,
+  "start_s": 0.0
+ },
+ "snapshots": [
+  {
+   "tag": "before",
+   "load1": 2.21
+  },
+  {
+   "tag": "after",
+   "load1": 2.06
+  }
+ ],
+ "rows": [
+  {
+   "workload": "S-E (SlipMPC, py)",
+   "status": "completed",
+   "sim_lap_s": 64.86999999999628,
+   "n_ctrl_steps": 1297.3999999999255,
+   "median_s": 2.3305462500138674,
+   "iqr_s": 0.031385916998260655,
+   "min_s": 2.3225067500025034,
+   "max_s": 2.372266665988718,
+   "n": 7,
+   "cpu_over_wall": 0.9990072891243635,
+   "ms_per_ctrl_step": 1.7963205256775099,
+   "realtime_factor": 27.834676097764756
+  },
+  {
+   "workload": "RL \u03b4a+wall (rust)",
+   "status": "completed",
+   "sim_lap_s": 67.42999999999759,
+   "n_ctrl_steps": 1348.5999999999517,
+   "median_s": 0.25768341700313613,
+   "iqr_s": 0.002345145992876496,
+   "min_s": 0.2547654999943916,
+   "max_s": 0.2586107919923961,
+   "n": 7,
+   "cpu_over_wall": 0.9999884735067339,
+   "ms_per_ctrl_step": 0.1910747567871462,
+   "realtime_factor": 261.67768490580414
+  },
+  {
+   "workload": "RL \u03b4a+wall (py)",
+   "status": "completed",
+   "sim_lap_s": 67.42999999999759,
+   "n_ctrl_steps": 1348.5999999999517,
+   "median_s": 0.9429068750032457,
+   "iqr_s": 0.0017777089960873127,
+   "min_s": 0.9377933340001618,
+   "max_s": 0.945068083005026,
+   "n": 5,
+   "cpu_over_wall": 0.9998097443101372,
+   "ms_per_ctrl_step": 0.6991746070022834,
+   "realtime_factor": 71.51289463210827
+  }
+ ]
+}
