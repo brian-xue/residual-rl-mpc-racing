@@ -23,7 +23,7 @@ import yaml
 from pilot import checkpoints, closedloop, demo, fastmpc, mpc, runner
 from pilot.checkpoints import CheckpointError
 from pilot.closedloop import ROOT
-from pilot.control import BACKENDS, make_controller
+from pilot.control import BACKENDS, ReferenceData, SteeringResidualController, make_controller
 from pilot.kernel import rust_available
 from pilot.runner import CONFIG, load_config
 
@@ -148,6 +148,74 @@ class Phase5aMpc(Base):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             demo.main(["--mpc-backend", "rust"])
         self.assertEqual(BACKENDS["mpc"][0], "fast")
+
+
+class Phase5aWalls(Base):
+    """The distances to the walls, which the policy observes: computed before the first control step, once per track, and only if they are observed."""
+
+    def new_track(self, **residual):
+        """(track, its calls of the search for walls). Nothing is computed on it yet. Two calls make a table: left and right."""
+        cfg = load_config(track="Spielberg")
+        cfg["residual"] = {**cfg["residual"], **residual}
+        track, calls = closedloop.Track(cfg), []
+        search = track.geo.ray_wall_distance
+        self.enterContext(mock.patch.object(track.geo, "ray_wall_distance", lambda *a: calls.append(1) or search(*a)))
+        return track, calls
+
+    def controller(self, cfg, **k):
+        return make_controller("slip-rl", cfg, checkpoints.find(2), **k)
+
+    def drive(self, track, c, calls):
+        """A second on ``track``: the log, and how often walls were searched for before the first step and in all."""
+        before, act = [], c.act
+        with mock.patch.object(c, "act", lambda obs: before.append(len(calls)) or act(obs)):
+            r = runner.run(track, c, 8.0, 0.8, 0.0, duration=1.0)
+        return r.log.drop(columns=["solve_ms", "act_ms"]), before[0], len(calls)
+
+    @unittest.skipUnless(policies(), "the released policies are not here")
+    def test_before_the_first_step_and_once_per_track(self):
+        track, calls = self.new_track()
+        c = self.controller(track.cfg)
+        self.assertEqual(calls, [])
+        self.assertEqual(self.drive(track, c, calls)[1:], (2, 2))
+        self.assertEqual(self.drive(track, c, calls)[1:], (2, 2))  # the next lap
+        self.assertEqual(self.drive(track, self.controller(track.cfg), calls)[1:], (2, 2))  # and another controller
+
+    @unittest.skipUnless(policies(), "the released policies are not here")
+    def test_who_loads_ahead_can_ask_for_it(self):
+        track, calls = self.new_track()
+        c = self.controller(track.cfg)
+        c.prepare(ReferenceData(track.ref, None, None, track.wall_side_clearance))
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(self.drive(track, c, calls)[1:], (2, 2))
+
+    @unittest.skipUnless(policies(), "the released policies are not here")
+    def test_the_numbers_and_the_laps_are_the_same(self):
+        """Against a controller that computes them in its first step, as before Phase V-A."""
+        tables, laps = [], []
+        for early in (True, False):
+            track, calls = self.new_track()
+            c = self.controller(track.cfg)
+            with contextlib.nullcontext() if early else mock.patch.object(c, "prepare", lambda ref: None):
+                log, before, after = self.drive(track, c, calls)
+            self.assertEqual((before, after), (2 if early else 0, 2))
+            tables.append(track.wall_side_clearance())
+            laps.append(log)
+        for a, b in zip(*tables):
+            np.testing.assert_array_equal(a, b)
+        pd.testing.assert_frame_equal(*laps, check_exact=True)
+
+    def test_not_without_need(self):
+        """Neither for SlipMPC alone nor for a policy that does not observe walls."""
+        track, calls = self.new_track()
+        self.drive(track, make_controller("slip-mpc", track.cfg), calls)
+        self.assertEqual(calls, [])
+        for walls in (False, True):
+            track, calls = self.new_track(obs_wall_clearance=walls)
+            c = SteeringResidualController.__new__(SteeringResidualController)
+            c.policy = SimpleNamespace(wall_obs=walls)
+            c.prepare(ReferenceData(track.ref, None, None, track.wall_side_clearance))
+            self.assertEqual(len(calls), 2 * walls)
 
 
 if __name__ == "__main__":

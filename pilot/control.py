@@ -64,6 +64,8 @@ class Command:
 
 
 class Controller(Protocol):
+    """``prepare(ref)`` is not part of it: a controller that has something to compute once per track offers it, and its ``reset`` calls it."""
+
     name: str
 
     def reset(self, ref: ReferenceData, steer: float, accel: float) -> None: ...
@@ -166,7 +168,16 @@ class SteeringResidualController:
         check_compatible(checkpoint, rc)
         self.policy = ResidualPolicy.from_rc(self.checkpoint, rc)()
 
+    def prepare(self, ref):
+        """What can be computed as soon as the track is known: the distances to the walls, if the policy observes them. About 0.1 s for a new track, which
+        then keeps them. ``reset`` calls this, so that no control step has to wait for it; who loads a track ahead of the start can call it then."""
+        from .residual_env import WALL_CAP
+
+        if self.policy.wall_obs:
+            ref.wall_clearance(WALL_CAP)
+
     def reset(self, ref, steer=0.0, accel=0.0):
+        self.prepare(ref)
         self.base.reset(ref, steer, accel)
         self.policy.reset()
         self.view = _PolicyView(ref, self.s_max, self.ts)

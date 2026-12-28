@@ -68,6 +68,8 @@ class MyController:
 - **`Command`** is a target steering angle [rad] and an acceleration [m/s²]. `LapSim` clips and rate-limits it and applies the actuator delay, for every controller alike. `Command.info` can carry diagnostics for the log.
 - **An external push** (a side force and a yaw moment) can be passed to `LapSim.advance_interval`, or to a whole run with `run(..., disturb=...)`. The controller is not told. It is off unless an experiment uses it.
 
+A controller may also have a method `prepare(ref)`, for what it can compute as soon as the track is known. The one with the residual looks up how far the walls are from the line, because its policy observes that. This takes about 0.1 s on a new track, which then keeps the result. `reset` calls `prepare`, so the first control step does not wait for it. A program that loads a track ahead of time can call it while loading.
+
 Pass the controller to the simulation:
 
 ```python
