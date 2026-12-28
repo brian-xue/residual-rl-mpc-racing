@@ -9,6 +9,7 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [reproducing.md](reproducing.md) | Install, run, compare, record, check the baseline, retrain; what a fresh clone lacks |
 | [architecture.md](architecture.md) | The parts of the code, the controller interface, design decisions |
 | [telemetry.md](telemetry.md) | The saved-lap format |
+| [performance_baseline.md](performance_baseline.md) | **Performance baseline:** where the computing time of a control step and of a lap goes, what makes slow steps slow, and which optimisations would pay off. Measured only, nothing is optimised yet |
 | [phase4a.md](phase4a.md) | **Phase IV-A:** when the learned residual helps and when it hurts. The same runs with another residual from one moment on, and what an intervention could bring |
 | [phase4b.md](phase4b.md) | **Phase IV-B:** how fast the chance for an intervention goes away after a push. The residual changed 0 to 200 ms after it, with steering nudges as the control, and why Phase IV concludes |
 | [phase3_summary.md](phase3_summary.md) | **Phase III as a whole:** what the debugging console does, how it was checked, what is missing |
@@ -62,7 +63,7 @@ These are the original records. They were written at the time, so branch names, 
 | Speed planning | [plant_reward_audit.md](plant_reward_audit.md) sections 4–5, [accel_limiter_plan.md](accel_limiter_plan.md) |
 | SlipMPC | [pacejka_stage.md](history/pacejka_stage.md), [slip_rl_plan.md](slip_rl_plan.md) Stage 0, [generalization_plan.md](generalization_plan.md) Experiment 3 |
 | Policy, observation, reward | [slip_rl_plan.md](slip_rl_plan.md), [plant_reward_audit.md](plant_reward_audit.md) section 2, [residual_env.py](../pilot/residual_env.py) |
-| Performance and Rust core | [performance_profile.md](performance_profile.md), [pilot_core/README.md](../pilot_core/README.md) |
+| Performance and Rust core | [performance_baseline.md](performance_baseline.md), [performance_profile.md](performance_profile.md) (November, the stack of that time), [pilot_core/README.md](../pilot_core/README.md) |
 | Analysis scripts | [results/analysis/README.md](../results/analysis/README.md) |
 
 ## Controller names
