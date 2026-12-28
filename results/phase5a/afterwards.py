@@ -2,14 +2,16 @@
 
     PYTHONPATH=. uv run python results/phase5a/afterwards.py --out runs/phase5a          # after same.py and noise.py, about half a minute
 
-Every recorded run is looked at in which NumPy changes the ending, the number of steps, or a steering command by more than 1e-4 rad. It is driven again by
-Stable-Baselines3, NumPy, and with the noise of both comparisons: "noise" with the seed that it had in same.py, "noise_again" with the one that noise.py saved. What
-the comparisons saved about these runs has to come out again, every value, or nothing is written. At the control step at which the MPC's steering differs most
-from that with Stable-Baselines3, the problem that OSQP got is solved once more, exactly, as in results/performance/afterwards.py. So one can see whether the
-problems or the solutions differ, and whose solution is off. ``other_nearest_point`` counts the steps at which the two runs count their progress from different
-points of the racing line.
+Every recorded run is looked at in which NumPy changes the outcome, the safety verdict, the number of solver failures or of control steps, the time at the
+end, the lap time, or a steering command by more than 1e-4 rad. One of them is enough (configs/phase5a_review.yaml, "different"). It is driven again by
+Stable-Baselines3, NumPy, and with the noise of both comparisons: "noise" with the seed that it had in same.py, "noise_again" with the one that noise.py saved.
+What the comparisons saved about these runs has to come out again, every value, or nothing is written. At the control step at which the MPC's steering differs
+most from that with Stable-Baselines3, the problem that OSQP got is solved once more, exactly, as in results/performance/afterwards.py. So one can see whether
+the problems or the solutions differ, and whose solution is off. ``other_nearest_point`` counts the steps at which the two runs count their progress from
+different points of the racing line.
 
-Corrected after the review (configs/phase5a_review.yaml). The first version, in commit c103640, wrote differences.csv. Its noise was not that of same.py.
+Corrected after the review (configs/phase5a_review.yaml). The first version, in commit c103640, wrote differences.csv. Its noise was not that of same.py, and it
+did not ask for the time at the end, so it missed a run.
 """
 
 import os
@@ -34,7 +36,9 @@ import same  # noqa: E402
 _s = importlib.util.spec_from_file_location("baseline_afterwards", HERE.parent / "performance/afterwards.py")
 BASE = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(BASE)
-LARGE = 1e-4  # [rad]
+_s = importlib.util.spec_from_file_location("phase5a_analysis", HERE / "analysis.py")
+AN = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(AN)
 
 
 class Watched:
@@ -118,8 +122,7 @@ def main():
     ap.add_argument("--out", default=str(same.V.ROOT / "runs/phase5a"))
     out = pathlib.Path(ap.parse_args().out)
     d, again = (pd.concat([pd.read_csv(f, low_memory=False) for f in out.glob(f"{n}.csv*")]) for n in ("same_recorded", "noise_again"))
-    a = d[d.variant == "all"]
-    who = a[(a.steer_off > LARGE) | (a.steps != a.steps_original)].case
+    who = d.case[(d.variant == "all") & AN.what_differs(d).any(axis=1)]
     rows = same.recorded_rows()
     rows = rows.astype(object).where(rows.notna(), None).set_index("case", drop=False).loc[sorted(who)].to_dict("records")
     seeds = dict(noise=noise.first_seeds(), noise_again=again.set_index("case").noise_seed.to_dict())

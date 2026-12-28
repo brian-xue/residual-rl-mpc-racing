@@ -14,6 +14,15 @@ noise:                             # the variant "noise" of same_driving.recorde
   reference: fast                  # the same controller without noise, driven again beside it
   sample: 25                       # every 25th run once more: alone instead of in a group, in random order, with another number of processes
 
+different:                         # from the run with Stable-Baselines3. Each is asked by itself, and a run that meets one of them is looked at (afterwards.py)
+  outcome: other                   # how the simulation ended, or the kind of failure by the rules of Phase II
+  verdict: other                   # safe or not, by the rules of Phase II
+  solver_failures: other
+  steps: other                     # number of control steps
+  end_time_s: 0.005                # further apart than this. Half a step of the simulation, which ends runs at whole steps of 10 ms; rounding stays below 1e-9 s
+  lap_time_s: 0.005                # the same, for runs that complete a lap
+  steering_rad: 1.0e-4             # largest difference at the same control step. As before
+
 criteria:
   replay: 0                        # runs looked at by afterwards.py in which any value differs from what the comparison saved for them, to all six digits. With SB3, with NumPy, and with the noise of both comparisons
   groups: 0                        # runs of the sample in which any value differs

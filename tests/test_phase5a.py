@@ -658,6 +658,47 @@ class Phase5aNoise(unittest.TestCase):
         self.assertEqual(afterwards.not_the_same(wrong, first, again), [(case, "noise")])
 
 
+class Phase5aDifferences(unittest.TestCase):
+    """Which recorded runs count as different from the run with Stable-Baselines3, and are looked at."""
+
+    THINGS = ["outcome", "verdict", "solver_failures", "steps", "end_time", "lap_time", "steering"]
+
+    def found(self, **change) -> list:
+        """What is said about a run that differs from the other one in this, and in nothing else."""
+        run = dict(case="a", variant="original", failure="spin", safe=False, outcome="spin", solver_failures=0, lap_time=np.nan, time_s=4.6, steps=92, steer_off=0.0)
+        d = self.an.what_differs(pd.DataFrame([run, {**run, "variant": "all", **change}, {**run, "case": "b"}, {**run, "case": "b", "variant": "all"}]))
+        self.assertEqual(list(d), self.THINGS)
+        self.assertFalse(d.drop(index=1).any(axis=None))  # never the other runs
+        return list(d.columns[d.loc[1]])
+
+    @classmethod
+    def setUpClass(cls):
+        cls.an = program("analysis")
+
+    def test_each_by_itself(self):
+        for change, want in ((dict(), []), (dict(outcome="wall_collision"), ["outcome"]), (dict(failure="tracking"), ["outcome"]), (dict(failure=None), ["outcome"]), (dict(safe=True), ["verdict"]), (dict(solver_failures=1), ["solver_failures"]),
+                             (dict(steps=93), ["steps"]), (dict(time_s=4.59), ["end_time"]), (dict(time_s=4.61), ["end_time"]), (dict(lap_time=60.0), ["lap_time"]), (dict(steer_off=1.1e-4), ["steering"]),
+                             (dict(steps=91, time_s=4.55, steer_off=0.02), ["steps", "end_time", "steering"])):
+            with self.subTest(change=change):
+                self.assertEqual(self.found(**change), want)
+
+    def test_rounding_is_no_difference(self):
+        """The simulation ends runs at whole steps of 10 ms. The limit is half of that."""
+        for change in (dict(time_s=4.6 + 1e-9), dict(time_s=4.6 - 1e-9), dict(time_s=np.nextafter(4.6, 5)), dict(steer_off=1e-4)):
+            self.assertEqual(self.found(**change), [])
+        self.assertEqual(self.an.REVIEW["different"]["end_time_s"], 0.01 / 2)
+        self.assertEqual(self.found(time_s=round(4.6 - 0.01, 2)), ["end_time"])
+
+    def test_the_run_that_was_missed(self):
+        """L2-pushes-9950 ends at 4.60 s and with NumPy at 4.59 s, both with 92 control steps."""
+        d = pd.read_csv(ROOT / "results/phase5a/raw/same_recorded.csv.xz", low_memory=False)
+        x = self.an.what_differs(d)[d.variant == "all"].set_axis(d.case[d.variant == "all"])
+        self.assertEqual(list(x.columns[x.loc["L2-pushes-9950"]]), ["end_time"])
+        self.assertEqual(x.sum().to_dict(), dict(outcome=1, verdict=0, solver_failures=0, steps=2, end_time=3, lap_time=0, steering=9))
+        self.assertEqual((len(x), int(x.any(axis=1).sum())), (6496, 11))
+        self.assertFalse(self.an.what_differs(d)[d.variant.isin(["original", "fast"])].any(axis=None))
+
+
 class Phase5aResults(unittest.TestCase):
     """The saved run of results/phase5a: raw/, tables/ and the report say the same."""
 
@@ -665,9 +706,7 @@ class Phase5aResults(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        s = importlib.util.spec_from_file_location("phase5a_analysis", cls.HERE / "analysis.py")
-        cls.an = importlib.util.module_from_spec(s)
-        s.loader.exec_module(cls.an)
+        cls.an = program("analysis")
         cls.D = cls.an.read(cls.HERE / "raw")
 
     def test_the_freeze_holds(self):

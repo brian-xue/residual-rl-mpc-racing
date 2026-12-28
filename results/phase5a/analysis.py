@@ -21,6 +21,7 @@ import yaml
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 C = yaml.safe_load((ROOT / "configs/phase5a.yaml").read_text())
+REVIEW = yaml.safe_load((ROOT / "configs/phase5a_review.yaml").read_text())
 _s = importlib.util.spec_from_file_location("baseline_analysis", ROOT / "results/performance/analysis.py")
 B = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(B)
@@ -159,20 +160,30 @@ def same_laps(D) -> pd.DataFrame:
         steps=("steps", "sum"), **{k: (k, "max") for k in OFF}).reset_index()
 
 
+def what_differs(d: pd.DataFrame) -> pd.DataFrame:
+    """Every recorded run against the one that Stable-Baselines3 and SlipMPC drove, the variant "original": a column for each thing in which they can differ, each
+    asked by itself. Limits: configs/phase5a_review.yaml, "different". Two runs with the same number of control steps can end at different times, for example."""
+    o, lim = d[d.variant == "original"].set_index("case").loc[d.case].set_axis(d.index), REVIEW["different"]
+    text = lambda x: x.fillna("")  # noqa: E731, a run that did not fail
+    apart = lambda a, b, limit: (a - b).abs().gt(limit) | (a.isna() != b.isna())  # noqa: E731, no lap time in either is no difference
+    return pd.DataFrame(dict(
+        outcome=(d.outcome != o.outcome) | (text(d.failure) != text(o.failure)), verdict=d.safe != o.safe, solver_failures=d.solver_failures != o.solver_failures, steps=d.steps != o.steps,
+        end_time=apart(d.time_s, o.time_s, lim["end_time_s"]), lap_time=apart(d.lap_time, o.lap_time, lim["lap_time_s"]), steering=d.steer_off > lim["steering_rad"]))
+
+
 def same_recorded(D) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """(numbers per variant and set, every run that ends differently)."""
-    d = D["same_recorded"]
-    o = d[d.variant == "original"].set_index("case")
-    d = d.join(o[["failure", "safe", "outcome", "solver_failures", "max_ey"]], on="case", rsuffix="_original")
-    d["other_end"] = (d.failure != d.failure_original) | (d.safe != d.safe_original) | (d.outcome != d.outcome_original)
-    d["other_failures"], d["other_length"], d["as_saved"] = d.solver_failures != d.solver_failures_original, d.steps != d.steps_original, d.failure == d.saved_failure
+    """(numbers per variant and set, every run that ends differently). "noise_again" is the control with noise after the review, from noise.py."""
+    d = pd.concat([D["same_recorded"], *([D["noise_again"]] if "noise_again" in D else [])], ignore_index=True)
+    f, o = what_differs(d), d[d.variant == "original"].set_index("case")
+    d = d.join(o[["failure", "safe", "outcome", "solver_failures", "max_ey", "time_s"]], on="case", rsuffix="_original").join(f.add_prefix("other_"))
+    d["other_end"], d["different"], d["as_saved"] = f.outcome | f.verdict, f.any(axis=1), d.failure == d.saved_failure
     rows = []
-    for v in C["same_driving"]["recorded"]["variants"]:
+    for v in d.variant.unique()[np.argsort([[*C["same_driving"]["recorded"]["variants"], "noise_again"].index(v) for v in d.variant.unique()])]:
         for which in ("failed", "close", "all"):
             x = d[(d.variant == v) & ((d.set == which) | (which == "all"))]
-            rows.append(dict(variant=v, set=which, runs=len(x), as_saved=int(x.as_saved.sum()), same_bits=int(x.same_bits.sum()), other_end=int(x.other_end.sum()), other_solver_failures=int(x.other_failures.sum()), other_length=int(x.other_length.sum()),
+            rows.append(dict(variant=v, set=which, runs=len(x), as_saved=int(x.as_saved.sum()), same_bits=int(x.same_bits.sum()), other_end=int(x.other_end.sum()), **{f"other_{k}": int(x[f"other_{k}"].sum()) for k in f}, different=int(x.different.sum()),
                              **{f"{k}_{q}": f(x[k]) for k in ("steer_off", "position_off", "end_t_off") for q, f in (("median", np.median), ("p99", lambda y: np.percentile(y, 99)), ("max", np.max))}))
-    return pd.DataFrame(rows), d[d.other_end | d.other_failures | d.other_length].sort_values(["case", "variant"])
+    return pd.DataFrame(rows), d[f.drop(columns="steering").any(axis=1)].sort_values(["case", "variant"])
 
 
 def actions(D) -> pd.DataFrame:
