@@ -1,0 +1,3 @@
+controller,steps,median,median_back_to_back,ratio,p99,p99_back_to_back,max,max_back_to_back,rl_ratio,solve_ratio,dynamics_ratio,late_ms_median,late_ms_max
+slip_rl,1796,6736.42,1412.38,4.76957,10392.4,2065.55,14557.6,4072.96,8.51697,3.1944,5.03175,10.0297,10.0892
+fast_rl,1796,5205.33,830.271,6.26944,7567.87,1350.51,17509.1,3491.58,9.11306,3.56418,7.40021,7.61919,10.0862

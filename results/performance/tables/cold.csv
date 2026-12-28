@@ -1,0 +1,127 @@
+caches,controller,actor,step,processes,ms,ms_min,ms_max,footprint_mb,rss_mb
+filled,fast,sb3,interpreter,10,44.1906,34.306,49.5852,6.73481,15.3438
+filled,fast,sb3,import numpy,10,32.0552,28.1052,32.9878,16.7583,27.4766
+filled,fast,sb3,import scipy,10,67.8836,67.0673,68.9473,37.4771,52.7266
+filled,fast,sb3,import pilot,10,509.212,501.855,514.07,121.696,181.688
+filled,fast,sb3,config,10,2.86669,2.80546,2.96646,121.798,181.789
+filled,fast,sb3,track,10,498.369,492.962,499.337,342.283,404.32
+filled,fast,sb3,controller,10,0.098729,0.094959,0.106292,342.29,404.32
+filled,fast,sb3,simulation,10,537.419,535.278,547.481,384.322,466.273
+filled,fast,sb3,first interval,10,2.45287,2.39675,2.506,385.509,467.57
+filled,fast,sb3,second interval,10,0.695104,0.673834,0.747041,385.516,467.578
+filled,fast,sb3,rest of the lap,10,968.503,964.292,971.173,387.658,470.133
+filled,fast,sb3,= ready,10,1692.1,1676.57,1701.86,,
+filled,fast,sb3,= first_command,10,1694.46,1678.9,1704.2,,
+filled,fast,sb3,= first_step,10,2.35017,2.29392,2.40079,,
+filled,fast,sb3,= second_step,10,0.63775,0.619417,0.680792,,
+filled,fast,sb3,= median_step,10,0.891104,0.887333,0.893625,,
+filled,fast,sb3,= to_end_of_lap,10,2664.33,2643.99,2673.37,,
+filled,fast_rl,sb3,interpreter,10,40.5423,31.4402,44.7653,6.81293,15.4219
+filled,fast_rl,sb3,import numpy,10,31.4164,27.7172,32.265,16.7739,27.4922
+filled,fast_rl,sb3,import scipy,10,67.5961,66.6664,68.7669,37.4927,52.7422
+filled,fast_rl,sb3,import pilot,10,509.468,498.868,512.674,121.696,181.688
+filled,fast_rl,sb3,config,10,2.8495,2.79521,2.94287,121.797,181.789
+filled,fast_rl,sb3,track,10,497.625,492.356,500.754,342.251,404.281
+filled,fast_rl,sb3,import torch,10,422.442,412.619,425.398,460.774,555.843
+filled,fast_rl,sb3,import SB3,10,7.12003,6.94258,10.489,462.642,557.774
+filled,fast_rl,sb3,controller,10,387.206,383.987,478.753,539.83,638.11
+filled,fast_rl,sb3,simulation,10,505.825,497.798,515.398,581.423,699.61
+filled,fast_rl,sb3,first interval,10,94.572,94.0162,95.2363,583.494,702.711
+filled,fast_rl,sb3,second interval,10,0.9835,0.943084,1.02908,583.494,702.711
+filled,fast_rl,sb3,rest of the lap,10,1102.99,1090.55,1116.94,585.791,705.429
+filled,fast_rl,sb3,= ready,10,2469.86,2453.4,2553.76,,
+filled,fast_rl,sb3,= first_command,10,2564.85,2548.11,2647.66,,
+filled,fast_rl,sb3,= first_step,10,94.4644,93.9034,95.1258,,
+filled,fast_rl,sb3,= second_step,10,0.884542,0.858583,0.927209,,
+filled,fast_rl,sb3,= median_step,10,1.00371,0.989625,1.00563,,
+filled,fast_rl,sb3,= to_end_of_lap,10,3670.62,3652.63,3746.14,,
+filled,slip,sb3,interpreter,10,44.0999,32.835,48.9423,6.78168,15.3906
+filled,slip,sb3,import numpy,10,31.9314,27.0681,32.4597,16.7739,27.4922
+filled,slip,sb3,import scipy,10,67.7108,67.1478,68.8226,37.5084,52.7578
+filled,slip,sb3,import pilot,10,510.323,501.899,516.812,121.688,181.672
+filled,slip,sb3,config,10,2.84831,2.79763,2.88671,121.79,181.774
+filled,slip,sb3,track,10,496.416,492.284,500.519,342.08,404.101
+filled,slip,sb3,controller,10,0.100771,0.098125,0.107542,342.08,404.101
+filled,slip,sb3,simulation,10,537.414,528.806,560.476,384.517,466.461
+filled,slip,sb3,first interval,10,2.70809,2.56217,2.74921,385.72,467.774
+filled,slip,sb3,second interval,10,1.26587,1.23433,1.31821,385.728,467.781
+filled,slip,sb3,rest of the lap,10,1662.47,1651.35,1673.33,387.774,470.25
+filled,slip,sb3,= ready,10,1689.75,1671.69,1715.8,,
+filled,slip,sb3,= first_command,10,1692.32,1674.15,1718.38,,
+filled,slip,sb3,= first_step,10,2.60527,2.46704,2.6455,,
+filled,slip,sb3,= second_step,10,1.20954,1.17771,1.25958,,
+filled,slip,sb3,= median_step,10,1.46356,1.45454,1.47354,,
+filled,slip,sb3,= to_end_of_lap,10,3355.68,3336.77,3383.23,,
+filled,slip_rl,sb3,interpreter,10,41.573,34.7262,45.5559,6.76605,15.3828
+filled,slip_rl,sb3,import numpy,10,31.9672,30.4153,32.9783,16.7661,27.4843
+filled,slip_rl,sb3,import scipy,10,68.1521,67.3862,68.4553,37.4146,52.6641
+filled,slip_rl,sb3,import pilot,10,506.215,500.608,517.18,121.735,181.719
+filled,slip_rl,sb3,config,10,2.8631,2.83342,2.90304,121.837,181.828
+filled,slip_rl,sb3,track,10,497.574,491.298,500.688,342.438,404.469
+filled,slip_rl,sb3,import torch,10,422.106,419.683,425.407,460.954,556.024
+filled,slip_rl,sb3,import SB3,10,7.13861,6.86967,7.32538,462.876,558.024
+filled,slip_rl,sb3,controller,10,387.172,383.08,393.729,540.064,638.351
+filled,slip_rl,sb3,simulation,10,506.283,503.146,508.663,581.369,699.555
+filled,slip_rl,sb3,first interval,10,95.0413,93.8655,96.1141,583.236,702.453
+filled,slip_rl,sb3,second interval,10,1.57963,1.55142,1.62121,583.244,702.461
+filled,slip_rl,sb3,rest of the lap,10,1799.05,1789.55,1809.86,585.666,705.312
+filled,slip_rl,sb3,= ready,10,2474.57,2451.92,2485.21,,
+filled,slip_rl,sb3,= first_command,10,2569.2,2545.78,2580.65,,
+filled,slip_rl,sb3,= first_step,10,94.9343,93.7517,96.0052,,
+filled,slip_rl,sb3,= second_step,10,1.48059,1.45567,1.52646,,
+filled,slip_rl,sb3,= median_step,10,1.58095,1.57325,1.58721,,
+filled,slip_rl,sb3,= to_end_of_lap,10,4370.74,4337.02,4392.26,,
+filled,slip_rl,numpy,interpreter,10,27.8195,16.3882,34.9826,6.78169,15.3906
+filled,slip_rl,numpy,import numpy,10,28.2574,25.7652,31.6977,16.7896,27.5078
+filled,slip_rl,numpy,import scipy,10,67.1517,66.309,68.3794,37.5161,52.7656
+filled,slip_rl,numpy,import pilot,10,508.666,505.994,512.415,121.657,181.641
+filled,slip_rl,numpy,config,10,2.87204,2.81579,2.92738,121.767,181.75
+filled,slip_rl,numpy,track,10,496.665,494.912,500.365,342.235,404.274
+filled,slip_rl,numpy,load actor,10,0.810625,0.776417,1.62312,342.274,404.312
+filled,slip_rl,numpy,controller,10,0.274458,0.257417,0.289584,342.29,404.328
+filled,slip_rl,numpy,simulation,10,538.06,531.949,544.768,384.665,466.601
+filled,slip_rl,numpy,first interval,10,95.0387,94.0759,95.9762,386.454,468.507
+filled,slip_rl,numpy,second interval,10,1.47913,1.43338,1.51725,386.454,468.507
+filled,slip_rl,numpy,rest of the lap,10,1725.26,1713.43,1734.09,388.501,470.976
+filled,slip_rl,numpy,= ready,10,1674.25,1648.51,1685.53,,
+filled,slip_rl,numpy,= first_command,10,1769.19,1744.38,1779.74,,
+filled,slip_rl,numpy,= first_step,10,94.9188,93.9646,95.8664,,
+filled,slip_rl,numpy,= second_step,10,1.37675,1.32454,1.40888,,
+filled,slip_rl,numpy,= median_step,10,1.51877,1.50733,1.52579,,
+filled,slip_rl,numpy,= to_end_of_lap,10,3497.03,3459.4,3508.9,,
+empty,slip,sb3,interpreter,3,17.3575,16.8498,19.1735,8.79731,17.4531
+empty,slip,sb3,import numpy,3,130.119,128.359,146.112,24.188,34.9531
+empty,slip,sb3,import scipy,3,271.945,268.543,298.798,49.0005,64.25
+empty,slip,sb3,import pilot,3,1323.47,1315.56,1437.56,139.22,199.25
+empty,slip,sb3,config,3,2.89658,2.89121,2.89838,139.22,199.25
+empty,slip,sb3,track,3,507.27,504.164,507.718,356.032,418.078
+empty,slip,sb3,controller,3,0.103708,0.099709,0.105958,356.032,418.078
+empty,slip,sb3,simulation,3,4178.17,4137.27,4182.8,507.236,591.688
+empty,slip,sb3,first interval,3,2.70296,2.63175,2.71867,507.329,591.891
+empty,slip,sb3,second interval,3,1.257,1.24287,1.26029,507.345,591.906
+empty,slip,sb3,rest of the lap,3,1659.96,1653.37,1662.24,508.251,593.234
+empty,slip,sb3,= ready,3,6431.78,6373.75,6594.7,,
+empty,slip,sb3,= first_command,3,6434.31,6376.34,6597.32,,
+empty,slip,sb3,= first_step,3,2.59296,2.53237,2.61421,,
+empty,slip,sb3,= second_step,3,1.20017,1.18583,1.202,,
+empty,slip,sb3,= median_step,3,1.46229,1.45775,1.46408,,
+empty,slip,sb3,= to_end_of_lap,3,8089.03,8039.95,8258.64,,
+empty,slip_rl,sb3,interpreter,3,17.1693,17.0218,17.2697,8.82856,17.4844
+empty,slip_rl,sb3,import numpy,3,129.704,128.069,129.755,24.2974,35.0625
+empty,slip_rl,sb3,import scipy,3,269.639,269.346,271.067,48.563,63.8125
+empty,slip_rl,sb3,import pilot,3,1319.39,1316.83,1319.62,139.251,199.266
+empty,slip_rl,sb3,config,3,2.92733,2.90704,2.95383,139.251,199.266
+empty,slip_rl,sb3,track,3,506.63,506.115,507.926,356.001,418.047
+empty,slip_rl,sb3,import torch,3,980.15,976.85,1075.76,480.501,575.594
+empty,slip_rl,sb3,import SB3,3,34.2041,33.5727,40.5085,482.361,577.516
+empty,slip_rl,sb3,controller,3,1405.09,1399.83,1510.08,560.439,658.75
+empty,slip_rl,sb3,simulation,3,4199.74,4195.58,4217.93,711.892,832.594
+empty,slip_rl,sb3,first interval,3,94.2607,93.1237,94.3762,713.533,835.297
+empty,slip_rl,sb3,second interval,3,1.53692,1.49983,1.55754,713.533,835.297
+empty,slip_rl,sb3,rest of the lap,3,1797.11,1795.32,1800.72,715.595,837.75
+empty,slip_rl,sb3,= ready,3,8877.26,8858.07,9068.31,,
+empty,slip_rl,sb3,= first_command,3,8971.53,8951.09,9162.46,,
+empty,slip_rl,sb3,= first_step,3,94.1514,93.0166,94.267,,
+empty,slip_rl,sb3,= second_step,3,1.4545,1.40729,1.46754,,
+empty,slip_rl,sb3,= median_step,3,1.58317,1.58054,1.58321,,
+empty,slip_rl,sb3,= to_end_of_lap,3,10773.9,10748,10961.2,,

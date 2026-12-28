@@ -1,0 +1,65 @@
+of,controller,group,mean,mean_share,typical,typical_share,slowest,excess_share
+measured,slip,OSQP solve,464.555,0.342252,538.629,0.377801,2454.2,0.956834
+measured,slip,OSQP update,94.3456,0.0695073,94.1695,0.0660515,101.268,0.00354592
+measured,slip,"Linearise, discretise",591.221,0.435571,587.284,0.411928,635.508,0.024088
+measured,slip,QP matrix and vectors,129.397,0.0953308,128.434,0.0900849,146.804,0.00917619
+measured,slip,Delay compensation,46.2815,0.034097,45.8667,0.0321714,51.6352,0.00288136
+measured,slip,"Preview, warm start, rest of the MPC",31.5477,0.0232422,31.3137,0.0219638,38.2696,0.00347452
+measured,slip,Residual,0,0,0,0,0,0
+measured,slip,Control step,1357.35,1,1425.7,1,3427.68,1
+measured,slip_rl,OSQP solve,450.404,0.307547,557.191,0.357651,1241.56,0.527332
+measured,slip_rl,OSQP update,95.0682,0.0649149,94.3693,0.060574,146.929,0.0404989
+measured,slip_rl,"Linearise, discretise",596.38,0.407223,589.355,0.378297,856.863,0.206124
+measured,slip_rl,QP matrix and vectors,130.437,0.0890656,128.985,0.0827932,200.513,0.0551145
+measured,slip_rl,Delay compensation,46.9028,0.0320264,46.0035,0.0295289,86.4993,0.0312034
+measured,slip_rl,"Preview, warm start, rest of the MPC",31.9696,0.0218297,31.2135,0.0200354,71.1791,0.0307948
+measured,slip_rl,Residual,113.342,0.0773928,110.8,0.0711207,252.173,0.108932
+measured,slip_rl,Control step,1464.5,1,1557.92,1,2855.72,1
+measured,fast,OSQP solve,464.515,0.596648,539.01,0.634311,2469.77,0.965362
+measured,fast,OSQP update,65.7302,0.0844274,65.3656,0.0769228,75.7325,0.00518335
+measured,fast,"Linearise, discretise",142.404,0.182912,140.987,0.165915,165.319,0.0121658
+measured,fast,QP matrix and vectors,36.5066,0.046891,35.9783,0.0423395,51.3184,0.00766994
+measured,fast,Delay compensation,46.0084,0.0590957,45.3966,0.0534232,56.8084,0.00570575
+measured,fast,"Preview, warm start, rest of the MPC",23.3767,0.0300264,23.0189,0.0270889,30.8449,0.0039129
+measured,fast,Residual,0,0,0,0,0,0
+measured,fast,Control step,778.54,1,849.756,1,2849.8,1
+measured,fast_rl,OSQP solve,448.922,0.512505,554.872,0.567437,1228.33,0.90722
+measured,fast_rl,OSQP update,66.1217,0.075487,65.9458,0.0674391,72.8767,0.00933667
+measured,fast_rl,"Linearise, discretise",143.719,0.164075,142.55,0.145778,158.841,0.0219455
+measured,fast_rl,QP matrix and vectors,37.0148,0.0422575,36.6164,0.0374456,42.0265,0.00728797
+measured,fast_rl,Delay compensation,46.4165,0.0529908,45.899,0.0469384,51.9951,0.00821207
+measured,fast_rl,"Preview, warm start, rest of the MPC",23.7485,0.0271122,23.4135,0.0239437,28.8837,0.00736893
+measured,fast_rl,Residual,109.993,0.125572,108.561,0.111019,137.236,0.0386292
+measured,fast_rl,Control step,875.935,1,977.858,1,1720.19,1
+own,slip,OSQP solve,462.043,0.34203,537.478,0.377904,2463.89,0.997946
+own,slip,OSQP update,93.495,0.0692103,93.3963,0.0656675,93.3834,-6.70958e-06
+own,slip,"Linearise, discretise",588.432,0.435591,586.185,0.41215,588.217,0.00105244
+own,slip,QP matrix and vectors,128.118,0.0948402,127.728,0.0898061,128.089,0.000187201
+own,slip,Delay compensation,45.6772,0.0338129,45.5354,0.0320162,45.7699,0.000121494
+own,slip,"Preview, warm start, rest of the MPC",30.9984,0.0229467,30.8752,0.0217085,31.083,0.000107666
+own,slip,Residual,0,0,0,0,0,0
+own,slip,Control step,1350.88,1,1422.26,1,3352.64,1
+own,slip_rl,OSQP solve,447.092,0.308118,554.674,0.357095,1207.35,0.984998
+own,slip_rl,OSQP update,93.8852,0.064702,93.7894,0.060381,93.871,0.000123013
+own,slip_rl,"Linearise, discretise",591.638,0.407734,589.573,0.379563,593.428,0.00581859
+own,slip_rl,QP matrix and vectors,128.787,0.0887547,128.35,0.0826308,129.359,0.00152204
+own,slip_rl,Delay compensation,46.11,0.0317772,45.8968,0.029548,46.2158,0.000481391
+own,slip_rl,"Preview, warm start, rest of the MPC",31.2043,0.0215048,31.0304,0.0199772,31.3563,0.000491882
+own,slip_rl,Residual,110.344,0.0760447,109.576,0.0705443,110.804,0.00185362
+own,slip_rl,Control step,1451.04,1,1553.3,1,2215.91,1
+own,fast,OSQP solve,461.899,0.5973,537.005,0.633973,2461.66,0.998722
+own,fast,OSQP update,65.0933,0.0841747,65.0346,0.0767779,64.9801,-2.82615e-05
+own,fast,"Linearise, discretise",141.171,0.182553,140.839,0.16627,141.511,0.000348526
+own,fast,QP matrix and vectors,35.9827,0.0465307,35.8744,0.0423523,36.009,6.98636e-05
+own,fast,Delay compensation,45.3274,0.0586146,45.1794,0.0533375,45.4201,0.000124883
+own,fast,"Preview, warm start, rest of the MPC",22.9897,0.0297289,22.9016,0.027037,23.1017,0.000103826
+own,fast,Residual,0,0,0,0,0,0
+own,fast,Control step,773.312,1,847.048,1,2774.16,1
+own,fast_rl,OSQP solve,447.113,0.512784,554.568,0.56764,1208.1,0.995177
+own,fast_rl,OSQP update,65.6864,0.0753343,65.6312,0.0671782,65.6685,5.69147e-05
+own,fast_rl,"Linearise, discretise",142.915,0.163906,142.574,0.145934,143.215,0.00097754
+own,fast_rl,QP matrix and vectors,36.7034,0.0420944,36.5646,0.0374265,36.6999,0.000206067
+own,fast_rl,Delay compensation,46.0184,0.0527775,45.8326,0.0469129,46.0215,0.000287651
+own,fast_rl,"Preview, warm start, rest of the MPC",23.4935,0.0269441,23.3599,0.0239105,23.528,0.000256021
+own,fast_rl,Residual,108.796,0.124776,108.227,0.110778,108.716,0.00074562
+own,fast_rl,Control step,871.932,1,976.971,1,1633.67,1

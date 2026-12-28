@@ -1,0 +1,51 @@
+controller,change,how,removed_mean,step_mean,step_median,step_p99,step_max,step_faster,median_faster,p99_faster,lap_faster
+slip_rl,"One linear solve first, OSQP only if a limit matters",assumed,354.718,1109.79,1080.25,1979.89,27430.8,1.31963,1.45877,0.9814,1.31463
+slip_rl,"One linear solve first, OSQP only if a limit matters",ceiling,442.084,1022.42,1010.54,1172.93,27265.7,1.43239,1.55939,1.65658,1.42506
+slip_rl,OSQP started from the shifted plan,assumed,138.064,1326.44,,,,1.10409,,,1.10272
+slip_rl,OSQP started from the shifted plan,ceiling,442.084,1022.42,1010.54,1172.93,27265.7,1.43239,1.55939,1.65658,1.42506
+slip_rl,NumPy for the network,assumed,56.7667,1407.74,1521.91,1876.44,31147.8,1.04032,1.03543,1.0355,1.03983
+slip_rl,NumPy for the network,ceiling,63.6448,1400.86,1515.38,1869.33,31097.3,1.04543,1.0399,1.03944,1.04487
+slip_rl,PyTorch layers without SB3 around them,assumed,44.0908,1420.41,1533.99,1891.36,31240.8,1.03104,1.02728,1.02733,1.03066
+slip_rl,PyTorch layers without SB3 around them,ceiling,63.6448,1400.86,1515.38,1869.33,31097.3,1.04543,1.0399,1.03944,1.04487
+slip_rl,Observation written into one array,assumed,26.0161,1438.49,1550.74,1914.52,30994.2,1.01809,1.01618,1.01491,1.01787
+slip_rl,Observation written into one array,ceiling,43.3601,1421.14,1534,1896.68,30614,1.03051,1.02727,1.02445,1.03014
+slip_rl,"Analytic Jacobian, affine system on arrays",assumed,367.159,1097.34,1216.1,1563.26,29541.3,1.33459,1.29581,1.24295,1.3293
+slip_rl,"Analytic Jacobian, affine system on arrays",ceiling,458.949,1005.55,1126.06,1469.99,29035.5,1.45641,1.39943,1.32182,1.44855
+slip_rl,ZOH by a short series instead of expm,assumed,84.9953,1379.51,1492.6,1855.51,31095.5,1.06161,1.05576,1.04718,1.06084
+slip_rl,ZOH by a short series instead of expm,ceiling,116.357,1348.15,1461.92,1823.54,30931.6,1.08631,1.07792,1.06554,1.0852
+slip_rl,OSQP without polishing,assumed,70.2021,1394.3,1506.58,1869.02,31305.8,1.05035,1.04596,1.03962,1.04972
+slip_rl,OSQP without polishing,ceiling,70.2021,1394.3,1506.58,1869.02,31305.8,1.05035,1.04596,1.03962,1.04972
+slip_rl,Everything but native OSQP in Rust or C++,assumed,915.419,549.085,682.13,992.634,18799.7,2.66717,2.31017,1.95748,2.61533
+slip_rl,Everything but native OSQP in Rust or C++,ceiling,963.599,500.905,634.667,894.145,18127.8,2.92372,2.48293,2.17309,2.85834
+slip_rl,"Network, observation, Jacobian and ZOH together",assumed,534.937,929.567,1053.88,1387.27,28085.3,1.57547,1.49527,1.40064,1.56476
+slip_rl,"Network, observation, Jacobian and ZOH together",ceiling,682.311,782.193,909.628,1238.01,26984.9,1.8723,1.73239,1.5695,1.85309
+slip_rl,... and the linear solve,assumed,889.656,574.848,551.074,1432.73,16716.4,2.54764,2.85957,1.35619,2.5016
+slip_rl,... and the linear solve,ceiling,1124.39,340.109,335.552,395.506,13305.2,4.30598,4.69624,4.91285,4.14313
+slip_rl,"Rust or C++, and the linear solve",assumed,1270.14,194.367,175.146,910.84,10242.8,7.53475,8.99726,2.13326,6.99154
+slip_rl,"Rust or C++, and the linear solve",ceiling,1405.68,58.821,58.0833,67.2917,9173,24.8976,27.1306,28.8752,19.3887
+fast_rl,"One linear solve first, OSQP only if a limit matters",assumed,354.034,521.901,501.417,1242.88,4385.21,1.67836,2.00125,1.0217,1.65198
+fast_rl,"One linear solve first, OSQP only if a limit matters",ceiling,440.886,435.049,431.958,495.826,1735.92,2.01342,2.32304,2.56107,1.96651
+fast_rl,OSQP started from the shifted plan,assumed,137.69,738.245,,,,1.18651,,,1.18132
+fast_rl,OSQP started from the shifted plan,ceiling,440.886,435.049,431.958,495.826,1735.92,2.01342,2.32304,2.56107,1.96651
+fast_rl,NumPy for the network,assumed,54.9633,820.972,949.955,1170.2,4261.34,1.06695,1.05632,1.08515,1.06527
+fast_rl,NumPy for the network,ceiling,61.6229,814.312,943.458,1157.42,4254.71,1.07567,1.0636,1.09714,1.07376
+fast_rl,PyTorch layers without SB3 around them,assumed,42.6901,833.245,961.918,1191.71,4273.55,1.05123,1.04318,1.06556,1.04997
+fast_rl,PyTorch layers without SB3 around them,ceiling,61.6229,814.312,943.458,1157.42,4254.71,1.07567,1.0636,1.09714,1.07376
+fast_rl,Observation written into one array,assumed,25.3801,850.555,978.833,1220.56,4286.14,1.02984,1.02516,1.04038,1.02912
+fast_rl,Observation written into one array,ceiling,42.3002,833.635,962.396,1192.36,4266.21,1.05074,1.04267,1.06498,1.04949
+fast_rl,"Analytic Jacobian, affine system on arrays",assumed,75.554,800.381,929.278,1176.22,4240.18,1.0944,1.07983,1.0796,1.09197
+fast_rl,"Analytic Jacobian, affine system on arrays",ceiling,94.4425,781.492,910.707,1153.19,4221.21,1.12085,1.10185,1.10116,1.11767
+fast_rl,ZOH by a short series instead of expm,assumed,57.216,818.719,947.176,1196.43,4258.41,1.06988,1.05942,1.06136,1.06813
+fast_rl,ZOH by a short series instead of expm,ceiling,79.2813,796.654,925.502,1169.47,4236.23,1.09952,1.08423,1.08582,1.09695
+fast_rl,OSQP without polishing,assumed,69.6902,806.245,934.333,1167.88,4244.08,1.08644,1.07398,1.08731,1.08423
+fast_rl,OSQP without polishing,ceiling,69.6902,806.245,934.333,1167.88,4244.08,1.08644,1.07398,1.08731,1.08423
+fast_rl,Everything but native OSQP in Rust or C++,assumed,357.72,518.215,653.149,822.703,3950.45,1.69029,1.53634,1.5435,1.66327
+fast_rl,Everything but native OSQP in Rust or C++,ceiling,376.547,499.388,634.5,803.875,3931.21,1.75402,1.58149,1.57965,1.72343
+fast_rl,"Network, observation, Jacobian and ZOH together",assumed,213.114,662.821,794.854,975.088,4097.94,1.32152,1.26244,1.30229,1.3116
+fast_rl,"Network, observation, Jacobian and ZOH together",ceiling,277.647,598.288,731.501,906.219,4030.23,1.46407,1.37178,1.40126,1.44825
+fast_rl,... and the linear solve,assumed,567.148,308.787,289.65,1027.9,4167.11,2.8367,3.46438,1.23538,2.71916
+fast_rl,... and the linear solve,ceiling,718.533,157.402,156.128,180.25,649.529,5.56495,6.42716,7.04489,5.02509
+fast_rl,"Rust or C++, and the linear solve",assumed,711.754,164.181,146.067,882.036,4019.62,5.33518,6.86987,1.43967,4.84124
+fast_rl,"Rust or C++, and the linear solve",ceiling,817.433,58.5021,58.125,66,215.167,14.9727,17.2638,19.2401,11.2675
+slip,"FastSlipMPC, which exists",MEASURED,581.633,776.093,888.917,1557.29,21144.5,1.74944,1.64193,1.46803,1.72913
+slip_rl,"FastSlipMPC, which exists",MEASURED,585.15,875.226,1002.38,1333.62,7443.25,1.66857,1.56919,1.45383,1.65223

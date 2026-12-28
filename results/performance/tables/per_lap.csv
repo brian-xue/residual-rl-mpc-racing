@@ -1,0 +1,5 @@
+controller,laps,new_simulation_and_mpc,osqp_setup,osqp_setup_native,first_step,first_step_max,summary_and_table
+slip,60,1.14352,0.732583,0.126208,2.44754,2.74658,1.9809
+slip_rl,60,1.17523,0.742375,0.127125,2.6895,3.00154,2.01335
+fast,60,1.14156,0.58275,0.126167,2.1684,2.38667,1.93446
+fast_rl,60,1.1649,0.592313,0.126917,2.40817,2.58454,1.99131

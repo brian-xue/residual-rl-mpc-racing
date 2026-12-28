@@ -1,0 +1,18 @@
+what,unit,report,same_program_today,change_percent,current_stack,note
+"lap of S-E (SlipMPC, Python plant), per control step",us,1980.02,1796.32,-9.27779,1812.65,"current: SlipMPC, Python plant, 8 m/s² plan"
+"lap of RL δa+wall (kinematic MPC), Rust, per control step",us,192.684,191.075,-0.834927,,this policy is not in the current stack
+"lap of RL δa+wall (kinematic MPC), Python, per control step",us,837.254,699.175,-16.4919,,this policy is not in the current stack
+"SlipMPC.solve, median",us,1488.17,1478.96,-0.618813,1459.21,"current: 12 laps of this benchmark, delay compensation included"
+"SlipMPC.solve, p95",us,1646.38,1589.24,-3.47024,1515.86,"current: 12 laps of this benchmark, delay compensation included"
+"SlipMPC.solve, p99",us,2024.63,2391.31,18.111,2142.13,"current: 12 laps of this benchmark, delay compensation included"
+"SlipMPC.solve, max",us,5630.08,5523.04,-1.90125,21756.8,"current: 12 laps of this benchmark, delay compensation included"
+"discretisation (_disc, 21 calls), median",us,614.626,607.791,-1.1121,633.958,current: with the stage matrices
+"OSQP solve, median",us,584.083,585,0.156994,583.958,depends on the laps
+"OSQP iterations, median",,75,75,0,75,depends on the laps
+correlation of solve time and iterations,,0.861335,0.81778,-5.05669,0.987316,
+"Python plant, 5 physics steps, median",us,416.292,401.042,-3.66329,410.706,current: mean
+"Rust plant, 5 physics steps, median",us,7.83405,7.83401,-0.000557256,8.16667,
+"SB3 predict in a lap, median",us,55.3749,53.75,-2.93441,61.5,current: 38 inputs
+"network alone: SB3 predict, median",us,49.6243,48.5306,-2.20394,48.959,"current: Arm R, observations from driving; before: one random input"
+"network alone: torch, policy without predict, median",us,28.1185,28.0564,-0.22094,30.25,"current: Arm R, observations from driving; before: one random input"
+"network alone: NumPy, median",us,6.40017,6.494,1.46611,5.291,"current: Arm R, observations from driving; before: one random input"

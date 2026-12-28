@@ -1,0 +1,131 @@
+{
+ "checks": {
+  "same_laps": {
+   "laps": 756,
+   "different_laps": 24,
+   "all_the_same": true,
+   "reference_laps": 32,
+   "equal_to_reference": 32,
+   "holds": true
+  },
+  "overhead_percent": {
+   "stages": {
+    "median": 0.37879449229641926,
+    "largest_controller": 0.4549227775976439,
+    "limit": 2.0,
+    "holds": true
+   },
+   "deep": {
+    "median": 1.5282025498798646,
+    "largest_controller": 2.5224759002779984,
+    "limit": 6.0,
+    "holds": true
+   },
+   "plant": {
+    "median": 0.6915012522374198,
+    "largest_controller": 0.748259740610191,
+    "limit": 3.0,
+    "holds": true
+   }
+  },
+  "unattributed_percent": {
+   "value": 0.004346153882946234,
+   "limit": 1.0,
+   "holds": true
+  },
+  "spread_percent": {
+   "slip": 0.2787825067551042,
+   "slip_rl": 0.5614249309832342,
+   "fast": 0.5779260442606793,
+   "fast_rl": 0.4164237528108572,
+   "limit": 5.0,
+   "holds": true
+  },
+  "policy_action": {
+   "numpy": 1.19209e-07,
+   "sb3": 0.0,
+   "torch_direct": 0.0,
+   "torch_policy": 0.0,
+   "limit": 1e-05,
+   "holds": true
+  },
+  "machine": {
+   "background_cores_median": 0.315,
+   "background_cores_max": 4.486,
+   "laps_above_limit": 27,
+   "laps": 756,
+   "fixed_work_ms_median": 0.82455,
+   "fixed_work_ms_max": 1.1704,
+   "steps_on_efficiency_cores": 3111,
+   "steps": 430948,
+   "cpu_over_wall": 0.9990919583637125
+  }
+ },
+ "hypotheses": {
+  "H1": {
+   "claim": "SlipMPC spends the largest part of a typical control step, at least 40%, on linearising and discretising its 20 stages",
+   "slip": 0.41192761389677285,
+   "slip_rl": 0.3782968091275835,
+   "largest_stage": true,
+   "holds": false
+  },
+  "H2": {
+   "claim": "with FastSlipMPC the largest part, at least half, is the OSQP solve",
+   "fast": 0.6343110900891197,
+   "fast_rl": 0.5674367298340925,
+   "largest_stage": true,
+   "holds": true
+  },
+  "H3": {
+   "claim": "solver iterations make the tail. In the slowest 1% of the steps, OSQP accounts for at least 80% of the time above the typical step",
+   "slip": 0.9603798853443745,
+   "slip_rl": 0.5678310569651474,
+   "fast": 0.9705456072796255,
+   "fast_rl": 0.91655626633058,
+   "holds": false,
+   "afterwards_of_the_medians": {
+    "slip": 0.997938834630077,
+    "slip_rl": 0.9851208421057838,
+    "fast": 0.9986935629516683,
+    "fast_rl": 0.9952343678938056
+   }
+  },
+  "H4": {
+   "claim": "the residual (observation, network, clipping) takes less than 10% of a control step with SlipMPC and less than 20% with FastSlipMPC",
+   "slip_rl": 0.071120699468134,
+   "fast_rl": 0.11101890429375322,
+   "holds": true
+  },
+  "H5": {
+   "claim": "the Rust plant takes less than 2% of a control interval, the Python plant more than 20%",
+   "rust": {
+    "slip": 0.006134620066070588,
+    "slip_rl": 0.005806157058354907,
+    "fast": 0.010538280977566117,
+    "fast_rl": 0.009482403915063404
+   },
+   "python": {
+    "slip": 0.2269700122202619,
+    "slip_rl": 0.21558030962291924,
+    "fast": 0.33100827142100603,
+    "fast_rl": 0.309567069344479
+   },
+   "holds": true
+  },
+  "H6": {
+   "claim": "the slowest single steps come from the machine (scheduling, garbage collection), not from the algorithm. They do not come back when the lap is repeated",
+   "slip": 0.9701492537313433,
+   "slip_rl": 0.08955223880597014,
+   "fast": 0.9850746268656716,
+   "fast_rl": 0.7014925373134329,
+   "all": 0.6865671641791045,
+   "holds": false
+  },
+  "H7": {
+   "claim": "in real time, asleep between the steps, a median step takes longer than back to back, but less than twice as long",
+   "slip_rl": 4.769566628315189,
+   "fast_rl": 6.2694401927082035,
+   "holds": false
+  }
+ }
+}

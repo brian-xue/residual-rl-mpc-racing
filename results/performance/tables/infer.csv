@@ -1,0 +1,5 @@
+way,mean,sd,median,p95,p99,p999,max,runs,observations,max_difference,equal_percent,max_steering_rad,max_difference_random,clipped_percent_random,laps,laps_same_outcome,laps_same_time,laps_bitwise,laps_max_e_y,in_lap_median,median_step_slip_rl
+numpy,5.25668,0.381644,5.291,5.5,5.625,12.5005,142.042,15,40009,1.19209e-07,11.1791,1.78814e-08,2.38419e-07,2.20503,36,36,36,0,3.01458e-08,,1518.77
+torch_direct,14.9226,0.800133,15.042,15.541,15.75,24.7232,456.375,15,40009,0,100,0,0,2.20503,36,36,36,36,0,,
+torch_policy,30.3918,1.18628,30.25,31.125,36.292,40.139,4096.17,15,40009,0,100,0,0,2.20503,,,,,,,
+sb3,49.5412,8.22791,48.959,51.542,57.4647,160.737,861.125,15,40009,0,100,0,0,2.20503,,,,,,61.0833,1580.95
