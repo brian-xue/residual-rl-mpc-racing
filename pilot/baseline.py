@@ -115,7 +115,10 @@ def pair(job, checkpoint=None, mpc_backend=None):
     name, _, seed = arm.partition(":")
     path = (checkpoint or find(int(seed))) if seed else None
     ctrl = make_controller(name, tk.cfg, path, mpc_backend=mpc_backend)
-    ctrl = _C.setdefault(("ctrl", arm, tname, str(path), id(ctrl.policy.model) if seed else None, mpc_backend), ctrl)  # reused: resets are tested too. Not with another policy in the same file
+    key = ("ctrl", arm, tname, str(path), mpc_backend)
+    if seed and key in _C and _C[key].policy.model is not ctrl.policy.model:
+        del _C[key]  # there is another policy in the file now
+    ctrl = _C.setdefault(key, ctrl)  # reused: resets are tested too
     pert = PERTURBED if perturbed else {}
     start = standard_starts(tk)[i]
     with Recorder() as obs_new:
