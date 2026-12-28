@@ -186,6 +186,12 @@ def same_recorded(D) -> tuple[pd.DataFrame, pd.DataFrame]:
     return pd.DataFrame(rows), d[f.drop(columns="steering").any(axis=1)].sort_values(["case", "variant"])
 
 
+def set_apart(x) -> str:
+    """What made a rounding error larger at once in a run of afterwards.py: the first of its events, if it comes before the slip angles are 1e-5 rad apart."""
+    t = {name: float(x[f"{k}_t"]) for k, name in (("stop", "steering stop"), ("osqp", "OSQP"), ("point", "point of the line")) if x[f"{k}_t"] <= x["apart_t"]}
+    return f"{(first := min(t, key=t.get))}, {t[first]:.2f} s" if t else "–"
+
+
 def actions(D) -> pd.DataFrame:
     """The largest difference between the two ways to evaluate a policy. 1 is the full residual."""
     a, l, i = D["same_actions"], D["same_laps"].dropna(subset=["observations"]), D["infer_agreement"]

@@ -699,6 +699,58 @@ class Phase5aDifferences(unittest.TestCase):
         self.assertFalse(self.an.what_differs(d)[d.variant.isin(["original", "fast"])].any(axis=None))
 
 
+class Phase5aParting(unittest.TestCase):
+    """What sets two runs apart (results/phase5a/afterwards.py), on runs that are made up: 20 control steps of 50 ms, 100 steps of the plant."""
+
+    STOP, DT = 0.4189, 0.01
+
+    @classmethod
+    def setUpClass(cls):
+        cls.after, cls.an = program("afterwards"), program("analysis")
+
+    def run_(self, slip=0.0, solved=None, wheel=None, target=None, point=None):
+        """The same run every time, except for: the slip angle, OSQP's solution in a control step, wheel and target in a step of the plant, the point of the line."""
+        t = np.arange(1, 101) * self.DT
+        steps = np.array([t, np.full(100, 0.1), np.full(100, self.STOP), np.full(100, 1.2), 0.3 + slip * np.ones(100)])
+        said, points = [(50, 1, 1e-3, 0.5) for _ in range(20)], np.arange(20)
+        for k, x in (solved or {}).items():
+            said[k] = (75, -1, *x)
+        for row, change in ((1, wheel), (2, target)):
+            for k, x in (change or {}).items():
+                steps[row, k:] = x
+        for k in point or ():
+            points[k] += 1
+        return pd.DataFrame(dict(t=np.arange(20) * 0.05)), SimpleNamespace(said=said), np.tile([1e-3, 0.5], (20, 1)), steps, points
+
+    def apart(self, **change) -> dict:
+        return self.after.parting(self.run_(), self.run_(**change), self.STOP, self.DT)
+
+    def test_two_equal_runs(self):
+        x = self.apart()
+        self.assertTrue(np.isnan([x[k] for k in ("osqp_t", "stop_t", "point_t", "apart_t")]).all())
+        self.assertEqual((x["point_steps"], self.an.set_apart(x)), (0, "–"))
+
+    def test_osqp(self):
+        x = self.apart(solved={7: (1e-3 + 5e-5, 0.5), 9: (2e-3, 0.5)}, slip=2e-5)
+        self.assertEqual([x[f"osqp_{k}_{who}"] for k in ("iterations", "polished") for who in ("original", "this")], [50, 75, True, False])
+        np.testing.assert_allclose([x["osqp_t"], x["osqp_steer"], x["osqp_steer_exact"]], [0.35, 5e-5, 0.0])
+        a, b = self.run_(), self.run_(solved={7: (1e-3 + 5e-5, 0.5)})
+        b[2][7, 0] += 5e-5  # the problems differ as much as the solutions: OSQP did nothing
+        self.assertTrue(np.isnan(self.after.parting(a, b, self.STOP, self.DT)["osqp_t"]))
+
+    def test_the_steering_stop(self):
+        x = self.apart(wheel={40: 0.1 + 0.002})
+        np.testing.assert_allclose([x["stop_t"], x["stop_wheel_before"], x["stop_wheel"], x["stop_sixth"]], [0.41, 0.0, 0.002, 0.002])
+        self.assertTrue(np.isnan(self.apart(wheel={40: 0.102}, target={40: 0.3})["stop_t"]))  # another command is another reason
+
+    def test_the_point_of_the_line_and_which_came_first(self):
+        x = self.apart(point=[12, 13])
+        self.assertEqual((round(x["point_t"], 9), x["point_steps"]), (0.6, 2))
+        for t, want in ((dict(stop_t=2.9), "steering stop, 2.90 s"), (dict(stop_t=2.9, osqp_t=2.8), "OSQP, 2.80 s"), (dict(stop_t=3.1), "–"), (dict(point_t=3.0, osqp_t=3.2), "point of the line, 3.00 s"), (dict(stop_t=1.0, apart_t=np.nan), "–")):
+            with self.subTest(**t):
+                self.assertEqual(self.an.set_apart(pd.Series({**dict(stop_t=np.nan, osqp_t=np.nan, point_t=np.nan, apart_t=3.0), **t})), want)
+
+
 class Phase5aResults(unittest.TestCase):
     """The saved run of results/phase5a: raw/, tables/ and the report say the same."""
 
