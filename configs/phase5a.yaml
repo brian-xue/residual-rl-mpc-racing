@@ -1,0 +1,83 @@
+# Phase V-A: the same driving with less computing. Plan, criteria and expectations (docs/phase5a.md, results/phase5a/)
+# Written before anything was implemented. Known at that time: the numbers of the performance baseline (docs/performance_baseline.md), nothing of the new code.
+#
+# Three changes, each measured alone and then together:
+#   1. FastSlipMPC is chosen by name and is what a caller gets who chooses nothing. The frozen SlipMPC stays, under the name "reference"
+#   2. the wall distances that the policy observes are computed before the first control step, not in it
+#   3. the policy can be evaluated in NumPy from an exported file. Stable-Baselines3 stays the reference and what a caller gets who chooses nothing
+# Not touched: the mathematics of the MPC, OSQP's settings, the differences and the matrix exponential, the car, the training, frozen results.
+seed: 20261229                     # order of processes, laps and variants
+
+baseline: {commit: f3f9e54, plan: configs/performance.yaml}   # laps, starts, pushes, warm-up, quiet rule and statistics are taken from there, unchanged
+
+variants:                          # name: [code, MPC backend, wall distances, policy backend]. All of them: the recommended controller, seed 2, acceleration residual off
+  before: [old, reference, first step, sb3]        # the code of the baseline commit, from its own checkout, in turns with the others
+  original: [new, reference, first step, sb3]      # the same parts chosen in the new code: what the interface costs
+  fast: [new, fast, first step, sb3]               # change 1 alone
+  wall: [new, reference, prepared, sb3]            # change 2 alone
+  numpy: [new, reference, first step, numpy]       # change 3 alone
+  default: [new, fast, prepared, sb3]              # 1 and 2: nothing chosen
+  all: [new, fast, prepared, numpy]                # 1, 2 and 3
+  mpc_before: [old, reference, none, none]         # SlipMPC without the residual
+  mpc_fast: [new, fast, none, none]
+# "first step" exists in the new code only for this benchmark: it takes the preparation out again. In laps after the first one on a track it makes no difference,
+# so the part "laps" has no variants "wall" and "default": they are "original" and "fast" there.
+
+parts:                             # every process is fresh and the kinds take turns, as in the baseline
+  laps: {variants: [before, original, fast, numpy, all, mpc_before, mpc_fast], kernel: rust, laps: all, processes: 5}   # 12 laps, without marks and with the marks of the tier "stages"
+  python: {variants: [before, all], kernel: python, laps: few, processes: 3}   # the four laps "few" with the Python plant: an installation without Rust
+  paced: {variants: [before, all], kernel: rust, processes: 2}                 # one lap in real time, asleep between the steps
+  cold: {variants: [before, original, fast, wall, numpy, default, all], processes: 10}   # from the start of the interpreter to the end of the first lap
+  light: {variants: [all], processes: 10}          # the same in an installation without torch and Stable-Baselines3
+  first_ever: {variants: [before, all], processes: 3}   # empty caches, as after an installation. "all" in the light installation
+  prepare: {repeats: 5}                            # the wall distances on a new track and once they are there, and a controller's reset with and without them
+  infer: {repeats: 5}                              # one action, SB3 and NumPy, three policies, on the observations of their own laps
+  sizes: {}                                        # policy files and installations
+
+same_driving:                      # not timed. Several processes at once, never while something is timed
+  laps: {policies: [none, 0, 1, 2], variants: [original, fast, numpy, all]}    # the 12 laps of the baseline
+  phase1: the 352 laps of `pilot.baseline check --full`, against the original experiment's program, with both MPC backends
+  recorded:                        # hard cases, driven again from the tables of Phase II's final evaluation (results/phase2/step5)
+    variants: [original, fast, all, noise]
+    failed: 5684                   # every run that failed there
+    close: 1130                    # every safe run that came close, by the limits below
+    close_if: {max_ey_above_m: 0.40, or_beta_above_rad: 0.40, or_wall_below_m: 0.02}   # a run fails at 0.50 m
+  noise: 6.0e-8                    # variant "noise": "fast", with each action changed at random by up to this. The size of a rounding error in single precision.
+                                   # If NumPy makes some runs end differently, this shows whether any rounding would
+
+criteria:
+  mpc: 0                           # runs of "fast" whose log is not that of "original" to the last bit
+  wall: 0                          # wall tables, and laps, that are not the same to the last bit with and without the preparation
+  policy_action: 1.0e-5            # largest difference between a NumPy and an SB3 action on any observation of these runs. 1 is the full residual
+  policy_laps: 0                   # of the 36 laps with a policy: those with another outcome, safety verdict, number of solver failures or lap time
+  policy_recorded_percent: 0.1     # at most this share of the recorded runs may end with another outcome or safety verdict. Every one of them is looked at and reported
+  interface_percent: 2.0           # "original" against "before": median step and laps. More: the interface itself costs something
+  first_step_ms: 10.0              # first control step of a process with the wall distances prepared, median over the processes
+  spread_percent: 5.0              # as in the baseline: median step of the processes of one variant, largest against smallest. More: reported as unstable
+
+# Speedup of the laps: mean over the 12 laps of the wall time (median over the processes, no marks), one variant divided by the other. Steps: without the first of a lap.
+hypotheses:
+  H1:
+    claim: FastSlipMPC alone makes the laps with the residual 1.5 to 1.8 times as fast. The baseline measured 1.65
+    read: part laps, original / fast
+  H2:
+    claim: NumPy on top of it makes them 1.03 to 1.10 times as fast. The baseline projected 1.07
+    read: part laps, fast / all
+  H3:
+    claim: all changes together make them at least 1.7 times as fast as the old code
+    read: part laps, before / all
+  H4:
+    claim: with the wall distances prepared, the first control step of a process takes less than 5 ms instead of about 95 ms, but the first command does not come earlier. The time from the start of the process to the end of the first control interval changes by less than 3%
+    read: part cold, original against wall, medians
+  H5:
+    claim: NumPy alone shortens that time by at least 25% and the memory of the process by at least 30%
+    read: part cold, original against numpy, medians, memory at the end of the first lap
+  H6:
+    claim: the light installation needs at most 60% of the disk space of the full one
+    read: part sizes
+  H7:
+    claim: with NumPy no recorded run ends with another outcome or safety verdict. In Phase III, noise of this size changed none of 116 failures
+    read: same_driving, recorded, fast against all
+  H8:
+    claim: all changes together make the slow steps shorter too, the 99th percentile at least 1.3 times
+    read: part laps, before / all, steps without marks
