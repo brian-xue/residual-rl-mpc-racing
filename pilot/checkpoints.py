@@ -58,7 +58,7 @@ def find(seed: int | None = None, directory=None, backend: str = "sb3") -> pathl
     path = next((p for p in places if p.is_file()), None)
     if path is None:
         raise CheckpointError(f"policy seed {e['seed']} not found; looked for " + " and ".join(map(str, places))
-                              + ". See 'Get the policy' in docs/reproducing.md" + (", or take the NumPy file in policies/ with --policy-backend numpy" if backend == "sb3" else "")
+                              + ". See 'Get the policy' in docs/reproducing.md" + (". The same policy is in policies/ as a NumPy file, which pilot.demo and pilot.compare take with --policy-backend numpy (docs/inference.md)" if backend == "sb3" else "")
                               + ". No other controller was used instead.")
     if sha256(path) != e["sha256"]:
         raise CheckpointError(f"{path} does not match the SHA-256 of policy seed {e['seed']} in {'policies/manifest.json' if backend == 'numpy' else MANIFEST.name}")
