@@ -5,6 +5,8 @@
 #   1. FastSlipMPC is chosen by name and is what a caller gets who chooses nothing. The frozen SlipMPC stays, under the name "reference"
 #   2. the wall distances that the policy observes are computed before the first control step, not in it
 #   3. the policy can be evaluated in NumPy from an exported file. Stable-Baselines3 stays the reference and what a caller gets who chooses nothing
+# Changed after the three changes were implemented, and before anything was timed: marks only in the part "stages"; more variants on the twelve laps, so that
+# the wall distances are compared there too. Criteria and hypotheses are as first written.
 # Not touched: the mathematics of the MPC, OSQP's settings, the differences and the matrix exponential, the car, the training, frozen results.
 seed: 20261229                     # order of processes, laps and variants
 
@@ -24,7 +26,8 @@ variants:                          # name: [code, MPC backend, wall distances, p
 # so the part "laps" has no variants "wall" and "default": they are "original" and "fast" there.
 
 parts:                             # every process is fresh and the kinds take turns, as in the baseline
-  laps: {variants: [before, original, fast, numpy, all, mpc_before, mpc_fast], kernel: rust, laps: all, processes: 5}   # 12 laps, without marks and with the marks of the tier "stages"
+  laps: {variants: [before, original, fast, numpy, all, mpc_before, mpc_fast], kernel: rust, laps: all, processes: 5}   # 12 laps, nothing added but a look at the clock per control instant
+  stages: {variants: [before, fast, all], kernel: rust, laps: all, processes: 3}   # the same laps with the marks of the baseline: where the time goes
   python: {variants: [before, all], kernel: python, laps: few, processes: 3}   # the four laps "few" with the Python plant: an installation without Rust
   paced: {variants: [before, all], kernel: rust, processes: 2}                 # one lap in real time, asleep between the steps
   cold: {variants: [before, original, fast, wall, numpy, default, all], processes: 10}   # from the start of the interpreter to the end of the first lap
@@ -35,7 +38,7 @@ parts:                             # every process is fresh and the kinds take t
   sizes: {}                                        # policy files and installations
 
 same_driving:                      # not timed. Several processes at once, never while something is timed
-  laps: {policies: [none, 0, 1, 2], variants: [original, fast, numpy, all]}    # the 12 laps of the baseline
+  laps: {policies: [none, 0, 1, 2], variants: [original, fast, wall, default, numpy, all]}    # the 12 laps of the baseline, every variant on new tracks. Without a policy: original and fast
   phase1: the 352 laps of `pilot.baseline check --full`, against the original experiment's program, with both MPC backends
   recorded:                        # hard cases, driven again from the tables of Phase II's final evaluation (results/phase2/step5)
     variants: [original, fast, all, noise]
