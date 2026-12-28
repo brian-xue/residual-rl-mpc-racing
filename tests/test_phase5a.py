@@ -34,8 +34,19 @@ from pilot.control import BACKENDS, ReferenceData, SteeringResidualController, m
 from pilot.kernel import rust_available
 from pilot.runner import CONFIG, load_config
 
-sys.path.insert(0, str(ROOT / "results/performance"))
+sys.path[:0] = [str(ROOT / "results/phase5a"), str(ROOT / "results/performance")]
 import bench  # noqa: E402, the laps of the performance baseline
+import noise  # noqa: E402
+import same  # noqa: E402
+
+
+def program(name):
+    """results/phase5a/<name>.py. The performance baseline has programs of the same names."""
+    s = importlib.util.spec_from_file_location(f"phase5a_{name}", ROOT / f"results/phase5a/{name}.py")
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m
+
 
 KERNEL = "rust" if rust_available() else "python"
 SEEDS = (0, 1, 2)
@@ -601,6 +612,50 @@ class Phase5aReplacedPolicy(Base):
                 self.assertIs(self.controller().policy.model, own)
         self.put(self.released(1, "numpy"))
         self.assertSays(self.controller().policy.model, 1, "numpy")
+
+
+class Phase5aNoise(unittest.TestCase):
+    """The noise of a run can be repeated: it depends on the name of the run only, and who looks at a run later sees the one that was compared."""
+
+    @classmethod
+    def setUpClass(cls):
+        rows = same.recorded_rows()
+        cls.rows = rows.astype(object).where(rows.notna(), None).set_index("case", drop=False)
+
+    def row(self, case) -> dict:
+        return self.rows.loc[case].to_dict()
+
+    def test_the_seed_of_a_run(self):
+        self.assertEqual((noise.seed_of("L2-pushes-7876"), noise.seed_of("L0-p2-6816")), (176059229, 1092232267))  # saved results depend on it
+        learned = self.rows[self.rows.controller.str.contains(":")].case
+        self.assertEqual((len(learned), len({noise.seed_of(c) for c in learned})), (noise.N["runs"], noise.N["runs"]))
+        first = noise.first_seeds()  # in the frozen comparison many runs had the same one
+        self.assertEqual((len({first[c] for c in learned}), sum(first[c] == noise.seed_of(c) for c in learned)), (628, 628))
+
+    @unittest.skipUnless(policies(), NEEDS)
+    def test_groups_order_and_processes_do_not_matter(self):
+        pushed = self.row("L2-pushes-8924")  # compared with an undisturbed run, which has noise too
+        rows = [pushed, *map(self.row, self.rows[(self.rows.kind == "p2") & (self.rows.controller == pushed["controller"])].case[:3])]
+        together = pd.DataFrame(noise.drive(rows)[0]).set_index("case")
+        with contextlib.redirect_stdout(io.StringIO()):
+            alone = pd.DataFrame([r for x in same.spread(noise.drive, [[r] for r in reversed(rows)], 2, "alone") for r in x[0]]).set_index("case")
+        self.assertGreater(together.steer_off.min(), 0.0)
+        pd.testing.assert_frame_equal(together, alone.loc[together.index], check_exact=True)
+
+    @unittest.skipUnless(policies(), NEEDS)
+    def test_the_replay_is_the_run_that_was_compared(self):
+        """With the seed of either comparison. With another seed it is another run, and that is noticed."""
+        afterwards, case = program("afterwards"), "L2-pushes-8924"
+        group = next(t for t in same.recorded_tasks(same.recorded_rows()) if any(r["case"] == case for r in t))
+        self.assertNotEqual(group[0]["case"], case)
+        first = pd.DataFrame(same.recorded_task([group[0], self.row(case)])[0])
+        again = pd.DataFrame(noise.drive([self.row(case)])[0])
+        seeds = dict(noise=noise.first_seeds()[case], noise_again=int(again.noise_seed[0]))
+        found = pd.DataFrame(afterwards.look((self.row(case), seeds)))
+        self.assertEqual(list(found.variant), ["original", "all", "noise", "noise_again"])
+        self.assertEqual(afterwards.not_the_same(found, first, again), [])
+        wrong = pd.DataFrame(afterwards.look((self.row(case), {**seeds, "noise": noise.seed_of(case)})))  # as before the review
+        self.assertEqual(afterwards.not_the_same(wrong, first, again), [(case, "noise")])
 
 
 class Phase5aResults(unittest.TestCase):
