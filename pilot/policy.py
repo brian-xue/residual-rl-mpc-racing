@@ -14,6 +14,7 @@ This module needs NumPy and nothing else (docs/inference.md).
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import pathlib
 import sys
@@ -74,7 +75,7 @@ def save(path, layers: list, about: dict) -> pathlib.Path:
 
 
 def is_exported(path) -> bool:
-    """By the content, not the name: the archives of Stable-Baselines3 are zip files too."""
+    """By the content, not the name: the archives of Stable-Baselines3 are zip files too. ``path``: a file, or an open one."""
     try:
         with zipfile.ZipFile(path) as z:
             return "meta.npy" in z.namelist()
@@ -82,13 +83,14 @@ def is_exported(path) -> bool:
         return False
 
 
-def load(path) -> NumpyPolicy:
-    """Every reason not to use a file is a ``CheckpointError``: missing, damaged, changed, or in a format that this code does not know."""
+def load(path, data: bytes | None = None) -> NumpyPolicy:
+    """Every reason not to use a file is a ``CheckpointError``: missing, damaged, changed, or in a format that this code does not know.
+    ``data``: the content of the file, if it has been read already. This reads the file anew each time and keeps nothing."""
     path = pathlib.Path(path)
-    if not path.is_file():
+    if data is None and not path.is_file():
         raise CheckpointError(f"policy file {path} does not exist")
     try:
-        with np.load(path, allow_pickle=False) as f:
+        with np.load(io.BytesIO(path.read_bytes() if data is None else data), allow_pickle=False) as f:
             arrays = {k: f[k] for k in f.files} if hasattr(f, "files") else {}
         meta = json.loads(arrays.pop("meta").tobytes()) if "meta" in arrays else None
     except Exception as e:  # whatever a damaged file leads to

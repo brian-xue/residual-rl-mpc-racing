@@ -66,6 +66,8 @@ There is no fallback. The program stops with an error if
 - `sb3` is asked for with a NumPy file, or `numpy` with an archive of Stable-Baselines3,
 - an archive is given and Stable-Baselines3 is not installed.
 
+**Another file under the same name** is noticed the next time a controller is made. What counts is the content of the file, not its date or size, and the new file goes through all these checks. A controller that already exists keeps the policy it was made with. An unchanged file is read into one model that all controllers share. No control step looks at the file.
+
 ## Export a policy of your own
 
 This needs the full installation. The config is the one whose `residual` block the policy was trained with; without `--config` it is [configs/phase1.yaml](../configs/phase1.yaml).

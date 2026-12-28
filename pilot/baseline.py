@@ -114,7 +114,8 @@ def pair(job, checkpoint=None, mpc_backend=None):
     tk, com = tracks(tname), original()
     name, _, seed = arm.partition(":")
     path = (checkpoint or find(int(seed))) if seed else None
-    ctrl = _C.setdefault(("ctrl", arm, tname, str(path), mpc_backend), make_controller(name, tk.cfg, path, mpc_backend=mpc_backend))  # reused: resets are tested too
+    ctrl = make_controller(name, tk.cfg, path, mpc_backend=mpc_backend)
+    ctrl = _C.setdefault(("ctrl", arm, tname, str(path), id(ctrl.policy.model) if seed else None, mpc_backend), ctrl)  # reused: resets are tested too. Not with another policy in the same file
     pert = PERTURBED if perturbed else {}
     start = standard_starts(tk)[i]
     with Recorder() as obs_new:

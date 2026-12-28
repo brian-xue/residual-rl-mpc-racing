@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import pathlib
@@ -81,26 +82,32 @@ def interface(rc: dict) -> dict:
                                       preview_s=PREVIEW_T, wall_preview_s=WALL_PREVIEW_T, wall_scale_m=WALL_OBS_SCALE, wall_cap_m=WALL_CAP)))
 
 
-def check_compatible(path, rc: dict, backend: str | None = None) -> str:
+def load_compatible(path, rc: dict, backend: str | None = None):
     """Load the policy and compare its input and output sizes with the config's ``residual`` block, and for an exported policy also their meaning.
 
-    Returns who evaluates it: "numpy" for an exported policy, "sb3" for an archive of Stable-Baselines3. The file decides. If ``backend`` asks for the
-    other one, that is an error, and so is everything else that does not fit."""
+    Returns the residual of ``pilot.residual_env.ResidualPolicy`` and who evaluates it: "numpy" for an exported policy, "sb3" for an archive of
+    Stable-Baselines3. The file decides. If ``backend`` asks for the other one, that is an error, and so is everything else that does not fit.
+
+    The file is read once, so what is returned is what was checked, also if another file takes its place at that moment."""
     from . import policy
     from .residual_env import ObsExtras, ResidualPolicy, obs_dim, residual_opts
 
     path = pathlib.Path(path)
     if not path.is_file():
         raise CheckpointError(f"checkpoint {path} does not exist")
-    exported = policy.is_exported(path)
+    try:
+        data = path.read_bytes()
+    except OSError as e:
+        raise CheckpointError(f"cannot read {path}: {e}") from e
+    exported = policy.is_exported(io.BytesIO(data))
     if exported and backend == "sb3":
         raise CheckpointError(f"{path} is an exported policy, but the policy backend is sb3, which needs the Stable-Baselines3 archive it was made from")
     if not exported and backend == "numpy":
-        policy.load(path)  # says why not
-    if not exported and not zipfile.is_zipfile(path):
+        policy.load(path, data)  # says why not
+    if not exported and not zipfile.is_zipfile(io.BytesIO(data)):
         raise CheckpointError(f"checkpoint {path} is not a Stable-Baselines3 .zip archive, and not an exported policy")
     try:
-        model = ResidualPolicy.from_rc(str(path), rc)().model
+        residual = ResidualPolicy.from_rc(str(path), rc)(data)
     except CheckpointError:
         raise
     except ImportError as e:
@@ -110,12 +117,18 @@ def check_compatible(path, rc: dict, backend: str | None = None) -> str:
         raise CheckpointError(f"cannot load {path} as a PPO policy: {e}") from e
     ra = float(rc.get("accel_r_max", 0.0))
     want = (obs_dim(ra, rc.get("obs_wall_clearance", False)) + ObsExtras(residual_opts(rc)).dim,), (2 if ra > 0 else 1,)
+    model = residual.model
     got = tuple(model.observation_space.shape), tuple(model.action_space.shape)
     if got != want:
         raise CheckpointError(f"{path} does not fit this controller: (inputs, outputs) = {got}, expected {want}")
     if exported and (other := {k: (model.meta["interface"].get(k), v) for k, v in interface(rc).items() if model.meta["interface"].get(k) != v}):
         raise CheckpointError(f"{path} does not fit this config: " + ", ".join(f"{k} is {b}, the policy was trained with {a}" for k, (a, b) in other.items()))
-    return "numpy" if exported else "sb3"
+    return residual, "numpy" if exported else "sb3"
+
+
+def check_compatible(path, rc: dict, backend: str | None = None) -> str:
+    """Who evaluates this policy. Every error of ``load_compatible``."""
+    return load_compatible(path, rc, backend)[1]
 
 
 def download(base_url: str, directory=LOCAL, seeds=None):

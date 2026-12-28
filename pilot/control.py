@@ -155,8 +155,7 @@ class SteeringResidualController:
     name = SLIP_RL
 
     def __init__(self, base, checkpoint, cfg: dict, policy_backend: str | None = None):
-        from .checkpoints import check_compatible
-        from .residual_env import ResidualPolicy
+        from .checkpoints import load_compatible
 
         rc = cfg["residual"]
         if rc.get("apply_accel", False):
@@ -165,8 +164,8 @@ class SteeringResidualController:
             raise ValueError("this controller supports the arm R observation and action layout only")
         self.base, self.checkpoint = base, str(checkpoint)
         self.s_max, self.ts = cfg["limits"]["s_max"], cfg["mpc"]["Ts"]
-        self.backends = {**getattr(base, "backends", {}), "policy": check_compatible(checkpoint, rc, backends_of(cfg, policy=policy_backend)["policy"])}
-        self.policy = ResidualPolicy.from_rc(self.checkpoint, rc)()
+        self.policy, who = load_compatible(checkpoint, rc, backends_of(cfg, policy=policy_backend)["policy"])
+        self.backends = {**getattr(base, "backends", {}), "policy": who}
 
     def prepare(self, ref):
         """What can be computed as soon as the track is known: the distances to the walls, if the policy observes them. About 0.1 s for a new track, which

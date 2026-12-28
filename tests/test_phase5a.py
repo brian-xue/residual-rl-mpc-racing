@@ -10,12 +10,15 @@ import contextlib
 import io
 import importlib.util
 import json
+import os
 import pathlib
 import platform
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from unittest import mock
 
@@ -24,7 +27,7 @@ import osqp
 import pandas as pd
 import yaml
 
-from pilot import checkpoints, closedloop, demo, fastmpc, mpc, policy, runner
+from pilot import checkpoints, closedloop, demo, fastmpc, mpc, policy, residual_env, runner
 from pilot.checkpoints import CheckpointError
 from pilot.closedloop import ROOT
 from pilot.control import BACKENDS, ReferenceData, SteeringResidualController, make_controller
@@ -422,6 +425,182 @@ except checkpoints.CheckpointError as e:
         code = "import sys, pilot.policy; print(sorted({m.split('.')[0] for m in sys.modules} - set(sys.stdlib_module_names) - {'pilot', 'numpy', '__main__'}))"
         r = subprocess.run([sys.executable, "-S", "-c", f"import sys; sys.path += {[p for p in sys.path if p]!r}; {code}"], cwd=ROOT, capture_output=True, text=True, check=True)
         self.assertEqual(r.stdout.strip(), "[]")
+
+
+class Phase5aReplacedPolicy(Base):
+    """Another file under the same name is another policy. That is noticed by its content whenever a controller is made, and never looked at in a control step."""
+
+    BACKENDS = ("numpy", "sb3") if policies() else ("numpy",)  # .github/workflows/checks.yml runs both
+
+    def setUp(self):
+        super().setUp()
+        self.file, self.cfg = self.folder() / "policy", load_config()
+        self.x = np.random.default_rng(0).normal(size=38).astype(np.float32)
+        self.enterContext(mock.patch.dict(residual_env._MODELS))  # what these tests leave there is gone afterwards
+        self.enterContext(mock.patch.dict(residual_env._READ))
+
+    def released(self, seed, backend) -> bytes:
+        return checkpoints.find(seed, backend=backend).read_bytes()
+
+    def put(self, data: bytes):
+        """Into the same file, with the date it had: only the content can tell."""
+        old = self.file.stat() if self.file.exists() else None
+        with open(self.file, "r+b" if old else "wb") as f:
+            f.write(data)
+            f.truncate()
+        if old:
+            os.utime(self.file, ns=(old.st_atime_ns, old.st_mtime_ns))
+            self.assertEqual((self.file.stat().st_ino, self.file.stat().st_mtime_ns), (old.st_ino, old.st_mtime_ns))
+
+    def controller(self, **k):
+        return make_controller("slip-rl", self.cfg, self.file, **k)
+
+    def lap(self):
+        """What ``run_lap`` of the experiments gets for a lap."""
+        return residual_env.ResidualPolicy.from_rc(str(self.file), self.cfg["residual"])()
+
+    def assertSays(self, model, seed, backend):
+        """``model`` answers as the released policy, read by itself."""
+        want = residual_env.load_model(checkpoints.find(seed, backend=backend)).predict(self.x, deterministic=True)[0]
+        np.testing.assert_array_equal(model.predict(self.x, deterministic=True)[0], want)
+
+    def test_another_seed_under_the_same_name(self):
+        for backend in self.BACKENDS:
+            with self.subTest(backend=backend):
+                self.put(self.released(0, backend))
+                old = self.controller()
+                self.assertSays(old.policy.model, 0, backend)
+                self.put(self.released(2, backend))
+                for new in (self.controller().policy, self.lap()):
+                    self.assertSays(new.model, 2, backend)
+                self.assertSays(old.policy.model, 0, backend)  # a controller keeps the policy that it was made with
+                other = self.file.with_name("other")
+                other.write_bytes(self.released(1, backend))
+                other.replace(self.file)
+                self.assertSays(self.lap().model, 1, backend)
+        self.assertEqual(len({len(self.released(s, "numpy")) for s in SEEDS}), 1)  # so the size says nothing either
+
+    def test_one_backend_after_the_other(self):
+        for backend in (*self.BACKENDS, *self.BACKENDS):
+            self.put(self.released(2, backend))
+            self.assertEqual(self.controller().backends["policy"], backend)
+        self.put(self.released(2, "numpy"))
+        with self.assertRaisesRegex(CheckpointError, "is an exported policy, but"):
+            self.controller(policy_backend="sb3")
+
+    def test_a_damaged_file(self):
+        """An error every time it is asked for, and the old policy is not used in its place."""
+        for backend in self.BACKENDS:
+            good = self.released(2, backend)
+            flipped = bytearray(good)
+            flipped[len(good) // 2] ^= 1
+            for what, bad in (("one bit", bytes(flipped)), ("cut off", good[:-3000]), ("text", b"not a policy"), ("empty", b"")):
+                with self.subTest(backend=backend, damage=what):
+                    self.put(good)
+                    self.controller()
+                    self.put(bad)
+                    for _ in range(2):
+                        with self.assertRaises(CheckpointError):
+                            self.controller()
+                        with self.assertRaises(Exception):
+                            self.lap()
+                    self.put(good)
+                    self.assertSays(self.controller().policy.model, 2, backend)
+        self.file.unlink()
+        with self.assertRaisesRegex(CheckpointError, "does not exist"):
+            self.controller()
+        with self.assertRaises(FileNotFoundError):
+            self.lap()
+
+    def test_a_policy_that_does_not_fit(self):
+        p, out = policy.load(checkpoints.find(2, backend="numpy")), self.folder()
+        layers, about = [*p.hidden, p.last], {k: v for k, v in p.meta.items() if k not in ("format", "version", "network", "sha256")}
+        policy.save(out / "small.npz", [(layers[0][0][:, :30], layers[0][1]), *layers[1:]], about)
+        policy.save(out / "other_scale.npz", layers, {**about, "interface": {**about["interface"], "r_max": 0.3}})
+        cases = [("numpy", (out / "small.npz").read_bytes(), "inputs, outputs"), ("numpy", (out / "other_scale.npz").read_bytes(), "r_max is 0.2, the policy was trained with 0.3")]
+        if "sb3" in self.BACKENDS:
+            import gymnasium
+            from stable_baselines3 import PPO
+
+            class Env(gymnasium.Env):
+                observation_space, action_space = gymnasium.spaces.Box(-5, 5, (30,), np.float32), gymnasium.spaces.Box(-1, 1, (2,), np.float32)
+
+            PPO("MlpPolicy", Env(), device="cpu").save(out / "small.zip")
+            cases.append(("sb3", (out / "small.zip").read_bytes(), "inputs, outputs"))
+        for backend, bad, why in cases:
+            with self.subTest(backend=backend, why=why):
+                self.put(self.released(2, backend))
+                self.controller()
+                self.put(bad)
+                for _ in range(2):
+                    with self.assertRaisesRegex(CheckpointError, why):
+                        self.controller()
+
+    def test_an_unchanged_file_is_read_into_one_model(self):
+        for backend in self.BACKENDS:
+            self.put(self.released(2, backend))
+            with self.subTest(backend=backend), mock.patch.object(residual_env, "load_model", wraps=residual_env.load_model) as load:
+                model = self.controller().policy.model
+                for change in (lambda: None, lambda: os.utime(self.file), lambda: self.put(self.released(2, backend)), lambda: self.file.unlink() or self.put(self.released(2, backend))):  # noqa: B023
+                    change()  # new dates, written again, a new file: the same content
+                    self.assertIs(self.controller().policy.model, model)
+                    self.assertIs(self.lap().model, model)
+                self.assertEqual(load.call_count, 1)
+
+    def test_no_file_and_no_hash_in_a_control_step(self):
+        """Nor at the start of a lap: a controller drives on when its file is gone."""
+        self.put(self.released(2, "numpy"))
+        c = self.controller()
+        track = bench.tracks_of(["Spielberg pushes"], KERNEL)["Spielberg"]
+        want = runner.run(track, c, 8.0, 0.8, 0.0, duration=1.0).log
+        self.file.unlink()
+        with mock.patch.object(residual_env, "model_in", side_effect=AssertionError), mock.patch.object(residual_env.hashlib, "sha256", side_effect=AssertionError):
+            log = runner.run(track, c, 8.0, 0.8, 0.0, duration=1.0).log
+        self.assertEqual(len(log), 20)
+        np.testing.assert_array_equal(log.delta_cmd, want.delta_cmd)
+
+    def test_what_was_checked_drives(self):
+        """Even if the file is replaced while it is being checked."""
+        self.put(self.released(0, "numpy"))
+        real = checkpoints.interface
+        with mock.patch.object(checkpoints, "interface", lambda rc: self.put(self.released(2, "numpy")) or real(rc)):
+            c = self.controller()
+        self.assertSays(c.policy.model, 0, "numpy")
+        self.assertSays(self.controller().policy.model, 2, "numpy")
+
+    def test_several_threads(self):
+        """As in the console: one reads the file, the others wait for it."""
+        self.put(self.released(2, "numpy"))
+        real = residual_env.load_model
+        with mock.patch.object(residual_env, "load_model", side_effect=lambda *a: time.sleep(0.05) or real(*a)) as load, ThreadPoolExecutor(8) as pool:
+            models = [f.result() for f in [pool.submit(residual_env.model_in, str(self.file)) for _ in range(8)]]
+        self.assertEqual((load.call_count, len(set(map(id, models)))), (1, 1))
+
+    def test_the_baseline_check(self):
+        """It keeps its controllers, to test their resets, but not when their policy has been replaced."""
+        from pilot import baseline
+
+        class Enough(Exception):
+            pass
+
+        drove = []
+        with mock.patch.object(baseline, "run", lambda track, c, *a, **k: drove.append(c) or (_ for _ in ()).throw(Enough)), mock.patch.dict(baseline._C):
+            for seed in (0, 2, 2):
+                self.put(self.released(seed, "numpy"))
+                with self.assertRaises(Enough):
+                    baseline.pair(("Spielberg", "slip-rl:2", (8.0, 0.8, 0), False), checkpoint=self.file)
+                self.assertSays(drove[-1].policy.model, seed, "numpy")
+        self.assertIs(drove[1], drove[2])
+
+    def test_programs_of_the_performance_baseline(self):
+        """They put a model of their own in the place of the one that was read. It is used until the file has other content."""
+        self.put(self.released(2, "numpy"))
+        for known in (False, True):  # before anybody has read the file (cold.py), and after (bench.py)
+            residual_env._MODELS[str(self.file)] = own = policy.NumpyPolicy([*(p := policy.load(self.file)).hidden, p.last], p.meta)
+            with self.subTest(known=known):
+                self.assertIs(self.controller().policy.model, own)
+        self.put(self.released(1, "numpy"))
+        self.assertSays(self.controller().policy.model, 1, "numpy")
 
 
 class Phase5aResults(unittest.TestCase):
