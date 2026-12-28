@@ -34,6 +34,7 @@ flowchart LR
 | Track geometry | [geometry.py](../pilot/geometry.py) |
 | Reference line and speed plan | [reference.py](../pilot/reference.py), `Track` in [closedloop.py](../pilot/closedloop.py) |
 | Controller decisions | [control.py](../pilot/control.py) |
+| The MPC: the frozen code, and the same MPC computed faster | [mpc.py](../pilot/mpc.py), [fastmpc.py](../pilot/fastmpc.py). See [Backends](#backends) |
 | Actuators: angle and rate limits, delay | `SteeringServo` in [sim.py](../pilot/sim.py) |
 | Stepping and validity checks | `LapSim` in [closedloop.py](../pilot/closedloop.py) |
 | One lap, start positions, metrics | [runner.py](../pilot/runner.py) |
@@ -41,7 +42,7 @@ flowchart LR
 | Recording, drawing | [telemetry.py](../pilot/telemetry.py), [replay.py](../pilot/replay.py) |
 | Baseline checks | [baseline.py](../pilot/baseline.py) |
 | Phase II [benchmark](phase2_benchmark.md): scenarios and gate timing, scores and selection rules, policy-input and sector diagnostics, generated lines | [bench.py](../pilot/bench.py), [score.py](../pilot/score.py), [diagnostics.py](../pilot/diagnostics.py), [line.py](../pilot/line.py) |
-| Phase II experiments: [pushes while driving](phase2_step15.md), [speed plans that know the friction](phase2_step2a0.md), [a line with more room](phase2_step2b0.md), [three lines at four top speeds](phase2_step2b1.md), [recovery after a push](phase2_step2c0.md) (diagnostics only), [steering planned anew while the car skids](phase2_step2c1.md) (an experiment, no recommended controller uses it), [the final evaluation](phase2_step5.md) and the selected configuration as a file | [disturb.py](../pilot/disturb.py), [oracle.py](../pilot/oracle.py), [room.py](../pilot/room.py), [families.py](../pilot/families.py) and [fastmpc.py](../pilot/fastmpc.py), [recover.py](../pilot/recover.py), [replan.py](../pilot/replan.py), [final.py](../pilot/final.py) |
+| Phase II experiments: [pushes while driving](phase2_step15.md), [speed plans that know the friction](phase2_step2a0.md), [a line with more room](phase2_step2b0.md), [three lines at four top speeds](phase2_step2b1.md), [recovery after a push](phase2_step2c0.md) (diagnostics only), [steering planned anew while the car skids](phase2_step2c1.md) (an experiment, no recommended controller uses it), [the final evaluation](phase2_step5.md) and the selected configuration as a file | [disturb.py](../pilot/disturb.py), [oracle.py](../pilot/oracle.py), [room.py](../pilot/room.py), [families.py](../pilot/families.py), [recover.py](../pilot/recover.py), [replan.py](../pilot/replan.py), [final.py](../pilot/final.py) |
 | Phase III: a run that can be stepped, looked into, pushed, branched and saved with its branches, without a screen; the [debugging console](console.md) that shows it | [session/](../pilot/session/), [console/](../pilot/console/) |
 | Phase IV-A: [saved runs driven again with another residual from one moment on](phase4a.md). A study made with the session, so it is the one file here that knows it, and nothing in `pilot/` depends on it. [Phase IV-B](phase4b.md) uses it from [results/phase4b/](../results/phase4b/run.py) | [counterfactual.py](../pilot/counterfactual.py) |
 
@@ -77,6 +78,29 @@ track = Track(load_config(track="Austin"))
 result = run(track, MyController(), mu_scale=0.8, start_s=standard_starts(track)[0])
 print(result.metrics["outcome"], result.metrics["lap_time"])
 ```
+
+## Backends
+
+Two programs can compute the MPC. They give the same commands to the last bit, so the choice changes how long a step takes and nothing else.
+
+| Part | Name | Code |
+| --- | --- | --- |
+| `mpc` | `fast`, the default | `FastSlipMPC` in [fastmpc.py](../pilot/fastmpc.py). What it does not cover, the experiments with a friction ellipse or a speed scale, it hands to the frozen code |
+| | `reference` | `SlipMPC` in [mpc.py](../pilot/mpc.py), frozen. The policies were trained with it, and the checks compare with it |
+
+The caller chooses, or the config, or the command line with `--mpc-backend`:
+
+```python
+controller = make_controller("slip-mpc", cfg, mpc_backend="reference")
+```
+
+```yaml
+backends: {mpc: reference}
+```
+
+What the caller says counts first, then the config, then the default. An unknown name is an error. `controller.backends` says what was chosen, and so do the table and the saved laps of `pilot.demo`.
+
+`LapSim` without a controller, the original experiment and the training always use the frozen code. `fastmpc.enable()` remains only because the programs of finished studies call it; it sets the default of one process.
 
 ## Design decisions
 

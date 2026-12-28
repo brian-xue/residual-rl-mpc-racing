@@ -60,6 +60,7 @@ uv run python -m pilot.compare --track Austin --controllers slip-mpc slip-rl --m
 | `--start 1`, `2`, `3` or `--start-s METERS` | one of the standard start positions, or any other |
 | `--seed` or `--checkpoint FILE` | Phase I policy 0, 1 or 2 (default 2), or any compatible policy file |
 | `--config` | default [configs/phase1.yaml](../configs/phase1.yaml). Copy it to try other settings |
+| `--mpc-backend fast` or `reference` | [which code computes the MPC](architecture.md#backends). The lap is the same to the last bit, `reference` takes longer |
 | `--telemetry`, `--replay`, `--out` | save the lap, save an animation, and where (default `runs/`, git-ignored) |
 
 With the default `--a-lat 8` a finished lap is reported as **not qualifying**. That is the rule of the experiments: a qualifying lap may be at most 5% slower than the *requested* plan, and the cap makes the driven plan about 11% slower than that on Austin. *Safe* is the relevant line then.
@@ -135,6 +136,8 @@ uv run python -m pilot.baseline check --full
 | `check` | 8 laps on Austin, driven by the packaged code and by the original [common.py](../results/analysis/generalization/common.py) | about 25 s |
 | `check --full` | 352 laps: four tracks, seven conditions, three starts, all policies, plus disturbed starts | about 5 min on 8 cores |
 
+The packaged code computes the MPC with the backend `fast`, the original with the frozen code. `--mpc-backend reference` gives both the frozen code.
+
 The two programs must agree **exactly**: start state, speed plan, policy inputs, commands, every logged state, outcome and errors. The checks also compare with saved laps. Those were made on one Mac; on other hardware or library versions small differences are likely there, and `--tolerance` sets what is accepted. Without the policy files, `check` skips those controllers and says so, and the unit tests use an untrained stand-in.
 
 **Skipped is not passed.** Ten unit tests need the real policy files. Without them they are skipped, and `tests/run.py` lists each of them with the reason at the end. `--no-skips` makes a skipped test a failure. With the files in place, this drives the [failures and branches of Phase III](console.md#a-first-tour) with the real policies (about 75 s):
@@ -161,7 +164,13 @@ It finishes in about 56.0 s, against 60.3 s with [configs/phase1.yaml](../config
 
 ## Repeat the final evaluation of Phase II
 
-The [protocol](phase2_step5.md#protocol), the lines, the starts and the disturbances are saved with checksums, and the program refuses to run if one of the frozen files has changed. It needs [the policy](#get-the-policy) and the maps of twelve tracks.
+The [protocol](phase2_step5.md#protocol), the lines, the starts and the disturbances are saved with checksums, and the program refuses to run if one of the frozen files has changed. That is the case since [Phase V-A](phase5a.md), which changed how controllers are made. So take the code that the study ran, in a folder of its own. The same goes for the other steps of Phase II and for Phase IV:
+
+```bash
+git worktree add ../racing-phase2 06e2e68
+```
+
+The commands below belong into that folder. They need [the policy](#get-the-policy) and the maps of twelve tracks.
 
 ```bash
 uv run python -m pilot.final check

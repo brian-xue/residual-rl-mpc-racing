@@ -20,7 +20,7 @@ import yaml
 from pilot import baseline, checkpoints, demo, residual_env, telemetry
 from pilot.checkpoints import CheckpointError
 from pilot.closedloop import LapSim, Scenario
-from pilot.control import Command, Observation, ReferenceData, SteeringResidualController, make_controller
+from pilot.control import BACKENDS, Command, Observation, ReferenceData, SteeringResidualController, make_controller
 from pilot.runner import CONFIG, load_config, run, standard_starts
 
 SIGNALS = ["t", "x", "y", "yaw", "v", "delta", "slip", "yaw_rate", "delta_cmd", "accel_cmd", "delta_res", "a_res"]
@@ -81,9 +81,11 @@ class Phase1(unittest.TestCase):
         self.assertEqual((ours["speed_plan"]["v_cap"], ours["speed_plan"]["a_lat_cap"]), (8.4, 4.93906))
 
     def test_slip_mpc_equals_original(self):
-        for job in baseline.jobs(False, ("slip-mpc",)):
-            row, d = baseline.pair(job)
-            self.assertEqual({k: v for k, v in d.items() if v}, {}, row)
+        """With both backends of the MPC. The original experiment has the frozen code."""
+        for backend in BACKENDS["mpc"]:
+            for job in baseline.jobs(False, ("slip-mpc",)):
+                row, d = baseline.pair(job, mpc_backend=backend)
+                self.assertEqual({k: v for k, v in d.items() if v}, {}, (backend, row))
 
     @unittest.skipUnless(have_policies(), "policy files missing")
     def test_steering_residual_equals_original(self):
@@ -109,7 +111,7 @@ class Phase1(unittest.TestCase):
     def test_comparison_notices_a_change(self):
         cfg = load_config(track="Austin")
         cfg["mpc"]["q_y"] *= 1.001
-        with mock.patch.dict(baseline._C, {("ctrl", "slip-mpc", "Austin", "None"): make_controller("slip-mpc", cfg)}):
+        with mock.patch.dict(baseline._C, {("ctrl", "slip-mpc", "Austin", "None", None): make_controller("slip-mpc", cfg)}):
             _, d = baseline.pair(("Austin", "slip-mpc", (8.0, 0.6, 0), False))
         self.assertGreater(d["steering command"], 0)
         self.assertGreater(d["trajectory"], 0)

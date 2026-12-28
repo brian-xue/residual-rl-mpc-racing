@@ -70,7 +70,7 @@ class PerformanceMarks(unittest.TestCase):
         """Three seconds with moderate pushes, without and with marks."""
         name, sc = "Spielberg pushes", bench.scenarios()["Spielberg pushes"]
         fastmpc.enable(bench.C["controllers"][controller][1])
-        self.addCleanup(fastmpc.enable, False)
+        self.addCleanup(fastmpc.enable, None)
         track = bench.tracks_of([name], kernel)[sc["track"]]
         c = bench.controller_of(controller, track.cfg)
         m = marks.Marks(tier)
@@ -112,6 +112,7 @@ class PerformanceMarks(unittest.TestCase):
     def test_one_linear_system_gives_the_command(self):
         """What the report says about the QP, on four seconds with a push: without limits where none matters, otherwise with those that hold."""
         before = {k: getattr(marks.osqp.OSQP, k) for k in ("setup", "update", "solve")}
+        self.addCleanup(fastmpc.enable, None)
         t = afterwards.drive("fast", ["Silverstone pushes"], duration=4.0)
         self.assertEqual({k: getattr(marks.osqp.OSQP, k) for k in before}, before)
         t = t[t.step > 0]
