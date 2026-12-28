@@ -305,6 +305,19 @@ class ResidualRacingEnv(gym.Env):
 _MODELS: dict = {}
 
 
+def load_model(path):
+    """What evaluates the network in ``path``, with the ``predict`` of Stable-Baselines3: that, or ``pilot.policy`` for an exported policy."""
+    from . import policy
+
+    if policy.is_exported(path):
+        return policy.load(path)
+    import torch
+    from stable_baselines3 import PPO
+
+    torch.set_num_threads(1)
+    return PPO.load(path, device="cpu")
+
+
 class ResidualPolicy:
     """Picklable residual factory for ``run_lap(..., residual=ResidualPolicy(path, r_max[, ra_max]))``.
     Calling it returns a per-lap callable ``g(sim)`` (deterministic policy mean) that returns delta_res, or
@@ -327,11 +340,7 @@ class ResidualPolicy:
 class _LapResidual:
     def __init__(self, path, r_max, ra_max=0.0, wall_obs=False, opts=None):
         if path not in _MODELS:
-            import torch
-            from stable_baselines3 import PPO
-
-            torch.set_num_threads(1)
-            _MODELS[path] = PPO.load(path, device="cpu")
+            _MODELS[path] = load_model(path)
         self.model, self.r_max, self.ra_max, self.wall_obs = _MODELS[path], r_max, ra_max, wall_obs
         self.opts = opts or residual_opts({})
         self.extras = ObsExtras(self.opts)

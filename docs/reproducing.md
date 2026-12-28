@@ -18,6 +18,8 @@ uv sync
 
 With Homebrew's rustup, put it on the path first: `export PATH="/opt/homebrew/opt/rustup/bin:$PATH"`. If you installed without Rust, add `--no-group rust` to every `uv run` as well, or `uv` will try to build it. A config with `kernel: rust` then prints a warning and uses the Python loop.
 
+**Only driving, no training:** `uv sync --no-group train` leaves out PyTorch and Stable-Baselines3. The policy is then evaluated in NumPy: [Driving without PyTorch](inference.md).
+
 Gym-Khana downloads a track map the first time it is used, into `~/.gymkhana/maps/`.
 
 ## What is in the repository and what is not
@@ -26,6 +28,7 @@ Gym-Khana downloads a track map the first time it is used, into `~/.gymkhana/map
 | --- | --- | --- |
 | Source, configs, result tables, reports | yes | – |
 | Checkpoints of the early policies (`results/residual`, `results/ff_residual`, `results_st_pacejka/{residual,residual_dual,residual_dual_wall}`) | yes, one each | – |
+| The same three policies as NumPy files, `policies/` | yes | [Driving without PyTorch](inference.md) |
 | **Arm R checkpoints: the recommended steering residual** | no | release [`v1.0.0`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0); see [get the policy](#get-the-policy) |
 | Checkpoints of the multi-seed, multi-track, history and capped-plan runs | no | retrain with the script named in each report |
 | Lap GIFs | no | release [`results-v1`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/results-v1); early controllers only. [`v1.0.0`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0) has the current one |
@@ -59,6 +62,7 @@ uv run python -m pilot.compare --track Austin --controllers slip-mpc slip-rl --m
 | `--a-lat` | requested cornering level of the speed plan [m/s²], default 8. The config caps it at 4.94, so only lower values change the lap |
 | `--start 1`, `2`, `3` or `--start-s METERS` | one of the standard start positions, or any other |
 | `--seed` or `--checkpoint FILE` | Phase I policy 0, 1 or 2 (default 2), or any compatible policy file |
+| `--policy-backend sb3` or `numpy` | [who evaluates the policy](architecture.md#backends). `numpy` uses the exported files in [policies/](../policies/), which need no download |
 | `--config` | default [configs/phase1.yaml](../configs/phase1.yaml). Copy it to try other settings |
 | `--mpc-backend fast` or `reference` | [which code computes the MPC](architecture.md#backends). The lap is the same to the last bit, `reference` takes longer |
 | `--telemetry`, `--replay`, `--out` | save the lap, save an animation, and where (default `runs/`, git-ignored) |
@@ -96,6 +100,7 @@ uv run python -m pilot.checkpoints
 ```
 
 - **You already have the files:** put them in `checkpoints/` as `arm-r-seed0.zip`, `arm-r-seed1.zip`, `arm-r-seed2.zip`, or point to them with `--checkpoint-dir` or `--checkpoint`. Policies chosen by seed must match their checksum.
+- **You only want to drive:** the same three policies are in the repository as [NumPy files](inference.md). Add `--policy-backend numpy`.
 - **You want your own:** [retrain](#retrain-arm-r). A retrained policy will not match the checksums; pass it with `--checkpoint`.
 
 If a policy is missing or does not fit, the commands stop with an error. They never fall back to another controller. Policy files contain pickled Python objects, so load only files you trust.

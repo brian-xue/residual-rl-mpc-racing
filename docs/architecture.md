@@ -38,7 +38,7 @@ flowchart LR
 | Actuators: angle and rate limits, delay | `SteeringServo` in [sim.py](../pilot/sim.py) |
 | Stepping and validity checks | `LapSim` in [closedloop.py](../pilot/closedloop.py) |
 | One lap, start positions, metrics | [runner.py](../pilot/runner.py) |
-| Policy files | [checkpoints.py](../pilot/checkpoints.py) |
+| Policy files, and a policy evaluated without PyTorch | [checkpoints.py](../pilot/checkpoints.py), [policy.py](../pilot/policy.py), [export_policy.py](../pilot/export_policy.py) |
 | Recording, drawing | [telemetry.py](../pilot/telemetry.py), [replay.py](../pilot/replay.py) |
 | Baseline checks | [baseline.py](../pilot/baseline.py) |
 | Phase II [benchmark](phase2_benchmark.md): scenarios and gate timing, scores and selection rules, policy-input and sector diagnostics, generated lines | [bench.py](../pilot/bench.py), [score.py](../pilot/score.py), [diagnostics.py](../pilot/diagnostics.py), [line.py](../pilot/line.py) |
@@ -83,24 +83,26 @@ print(result.metrics["outcome"], result.metrics["lap_time"])
 
 ## Backends
 
-Two programs can compute the MPC. They give the same commands to the last bit, so the choice changes how long a step takes and nothing else.
+Two parts of the controllers can be computed by two programs each. For the MPC both give the same commands to the last bit, so the choice changes how long a step takes and nothing else.
 
 | Part | Name | Code |
 | --- | --- | --- |
 | `mpc` | `fast`, the default | `FastSlipMPC` in [fastmpc.py](../pilot/fastmpc.py). What it does not cover, the experiments with a friction ellipse or a speed scale, it hands to the frozen code |
 | | `reference` | `SlipMPC` in [mpc.py](../pilot/mpc.py), frozen. The policies were trained with it, and the checks compare with it |
+| `policy` | `sb3`, the default | Stable-Baselines3 with the released archive. The reference |
+| | `numpy` | [policy.py](../pilot/policy.py) with the exported file in [policies/](../policies/). Needs no PyTorch ([guide](inference.md)). The same up to rounding, about 1e-7 of the full residual |
 
-The caller chooses, or the config, or the command line with `--mpc-backend`:
+The caller chooses, or the config, or the command line with `--mpc-backend` and `--policy-backend`:
 
 ```python
-controller = make_controller("slip-mpc", cfg, mpc_backend="reference")
+controller = make_controller("slip-rl", cfg, find(2, backend="numpy"), mpc_backend="reference")
 ```
 
 ```yaml
-backends: {mpc: reference}
+backends: {mpc: reference, policy: numpy}
 ```
 
-What the caller says counts first, then the config, then the default. An unknown name is an error. `controller.backends` says what was chosen, and so do the table and the saved laps of `pilot.demo`.
+What the caller says counts first, then the config, then the default. The file must fit: a policy file for the other backend is an error, and so is an unknown name. `controller.backends` says what was chosen, and so do the table and the saved laps of `pilot.demo`.
 
 `LapSim` without a controller, the original experiment and the training always use the frozen code. `fastmpc.enable()` remains only because the programs of finished studies call it; it sets the default of one process.
 

@@ -2,13 +2,17 @@
 
     uv run python tests/run.py -k phase5a
 
-No test looks at how long something takes: that depends on the computer. Those with the released policies are skipped without the files.
+No test looks at how long something takes: that depends on the computer. Those that compare with Stable-Baselines3 are skipped where it or the released
+archives are missing. The exported policies are in the repository, so everything else runs everywhere.
 """
 
 import contextlib
 import io
+import importlib.util
 import json
 import pathlib
+import platform
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -20,7 +24,7 @@ import osqp
 import pandas as pd
 import yaml
 
-from pilot import checkpoints, closedloop, demo, fastmpc, mpc, runner
+from pilot import checkpoints, closedloop, demo, fastmpc, mpc, policy, runner
 from pilot.checkpoints import CheckpointError
 from pilot.closedloop import ROOT
 from pilot.control import BACKENDS, ReferenceData, SteeringResidualController, make_controller
@@ -31,14 +35,19 @@ sys.path.insert(0, str(ROOT / "results/performance"))
 import bench  # noqa: E402, the laps of the performance baseline
 
 KERNEL = "rust" if rust_available() else "python"
+SEEDS = (0, 1, 2)
+NEEDS = "needs Stable-Baselines3 and the released archives"
+# Where FastSlipMPC and SlipMPC were compared: there every bit must agree. Another linear algebra library may round differently in one of them
+ROUNDING = 0.0 if (platform.system(), platform.machine()) == ("Darwin", "arm64") else 1e-6
 
 
 def policies() -> bool:
+    """Can Stable-Baselines3 evaluate the released policies here? The exported ones are in the repository."""
     try:
         checkpoints.find(2)
     except CheckpointError:
         return False
-    return True
+    return importlib.util.find_spec("stable_baselines3") is not None
 
 
 class Base(unittest.TestCase):
@@ -59,9 +68,16 @@ class Base(unittest.TestCase):
 
     def assertSameLap(self, a, b, **about):
         with self.subTest(**about):
-            pd.testing.assert_frame_equal(a[0], b[0], check_exact=True)
-            self.assertEqual(a[1:], b[1:])
             self.assertGreater(len(a[0]), 20)
+            if not ROUNDING:
+                pd.testing.assert_frame_equal(a[0], b[0], check_exact=True)
+                self.assertEqual(a[1:], b[1:])
+                return
+            off = np.nanmax(np.abs(a[0].to_numpy(float) - b[0].to_numpy(float)))
+            print(f"largest difference in the log {off:.1e}", about, end=" ")
+            self.assertEqual(list(a[0].shape), list(b[0].shape))
+            self.assertLessEqual(off, ROUNDING)
+            self.assertEqual([a[2][k] for k in ("outcome", "safe", "solver_failures")], [b[2][k] for k in ("outcome", "safe", "solver_failures")])
 
 
 class Phase5aMpc(Base):
@@ -101,11 +117,10 @@ class Phase5aMpc(Base):
             a, b = (self.lap(scenario, lambda cfg: make_controller("slip-mpc", cfg, mpc_backend=x), 12.0, laps=2) for x in ("reference", "fast"))  # noqa: B023
             self.assertSameLap(a, b, scenario=scenario)
 
-    @unittest.skipUnless(policies(), "the released policies are not here")
     def test_the_same_lap_with_the_residual(self):
-        for seed in (0, 1, 2):
-            a, b = (self.lap("Spielberg pushes", lambda cfg: make_controller("slip-rl", cfg, checkpoints.find(seed), mpc_backend=x), 10.0) for x in ("reference", "fast"))  # noqa: B023
-            self.assertSameLap(a, b, seed=seed)
+        for seed, who in [*((s, "numpy") for s in SEEDS), *([(2, "sb3")] if policies() else [])]:
+            a, b = (self.lap("Spielberg pushes", lambda cfg: make_controller("slip-rl", cfg, checkpoints.find(seed, backend=who), mpc_backend=x), 10.0) for x in ("reference", "fast"))  # noqa: B023
+            self.assertSameLap(a, b, seed=seed, policy=who)
 
     def test_a_failed_solve_has_the_same_consequences(self):
         """Every ninth time OSQP gives up, in three ways. Both repeat their last command and start the next solve without the last prediction."""
@@ -144,7 +159,7 @@ class Phase5aMpc(Base):
             self.assertEqual(json.loads(meta.read_text())["backends"], {"mpc": want})
             saved.append(pd.read_csv(next((out / str(i)).glob("*.csv.gz")), float_precision="round_trip").drop(columns=["solve_ms", "act_ms"], errors="ignore"))
         for x in saved[1:]:
-            pd.testing.assert_frame_equal(saved[0], x, check_exact=True)
+            pd.testing.assert_frame_equal(saved[0], x, **(dict(rtol=0, atol=ROUNDING) if ROUNDING else dict(check_exact=True)))
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             demo.main(["--mpc-backend", "rust"])
         self.assertEqual(BACKENDS["mpc"][0], "fast")
@@ -163,7 +178,7 @@ class Phase5aWalls(Base):
         return track, calls
 
     def controller(self, cfg, **k):
-        return make_controller("slip-rl", cfg, checkpoints.find(2), **k)
+        return make_controller("slip-rl", cfg, checkpoints.find(2, backend="numpy"), **k)
 
     def drive(self, track, c, calls):
         """A second on ``track``: the log, and how often walls were searched for before the first step and in all."""
@@ -172,7 +187,6 @@ class Phase5aWalls(Base):
             r = runner.run(track, c, 8.0, 0.8, 0.0, duration=1.0)
         return r.log.drop(columns=["solve_ms", "act_ms"]), before[0], len(calls)
 
-    @unittest.skipUnless(policies(), "the released policies are not here")
     def test_before_the_first_step_and_once_per_track(self):
         track, calls = self.new_track()
         c = self.controller(track.cfg)
@@ -181,7 +195,6 @@ class Phase5aWalls(Base):
         self.assertEqual(self.drive(track, c, calls)[1:], (2, 2))  # the next lap
         self.assertEqual(self.drive(track, self.controller(track.cfg), calls)[1:], (2, 2))  # and another controller
 
-    @unittest.skipUnless(policies(), "the released policies are not here")
     def test_who_loads_ahead_can_ask_for_it(self):
         track, calls = self.new_track()
         c = self.controller(track.cfg)
@@ -189,7 +202,6 @@ class Phase5aWalls(Base):
         self.assertEqual(len(calls), 2)
         self.assertEqual(self.drive(track, c, calls)[1:], (2, 2))
 
-    @unittest.skipUnless(policies(), "the released policies are not here")
     def test_the_numbers_and_the_laps_are_the_same(self):
         """Against a controller that computes them in its first step, as before Phase V-A."""
         tables, laps = [], []
@@ -216,6 +228,200 @@ class Phase5aWalls(Base):
             c.policy = SimpleNamespace(wall_obs=walls)
             c.prepare(ReferenceData(track.ref, None, None, track.wall_side_clearance))
             self.assertEqual(len(calls), 2 * walls)
+
+
+class Phase5aPolicy(Base):
+    """The exported policies against Stable-Baselines3, and every reason not to use a file."""
+
+    def make(self, seed=2, **k):
+        return lambda cfg: make_controller("slip-rl", cfg, checkpoints.find(seed, backend="numpy"), **k)
+
+    def test_recorded_answers(self):
+        """Works without Stable-Baselines3: its answers to observations from driving are in the repository."""
+        for seed, n, off in policy.check():
+            with self.subTest(seed=seed):
+                self.assertGreater(n, 200)
+                self.assertLessEqual(off, policy.TOLERANCE)
+
+    def test_the_files_say_what_they_are(self):
+        original, exported = checkpoints.manifest(), checkpoints.manifest("numpy")
+        self.assertEqual([e["seed"] for e in exported["checkpoints"]], list(SEEDS))
+        self.assertEqual(exported["default_seed"], original["default_seed"])
+        for e, o in zip(exported["checkpoints"], original["checkpoints"]):
+            path = checkpoints.find(e["seed"], backend="numpy")  # compares the SHA-256
+            meta = policy.load(path).meta
+            self.assertEqual((e["source_sha256"], e["source_asset"], e["size_bytes"]), (o["sha256"], o["asset"], path.stat().st_size))
+            self.assertEqual(meta["source"], dict(file=o["asset"], sha256=o["sha256"], format="Stable-Baselines3 PPO", training_steps=o["training_steps"], seed=o["seed"]))
+            self.assertEqual(meta["network"], dict(sizes=[38, 128, 128, 2], activation="tanh", outputs="clipped to -1..1", dtype="float32"))
+            self.assertEqual(meta["interface"], checkpoints.interface(load_config()["residual"]))
+            self.assertEqual((len(meta["observation"]["inputs"]), len(meta["action"]["outputs"])), (38, 2))
+            self.assertEqual(checkpoints.identify(path), dict(file=e["asset"], sha256=e["sha256"], phase1_seed=e["seed"], exported_from=o["sha256"]))
+
+    @unittest.skipUnless(policies(), NEEDS)
+    def test_exporting_again_gives_the_same_bytes(self):
+        from pilot import export_policy
+
+        for e in checkpoints.manifest("numpy")["checkpoints"]:
+            out = self.folder()
+            (out / "elsewhere.zip").write_bytes(checkpoints.find(e["seed"]).read_bytes())  # wherever the archive lies, and under any name
+            self.assertLessEqual(export_policy.export(out / "elsewhere.zip", out / e["asset"]), policy.TOLERANCE)
+            self.assertEqual(checkpoints.sha256(out / e["asset"]), e["sha256"])
+
+    @unittest.skipUnless(policies(), NEEDS)
+    def test_only_networks_that_come_out_the_same_are_exported(self):
+        import gymnasium
+        import torch
+        from stable_baselines3 import PPO
+
+        from pilot import export_policy
+
+        released, out = PPO.load(checkpoints.find(2), device="cpu"), self.folder()
+
+        class Env(gymnasium.Env):
+            observation_space, action_space = released.observation_space, released.action_space
+
+        for name, kw, why in (("relu", dict(activation_fn=torch.nn.ReLU), "tanh"), ("squashed", dict(use_sde=True, squash_output=True), "squashes")):
+            PPO("MlpPolicy", Env(), use_sde="use_sde" in kw, policy_kwargs={k: v for k, v in kw.items() if k != "use_sde"}, device="cpu").save(out / f"{name}.zip")
+            with self.assertRaisesRegex(CheckpointError, why):
+                export_policy.export(out / f"{name}.zip", out / f"{name}.npz")
+            self.assertEqual(list(out.glob("*.npz*")), [])
+
+    def test_single_precision_one_observation_no_noise(self):
+        p = policy.load(checkpoints.find(2, backend="numpy"))
+        x = np.random.default_rng(1).normal(size=38)
+        a, state = p.predict(x, deterministic=True)
+        self.assertEqual((a.dtype, a.shape, state), (np.float32, (2,), None))
+        np.testing.assert_array_equal(a, p.predict(x.astype(np.float32))[0])
+        self.assertTrue(np.isnan(p.predict(np.full(38, np.nan))[0]).all())  # as Stable-Baselines3: a broken input does not become a command
+        w, b = p.last
+        np.testing.assert_array_equal(np.abs(policy.NumpyPolicy([*p.hidden, (1e4 * w, b)]).predict(x)[0]), 1.0)  # clipped
+        for bad in (x[:-1], np.zeros((2, 38)), np.float32(0)):
+            with self.assertRaisesRegex(ValueError, "one observation"):
+                p.predict(bad)
+        with self.assertRaisesRegex(ValueError, "noise"):
+            p.predict(x, deterministic=False)
+
+    def test_files_that_are_not_used(self):
+        out, good = self.folder(), checkpoints.find(2, backend="numpy")
+        p, data = policy.load(good), good.read_bytes()
+        layers, about = [*p.hidden, p.last], {k: v for k, v in p.meta.items() if k not in ("format", "version", "network", "sha256")}
+
+        def rewritten(change, name):
+            """The file with other content, and a SHA-256 that fits it unless ``change`` sets one."""
+            with np.load(good) as f:
+                arrays = {k: f[k].copy() for k in f.files}
+            meta = json.loads(arrays.pop("meta").tobytes())
+            change(meta, arrays)
+            if meta.get("sha256") == p.meta["sha256"]:
+                meta["sha256"] = policy._digest(meta, arrays)
+            np.savez(out / name, meta=np.frombuffer(json.dumps(meta).encode(), np.uint8), **arrays)
+
+        (out / "short.npz").write_bytes(data[:-3000])
+        (out / "text.npz").write_text("not a policy")
+        flipped = bytearray(data)
+        flipped[len(data) // 2] ^= 1
+        (out / "flipped.npz").write_bytes(flipped)
+        np.savez(out / "other.npz", a=np.zeros(3))
+        np.savez(out / "objects.npz", meta=np.array([{"format": policy.FORMAT}], dtype=object))
+        rewritten(lambda m, a: a["weights_1"].__setitem__((3, 4), 0.5) or m.update(sha256="0" * 64), "changed.npz")
+        rewritten(lambda m, a: m.update(version=2), "newer.npz")
+        rewritten(lambda m, a: a.pop("bias_2"), "missing_layer.npz")
+        rewritten(lambda m, a: a.update(bias_2=a["bias_2"].astype(np.float64)), "double.npz")
+        rewritten(lambda m, a: a["weights_0"].__setitem__((0, 0), np.nan), "nan.npz")
+        rewritten(lambda m, a: m["network"].update(activation="relu"), "relu.npz")
+        policy.save(out / "small.npz", [(layers[0][0][:, :30], layers[0][1]), *layers[1:]], about)
+        cfg = load_config()
+        for name, why in (("none.npz", "does not exist"), ("short.npz", "cannot read"), ("text.npz", "cannot read"), ("flipped.npz", "cannot read|damaged"), ("other.npz", "not an exported policy"), ("objects.npz", "cannot read"),
+                          ("changed.npz", "damaged or was changed"), ("newer.npz", "version 2"), ("missing_layer.npz", "does not hold"), ("double.npz", "does not hold"), ("nan.npz", "does not hold"), ("relu.npz", "does not hold"),
+                          ("small.npz", "does not fit this controller")):
+            with self.subTest(file=name), self.assertRaisesRegex(CheckpointError, why):
+                make_controller("slip-rl", cfg, out / name, policy_backend="numpy")
+        self.assertEqual(policy.save(out / "same.npz", layers, about).read_bytes(), data)
+
+    def test_a_config_that_the_policy_was_not_trained_with(self):
+        cfg, path = load_config(), checkpoints.find(2, backend="numpy")
+        for change, why in ((dict(r_max=0.3), "r_max is 0.3, the policy was trained with 0.2"), (dict(accel_r_max=1.0), "accel_r_max"), (dict(obs_a_mpc=False), "inputs, outputs"), (dict(obs_wall_clearance=False), "inputs, outputs")):
+            with self.assertRaisesRegex(CheckpointError, why):
+                make_controller("slip-rl", {**cfg, "residual": {**cfg["residual"], **change}}, path)
+
+    def test_who_evaluates(self):
+        """The file decides. Who asks for the other one gets an error, never the other policy."""
+        cfg, exported = load_config(), checkpoints.find(2, backend="numpy")
+        for k, c in ((None, cfg), ("numpy", cfg), (None, {**cfg, "backends": {"policy": "numpy"}}), ("numpy", {**cfg, "backends": {"policy": "sb3"}})):
+            self.assertEqual(make_controller("slip-rl", c, exported, policy_backend=k).backends, {"mpc": "fast", "policy": "numpy"})
+        for k, c in (("sb3", cfg), (None, {**cfg, "backends": {"policy": "sb3"}})):
+            with self.assertRaisesRegex(CheckpointError, "is an exported policy, but"):
+                make_controller("slip-rl", c, exported, policy_backend=k)
+        with self.assertRaisesRegex(ValueError, "unknown backend for policy"):
+            make_controller("slip-rl", cfg, exported, policy_backend="onnx")
+        with self.assertRaisesRegex(ValueError, "takes no checkpoint"):
+            make_controller("slip-mpc", cfg, policy_backend="numpy")
+        empty = self.folder()
+        with self.assertRaisesRegex(CheckpointError, "not found"):
+            checkpoints.find(2, empty, "numpy")
+        (empty / "arm-r-seed2.npz").write_bytes(checkpoints.find(1, backend="numpy").read_bytes())  # an intact policy, but not the one asked for
+        with self.assertRaisesRegex(CheckpointError, "does not match the SHA-256"):
+            checkpoints.find(2, empty, "numpy")
+
+    @unittest.skipUnless(policies(), NEEDS)
+    def test_an_archive_is_not_read_as_an_exported_policy(self):
+        with self.assertRaisesRegex(CheckpointError, "not an exported policy"):
+            make_controller("slip-rl", load_config(), checkpoints.find(2), policy_backend="numpy")
+        self.assertEqual(make_controller("slip-rl", load_config(), checkpoints.find(2)).backends, {"mpc": "fast", "policy": "sb3"})
+
+    @unittest.skipUnless(policies(), NEEDS)
+    def test_laps_agree_with_stable_baselines3(self):
+        """Not to the last bit: the same end, and commands that differ less than a servo can follow."""
+        for seed, scenario in zip(SEEDS, ("Austin low", "Silverstone pushes", "Spielberg pushes")):
+            a, b = (self.lap(scenario, lambda cfg: make_controller("slip-rl", cfg, checkpoints.find(seed, backend=x)), 12.0) for x in ("sb3", "numpy"))  # noqa: B023
+            with self.subTest(seed=seed):
+                self.assertEqual((len(a[0]), a[1]["outcome"], a[2]["safe"], a[2]["solver_failures"]), (len(b[0]), b[1]["outcome"], b[2]["safe"], b[2]["solver_failures"]))
+                for column, limit in (("delta_cmd", 1e-5), ("delta_res", 1e-5), ("accel_cmd", 1e-4), ("e_y", 1e-5), ("x", 1e-4)):
+                    self.assertLess(np.abs(a[0][column] - b[0][column]).max(), limit, column)
+
+    def test_the_acceleration_output_is_there_and_not_used(self):
+        """The network keeps both outputs. The controller applies the first, and the policy sees 0 as its last acceleration residual."""
+        cfg = load_config(track="Spielberg")
+        c, seen = self.make()(cfg), []
+        real = c.policy.model
+        c.policy.model = SimpleNamespace(predict=lambda obs, **k: seen.append((obs.copy(), real.predict(obs)[0])) or (seen[-1][1], None))
+        log = runner.run(closedloop.Track(cfg), c, 8.0, 0.65, 0.0, duration=3.0).log
+        obs, said = (np.array(x) for x in zip(*seen))
+        self.assertGreater(np.abs(said[:, 1]).max(), 0.05)
+        self.assertEqual((np.abs(log.a_res).max(), np.abs(obs[:, 22]).max()), (0.0, 0.0))
+        np.testing.assert_array_equal(log.delta_res, said[:, 0].astype(float) * cfg["residual"]["r_max"])
+        np.testing.assert_allclose(obs[1:, 9], said[:-1, 0], atol=1e-6)  # and its own last steering residual
+        first = c.policy.model.predict(obs[5])[0]
+        np.testing.assert_array_equal(first, said[5])  # nothing is kept from the calls in between
+
+    def test_without_pytorch(self):
+        """In a process in which neither can be imported: the exported policy drives, and asking for the archive is an error that says so."""
+        code = """
+import sys
+sys.modules["torch"] = sys.modules["stable_baselines3"] = None
+from pilot import checkpoints, demo, policy
+demo.main(["--track", "Spielberg", "--controller", "slip-rl", "--policy-backend", "numpy"])
+policy.check()
+from pilot.control import make_controller
+from pilot.runner import load_config
+with open(sys.argv[1], "wb") as f:
+    import zipfile
+    zipfile.ZipFile(f, "w").writestr("data", "{}")
+try:
+    make_controller("slip-rl", load_config(), sys.argv[1])
+except checkpoints.CheckpointError as e:
+    print(e)
+"""
+        r = subprocess.run([sys.executable, "-W", "error::RuntimeWarning", "-c", code, str(self.folder() / "archive.zip")], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        self.assertRegex(r.stdout, r"backends +mpc: fast, policy: numpy\n")
+        self.assertRegex(r.stdout, "needs PyTorch and Stable-Baselines3, and they are not installed here")
+
+    def test_only_numpy_is_imported(self):
+        """``pilot.policy`` can be used by itself, for example in a program that has its own simulator."""
+        code = "import sys, pilot.policy; print(sorted({m.split('.')[0] for m in sys.modules} - set(sys.stdlib_module_names) - {'pilot', 'numpy', '__main__'}))"
+        r = subprocess.run([sys.executable, "-S", "-c", f"import sys; sys.path += {[p for p in sys.path if p]!r}; {code}"], cwd=ROOT, capture_output=True, text=True, check=True)
+        self.assertEqual(r.stdout.strip(), "[]")
 
 
 if __name__ == "__main__":

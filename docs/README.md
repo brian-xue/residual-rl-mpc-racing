@@ -9,6 +9,7 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [reproducing.md](reproducing.md) | Install, run, compare, record, check the baseline, retrain; what a fresh clone lacks |
 | [architecture.md](architecture.md) | The parts of the code, the controller interface, design decisions |
 | [telemetry.md](telemetry.md) | The saved-lap format |
+| [inference.md](inference.md) | **Driving without PyTorch**, a guide: the light installation, the exported policies, how to use them in another program |
 | [performance_baseline.md](performance_baseline.md) | **Performance baseline:** where the computing time of a control step and of a lap goes, what makes slow steps slow, and which optimisations would pay off. Measured only, nothing is optimised yet |
 | [phase4a.md](phase4a.md) | **Phase IV-A:** when the learned residual helps and when it hurts. The same runs with another residual from one moment on, and what an intervention could bring |
 | [phase4b.md](phase4b.md) | **Phase IV-B:** how fast the chance for an intervention goes away after a push. The residual changed 0 to 200 ms after it, with steering nudges as the control, and why Phase IV concludes |

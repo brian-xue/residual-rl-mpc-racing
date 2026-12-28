@@ -19,6 +19,7 @@ SLIP_MPC, SLIP_RL = "slip-mpc", "slip-rl"
 CONTROLLERS = (SLIP_MPC, SLIP_RL)
 BACKENDS = {  # who computes a part of a controller, by name. The first one drives if nobody chooses (docs/architecture.md, "Backends")
     "mpc": ("fast", "reference"),  # pilot.fastmpc.FastSlipMPC, and the frozen pilot.mpc.SlipMPC: the same commands to the last bit
+    "policy": ("sb3", "numpy"),  # Stable-Baselines3 with its archive, and pilot.policy with an exported file: the same up to rounding
 }
 
 
@@ -74,17 +75,16 @@ class Controller(Protocol):
 
 
 def backends_of(cfg: dict, **asked) -> dict:
-    """{part: name} for every part in ``BACKENDS``: what the caller asks for, else what the config says (``backends: {mpc: reference}``), else the default."""
+    """{part: name} for every part in ``BACKENDS``: what the caller asks for, else what the config says (``backends: {mpc: reference}``), else the default.
+    For the policy the default is None: the file decides, and ``pilot.checkpoints.find`` gives the archive of Stable-Baselines3."""
     from . import fastmpc
 
-    said, default = cfg.get("backends") or {}, {part: names[0] for part, names in BACKENDS.items()}
-    if fastmpc.FOR_STUDIES:
-        default["mpc"] = fastmpc.FOR_STUDIES
+    said, default = cfg.get("backends") or {}, {"mpc": fastmpc.FOR_STUDIES or BACKENDS["mpc"][0], "policy": None}
     if other := sorted(set(said) - set(BACKENDS)):
         raise ValueError(f"backends in the config: there is no {', '.join(other)}, only {', '.join(BACKENDS)}")
     out = {part: asked.get(part) or said.get(part) or default[part] for part in BACKENDS}
     for part, name in out.items():
-        if name not in BACKENDS[part]:
+        if name and name not in BACKENDS[part]:
             raise ValueError(f"unknown backend for {part}: {name!r}; choose from {', '.join(BACKENDS[part])}")
     return out
 
@@ -154,7 +154,7 @@ class SteeringResidualController:
 
     name = SLIP_RL
 
-    def __init__(self, base, checkpoint, cfg: dict):
+    def __init__(self, base, checkpoint, cfg: dict, policy_backend: str | None = None):
         from .checkpoints import check_compatible
         from .residual_env import ResidualPolicy
 
@@ -163,9 +163,9 @@ class SteeringResidualController:
             raise ValueError("residual.apply_accel: true is not supported: this controller applies the steering residual only")
         if rc.get("kind", "output") != "output" or rc.get("obs_history", 0) or rc.get("base_K", 0.0):
             raise ValueError("this controller supports the arm R observation and action layout only")
-        self.base, self.checkpoint, self.backends = base, str(checkpoint), dict(getattr(base, "backends", {}))
+        self.base, self.checkpoint = base, str(checkpoint)
         self.s_max, self.ts = cfg["limits"]["s_max"], cfg["mpc"]["Ts"]
-        check_compatible(checkpoint, rc)
+        self.backends = {**getattr(base, "backends", {}), "policy": check_compatible(checkpoint, rc, backends_of(cfg, policy=policy_backend)["policy"])}
         self.policy = ResidualPolicy.from_rc(self.checkpoint, rc)()
 
     def prepare(self, ref):
@@ -189,15 +189,16 @@ class SteeringResidualController:
         return Command(cmd.steer + d_res, cmd.accel, cmd.ok, cmd.solve_s, {**cmd.info, "delta_res": d_res, "a_res": 0.0})
 
 
-def make_controller(name: str, cfg: dict, checkpoint=None, mpc_backend: str | None = None):
+def make_controller(name: str, cfg: dict, checkpoint=None, mpc_backend: str | None = None, policy_backend: str | None = None):
     """``checkpoint`` is required for ``slip-rl``; there is no fallback to another controller.
-    ``mpc_backend``: "fast" or "reference"; None: what the config says in ``backends``, else "fast"."""
+    ``mpc_backend``: "fast" or "reference"; None: what the config says in ``backends``, else "fast".
+    ``policy_backend``: "sb3" or "numpy"; None: what the config says, else whichever ``checkpoint`` is for. A file for the other one is an error."""
     if name == SLIP_MPC:
-        if checkpoint is not None:
-            raise ValueError(f"{SLIP_MPC} takes no checkpoint")
+        if checkpoint is not None or policy_backend is not None:
+            raise ValueError(f"{SLIP_MPC} takes no checkpoint and no policy backend")
         return SlipMPCController(cfg, mpc_backend)
     if name == SLIP_RL:
         if checkpoint is None:
             raise ValueError(f"{SLIP_RL} needs a policy checkpoint (see pilot.checkpoints)")
-        return SteeringResidualController(SlipMPCController(cfg, mpc_backend), checkpoint, cfg)
+        return SteeringResidualController(SlipMPCController(cfg, mpc_backend), checkpoint, cfg, policy_backend)
     raise ValueError(f"unknown controller {name!r}; choose from {', '.join(CONTROLLERS)}")

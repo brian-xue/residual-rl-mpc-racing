@@ -14,8 +14,6 @@ dependencies = [
     "pyyaml>=6.0.3",
     "scipy>=1.17.1",
     "shapely>=2.2.0",
-    "stable-baselines3>=2.4",
-    "torch>=2.5",
 ]
 
 [dependency-groups]
@@ -23,9 +21,15 @@ dependencies = [
 # (needs a Rust toolchain and cmake); without Rust use `uv sync --no-group rust`: `kernel: rust` then falls back to
 # the Python loop with identical results.
 rust = ["pilot-core"]
+# What training needs, and evaluating a policy with Stable-Baselines3, the reference. Installed by default too. An installation that only drives
+# does without: `uv sync --no-group train`, and `--policy-backend numpy` for the residual (docs/inference.md).
+train = [
+    "stable-baselines3>=2.4",
+    "torch>=2.5",
+]
 
 [tool.uv]
-default-groups = ["rust"]
+default-groups = ["rust", "train"]
 
 [tool.uv.sources]
 pilot-core = { path = "pilot_core" }

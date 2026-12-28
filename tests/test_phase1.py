@@ -10,6 +10,7 @@ import contextlib
 import dataclasses
 import io
 import pathlib
+import platform
 import tempfile
 import unittest
 from unittest import mock
@@ -81,11 +82,13 @@ class Phase1(unittest.TestCase):
         self.assertEqual((ours["speed_plan"]["v_cap"], ours["speed_plan"]["a_lat_cap"]), (8.4, 4.93906))
 
     def test_slip_mpc_equals_original(self):
-        """With both backends of the MPC. The original experiment has the frozen code."""
+        """With both backends of the MPC. The original experiment has the frozen code. On Apple Silicon the fast one agrees to the last bit; with another
+        linear algebra library it may round differently."""
         for backend in BACKENDS["mpc"]:
+            limit = 0.0 if backend == "reference" or (platform.system(), platform.machine()) == ("Darwin", "arm64") else 1e-6
             for job in baseline.jobs(False, ("slip-mpc",)):
                 row, d = baseline.pair(job, mpc_backend=backend)
-                self.assertEqual({k: v for k, v in d.items() if v}, {}, (backend, row))
+                self.assertEqual({k: v for k, v in d.items() if v > limit}, {}, (backend, row))
 
     @unittest.skipUnless(have_policies(), "policy files missing")
     def test_steering_residual_equals_original(self):

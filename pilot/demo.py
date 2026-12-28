@@ -12,7 +12,7 @@ import sys
 
 from .checkpoints import CheckpointError, find, identify
 from .closedloop import Track
-from .control import BACKENDS, CONTROLLERS, SLIP_RL, make_controller
+from .control import BACKENDS, CONTROLLERS, SLIP_RL, backends_of, make_controller
 from .runner import CONFIG, Result, load_config, run, standard_starts
 
 LABELS = {"slip-mpc": "SlipMPC", "slip-rl": "SlipMPC + steering residual"}
@@ -33,6 +33,8 @@ def add_lap_options(ap):
     x.add_argument("--seed", type=int, help="Phase I policy 0, 1 or 2 (default: 2)")
     x.add_argument("--checkpoint", help="path of a policy file")
     g.add_argument("--checkpoint-dir", help="folder with the Phase I policy files")
+    g.add_argument("--policy-backend", choices=BACKENDS["policy"], help="who evaluates the policy: Stable-Baselines3, or NumPy with the exported files in policies/, which needs no PyTorch. The same up to rounding "
+                                                                        "(default: what the config says, else what --checkpoint is for, else sb3)")
     g = ap.add_argument_group("output")
     g.add_argument("--telemetry", action="store_true", help="save each lap as .csv.gz + .json")
     g.add_argument("--replay", action="store_true", help="save an animated GIF")
@@ -45,8 +47,8 @@ def parse(ap, argv=None):
         if not getattr(a, k) > 0:
             ap.error(f"--{k.replace('_', '-')} must be positive")
     names = a.controllers if hasattr(a, "controllers") else [a.controller]
-    if SLIP_RL not in names and (a.seed is not None or a.checkpoint or a.checkpoint_dir):
-        ap.error(f"--seed, --checkpoint and --checkpoint-dir apply to {SLIP_RL} only")
+    if SLIP_RL not in names and (a.seed is not None or a.checkpoint or a.checkpoint_dir or a.policy_backend):
+        ap.error(f"--seed, --checkpoint, --checkpoint-dir and --policy-backend apply to {SLIP_RL} only")
     return a
 
 
@@ -56,8 +58,8 @@ def drive(a, names) -> tuple[Track, list[Result], dict, dict]:
     cfg = load_config(a.config, a.track)
     path = None
     if SLIP_RL in names:
-        path = pathlib.Path(a.checkpoint) if a.checkpoint else find(a.seed, a.checkpoint_dir)
-    ctrls = [make_controller(n, cfg, path if n == SLIP_RL else None, mpc_backend=a.mpc_backend) for n in names]
+        path = pathlib.Path(a.checkpoint) if a.checkpoint else find(a.seed, a.checkpoint_dir, backends_of(cfg, policy=a.policy_backend)["policy"] or "sb3")
+    ctrls = [make_controller(n, cfg, mpc_backend=a.mpc_backend, **(dict(checkpoint=path, policy_backend=a.policy_backend) if n == SLIP_RL else {})) for n in names]
     track = Track(cfg)
     if a.start_s is not None and not 0 <= a.start_s < track.ref.length:
         raise ValueError(f"--start-s must be between 0 and the lap length, {track.ref.length:.1f} m")
