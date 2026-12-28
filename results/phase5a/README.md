@@ -26,13 +26,14 @@ Laps, pushes, marks and statistics come from the programs of the [performance ba
 | laps.csv | a timed lap: wall time, outcome, other work on the computer, and a digest of its whole log |
 | steps.csv.xz | a control step of a timed lap: `act` the whole step, `solve` the part in OSQP, `interval` until the next control instant (-1 for the last one of a lap) |
 | stages.csv.xz | a control step in laps with marks: time per stage, iterations and times that OSQP reports |
-| cold.csv | a step of a start: time, and memory after it |
+| cold.csv, cold_again.csv | a step of a start: time, and memory after it. The timed run, and the second one with compiled files |
 | prepare.csv | the wall distances of one track: on a new track and once they are there, and a reset of the controller |
 | infer.csv, infer_agreement.csv, load.json | the policy evaluated by SB3 and by NumPy: times, differences, loading |
 | sizes.json | policy files, installations, and downloads added up from uv.lock |
 | same_laps.csv, same_walls.csv, same_phase1.csv | the twelve laps, the wall distances and the 352 laps of Phase I, compared |
 | same_recorded.csv.xz, same_actions.csv | the hard cases of Phase II, compared: outcome, verdict, and the largest differences from the variant `original`. The actions of NumPy and SB3 in these runs |
-| machine.json | computer, versions, threads, SHA-256 of the programs |
+| differences.csv | the ten runs that drift apart with NumPy, each driven with SB3, NumPy and noise. At the step where the steering of the MPC differs most: iterations, polishing, and how far the solutions of OSQP are from the exact ones |
+| machine.json, machine_again.json | computer, versions, threads, SHA-256 of the programs, for both runs |
 
 | Column | |
 | --- | --- |

@@ -18,13 +18,13 @@ FIG = HERE.parents[1] / "docs/assets/phase5a"
 BLUE, ORANGE, GREEN, YELLOW, VIOLET = "#2a78d6", "#eb6834", "#1baf7a", "#f2a600", "#6a4ce2"
 INK, MUTED, GRID = "#222222", "#6b6b6b", "#e4e4e1"
 INTERVAL = [  # name, colour, lines of tables/breakdown.csv
-    ("Linearise and discretise", BLUE, ["Linearise and discretise 20 stages", "Delay compensation"]),
+    ("Linearise, discretise, delay", BLUE, ["Linearise and discretise 20 stages", "Delay compensation"]),
     ("Build the QP, rest of the MPC", ORANGE, ["Build the QP", "Rest of the MPC", "Rest of the control step"]),
     ("OSQP", GREEN, ["OSQP: solve", "OSQP: update"]),
     ("Residual: observation, network", YELLOW, ["Residual: observation", "Residual: network", "Residual: clip, scale, add"]),
     ("Plant (Rust), simulation loop", VIOLET, ["Plant, in Rust", "Simulation loop, log"]),
 ]
-START = [  # name, colour, steps of tables/cold.csv
+START = [  # name, colour, steps of tables/cold_again.csv
     ("Python, libraries", BLUE, ["interpreter", "import numpy", "import scipy", "import pilot", "config"]),
     ("Track, simulation", ORANGE, ["track", "simulation"]),
     ("PyTorch, SB3, controller with its policy", GREEN, ["import torch", "import SB3", "controller"]),
@@ -40,7 +40,7 @@ def bars(ax, rows, parts, values):
         x = 0.0
         for (part, color, _), v in zip(parts, values[y]):
             ax.barh(y, v, left=x, height=0.5, color=color, edgecolor="white", lw=1.6, label=part if y == 0 else None)
-            if v > 0.04 * top:
+            if v > 0.035 * top:
                 ax.text(x + v / 2, y, f"{v:,.0f}", ha="center", va="center", fontsize=8.5, color="#0b0b0b" if color == YELLOW else "white")
             x += v
         ax.text(x + 0.004 * top, y, f"{x:,.0f}", va="center", fontsize=9.5, color=INK, fontweight="bold")
@@ -75,7 +75,8 @@ def main():
     b = pd.read_csv(a.tables / "breakdown.csv").set_index(["variant", "part"]).mean_us
     who = {"before": "Before", "fast": "FastSlipMPC", "all": "FastSlipMPC and NumPy policy"}
     figure(list(who.values()), INTERVAL, [[sum(b[v, n] for n in names) for *_, names in INTERVAL] for v in who], "Computing time per control interval of 50 ms, mean over 12 laps with marks (µs)", a.out / "interval.png")
-    c = pd.read_csv(a.tables / "cold.csv").set_index(["part", "variant", "step"]).ms
+    f = a.tables / "cold_again.csv"  # with compiled files (README.md)
+    c = pd.read_csv(f if f.exists() else a.tables / "cold.csv").set_index(["part", "variant", "step"]).ms
     who = {("cold", "before"): "Before", ("cold", "default"): "FastSlipMPC, wall distances early", ("cold", "all"): "... and NumPy policy", ("light", "all"): "... in the light installation"}
     figure(list(who.values()), START, [[sum(c.get((*v, n), 0.0) for n in names) for *_, names in START] for v in who], "From the start of the program to the end of the first control interval, medians (ms)", a.out / "start.png")
     print("wrote", *(p.name for p in sorted(a.out.glob("*.png"))))

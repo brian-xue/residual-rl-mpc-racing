@@ -1,0 +1,79 @@
+{
+ "policies": {
+  "sb3": {
+   "arm-r-seed0.zip": 564332,
+   "arm-r-seed1.zip": 564351,
+   "arm-r-seed2.zip": 564353
+  },
+  "numpy": {
+   "arm-r-seed0.npz": 90737,
+   "arm-r-seed1.npz": 90737,
+   "arm-r-seed2.npz": 90737,
+   "recorded.npz": 80457
+  },
+  "manifest": 1526
+ },
+ "environments": {
+  "full": {
+   "bytes": 1459818496,
+   "packages": 54,
+   "largest": {
+    "torch": 593657856,
+    "PyQt6": 246624256,
+    "llvmlite": 135766016,
+    "cv2": 126414848,
+    "scipy": 73433088,
+    "pandas": 45928448,
+    "pygame": 32444416,
+    "sympy": 29917184,
+    "onnx": 29736960,
+    "matplotlib": 24203264
+   }
+  },
+  "light": {
+   "bytes": 818233344,
+   "packages": 47,
+   "largest": {
+    "PyQt6": 246624256,
+    "llvmlite": 135766016,
+    "cv2": 126414848,
+    "scipy": 73433088,
+    "pandas": 45928448,
+    "pygame": 32444416,
+    "onnx": 29736960,
+    "matplotlib": 24203264,
+    "numpy": 22716416,
+    "fontTools": 14557184
+   }
+  },
+  "only NumPy": {
+   "bytes": 23072768,
+   "packages": 1,
+   "largest": {
+    "numpy": 22716416
+   }
+  }
+ },
+ "downloads": {
+  "Darwin, full": {
+   "packages": 53,
+   "bytes": 397628489,
+   "without_a_wheel": []
+  },
+  "Darwin, light": {
+   "packages": 46,
+   "bytes": 249563888,
+   "without_a_wheel": []
+  },
+  "Linux, full": {
+   "packages": 64,
+   "bytes": 2689604134,
+   "without_a_wheel": []
+  },
+  "Linux, light": {
+   "packages": 46,
+   "bytes": 350135220,
+   "without_a_wheel": []
+  }
+ }
+}

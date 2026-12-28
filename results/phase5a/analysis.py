@@ -129,9 +129,9 @@ def paced(D) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------------------------------------------------------------ starts
-def cold(D) -> tuple[pd.DataFrame, pd.DataFrame]:
+def cold(raw) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(time and memory per step, sums per process). What the benchmark itself does at the start is left out."""
-    d = D["cold"][D["cold"].step != "benchmark"]
+    d = raw[raw.step != "benchmark"]
     order = {n: i for i, n in enumerate([*LOADING, "first interval", "second interval", "rest of the lap"])}
     by = d.groupby(["part", "variant", "step"]).agg(processes=("ms", "size"), ms=("ms", "median"), ms_smallest=("ms", "min"), ms_largest=("ms", "max"), footprint_mb=("footprint_mb", "median"), rss_mb=("rss_mb", "median")).reset_index()
     by = by.sort_values(["part", "variant", "step"], key=lambda c: c.map(order) if c.name == "step" else c)
@@ -233,7 +233,8 @@ def hypotheses(D, T) -> dict:
 def report(T, J) -> dict:
     """Every table of docs/phase5a.md with measured numbers in it. tests/test_phase5a.py looks for them there."""
     out, L = {}, T["latency"].set_index(["variant", "kernel", "laps", "what"])
-    G, S = T["gains"].set_index(["part", "new", "old"]), T["starts"].set_index(["part", "variant", "what"])["median"]
+    G, first, second = T["gains"].set_index(["part", "new", "old"]), *(T.get(k, T["starts"]).set_index(["part", "variant", "what"])["median"] for k in ("starts", "starts_again"))
+    S = second  # with compiled files (README.md). A run of your own has only one
     ms, f2 = lambda us: f"{us / 1e3:.2f}", lambda x: f"{x:.2f}×"  # noqa: E731
     mb, E, P = lambda b: f"{b / 1e6:,.0f} MB", T["sizes"]["environments"], T["sizes"]["policies"]  # noqa: E731
     kb = lambda d: f"{np.mean([v for k, v in d.items() if k.startswith('arm')]) / 1e3:.0f} kB"  # noqa: E731
@@ -285,7 +286,14 @@ def report(T, J) -> dict:
         rows.append([NAMES[v] + (", light installation" if where == "light" else ""), num(x.ready), num(x.walls), f"**{x.first_step:.1f}**", f"{x.second_step:.1f}", f"{x.median_step:.2f}", num(x.first_command), num(x.first_interval_end), num(x.lap_end), f"{x.footprint_mb:.0f}", f"{x.rss_mb:.0f}"])
     out["starts"] = md(["ms, median of 10 processes", "Ready to drive", "of it, wall distances", "First step", "second", "median step", "First command", "End of the first interval", "End of the lap", "Memory, MB", "resident, MB"], rows)
 
-    rows, by = [], T["cold"].set_index(["part", "variant", "step"]).ms
+    if "starts_again" in T:
+        rows = []
+        for v, where in [*((v, "cold") for v in STARTS), ("all", "light")]:
+            x, y = first[where, v], second[where, v]
+            rows.append([NAMES[v] + (", light installation" if where == "light" else ""), num(x.first_command), num(y.first_command), f"{x.first_step:.1f}", f"{y.first_step:.1f}", f"{x.footprint_mb:.0f}", f"{y.footprint_mb:.0f}"])
+        out["starts_twice"] = md(["", "First command, ms: timed run", "second run", "First step, ms: timed run", "second run", "Memory, MB: timed run", "second run"], rows)
+
+    rows, by = [], T.get("cold_again", T["cold"]).set_index(["part", "variant", "step"]).ms
     who = [("cold", "before"), ("cold", "all"), ("light", "all"), ("first_ever", "before"), ("first_ever", "all")]
     for n in [*LOADING, "first interval", "second interval", "rest of the lap"]:
         rows.append([n[0].upper() + n[1:], *(num(by.get((p, v, n), np.nan)) for p, v in who)])
@@ -342,7 +350,9 @@ def report(T, J) -> dict:
 
     c, h, met = J["criteria"], J["hypotheses"], lambda v: "met" if v["met"] else "**not met**"  # noqa: E731
     n = {v: int(T["same_laps"][T["same_laps"].variant.isin(v)].laps.sum()) for v in (("fast",), ("wall", "default"))}
-    p, i, f = c["policy_recorded_percent"], c["interface_percent"], [v for k, v in c["first_step_ms"].items() if "," in k]
+    p, i = c["policy_recorded_percent"], c["interface_percent"]
+    again, w = J.get("starts_again"), T["spread"].assign(real=T["spread"].part == "paced").groupby("real").spread_percent.max()
+    steps = lambda d: (lambda x: f"{min(x):.1f} to {max(x):.1f} ms")([v for k, v in d.items() if "," in k])  # noqa: E731
     out["criteria"] = md(["Criterion", "Limit", "Found", ""], [
         ["FastSlipMPC against SlipMPC: laps and runs that are not the same to the last bit", "0", f"{c['mpc']['laps']} of {n[('fast',)]} laps, {c['mpc']['recorded']} of {r.loc[('fast', 'all')].runs:,.0f} recorded runs, {c['mpc']['phase1']} of the 352 laps of Phase I", met(c["mpc"])],
         ["Wall distances early: distances and laps that are not the same to the last bit", "0", f"{c['wall']['tables']} of {c['wall']['of']} tracks and lines, {c['wall']['laps']} of {n[('wall', 'default')]} laps", met(c["wall"])],
@@ -350,21 +360,27 @@ def report(T, J) -> dict:
         ["NumPy: laps with another outcome, verdict, number of solver failures or lap time", "0 of 36", f"{c['policy_laps']['numpy']} with SlipMPC, {c['policy_laps']['all']} with FastSlipMPC", met(c["policy_laps"])],
         ["NumPy: recorded runs with another outcome or safety verdict", f"{p['limit']}%", f"{p['other_end']} of {p['runs']:,.0f} ({p['percent']:.2f}%)", met(p)],
         ["The new code with the old parts takes longer than the old code by", f"{i['limit']:.0f}%", f"{i['median_step_percent']:+.1f}% (median step), {i['laps_percent']:+.1f}% (laps)", met(i)],
-        ["First control step of a process with the wall distances early", f"{c['first_step_ms']['limit']:.0f} ms", f"{min(f):.1f} to {max(f):.1f} ms", met(c["first_step_ms"])],
-        ["Median step, slowest against fastest process of a variant", f"{c['spread_percent']['limit']:.0f}%", f"{c['spread_percent']['largest']:.1f}% (part and variant: {c['spread_percent']['where']})", met(c["spread_percent"])]])
+        ["First control step of a process with the wall distances early", f"{c['first_step_ms']['limit']:.0f} ms", steps(c["first_step_ms"]) + (f"; second run {steps(again['first_step_ms'])}" if again else ""), met(c["first_step_ms"])],
+        ["Median step, slowest against fastest process of a variant", f"{c['spread_percent']['limit']:.0f}%", f"{w[False]:.1f}% back to back, {w[True]:.0f}% in real time", met(c["spread_percent"]) if c["spread_percent"]["met"] or w[False] > c["spread_percent"]["limit"] else "met back to back, **not met** in real time"]])
     x = lambda v: f"{v:.2f} times"  # noqa: E731
-    found = dict(H1=x(h["H1"]["laps"]), H2=x(h["H2"]["laps"]), H3=x(h["H3"]["laps"]), H4=f"{h['H4']['first_step_ms']:.1f} instead of {h['H4']['first_step_ms_before']:.1f} ms, end of the first interval {h['H4']['end_of_first_interval_percent']:+.1f}%",
-                 H5=f"time {-h['H5']['time_percent']:+.0f}%, memory {-h['H5']['memory_percent']:+.0f}%", H6=f"{h['H6']['percent']:.0f}%", H7=f"{h['H7']['other_end']} of {h['H7']['runs']:,.0f}", H8=x(h["H8"]["p99"]))
+    h4 = lambda h: f"{h['first_step_ms']:.1f} instead of {h['first_step_ms_before']:.1f} ms, end of the first interval {h['end_of_first_interval_percent']:+.2f}%"  # noqa: E731
+    h5 = lambda h: f"time {-h['time_percent']:+.0f}%, memory {-h['memory_percent']:+.0f}%"  # noqa: E731
+    found = dict(H1=x(h["H1"]["laps"]), H2=x(h["H2"]["laps"]), H3=x(h["H3"]["laps"]), H4=h4(h["H4"]) + (f". Second run: {h4(again['H4'])}" if again else ""),
+                 H5=h5(h["H5"]) + (f". Second run: {h5(again['H5'])}" if again else ""), H6=f"{h['H6']['percent']:.0f}%", H7=f"{h['H7']['other_end']} of {h['H7']['runs']:,.0f}", H8=x(h["H8"]["p99"]))
     out["hypotheses"] = md(["", "Expected", "Measured", ""], [[k, C["hypotheses"][k]["claim"], found[k], "holds" if h[k]["holds"] else "**does not hold**"] for k in C["hypotheses"]])
     return out
 
 
 def everything(D) -> tuple[dict, dict, dict]:
     """(tables, verdicts, tables of the report as Markdown)."""
-    by, sums = cold(D)
+    by, sums = cold(D["cold"])
     rec, others = same_recorded(D)
     T = dict(latency=latency(D), spread=spread(D), gains=gains(D), breakdown=breakdown(D), paced=paced(D), cold=by, starts=sums, same_laps=same_laps(D), same_recorded=rec, other_endings=others, actions=actions(D), prepare=D["prepare"], infer=D["infer"])
     J = dict(criteria=checks(D, T), hypotheses=hypotheses(D, T))
+    if "cold_again" in D:
+        T["cold_again"], T["starts_again"] = cold(D["cold_again"])
+        t = {**T, "starts": T["starts_again"]}
+        J["starts_again"] = {**{k: v for k, v in checks(D, t).items() if k == "first_step_ms"}, **{k: v for k, v in hypotheses(D, t).items() if k in ("H4", "H5")}}
     if "differences" in D:  # of afterwards.py. A run of your own may not have it
         T["differences"] = D["differences"].drop(columns="steer_off").join(D["same_recorded"].set_index(["case", "variant"])[["failure", "steer_off", "position_off"]], on=["case", "variant"])
     T.update(sizes=D["sizes"], load=D["load"])

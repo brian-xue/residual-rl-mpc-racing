@@ -1,0 +1,1182 @@
+part,variant,run,act1_ms,act2_ms,act3_ms,act_median_ms,torch,sb3,outcome,lap_time,order,step,ms,rss_mb,footprint_mb
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,0,interpreter,34.564,15.4219,6.79729
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,1,import numpy,33.7336,27.2969,16.5786
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,2,import scipy,67.782,52.7031,37.4537
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,3,import pilot,521.004,183.906,123.907
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,4,config,2.95558,183.984,123.985
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,5,benchmark,4.01717,184.047,124.048
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,6,track,493.594,406.344,344.298
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,7,import torch,424.682,558.094,463.017
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,8,import SB3,6.99329,560.016,464.876
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,9,controller,390.011,639.047,540.751
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,10,simulation,504.827,699.922,581.751
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,11,first interval,95.0933,702.953,583.751
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,12,second interval,1.571,702.953,583.751
+cold,before,0,94.9736,1.47004,1.30842,1.57013,True,True,completed,60.13,13,rest of the lap,1786.68,705.484,585.861
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,0,interpreter,38.2953,15.4062,6.78166
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,1,import numpy,34.8665,27.2656,16.5474
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,2,import scipy,68.6921,52.4531,37.2037
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,3,import pilot,513.421,182.094,122.095
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,4,config,2.92742,182.172,122.173
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,5,benchmark,3.94775,182.266,122.267
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,6,track,494.834,404.797,342.751
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,7,import torch,430.333,556,460.923
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,8,import SB3,6.97592,557.953,462.814
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,9,controller,403.252,638.219,539.908
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,10,wall distances,93.5377,639.281,540.97
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,11,simulation,507.486,700.234,582.048
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,12,first interval,3.14021,702.594,583.376
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,13,second interval,1.38792,702.594,583.376
+cold,wall,0,3.03542,1.32446,1.279,1.57388,True,True,completed,60.13,14,rest of the lap,1790.53,705.156,585.517
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,0,interpreter,41.2303,15.3906,6.78168
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,1,import numpy,34.2963,27.5312,16.813
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,2,import scipy,68.8913,52.8281,37.5787
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,3,import pilot,518.148,182.078,122.095
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,4,config,2.87,182.141,122.157
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,5,benchmark,3.96271,182.234,122.251
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,6,track,494.867,404.406,342.376
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,7,import torch,424.708,556.047,460.986
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,8,import SB3,7.18625,557.969,462.845
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,9,controller,394.162,638.359,540.079
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,10,simulation,507.843,699.656,581.486
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,11,first interval,95.771,702.453,583.251
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,12,second interval,1.61933,702.453,583.251
+cold,original,0,95.6645,1.51667,1.33896,1.58321,True,True,completed,60.13,13,rest of the lap,1804.28,705.031,585.408
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,0,interpreter,28.5462,15.4531,6.84418
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,1,import numpy,29.4006,27.2969,16.5786
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,2,import scipy,67.1534,52.6406,37.3912
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,3,import pilot,513.276,182.094,122.11
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,4,config,2.91267,182.172,122.188
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,5,benchmark,4.03592,182.266,122.282
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,6,track,495.229,404.812,342.798
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,7,controller,2.69813,405.5,343.485
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,8,wall distances,104.929,406.109,344.095
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,9,simulation,521.452,468.156,386.22
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,10,first interval,2.51492,469.469,387.423
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,11,second interval,0.756417,469.469,387.423
+cold,all,0,2.4185,0.698875,0.655042,0.94475,False,False,completed,60.13,12,rest of the lap,1036.22,472.203,389.735
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,0,interpreter,38.5579,15.4219,6.81293
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,1,import numpy,40.7233,27.4844,16.7661
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,2,import scipy,67.7662,52.7812,37.5474
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,3,import pilot,511.548,182.25,122.267
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,4,config,2.87329,182.328,122.345
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,5,benchmark,3.99575,182.422,122.438
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,6,track,495.64,404.609,342.595
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,7,import torch,423.072,555.297,460.236
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,8,import SB3,7.23633,557.219,462.095
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,9,controller,446.179,636.641,538.376
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,10,simulation,505.712,697.688,579.517
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,11,first interval,94.6045,700.453,581.251
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,12,second interval,1.01192,700.453,581.251
+cold,fast,0,94.4917,0.914833,0.76075,1.01387,True,True,completed,60.13,13,rest of the lap,1115.44,703.016,583.392
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,0,interpreter,37.9292,15.3281,6.71918
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,1,import numpy,32.6847,27.5,16.7818
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,2,import scipy,68.9901,52.7969,37.5474
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,3,import pilot,521.481,182.109,122.11
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,4,config,2.90667,182.172,122.173
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,5,benchmark,4.04908,182.266,122.267
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,6,track,497.466,404.375,342.329
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,7,import torch,419.501,555.625,460.548
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,8,import SB3,7.1145,557.594,462.454
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,9,controller,391.377,638.062,539.767
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,10,wall distances,92.9136,638.984,540.689
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,11,simulation,505.567,699.953,581.767
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,12,first interval,2.83504,702.25,583.033
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,13,second interval,0.854792,702.25,583.033
+cold,default,0,2.73421,0.796916,0.736041,1.00275,True,True,completed,60.13,14,rest of the lap,1102.58,704.984,585.345
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,0,interpreter,30.884,15.4375,6.82856
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,1,import numpy,30.2741,27.4219,16.7036
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,2,import scipy,67.6874,52.6094,37.3599
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,3,import pilot,517.259,182.062,122.079
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,4,config,2.90854,182.125,122.142
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,5,benchmark,3.97096,182.219,122.235
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,6,track,497.009,404.797,342.767
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,7,controller,2.68525,405.391,343.36
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,8,simulation,545.015,467.438,385.517
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,9,first interval,95.4285,469.281,387.251
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,10,second interval,1.53004,469.281,387.251
+cold,numpy,0,95.2925,1.42396,1.26117,1.51692,False,False,completed,60.13,11,rest of the lap,1721.03,471.5,389.064
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,0,interpreter,36.9494,15.4531,6.84418
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,1,import numpy,33.7992,27.2812,16.563
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,2,import scipy,68.544,52.4531,37.2037
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,3,import pilot,513.942,181.984,121.985
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,4,config,2.84567,182.062,122.063
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,5,benchmark,3.96742,182.156,122.157
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,6,track,495.332,405.109,343.064
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,7,import torch,424.912,556.562,461.501
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,8,import SB3,7.09979,558.516,463.392
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,9,controller,407.481,638.891,540.626
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,10,simulation,510.049,699.859,581.673
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,11,first interval,94.6005,702.891,583.673
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,12,second interval,1.60854,702.891,583.673
+cold,original,1,94.4945,1.51083,1.3355,1.58067,True,True,completed,60.13,13,rest of the lap,1796.44,705.547,585.908
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,0,interpreter,40.3958,15.375,6.76606
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,1,import numpy,35.0106,27.5,16.7818
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,2,import scipy,69.7653,52.6094,37.3599
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,3,import pilot,515.558,182.016,122.017
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,4,config,2.88592,182.094,122.095
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,5,benchmark,3.99525,182.188,122.188
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,6,track,495.62,404.438,342.407
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,7,import torch,421.794,555.391,460.298
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,8,import SB3,7.0285,557.359,462.204
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,9,controller,393.421,637.859,539.579
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,10,simulation,507.104,698.984,580.798
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,11,first interval,94.2616,702.312,583.095
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,12,second interval,1.0115,702.312,583.095
+cold,fast,1,94.1457,0.908083,0.760792,1.00637,True,True,completed,60.13,13,rest of the lap,1113.84,705.031,585.392
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,0,interpreter,38.8512,15.3906,6.76604
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,1,import numpy,35.6726,27.2656,16.5474
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,2,import scipy,68.4883,52.6406,37.3912
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,3,import pilot,514.489,182.141,122.142
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,4,config,2.7875,182.219,122.22
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,5,benchmark,3.89475,182.312,122.313
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,6,track,494.022,404.906,342.86
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,7,controller,2.62696,405.609,343.564
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,8,wall distances,106.18,406.172,344.126
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,9,simulation,527.27,468.297,386.345
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,10,first interval,2.491,469.656,387.595
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,11,second interval,0.756208,469.672,387.61
+cold,all,1,2.39138,0.693959,0.664917,0.9445,False,False,completed,60.13,12,rest of the lap,1032.93,472.266,389.782
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,0,interpreter,32.0965,15.4219,6.81293
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,1,import numpy,32.9958,27.2344,16.5161
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,2,import scipy,69.8581,52.625,37.3755
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,3,import pilot,517.386,181.969,121.985
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,4,config,2.83213,182.047,122.063
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,5,benchmark,3.98921,182.141,122.157
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,6,track,495.76,404.75,342.72
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,7,import torch,428.021,555.766,460.704
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,8,import SB3,7.17271,557.75,462.626
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,9,controller,399.59,638.297,540.017
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,10,wall distances,94.3602,639.469,541.189
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,11,simulation,529.811,700.281,582.095
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,12,first interval,3.11837,702.625,583.408
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,13,second interval,1.41996,702.625,583.408
+cold,wall,1,3.01992,1.36242,1.29767,1.59183,True,True,completed,60.13,14,rest of the lap,1823.66,705.359,585.736
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,0,interpreter,34.0654,15.4219,6.81293
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,1,import numpy,29.0136,27.2656,16.5474
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,2,import scipy,68.29,52.4531,37.2037
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,3,import pilot,523.579,182,122.001
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,4,config,2.84042,182.062,122.063
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,5,benchmark,3.95821,182.172,122.173
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,6,track,499.447,404.547,342.517
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,7,controller,2.74117,405.125,343.095
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,8,simulation,544.762,466.844,384.907
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,9,first interval,96.6076,468.688,386.642
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,10,second interval,1.52321,468.688,386.642
+cold,numpy,1,96.4877,1.41433,1.25225,1.52087,False,False,completed,60.13,11,rest of the lap,1736.27,470.922,388.454
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,0,interpreter,29.499,15.3125,6.70356
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,1,import numpy,33.3113,27.5469,16.8286
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,2,import scipy,70.8222,52.9062,37.6568
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,3,import pilot,541.813,183.844,123.86
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,4,config,2.88521,183.922,123.938
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,5,benchmark,4.09867,183.984,124.001
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,6,track,506.971,406.062,344.048
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,7,import torch,428.007,556.219,461.142
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,8,import SB3,7.35154,558.203,463.064
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,9,controller,401.379,637.125,538.845
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,10,simulation,541.673,698.312,580.111
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,11,first interval,97.481,701.625,582.392
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,12,second interval,1.61237,701.625,582.392
+cold,before,1,97.3542,1.50529,1.40462,1.587,True,True,completed,60.13,13,rest of the lap,1819.59,704.109,584.454
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,0,interpreter,34.5167,15.3281,6.71918
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,1,import numpy,33.2968,27.5625,16.8443
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,2,import scipy,71.7491,52.8438,37.5943
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,3,import pilot,526.203,182.078,122.095
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,4,config,2.90762,182.141,122.157
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,5,benchmark,4.03196,182.234,122.251
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,6,track,503.011,403.594,341.579
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,7,import torch,477.728,554.891,459.829
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,8,import SB3,7.30462,556.875,461.751
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,9,controller,399.971,636.531,538.267
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,10,wall distances,92.7712,637.672,539.408
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,11,simulation,519.309,698.609,580.423
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,12,first interval,2.83229,700.797,581.579
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,13,second interval,0.874084,700.812,581.595
+cold,default,1,2.73075,0.815958,0.73725,1.01879,True,True,completed,60.13,14,rest of the lap,1129.65,703.422,583.783
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,0,interpreter,38.3065,15.4531,6.84418
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,1,import numpy,35.0504,27.4844,16.7661
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,2,import scipy,71.4187,52.625,37.3755
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,3,import pilot,523.111,182.078,122.079
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,4,config,2.89487,182.156,122.157
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,5,benchmark,3.99142,182.25,122.251
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,6,track,505.33,404.344,342.314
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,7,import torch,433.218,556.141,461.095
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,8,import SB3,7.21058,558.109,463.001
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,9,controller,411.197,638.406,540.158
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,10,wall distances,93.7364,639.266,541.017
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,11,simulation,517.147,700.422,582.251
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,12,first interval,2.76987,702.688,583.486
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,13,second interval,0.828625,702.703,583.501
+cold,default,2,2.67654,0.771334,0.734459,1.00371,True,True,completed,60.13,14,rest of the lap,1108.07,705.469,585.845
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,0,interpreter,32.0614,15.3281,6.71918
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,1,import numpy,33.1882,27.4688,16.7505
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,2,import scipy,69.822,52.8125,37.563
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,3,import pilot,533.046,183.906,123.892
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,4,config,2.79975,183.969,123.954
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,5,benchmark,3.95346,184.031,124.017
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,6,track,504.512,405.844,343.798
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,7,import torch,434.726,556.5,461.423
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,8,import SB3,7.45492,558.469,463.329
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,9,controller,399.78,637.766,539.47
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,10,simulation,533.482,699.078,580.876
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,11,first interval,96.1853,701.938,582.704
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,12,second interval,1.65204,701.938,582.704
+cold,before,2,96.0565,1.53908,1.36121,1.59108,True,True,completed,60.13,13,rest of the lap,1824.52,704.5,584.845
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,0,interpreter,22.1343,15.3906,6.78168
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,1,import numpy,30.4374,27.5312,16.813
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,2,import scipy,73.3782,52.7344,37.4849
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,3,import pilot,547.362,182.141,122.157
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,4,config,2.86179,182.203,122.22
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,5,benchmark,3.97567,182.297,122.313
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,6,track,536.767,405.328,343.314
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,7,import torch,440.121,556.297,461.251
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,8,import SB3,7.03942,558.312,463.204
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,9,controller,401.192,638.75,540.501
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,10,wall distances,94.633,639.734,541.486
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,11,simulation,529.514,700.438,582.267
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,12,first interval,3.37883,702.688,583.486
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,13,second interval,1.41783,702.688,583.486
+cold,wall,2,3.2545,1.34708,1.29417,1.57542,True,True,completed,60.13,14,rest of the lap,1799.45,705.344,585.72
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,0,interpreter,32.0359,15.3125,6.70356
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,1,import numpy,33.6523,27.4844,16.7661
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,2,import scipy,70.3451,52.8906,37.6412
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,3,import pilot,546.687,182.016,122.032
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,4,config,2.99017,182.094,122.11
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,5,benchmark,4.24613,182.188,122.204
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,6,track,506.968,404.625,342.61
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,7,import torch,423.571,555.266,460.204
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,8,import SB3,7.18379,557.234,462.111
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,9,controller,407.679,637.766,539.501
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,10,simulation,531.073,698.719,580.533
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,11,first interval,95.2285,701.797,582.579
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,12,second interval,1.05563,701.797,582.579
+cold,fast,2,95.1127,0.945125,0.770583,1.01929,True,True,completed,60.13,13,rest of the lap,1128.89,704.453,584.814
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,0,interpreter,39.7451,15.5156,6.90668
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,1,import numpy,35.2322,27.5,16.7818
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,2,import scipy,71.5642,52.6406,37.3912
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,3,import pilot,525.648,182.078,122.079
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,4,config,2.85312,182.141,122.142
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,5,benchmark,4.06279,182.25,122.251
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,6,track,501.568,404.938,342.907
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,7,import torch,427.97,556.094,461.001
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,8,import SB3,7.37517,558.078,462.939
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,9,controller,397.804,638.531,540.236
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,10,simulation,507.527,699.578,581.392
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,11,first interval,94.8285,702.891,583.673
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,12,second interval,1.59629,702.891,583.673
+cold,original,2,94.7103,1.48763,1.35825,1.59067,True,True,completed,60.13,13,rest of the lap,1820.36,705.531,585.892
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,0,interpreter,35.8552,15.4375,6.82856
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,1,import numpy,34.6251,27.3438,16.6255
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,2,import scipy,69.579,52.5156,37.2662
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,3,import pilot,523.119,182.156,122.173
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,4,config,2.869,182.234,122.251
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,5,benchmark,4.01958,182.328,122.345
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,6,track,501.373,404.453,342.423
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,7,controller,2.70621,405.078,343.048
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,8,wall distances,105.582,405.656,343.626
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,9,simulation,537.616,467.422,385.501
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,10,first interval,2.55687,468.781,386.751
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,11,second interval,0.796375,468.828,386.798
+cold,all,2,2.45838,0.729791,0.660958,0.948958,False,False,completed,60.13,12,rest of the lap,1074.58,471.375,388.923
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,0,interpreter,28.295,15.3906,6.78168
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,1,import numpy,31.8717,27.5312,16.813
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,2,import scipy,69.6508,52.7969,37.5474
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,3,import pilot,524.332,182,122.017
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,4,config,2.87733,182.062,122.079
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,5,benchmark,4.0065,182.172,122.188
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,6,track,503.137,403.812,341.798
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,7,controller,2.71617,404.375,342.36
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,8,simulation,542.315,466.359,384.439
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,9,first interval,95.208,468.281,386.251
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,10,second interval,1.45671,468.281,386.251
+cold,numpy,2,95.0926,1.35567,1.24187,1.51763,False,False,completed,60.13,11,rest of the lap,1728.92,470.516,388.064
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,0,interpreter,42.4293,15.375,6.76606
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,1,import numpy,37.3138,27.4531,16.7349
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,2,import scipy,68.9092,52.5781,37.3287
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,3,import pilot,514.09,181.953,121.97
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,4,config,2.83658,182.016,122.032
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,5,benchmark,4.00092,182.125,122.142
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,6,track,498.505,404.312,342.298
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,7,import torch,428.129,555.266,460.189
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,8,import SB3,7.26921,557.281,462.142
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,9,controller,394.249,637.734,539.439
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,10,wall distances,93.3415,638.734,540.439
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,11,simulation,511.349,699.656,581.454
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,12,first interval,2.83979,701.906,582.673
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,13,second interval,0.848375,701.922,582.689
+cold,default,3,2.74025,0.787084,0.727333,1.00471,True,True,completed,60.13,14,rest of the lap,1105.31,704.734,585.079
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,0,interpreter,37.0553,15.4219,6.81293
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,1,import numpy,33.4076,27.3125,16.5943
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,2,import scipy,69.2812,52.5,37.2505
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,3,import pilot,524.642,182.031,122.032
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,4,config,2.85683,182.109,122.11
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,5,benchmark,3.97608,182.203,122.204
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,6,track,496.744,404.266,342.22
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,7,controller,2.68254,404.953,342.907
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,8,wall distances,107.197,405.469,343.423
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,9,simulation,528.412,467.359,385.407
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,10,first interval,2.54475,468.688,386.626
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,11,second interval,0.759375,468.688,386.626
+cold,all,3,2.44338,0.701625,0.655041,0.9455,False,False,completed,60.13,12,rest of the lap,1037.72,471.438,388.954
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,0,interpreter,42.4897,15.4531,6.84418
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,1,import numpy,36.0413,27.5,16.7818
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,2,import scipy,69.1648,52.75,37.5005
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,3,import pilot,524.861,182.125,122.142
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,4,config,2.90883,182.203,122.22
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,5,benchmark,4.04329,182.297,122.313
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,6,track,496.683,404.469,342.439
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,7,import torch,424.446,556.609,461.548
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,8,import SB3,7.26517,558.578,463.454
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,9,controller,395.754,638.828,540.548
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,10,simulation,507.353,700.281,582.111
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,11,first interval,94.0883,703.359,584.158
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,12,second interval,1.07371,703.359,584.158
+cold,fast,3,93.9739,0.96475,0.757584,1.00308,True,True,completed,60.13,13,rest of the lap,1103.41,706.156,586.533
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,0,interpreter,35.0714,15.4688,6.85981
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,1,import numpy,33.9451,27.3594,16.6411
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,2,import scipy,69.2309,52.5469,37.2974
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,3,import pilot,526.588,182.203,122.22
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,4,config,2.87,182.266,122.282
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,5,benchmark,3.98779,182.375,122.392
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,6,track,500.739,404.875,342.86
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,7,import torch,424.89,556.391,461.314
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,8,import SB3,7.27171,558.344,463.204
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,9,controller,390.79,638.562,540.298
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,10,wall distances,93.2379,639.719,541.454
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,11,simulation,508.174,700.484,582.298
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,12,first interval,3.12825,702.75,583.533
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,13,second interval,1.40125,702.75,583.533
+cold,wall,3,3.02683,1.34271,1.44821,1.57929,True,True,completed,60.13,14,rest of the lap,1798.28,705.359,585.72
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,0,interpreter,33.0385,15.3594,6.73479
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,1,import numpy,32.0105,27.4688,16.7505
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,2,import scipy,68.4587,52.5938,37.3443
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,3,import pilot,518.327,182,122.001
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,4,config,2.87596,182.062,122.063
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,5,benchmark,3.96437,182.156,122.157
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,6,track,494.764,404.578,342.548
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,7,controller,2.78912,405.25,343.22
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,8,simulation,538.46,466.859,384.907
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,9,first interval,96.1391,468.719,386.657
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,10,second interval,1.42954,468.719,386.657
+cold,numpy,3,96.0298,1.34092,1.23358,1.51604,False,False,completed,60.13,11,rest of the lap,1723.31,471.188,388.704
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,0,interpreter,38.4332,15.3125,6.68791
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,1,import numpy,34.4872,27.4375,16.7193
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,2,import scipy,69.2056,52.7344,37.4849
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,3,import pilot,526.874,183.875,123.876
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,4,config,2.83188,183.953,123.954
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,5,benchmark,3.96621,184.016,124.017
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,6,track,497.808,406.297,344.267
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,7,import torch,425.39,556.547,461.47
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,8,import SB3,7.11088,558.516,463.376
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,9,controller,384.987,636.75,538.454
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,10,simulation,506.269,697.453,579.267
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,11,first interval,94.5337,700.453,581.236
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,12,second interval,1.595,700.484,581.267
+cold,before,3,94.4282,1.49287,1.32838,1.58717,True,True,completed,60.13,13,rest of the lap,1809.94,702.984,583.345
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,0,interpreter,28.9803,15.3906,6.76604
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,1,import numpy,30.8325,27.5156,16.7974
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,2,import scipy,69.8945,52.7656,37.5162
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,3,import pilot,521.196,182.016,122.017
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,4,config,2.85608,182.094,122.095
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,5,benchmark,3.98642,182.188,122.188
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,6,track,502.718,404.469,342.439
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,7,import torch,437.95,555.078,459.97
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,8,import SB3,7.32771,557.031,461.876
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,9,controller,409.826,636.531,538.236
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,10,simulation,535.924,697.859,579.658
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,11,first interval,98.2409,700.812,581.579
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,12,second interval,1.64663,700.812,581.579
+cold,original,3,98.127,1.53921,1.36529,1.5945,True,True,completed,60.13,13,rest of the lap,1837.53,703.375,583.72
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,0,interpreter,36.1804,15.4219,6.81293
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,1,import numpy,35.8016,27.3594,16.6411
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,2,import scipy,69.5164,52.7188,37.4693
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,3,import pilot,538.085,182.203,122.22
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,4,config,2.87113,182.281,122.298
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,5,benchmark,4.12675,182.375,122.392
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,6,track,503.294,404.984,342.97
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,7,import torch,444.307,556.703,461.658
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,8,import SB3,7.43371,558.609,463.501
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,9,controller,412.236,638.953,540.705
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,10,simulation,534.937,700.453,582.283
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,11,first interval,96.3919,703.344,584.142
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,12,second interval,1.79113,703.344,584.142
+cold,original,4,96.2696,1.67583,4.45971,1.59633,True,True,completed,60.13,13,rest of the lap,1864.24,706.547,586.923
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,0,interpreter,36.4846,15.4844,6.85979
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,1,import numpy,33.0726,27.5156,16.7974
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,2,import scipy,68.9712,52.7969,37.5318
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,3,import pilot,523.755,183.844,123.845
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,4,config,2.79304,183.906,123.907
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,5,benchmark,3.90088,183.984,123.985
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,6,track,501.497,405.953,343.923
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,7,import torch,430.689,557.109,462.033
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,8,import SB3,6.96167,559.047,463.923
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,9,controller,393.929,638.219,539.954
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,10,simulation,510.554,699.328,581.158
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,11,first interval,94.528,702.266,583.064
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,12,second interval,1.55146,702.266,583.064
+cold,before,4,94.4178,1.44979,1.31242,1.58375,True,True,completed,60.13,13,rest of the lap,1804.88,704.656,585.033
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,0,interpreter,30.9118,15.4219,6.81293
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,1,import numpy,31.6408,27.4531,16.7349
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,2,import scipy,68.2917,52.8594,37.6099
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,3,import pilot,517.507,182.047,122.063
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,4,config,2.80858,182.125,122.142
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,5,benchmark,3.9725,182.219,122.235
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,6,track,499.36,404.625,342.61
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,7,controller,2.8,405.328,343.314
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,8,wall distances,106.616,405.875,343.86
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,9,simulation,525.618,467.922,386.001
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,10,first interval,2.50687,469.234,387.204
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,11,second interval,0.760792,469.266,387.236
+cold,all,4,2.40733,0.701083,0.654875,0.945083,False,False,completed,60.13,12,rest of the lap,1035.34,471.906,389.454
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,0,interpreter,36.5012,15.3906,6.76604
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,1,import numpy,34.3905,27.25,16.5318
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,2,import scipy,69.1379,52.6406,37.3912
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,3,import pilot,517.428,182,122.001
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,4,config,2.86204,182.062,122.063
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,5,benchmark,3.9745,182.172,122.173
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,6,track,499.619,404.578,342.532
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,7,controller,2.72592,405.172,343.126
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,8,simulation,539.438,467.094,385.142
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,9,first interval,95.1984,469,386.939
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,10,second interval,1.43879,469,386.939
+cold,numpy,4,95.0913,1.34821,1.23733,1.51858,False,False,completed,60.13,11,rest of the lap,1727.81,471.25,388.767
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,0,interpreter,39.5897,15.4219,6.81293
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,1,import numpy,36.0806,27.25,16.5318
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,2,import scipy,69.2868,52.8281,37.5787
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,3,import pilot,517.92,181.859,121.86
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,4,config,2.8895,181.922,121.923
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,5,benchmark,4.00992,182.031,122.032
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,6,track,499.448,404.594,342.564
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,7,import torch,424.445,555.422,460.314
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,8,import SB3,7.40463,557.344,462.173
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,9,controller,394.611,636.672,538.376
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,10,simulation,508.951,697.812,579.611
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,11,first interval,94.2467,701.062,581.829
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,12,second interval,1.01375,701.141,581.908
+cold,fast,4,94.135,0.920125,0.766583,1.01208,True,True,completed,60.13,13,rest of the lap,1112.91,703.922,584.267
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,0,interpreter,31.1681,15.4531,6.84418
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,1,import numpy,32.569,27.4688,16.7505
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,2,import scipy,69.1146,52.7969,37.5474
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,3,import pilot,515.249,182.031,122.048
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,4,config,2.8555,182.094,122.11
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,5,benchmark,3.97996,182.188,122.204
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,6,track,496.243,404.938,342.907
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,7,import torch,424.856,556.578,461.517
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,8,import SB3,7.26404,558.562,463.439
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,9,controller,394.082,639,540.751
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,10,wall distances,92.2152,639.875,541.626
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,11,simulation,517.918,700.656,582.486
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,12,first interval,3.08054,702.938,583.736
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,13,second interval,1.40429,702.938,583.736
+cold,wall,4,2.98683,1.34763,1.29233,1.57508,True,True,completed,60.13,14,rest of the lap,1811.19,706.094,586.47
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,0,interpreter,37.7919,15.4531,6.84418
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,1,import numpy,34.7196,27.2969,16.5786
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,2,import scipy,69.6811,52.5,37.2505
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,3,import pilot,520.486,182.047,122.063
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,4,config,2.89087,182.125,122.142
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,5,benchmark,4.01533,182.219,122.235
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,6,track,498.48,404.609,342.595
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,7,import torch,425.494,556.406,461.345
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,8,import SB3,7.09821,558.344,463.22
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,9,controller,396.53,638.719,540.454
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,10,wall distances,93.3339,639.641,541.376
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,11,simulation,508.886,700.25,582.064
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,12,first interval,2.87308,702.562,583.345
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,13,second interval,0.857125,702.594,583.376
+cold,default,4,2.77346,0.798416,0.738375,1.004,True,True,completed,60.13,14,rest of the lap,1104,705.25,585.611
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,0,interpreter,35.4669,15.2969,6.68793
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,1,import numpy,35.4457,27.4688,16.7505
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,2,import scipy,69.299,52.875,37.6255
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,3,import pilot,532.782,182.078,122.079
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,4,config,2.84033,182.141,122.142
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,5,benchmark,4.04437,182.25,122.251
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,6,track,495.688,404.375,342.345
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,7,controller,2.67096,405.016,342.985
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,8,simulation,563.356,467.047,385.11
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,9,first interval,95.0162,469.062,387.017
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,10,second interval,1.474,469.078,387.032
+cold,numpy,5,94.8898,1.37438,1.24679,1.51575,False,False,completed,60.13,11,rest of the lap,1723.87,471.484,389.017
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,0,interpreter,32.8168,15.4219,6.81293
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,1,import numpy,32.8357,27.2969,16.5786
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,2,import scipy,68.6703,52.75,37.5005
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,3,import pilot,517.283,182.156,122.173
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,4,config,2.82229,182.234,122.251
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,5,benchmark,3.91429,182.328,122.345
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,6,track,500.649,404.906,342.876
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,7,import torch,423.885,556.578,461.517
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,8,import SB3,7.27033,558.562,463.439
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,9,controller,394.287,638.797,540.517
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,10,simulation,503.046,699.812,581.642
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,11,first interval,95.0561,702.734,583.533
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,12,second interval,1.54079,702.734,583.533
+cold,original,5,94.943,1.44004,1.32288,1.58421,True,True,completed,60.13,13,rest of the lap,1805.4,705.219,585.595
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,0,interpreter,36.499,15.4219,6.81293
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,1,import numpy,35.3258,27.3281,16.6099
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,2,import scipy,68.6381,52.625,37.3755
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,3,import pilot,521.843,183.688,123.688
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,4,config,2.84358,183.75,123.751
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,5,benchmark,3.94988,183.812,123.813
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,6,track,499.191,405.938,343.892
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,7,import torch,423.907,556.766,461.673
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,8,import SB3,7.10971,558.688,463.533
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,9,controller,393.59,637.969,539.673
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,10,simulation,526.355,698.797,580.595
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,11,first interval,95.6674,701.844,582.611
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,12,second interval,1.61208,701.844,582.611
+cold,before,5,95.5552,1.51192,1.33258,1.58104,True,True,completed,60.13,13,rest of the lap,1801.8,704.266,584.611
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,0,interpreter,39.1393,15.3125,6.68791
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,1,import numpy,35.8187,27.5156,16.7974
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,2,import scipy,70.3904,52.75,37.5005
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,3,import pilot,521.011,181.953,121.954
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,4,config,2.82388,182.031,122.032
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,5,benchmark,3.98796,182.125,122.126
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,6,track,501.402,403.703,341.657
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,7,import torch,426.95,555.094,460.017
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,8,import SB3,7.09858,557.078,461.939
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,9,controller,396.402,637.609,539.298
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,10,wall distances,94.3968,638.734,540.423
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,11,simulation,510.401,699.469,581.267
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,12,first interval,3.26075,701.703,582.47
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,13,second interval,1.85579,701.703,582.47
+cold,wall,5,3.15988,1.7885,1.39046,1.57817,True,True,completed,60.13,14,rest of the lap,1800.92,704.141,584.486
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,0,interpreter,31.4793,15.4062,6.78166
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,1,import numpy,31.525,27.2812,16.563
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,2,import scipy,68.3168,52.7812,37.5318
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,3,import pilot,521.143,182.141,122.142
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,4,config,2.852,182.219,122.22
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,5,benchmark,3.96608,182.312,122.313
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,6,track,499.577,404.344,342.298
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,7,import torch,427.468,556,460.908
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,8,import SB3,7.00625,558.031,462.876
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,9,controller,400.178,638.328,540.033
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,10,simulation,509.664,699.719,581.517
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,11,first interval,95.5269,702.969,583.736
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,12,second interval,0.966416,702.969,583.736
+cold,fast,5,95.417,0.86775,0.763,1.00546,True,True,completed,60.13,13,rest of the lap,1104.35,705.734,586.079
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,0,interpreter,39.3273,15.3125,6.70356
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,1,import numpy,35.7152,27.5156,16.7974
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,2,import scipy,69.8307,52.6875,37.438
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,3,import pilot,522.856,182,122.001
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,4,config,2.85008,182.062,122.063
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,5,benchmark,4.04892,182.172,122.173
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,6,track,496.093,404.719,342.673
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,7,import torch,426.714,555.844,460.798
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,8,import SB3,7.33821,557.875,462.767
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,9,controller,395.101,638.406,540.142
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,10,wall distances,92.665,639.531,541.267
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,11,simulation,508.865,699.875,581.72
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,12,first interval,2.76033,702.031,582.845
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,13,second interval,0.861583,702.047,582.861
+cold,default,5,2.66196,0.802542,0.754291,1.00354,True,True,completed,60.13,14,rest of the lap,1103.6,704.672,585.064
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,0,interpreter,35.8731,15.4219,6.79729
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,1,import numpy,33.8377,27.3125,16.5943
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,2,import scipy,69.2172,52.6719,37.4224
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,3,import pilot,518.248,182.062,122.063
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,4,config,2.86917,182.125,122.126
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,5,benchmark,3.9535,182.219,122.22
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,6,track,497.01,404.234,342.189
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,7,controller,2.7115,404.891,342.845
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,8,wall distances,105.306,405.391,343.345
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,9,simulation,525.817,467.844,385.892
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,10,first interval,2.52946,469.172,387.11
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,11,second interval,0.743709,469.203,387.142
+cold,all,5,2.43358,0.6845,0.725,0.949084,False,False,completed,60.13,12,rest of the lap,1041.06,472.016,389.532
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,0,interpreter,35.527,15.4531,6.84418
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,1,import numpy,33.3125,27.3281,16.6099
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,2,import scipy,68.724,52.7031,37.4537
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,3,import pilot,519.098,181.969,121.97
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,4,config,2.85213,182.031,122.032
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,5,benchmark,4.04942,182.125,122.126
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,6,track,507.441,405.5,343.47
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,7,controller,2.68517,406.047,344.017
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,8,wall distances,105.94,406.703,344.673
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,9,simulation,525.858,469.109,387.173
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,10,first interval,2.53112,470.484,388.439
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,11,second interval,0.757959,470.5,388.454
+cold,all,6,2.43004,0.69975,0.654333,0.947708,False,False,completed,60.13,12,rest of the lap,1038.1,472.969,390.501
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,0,interpreter,34.7011,15.4219,6.79729
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,1,import numpy,33.091,27.2812,16.563
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,2,import scipy,68.6996,52.5,37.2505
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,3,import pilot,517.847,182.078,122.079
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,4,config,2.88954,182.156,122.157
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,5,benchmark,3.99279,182.25,122.251
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,6,track,496.28,404.688,342.657
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,7,import torch,426.632,555.469,460.376
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,8,import SB3,7.07271,557.469,462.345
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,9,controller,393.775,637.094,538.814
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,10,simulation,511.093,697.781,579.595
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,11,first interval,93.9069,700.984,581.767
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,12,second interval,1.02412,700.984,581.767
+cold,fast,6,93.794,0.922125,0.764875,1.01379,True,True,completed,60.13,13,rest of the lap,1115.35,703.703,584.064
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,0,interpreter,41.93,15.4531,6.84418
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,1,import numpy,36.084,27.4531,16.7349
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,2,import scipy,70.4615,52.6875,37.438
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,3,import pilot,521.722,182.156,122.157
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,4,config,2.81392,182.234,122.235
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,5,benchmark,3.93542,182.328,122.329
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,6,track,498.186,404.859,342.814
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,7,controller,2.69871,405.547,343.501
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,8,simulation,540.453,467.734,385.782
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,9,first interval,95.115,469.688,387.626
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,10,second interval,1.49125,469.75,387.689
+cold,numpy,6,95.0132,1.39258,1.248,1.5255,False,False,completed,60.13,11,rest of the lap,1733.65,472.219,389.735
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,0,interpreter,30.5531,15.3594,6.75043
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,1,import numpy,31.3478,27.5781,16.8599
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,2,import scipy,68.5594,52.75,37.5005
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,3,import pilot,531.018,183.906,123.923
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,4,config,2.93367,183.969,123.985
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,5,benchmark,3.99417,184.031,124.048
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,6,track,501.679,405.375,343.345
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,7,import torch,421.435,556.25,461.189
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,8,import SB3,7.01192,558.234,463.111
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,9,controller,448.618,637.547,539.267
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,10,simulation,510.072,699.047,580.861
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,11,first interval,98.8705,702.328,583.111
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,12,second interval,1.56913,702.328,583.111
+cold,before,6,98.7526,1.47092,1.32183,1.57796,True,True,completed,60.13,13,rest of the lap,1796.43,704.781,585.142
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,0,interpreter,38.5462,15.4062,6.78166
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,1,import numpy,33.3532,27.25,16.5318
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,2,import scipy,70.0539,52.6094,37.3443
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,3,import pilot,525.411,182.062,122.063
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,4,config,2.8775,182.141,122.142
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,5,benchmark,3.9825,182.234,122.235
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,6,track,499.02,404.812,342.767
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,7,import torch,422.079,556.344,461.267
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,8,import SB3,6.96012,558.281,463.142
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,9,controller,396.668,638.781,540.486
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,10,simulation,516.561,699.828,581.658
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,11,first interval,95.4199,702.906,583.705
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,12,second interval,1.58592,702.906,583.705
+cold,original,6,95.3052,1.48592,1.33775,1.58042,True,True,completed,60.13,13,rest of the lap,1799.78,705.406,585.783
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,0,interpreter,34.2268,15.4219,6.81293
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,1,import numpy,33.629,27.2812,16.563
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,2,import scipy,69.3262,52.5938,37.3443
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,3,import pilot,523.873,181.984,121.985
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,4,config,2.86063,182.047,122.048
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,5,benchmark,4.03346,182.141,122.142
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,6,track,497.997,404.844,342.814
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,7,import torch,421.847,556.703,461.595
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,8,import SB3,7.14442,558.688,463.517
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,9,controller,395.967,638.969,540.673
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,10,wall distances,93.1103,639.812,541.517
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,11,simulation,506.564,700.234,582.033
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,12,first interval,3.17258,702.531,583.298
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,13,second interval,1.43875,702.531,583.298
+cold,wall,6,3.069,1.37992,1.31767,1.58883,True,True,completed,60.13,14,rest of the lap,1811.72,705.203,585.548
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,0,interpreter,30.6702,15.4219,6.79729
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,1,import numpy,31.5921,27.3125,16.5943
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,2,import scipy,68.7701,52.7031,37.4537
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,3,import pilot,517.562,182.219,122.22
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,4,config,2.9145,182.281,122.282
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,5,benchmark,4.02787,182.375,122.376
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,6,track,496.571,404.719,342.689
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,7,import torch,425.45,556.297,461.22
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,8,import SB3,7.27621,558.266,463.126
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,9,controller,392.303,638.453,540.158
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,10,wall distances,93.0898,639.328,541.033
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,11,simulation,508.173,700.188,582.001
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,12,first interval,2.88675,702.469,583.251
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,13,second interval,0.931084,702.469,583.251
+cold,default,6,2.78325,0.867208,0.747292,1.00546,True,True,completed,60.13,14,rest of the lap,1112.76,705.281,585.658
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,0,interpreter,39.7502,15.4219,6.81293
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,1,import numpy,36.057,27.4688,16.7505
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,2,import scipy,69.3354,52.8125,37.563
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,3,import pilot,516.585,182.047,122.063
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,4,config,2.92296,182.125,122.142
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,5,benchmark,3.99967,182.219,122.235
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,6,track,494.941,404.625,342.595
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,7,controller,2.72796,405.203,343.189
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,8,simulation,540.655,467.203,385.267
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,9,first interval,96.3153,469.016,386.97
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,10,second interval,1.48612,469.016,386.97
+cold,numpy,7,96.2035,1.38579,1.24854,1.52346,False,False,completed,60.13,11,rest of the lap,1730.15,471.234,388.767
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,0,interpreter,30.658,15.375,6.76606
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,1,import numpy,31.1541,27.4844,16.7661
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,2,import scipy,68.0132,52.7969,37.5474
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,3,import pilot,514.821,181.859,121.876
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,4,config,2.851,181.938,121.954
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,5,benchmark,3.97825,182.031,122.048
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,6,track,501.005,404.578,342.564
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,7,import torch,431.454,555.094,460.033
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,8,import SB3,7.05867,557.031,461.908
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,9,controller,395.58,636.625,538.345
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,10,simulation,502.053,697.75,579.564
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,11,first interval,95.959,700.781,581.564
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,12,second interval,1.60904,700.797,581.579
+cold,original,7,95.8376,1.5005,1.31367,1.57437,True,True,completed,60.13,13,rest of the lap,1790.6,703.484,583.845
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,0,interpreter,39.927,15.3125,6.70356
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,1,import numpy,34.6978,27.4844,16.7661
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,2,import scipy,69.7238,52.7344,37.4849
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,3,import pilot,527.207,183.797,123.813
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,4,config,2.909,183.875,123.892
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,5,benchmark,3.97613,183.953,123.97
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,6,track,499.319,406.125,344.11
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,7,import torch,425.554,555.844,460.767
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,8,import SB3,7.23538,557.766,462.626
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,9,controller,390.994,636.031,537.767
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,10,simulation,507.406,696.984,578.798
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,11,first interval,94.3012,700.141,580.923
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,12,second interval,1.53563,700.141,580.923
+cold,before,7,94.1818,1.44279,1.32879,1.58063,True,True,completed,60.13,13,rest of the lap,1800.67,702.641,583.001
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,0,interpreter,27.8158,15.4219,6.81293
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,1,import numpy,29.4163,27.2812,16.563
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,2,import scipy,67.9997,52.875,37.6255
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,3,import pilot,519.057,182.062,122.079
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,4,config,2.89262,182.141,122.157
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,5,benchmark,3.99483,182.234,122.251
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,6,track,499.556,404.75,342.735
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,7,import torch,427.027,556.297,461.204
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,8,import SB3,7.04333,558.25,463.095
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,9,controller,392.22,638.438,540.158
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,10,simulation,507.649,700.109,581.908
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,11,first interval,93.7508,703.188,583.954
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,12,second interval,1.01283,703.203,583.97
+cold,fast,7,93.6381,0.90625,0.762084,1.00883,True,True,completed,60.13,13,rest of the lap,1124.3,705.984,586.329
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,0,interpreter,33.1817,15.2969,6.68793
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,1,import numpy,33.8444,27.4844,16.7661
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,2,import scipy,69.0057,53.0625,37.813
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,3,import pilot,517.662,181.969,121.985
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,4,config,2.89471,182.047,122.063
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,5,benchmark,3.98992,182.141,122.157
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,6,track,496.842,404.391,342.36
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,7,controller,2.727,405.078,343.048
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,8,wall distances,105.633,405.641,343.61
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,9,simulation,527.683,467.578,385.642
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,10,first interval,2.44883,468.828,386.782
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,11,second interval,0.75675,468.828,386.782
+cold,all,7,2.35762,0.698292,0.653667,0.948167,False,False,completed,60.13,12,rest of the lap,1044.59,471.5,389.032
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,0,interpreter,33.0516,15.3438,6.71916
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,1,import numpy,32.6132,27.5,16.7818
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,2,import scipy,68.5083,52.8438,37.5943
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,3,import pilot,516.539,182.125,122.11
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,4,config,2.89654,182.188,122.173
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,5,benchmark,4.03996,182.281,122.267
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,6,track,496.598,404.016,341.97
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,7,import torch,424.275,555.406,460.314
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,8,import SB3,7.20413,557.438,462.283
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,9,controller,397.607,637.719,539.423
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,10,wall distances,93.5964,638.875,540.579
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,11,simulation,509.614,699.828,581.626
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,12,first interval,2.95092,702.156,582.923
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,13,second interval,0.976125,702.172,582.939
+cold,default,7,2.84033,0.90875,0.801334,1.01162,True,True,completed,60.13,14,rest of the lap,1114.57,704.703,585.048
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,0,interpreter,41.2566,15.4531,6.84418
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,1,import numpy,36.1867,27.4844,16.7661
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,2,import scipy,70.4385,52.625,37.3755
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,3,import pilot,524.903,182.078,122.095
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,4,config,2.84842,182.156,122.173
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,5,benchmark,3.97058,182.25,122.267
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,6,track,497.17,404.734,342.704
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,7,import torch,424.041,555.297,460.22
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,8,import SB3,7.07958,557.297,462.158
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,9,controller,392.769,637.641,539.345
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,10,wall distances,92.1757,638.922,540.626
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,11,simulation,507.232,699.688,581.486
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,12,first interval,3.18079,701.891,582.658
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,13,second interval,1.448,701.922,582.689
+cold,wall,7,3.07825,1.38692,1.35175,1.59321,True,True,completed,60.13,14,rest of the lap,1812.91,704.469,584.829
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,0,interpreter,36.6593,15.4219,6.81293
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,1,import numpy,35.4896,27.3281,16.6099
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,2,import scipy,69.6117,52.7188,37.4693
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,3,import pilot,515.613,182.094,122.11
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,4,config,2.91625,182.172,122.188
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,5,benchmark,4.02225,182.266,122.282
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,6,track,498.182,404.266,342.251
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,7,controller,2.72167,404.922,342.907
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,8,simulation,543.242,467.469,385.548
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,9,first interval,96.0888,469.297,387.267
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,10,second interval,1.54475,469.297,387.267
+cold,numpy,8,95.9585,1.44,1.26338,1.52787,False,False,completed,60.13,11,rest of the lap,1737.84,471.688,389.236
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,0,interpreter,29.6834,15.4219,6.81293
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,1,import numpy,31.5551,27.4688,16.7505
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,2,import scipy,68.7493,52.5781,37.3287
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,3,import pilot,517.173,182.031,122.048
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,4,config,2.83267,182.109,122.126
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,5,benchmark,3.93308,182.203,122.22
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,6,track,498.371,404.766,342.751
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,7,import torch,422.488,556.562,461.486
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,8,import SB3,7.26583,558.578,463.439
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,9,controller,391.8,638.938,540.673
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,10,wall distances,92.4949,640,541.736
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,11,simulation,510.493,700.547,582.376
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,12,first interval,2.83317,702.781,583.58
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,13,second interval,0.856792,702.797,583.595
+cold,default,8,2.73558,0.797542,0.735625,1.00612,True,True,completed,60.13,14,rest of the lap,1104.96,705.578,585.955
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,0,interpreter,36.4987,15.3281,6.71918
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,1,import numpy,35.6701,27.5,16.7818
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,2,import scipy,69.0909,52.7656,37.5162
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,3,import pilot,513.851,182.078,122.095
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,4,config,2.82725,182.156,122.173
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,5,benchmark,3.93908,182.25,122.267
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,6,track,494.965,404.562,342.548
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,7,import torch,423.497,555.828,460.767
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,8,import SB3,7.23833,557.781,462.658
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,9,controller,391.73,638.156,539.892
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,10,wall distances,91.6932,639.25,540.986
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,11,simulation,511.684,699.703,581.517
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,12,first interval,3.2585,701.969,582.751
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,13,second interval,1.4375,701.984,582.767
+cold,wall,8,3.15521,1.37713,1.31662,1.579,True,True,completed,60.13,14,rest of the lap,1794.71,704.547,584.908
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,0,interpreter,39.7436,15.4375,6.82856
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,1,import numpy,35.6685,27.4688,16.7505
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,2,import scipy,69.4024,52.7188,37.4693
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,3,import pilot,518.837,181.984,122.001
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,4,config,2.82771,182.047,122.063
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,5,benchmark,3.95204,182.156,122.173
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,6,track,495.935,404.312,342.282
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,7,import torch,425.174,556.25,461.189
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,8,import SB3,7.12221,558.188,463.064
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,9,controller,391.225,638.516,540.236
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,10,simulation,502.529,699.672,581.486
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,11,first interval,94.8022,702.859,583.642
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,12,second interval,1.00137,702.859,583.642
+cold,fast,8,94.6896,0.906416,0.764417,1.01067,True,True,completed,60.13,13,rest of the lap,1113.08,705.547,585.908
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,0,interpreter,33.5499,15.2969,6.68793
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,1,import numpy,33.2614,27.4844,16.7661
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,2,import scipy,68.2448,52.8125,37.563
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,3,import pilot,507.098,182,122.017
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,4,config,2.82267,182.078,122.095
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,5,benchmark,3.92229,182.172,122.188
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,6,track,491.972,404.484,342.454
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,7,controller,2.58271,405.156,343.126
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,8,wall distances,106.29,405.734,343.704
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,9,simulation,523.244,467.594,385.657
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,10,first interval,2.52683,468.922,386.876
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,11,second interval,0.755333,468.922,386.876
+cold,all,8,2.42508,0.695125,0.656833,0.944209,False,False,completed,60.13,12,rest of the lap,1031.79,471.672,389.204
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,0,interpreter,31.4418,15.3281,6.71918
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,1,import numpy,32.5672,27.5156,16.7974
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,2,import scipy,68.1151,52.6875,37.438
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,3,import pilot,524.933,183.812,123.829
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,4,config,2.94329,183.875,123.892
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,5,benchmark,3.97363,183.938,123.954
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,6,track,498.43,406.156,344.126
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,7,import torch,421.929,556.625,461.548
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,8,import SB3,7.05013,558.578,463.439
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,9,controller,443.95,637.828,539.533
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,10,simulation,507.988,699.031,580.845
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,11,first interval,94.9713,702.141,582.923
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,12,second interval,1.53763,702.141,582.923
+cold,before,8,94.8663,1.44721,1.31625,1.58683,True,True,completed,60.13,13,rest of the lap,1805.98,704.766,585.126
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,0,interpreter,36.2439,15.375,6.76606
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,1,import numpy,33.5767,27.5312,16.813
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,2,import scipy,69.7562,52.9062,37.6568
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,3,import pilot,519.399,182.031,122.048
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,4,config,2.82171,182.094,122.11
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,5,benchmark,4.01462,182.203,122.22
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,6,track,495.688,404.453,342.423
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,7,import torch,427.12,556.156,461.111
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,8,import SB3,7.22617,558.125,463.017
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,9,controller,391.294,638.375,540.111
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,10,simulation,505.293,699.922,581.767
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,11,first interval,94.9906,703.016,583.83
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,12,second interval,1.55092,703.031,583.845
+cold,original,8,94.884,1.45846,1.32317,1.57308,True,True,completed,60.13,13,rest of the lap,1788.1,705.578,585.97
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,0,interpreter,31.405,15.4219,6.81293
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,1,import numpy,32.8754,27.25,16.5318
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,2,import scipy,68.3074,52.4844,37.2349
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,3,import pilot,518.191,181.922,121.938
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,4,config,2.8205,181.984,122.001
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,5,benchmark,3.96029,182.078,122.095
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,6,track,498.569,404.672,342.657
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,7,controller,2.76617,405.359,343.345
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,8,simulation,542.265,467.719,385.798
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,9,first interval,95.0492,469.422,387.392
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,10,second interval,1.45321,469.484,387.454
+cold,numpy,9,94.9385,1.34917,1.24733,1.52287,False,False,completed,60.13,11,rest of the lap,1731.38,471.875,389.423
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,0,interpreter,36.8061,15.3594,6.75043
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,1,import numpy,35.886,27.5156,16.7974
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,2,import scipy,69.4991,52.7188,37.4693
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,3,import pilot,516.556,182,122.017
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,4,config,2.84362,182.078,122.095
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,5,benchmark,4.02325,182.172,122.188
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,6,track,500.977,404.406,342.376
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,7,import torch,423.54,555.328,460.267
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,8,import SB3,6.96837,557.25,462.126
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,9,controller,392.466,636.891,538.626
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,10,wall distances,92.9613,637.656,539.392
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,11,simulation,507.772,698.453,580.267
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,12,first interval,3.126,700.625,581.408
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,13,second interval,1.43208,700.625,581.408
+cold,wall,9,3.02296,1.37275,1.32163,1.57912,True,True,completed,60.13,14,rest of the lap,1800.8,703.359,583.72
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,0,interpreter,33.5316,15.4375,6.81291
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,1,import numpy,36.6163,27.375,16.6568
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,2,import scipy,69.1332,52.6406,37.3912
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,3,import pilot,516.312,182.078,122.079
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,4,config,2.86508,182.156,122.157
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,5,benchmark,3.97688,182.25,122.251
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,6,track,498.024,404.734,342.689
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,7,controller,2.73046,405.438,343.392
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,8,wall distances,105.457,406.031,343.985
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,9,simulation,529.654,468.312,386.36
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,10,first interval,2.50263,469.594,387.532
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,11,second interval,0.760583,469.609,387.548
+cold,all,9,2.40662,0.702417,0.660042,0.948458,False,False,completed,60.13,12,rest of the lap,1039.27,472.344,389.86
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,0,interpreter,31.6337,15.4219,6.81293
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,1,import numpy,32.6232,27.4062,16.688
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,2,import scipy,67.9652,52.9531,37.7037
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,3,import pilot,515.802,182.016,122.032
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,4,config,2.81288,182.078,122.095
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,5,benchmark,3.93575,182.188,122.204
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,6,track,497.146,404.859,342.845
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,7,import torch,423.795,556.375,461.298
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,8,import SB3,7.03229,558.328,463.189
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,9,controller,389.53,638,539.72
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,10,wall distances,94.8857,638.875,540.595
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,11,simulation,505.685,699.562,581.361
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,12,first interval,2.76942,701.766,582.533
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,13,second interval,0.835834,701.766,582.533
+cold,default,9,2.66933,0.780333,0.742375,1.009,True,True,completed,60.13,14,rest of the lap,1109.35,704.531,584.876
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,0,interpreter,35.9175,15.375,6.76606
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,1,import numpy,33.6092,27.4844,16.7661
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,2,import scipy,69.1797,52.625,37.3755
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,3,import pilot,522.337,183.953,123.954
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,4,config,2.7985,184.016,124.017
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,5,benchmark,3.99575,184.078,124.079
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,6,track,498.012,406.203,344.173
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,7,import torch,425.971,556.469,461.361
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,8,import SB3,7.09933,558.406,463.236
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,9,controller,392.856,636.719,538.423
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,10,simulation,506.876,697.922,579.72
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,11,first interval,95.1613,700.766,581.533
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,12,second interval,1.65129,700.797,581.564
+cold,before,9,95.0337,1.54379,1.35579,1.58,True,True,completed,60.13,13,rest of the lap,1798.14,703.359,583.704
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,0,interpreter,35.124,15.375,6.76606
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,1,import numpy,33.5735,27.5156,16.7974
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,2,import scipy,68.301,52.6719,37.4224
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,3,import pilot,515.334,182,122.017
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,4,config,2.87671,182.078,122.095
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,5,benchmark,3.99942,182.172,122.188
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,6,track,499.972,404.516,342.501
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,7,import torch,422.921,555.188,460.111
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,8,import SB3,7.25363,557.141,462.001
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,9,controller,391.603,636.703,538.439
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,10,simulation,503.152,698.016,579.829
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,11,first interval,95.0288,700.656,581.439
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,12,second interval,0.982417,700.656,581.439
+cold,fast,9,94.9195,0.888959,0.751958,1.00492,True,True,completed,60.13,13,rest of the lap,1104.13,703.406,583.767
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,0,interpreter,36.9317,15.4844,6.87543
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,1,import numpy,35.2398,27.375,16.6568
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,2,import scipy,68.9108,52.7344,37.4849
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,3,import pilot,518.985,182.109,122.126
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,4,config,2.89117,182.172,122.188
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,5,benchmark,3.98612,182.281,122.298
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,6,track,496.155,404.719,342.689
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,7,import torch,431.928,556.25,461.189
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,8,import SB3,7.20362,558.219,463.095
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,9,controller,393.734,638.203,539.908
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,10,simulation,506.085,699.312,581.111
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,11,first interval,95.6746,702.391,583.158
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,12,second interval,1.5715,702.391,583.158
+cold,original,9,95.5696,1.477,1.34308,1.57829,True,True,completed,60.13,13,rest of the lap,1795.76,704.812,585.158
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,0,interpreter,40.3021,15.8594,7.18793
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,1,import numpy,87.9859,34.7812,24.0005
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,2,import scipy,184.658,63.9531,48.6724
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,3,import pilot,1263.49,197.391,137.329
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,4,config,2.89267,197.391,137.329
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,5,benchmark,3.95375,197.391,137.329
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,6,track,523.845,418.297,356.204
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,7,controller,2.61217,418.312,356.22
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,8,wall distances,91.1148,418.969,356.876
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,9,simulation,637.314,485.188,403.173
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,10,first interval,2.52583,486.453,404.329
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,11,second interval,0.763708,486.469,404.345
+light,all,0,2.42504,0.706208,0.667417,0.9555,False,False,completed,60.13,12,rest of the lap,1072.89,488.141,405.61
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,0,interpreter,31.4571,15.9219,7.25043
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,1,import numpy,82.8102,34.7812,24.0005
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,2,import scipy,183.515,64.0312,48.7505
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,3,import pilot,1265.54,197.266,137.22
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,4,config,2.88642,197.266,137.22
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,5,benchmark,3.93492,197.266,137.22
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,6,track,525.703,418.391,356.298
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,7,controller,2.697,418.406,356.314
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,8,wall distances,91.5101,419.016,356.923
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,9,simulation,635.618,484.984,403.017
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,10,first interval,2.62317,486.391,404.314
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,11,second interval,0.794833,486.391,404.314
+light,all,1,2.51546,0.731125,0.677667,0.953584,False,False,completed,60.13,12,rest of the lap,1071.4,488.062,405.564
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,0,interpreter,30.468,15.8438,7.17231
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,1,import numpy,91.5377,34.875,24.0943
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,2,import scipy,188.941,64.2344,48.9693
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,3,import pilot,1265.55,197.203,137.157
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,4,config,2.95125,197.203,137.157
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,5,benchmark,3.93704,197.203,137.157
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,6,track,522.32,418.469,356.392
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,7,controller,2.63587,418.484,356.407
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,8,wall distances,92.1974,419.094,357.017
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,9,simulation,638.956,486.156,404.189
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,10,first interval,2.54738,487.469,405.392
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,11,second interval,0.799667,487.5,405.423
+light,all,2,2.44392,0.729625,0.65875,0.955459,False,False,completed,60.13,12,rest of the lap,1072.11,489.25,406.751
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,0,interpreter,38.3001,15.7969,7.12543
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,1,import numpy,83.9025,34.8125,24.0318
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,2,import scipy,185.765,64.3438,49.063
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,3,import pilot,1266.93,197.203,137.157
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,4,config,2.87921,197.203,137.157
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,5,benchmark,3.91858,197.203,137.157
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,6,track,519.626,417.312,355.22
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,7,controller,2.59696,417.328,355.235
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,8,wall distances,90.7185,417.797,355.704
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,9,simulation,639.108,485.25,403.267
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,10,first interval,2.49863,486.609,404.517
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,11,second interval,0.752208,486.609,404.517
+light,all,3,2.40025,0.696583,0.659625,0.957125,False,False,completed,60.13,12,rest of the lap,1074.45,487.953,405.439
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,0,interpreter,37.892,15.9375,7.25041
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,1,import numpy,87.4782,34.7812,24.0005
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,2,import scipy,183.137,64.2188,48.938
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,3,import pilot,1265.81,197.234,137.173
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,4,config,2.88042,197.234,137.173
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,5,benchmark,3.99767,197.234,137.173
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,6,track,520.556,418.016,355.923
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,7,controller,2.73537,418.016,355.923
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,8,wall distances,91.1565,418.625,356.532
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,9,simulation,637.424,486.234,404.235
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,10,first interval,2.51063,487.453,405.345
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,11,second interval,0.786459,487.453,405.345
+light,all,4,2.41413,0.729333,0.661542,0.958625,False,False,completed,60.13,12,rest of the lap,1540.11,422.719,406.657
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,0,interpreter,40.6743,15.9062,7.21916
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,1,import numpy,87.4543,34.7344,23.9536
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,2,import scipy,186.844,64.0625,48.7662
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,3,import pilot,1273.8,197.297,137.22
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,4,config,2.91479,197.297,137.22
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,5,benchmark,4.02583,197.297,137.22
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,6,track,524.082,418.484,356.376
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,7,controller,2.67496,418.5,356.392
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,8,wall distances,91.6912,419.047,356.939
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,9,simulation,638.851,484.938,402.923
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,10,first interval,2.51554,486.219,404.095
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,11,second interval,0.75525,486.219,404.095
+light,all,5,2.4185,0.697666,0.658125,0.959125,False,False,completed,60.13,12,rest of the lap,1080.71,487.922,405.376
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,0,interpreter,33.1334,15.9219,7.25043
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,1,import numpy,84.4314,34.7969,24.0161
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,2,import scipy,184.222,64.2812,49.0005
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,3,import pilot,1262.11,197.328,137.282
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,4,config,2.89758,197.328,137.282
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,5,benchmark,3.98362,197.328,137.282
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,6,track,520.235,418.75,356.673
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,7,controller,2.67862,418.781,356.704
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,8,wall distances,92.1177,419.359,357.282
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,9,simulation,645.976,486.578,404.611
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,10,first interval,2.54688,487.844,405.767
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,11,second interval,0.758208,487.844,405.767
+light,all,6,2.45204,0.7,0.658208,0.958166,False,False,completed,60.13,12,rest of the lap,1074.69,489.531,407.032
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,0,interpreter,31.7623,15.8125,7.14106
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,1,import numpy,84.3397,34.7812,24.0005
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,2,import scipy,184.349,64.0781,48.7974
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,3,import pilot,1263.71,197.297,137.251
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,4,config,2.87283,197.297,137.251
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,5,benchmark,3.96458,197.297,137.251
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,6,track,521.945,418.344,356.267
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,7,controller,2.67221,418.359,356.282
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,8,wall distances,92.5877,418.875,356.798
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,9,simulation,637.132,485.188,403.22
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,10,first interval,2.55417,486.516,404.439
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,11,second interval,0.760708,486.516,404.439
+light,all,7,2.45142,0.700958,0.658041,0.957542,False,False,completed,60.13,12,rest of the lap,1075.58,488.156,405.657
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,0,interpreter,33.9365,15.875,7.18791
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,1,import numpy,85.2778,34.7188,23.938
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,2,import scipy,184.476,64.125,48.8443
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,3,import pilot,1267.36,197.266,137.204
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,4,config,2.92617,197.266,137.204
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,5,benchmark,3.98908,197.266,137.204
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,6,track,520.194,417.438,355.329
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,7,controller,2.69204,417.453,355.345
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,8,wall distances,90.8083,418.062,355.954
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,9,simulation,642.71,484.438,402.439
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,10,first interval,2.47317,485.766,403.657
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,11,second interval,0.775042,485.766,403.657
+light,all,8,2.36942,0.716959,0.661,0.957167,False,False,completed,60.13,12,rest of the lap,1073.47,487.25,404.72
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,0,interpreter,41.2033,15.8125,7.14106
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,1,import numpy,89.601,34.8125,24.0318
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,2,import scipy,184.464,64.1875,48.9068
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,3,import pilot,1260.43,197.25,137.188
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,4,config,2.87196,197.25,137.188
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,5,benchmark,3.91863,197.25,137.188
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,6,track,520.676,417.328,355.235
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,7,controller,2.64929,417.359,355.267
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,8,wall distances,92.3778,417.953,355.86
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,9,simulation,639.488,484.453,402.454
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,10,first interval,2.50346,485.922,403.814
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,11,second interval,0.76125,485.953,403.845
+light,all,9,2.40954,0.703667,0.664042,0.959416,False,False,completed,60.13,12,rest of the lap,1076.94,487.5,404.97
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,0,interpreter,42.8383,17.5781,8.92231
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,1,import numpy,154.852,34.8594,24.0943
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,2,import scipy,302.941,64.2031,48.9537
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,3,import pilot,1462.39,197.188,137.173
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,4,config,3.03437,197.188,137.173
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,5,benchmark,3.98504,197.188,137.173
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,6,track,508.562,417.75,355.704
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,7,import torch,1090.89,575.125,480.033
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,8,import SB3,40.9682,576.984,481.829
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,9,controller,1526.52,658.172,559.876
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,10,simulation,4322.08,831.984,711.267
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,11,first interval,95.3198,834.312,712.564
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,12,second interval,1.65333,834.375,712.626
+first_ever,before,0,95.2042,1.54196,1.35617,1.583,True,True,completed,60.13,13,rest of the lap,1801.2,837.203,715.033
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,0,interpreter,37.2394,17.3906,8.70356
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,1,import numpy,136.892,35.0781,24.2818
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,2,import scipy,271.477,64.5,49.2193
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,3,import pilot,1333.93,199.766,139.704
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,4,config,2.85571,199.766,139.704
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,5,benchmark,3.94163,199.766,139.704
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,6,track,505.295,418.609,356.501
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,7,controller,3.25275,418.625,356.517
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,8,wall distances,91.6149,419.266,357.157
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,9,simulation,4290.85,596.75,512.236
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,10,first interval,2.50183,596.953,512.329
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,11,second interval,0.7575,596.969,512.345
+first_ever,all,0,2.40425,0.700666,0.655959,0.947916,False,False,completed,60.13,12,rest of the lap,1035.7,598.578,513.532
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,0,interpreter,35.4388,17.5938,8.93793
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,1,import numpy,134.451,35,24.2349
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,2,import scipy,268.484,63.7656,48.5162
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,3,import pilot,1317.15,199.172,139.142
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,4,config,2.94017,199.172,139.142
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,5,benchmark,4.00142,199.188,139.157
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,6,track,505.773,417.938,355.876
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,7,import torch,982.85,575.75,480.642
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,8,import SB3,33.9883,577.656,482.486
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,9,controller,1397.81,659.234,560.939
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,10,simulation,4235.91,832.859,712.158
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,11,first interval,94.5645,835.891,714.158
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,12,second interval,1.52967,835.891,714.158
+first_ever,before,1,94.4495,1.443,1.31746,1.57133,True,True,completed,60.13,13,rest of the lap,1793.52,838.203,716.048
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,0,interpreter,29.9472,17.4844,8.79731
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,1,import numpy,130.733,34.9062,24.1099
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,2,import scipy,270.676,64.2812,49.0005
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,3,import pilot,1322.97,199.859,139.798
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,4,config,2.92154,199.859,139.798
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,5,benchmark,3.9645,199.859,139.798
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,6,track,501.138,417.984,355.892
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,7,controller,3.19875,417.984,355.892
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,8,wall distances,89.6762,418.484,356.392
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,9,simulation,4253.46,594.188,509.689
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,10,first interval,2.48588,595.391,510.782
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,11,second interval,0.74675,595.391,510.782
+first_ever,all,1,2.39158,0.691084,0.659041,0.950208,False,False,completed,60.13,12,rest of the lap,1039.97,596.594,511.564
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,0,interpreter,34.2324,17.4844,8.82856
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,1,import numpy,134.046,35.0469,24.2818
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,2,import scipy,269.476,63.9219,48.6724
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,3,import pilot,1320,199.297,139.282
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,4,config,2.91863,199.297,139.282
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,5,benchmark,3.98787,199.297,139.282
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,6,track,499.371,418.688,356.642
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,7,import torch,986.965,576.938,481.861
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,8,import SB3,33.6912,578.812,483.673
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,9,controller,1398.71,659.906,561.626
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,10,simulation,4212.97,832.688,711.986
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,11,first interval,94.3806,835.766,714.033
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,12,second interval,1.49988,835.766,714.033
+first_ever,before,2,94.2696,1.41983,1.311,1.56938,True,True,completed,60.13,13,rest of the lap,1789.7,838.312,716.173
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,0,interpreter,46.5578,17.5,8.79729
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,1,import numpy,148.925,35.0781,24.2818
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,2,import scipy,292.144,63.8281,48.5474
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,3,import pilot,1405.19,200,139.938
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,4,config,2.96171,200,139.938
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,5,benchmark,4.04879,200,139.938
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,6,track,512.517,419.219,357.126
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,7,controller,3.146,419.266,357.173
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,8,wall distances,90.0342,419.812,357.72
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,9,simulation,4215.58,596.859,512.345
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,10,first interval,2.49283,598.094,513.47
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,11,second interval,0.762208,598.125,513.501
+first_ever,all,2,2.39333,0.703875,0.658792,0.949708,False,False,completed,60.13,12,rest of the lap,1039.24,599.562,514.517
