@@ -18,6 +18,7 @@ Any tool that reads CSV and JSON can use them. Numbers survive saving and loadin
 | --- | --- |
 | `format`, `version` | `pilot-telemetry`, 1. The version goes up when a column changes its meaning |
 | `controller`, `checkpoint` | controller name; policy file name, SHA-256 and Phase I seed |
+| `backends` | only in laps of `pilot.demo`: [which code](architecture.md#backends) computed the MPC and the policy. With the NumPy policy, `checkpoint` also says which archive the file was exported from |
 | `scenario` | track, requested cornering level, **true friction**, start position and disturbance |
 | `metrics`, `end` | the result; the car's state when the lap ended, up to 50 ms after the last row, with the reason |
 | `config`, `vehicle` | the full configuration; car dimensions |

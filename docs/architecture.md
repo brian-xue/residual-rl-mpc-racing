@@ -83,7 +83,7 @@ print(result.metrics["outcome"], result.metrics["lap_time"])
 
 ## Backends
 
-Two parts of the controllers can be computed by two programs each. For the MPC both give the same commands to the last bit, so the choice changes how long a step takes and nothing else.
+Two parts of the controllers can be computed by two programs each. For the MPC both give the same commands to the last bit ([compared](phase5a.md#is-it-the-same-driving) on Apple Silicon), so the choice changes how long a step takes and nothing else.
 
 | Part | Name | Code |
 | --- | --- | --- |

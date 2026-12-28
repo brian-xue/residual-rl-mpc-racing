@@ -424,5 +424,55 @@ except checkpoints.CheckpointError as e:
         self.assertEqual(r.stdout.strip(), "[]")
 
 
+class Phase5aResults(unittest.TestCase):
+    """The saved run of results/phase5a: raw/, tables/ and the report say the same."""
+
+    HERE = ROOT / "results/phase5a"
+
+    @classmethod
+    def setUpClass(cls):
+        s = importlib.util.spec_from_file_location("phase5a_analysis", cls.HERE / "analysis.py")
+        cls.an = importlib.util.module_from_spec(s)
+        s.loader.exec_module(cls.an)
+        cls.D = cls.an.read(cls.HERE / "raw")
+
+    def test_the_freeze_holds(self):
+        """Settings and programs are those of the measured run."""
+        for run in [r for f in (self.HERE / "raw").glob("machine*.json") for r in json.loads(f.read_text())]:
+            for f, h in run["source_sha256"].items():
+                if "/" in f:
+                    self.assertEqual(checkpoints.sha256(ROOT / f), h, f)
+
+    def test_the_timed_laps_are_the_laps_of_the_baseline(self):
+        """Bit for bit in every process, except with the NumPy policy: there every process gives the same laps, and they are not those of Stable-Baselines3."""
+        w = self.D["laps"][self.D["laps"].part != "paced"]
+        self.assertEqual(set(w.outcome), {"completed"})
+        self.assertTrue(w.safe.all())
+        old = pd.read_csv(ROOT / "results/performance/raw/laps.csv")
+        old = old.assign(residual=old.controller.str.endswith("rl")).groupby(["residual", "scenario"]).digest.first()
+        for (v, n), g in w.groupby(["variant", "scenario"]):
+            self.assertEqual(g.digest.nunique(), 1, (v, n))
+            (self.assertNotEqual if v in ("numpy", "all") else self.assertEqual)(g.digest.iloc[0], old[not v.startswith("mpc_"), n], (v, n))
+
+    def test_the_tables_and_the_report_come_out_of_the_raw_results(self):
+        tables, verdicts, text = self.an.everything(self.D)
+        for name, t in tables.items():
+            f = self.HERE / f"tables/{name}.csv"
+            if not isinstance(t, pd.DataFrame) or not f.exists():  # the others are in raw/ as they are
+                self.assertIn(name, ("prepare", "infer", "differences", "sizes", "load"))
+                continue
+            with self.subTest(table=name):
+                saved = pd.read_csv(f)
+                self.assertEqual((list(saved), len(saved)), (list(t), len(t)))
+                for c in saved.select_dtypes("number"):
+                    np.testing.assert_allclose(saved[c].to_numpy(float), pd.to_numeric(t[c]).to_numpy(float), rtol=2e-5, atol=1e-9, err_msg=c)
+        saved = json.loads((self.HERE / "tables/checks.json").read_text())
+        flags = lambda j: {(a, k): v.get("met", v.get("holds")) for a, d in j.items() for k, v in d.items()}  # noqa: E731
+        self.assertEqual(flags(verdicts), flags(saved))
+        report = (ROOT / "docs/phase5a.md").read_text()
+        for name, table in text.items():
+            self.assertIn(table, report, f"the report does not have the table {name!r} as analysis.py writes it")
+
+
 if __name__ == "__main__":
     unittest.main()

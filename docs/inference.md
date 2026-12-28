@@ -2,7 +2,9 @@
 
 The learned residual is a small network: two hidden layers of 128. PyTorch and Stable-Baselines3 are needed to train it, not to evaluate it. The three released policies are therefore also in the repository as NumPy files, in [policies/](../policies/). An installation that only drives can leave both packages out.
 
-Stable-Baselines3 stays the reference, and nothing uses the NumPy files unless you ask for them. How far the two agree, and what is gained, is in the [report of Phase V-A](phase5a.md).
+Stable-Baselines3 stays the reference, and nothing uses the NumPy files unless you ask for them. The two agree up to rounding: the outcome of a lap was the same in all comparisons but one of 6,496 hard cases ([report of Phase V-A](phase5a.md)).
+
+Measured on an Apple M4: the installation takes 818 instead of 1,460 MB, a program gives its first command after 1.8 instead of 2.6 s and uses a third less memory, and one evaluation of the network takes 5 instead of 50 µs.
 
 ## Install and drive
 
@@ -17,6 +19,7 @@ uv run --no-group train --no-group rust python -m pilot.demo --track Austin --co
 - **With the Rust core**, leave out `--no-group rust`. It needs a Rust toolchain ([Install](reproducing.md#install)).
 - **`uv run` needs the same options as `uv sync`**, or it installs what is missing.
 - **Back to the full installation:** `uv sync`. It installs what it always did.
+- **What still needs PyTorch:** training, the exporter, and everything that loads a policy by its seed without asking for NumPy. That is the [debugging console](console.md), the [baseline check](reproducing.md#check-the-baseline) and the programs of the studies. With SlipMPC alone the console works in the light installation too.
 
 Are the files intact, and do they give the answers of Stable-Baselines3? This compares them with answers that were recorded while driving:
 

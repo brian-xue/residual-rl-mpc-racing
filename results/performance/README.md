@@ -1,5 +1,7 @@
 # Performance baseline: programs and data
 
+**This belongs to commit `f3f9e54`,** the code before [Phase V-A](../phase5a/README.md). Later code uses FastSlipMPC unless SlipMPC is asked for, and these programs do not ask: `cold.py`, for example, would time the wrong MPC. To repeat the baseline, check that commit out in a folder of its own: `git worktree add ../racing-before f3f9e54`.
+
 The report is [docs/performance_baseline.md](../../docs/performance_baseline.md), the plan [configs/performance.yaml](../../configs/performance.yaml). How to repeat it is at the end of the report.
 
 | Program | |

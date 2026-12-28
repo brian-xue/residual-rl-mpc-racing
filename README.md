@@ -65,6 +65,8 @@ Then put both controllers on that same lap. The one with the correction finishes
 uv run --no-group rust python -m pilot.compare --track Austin --controllers slip-mpc slip-rl --mu-scale 0.6 --replay
 ```
 
+**Only driving, no training?** The three policies are also in the repository as NumPy files. Then neither the download nor PyTorch is needed, and the installation is smaller: [Driving without PyTorch](docs/inference.md).
+
 To look inside a run, step through it, push the car or try another decision, open the [debugging console](docs/console.md). It has saved failures to start with:
 
 ```bash
@@ -167,12 +169,13 @@ A controller is a small object with two methods, `reset` and `act`. It receives 
 
 Measured on an Apple M4:
 
-- **SlipMPC control step:** median 1.5 ms, 99th percentile 2.0 ms, against a 50 ms control period. It is Python with the OSQP solver. The simulation does not model computation time.
-- **Simulated lap with SlipMPC:** about 2.5 s for a 60 s lap.
+- **Control step of the recommended controller:** median 1.0 ms, 99th percentile 1.2 ms, against a 50 ms control period. It is Python with the OSQP solver. The simulation does not model computation time.
+- **Simulated lap with it:** about 1.0 s for a 60 s lap with the Rust core, 0.4 s more without.
+- **[Driving without PyTorch](docs/inference.md):** an installation of 0.8 instead of 1.5 GB, and 1.8 instead of 2.6 s from the start of a program to its first command.
 - **Rust core:** a kinematic-MPC lap takes 0.13 s instead of 0.79 s, with bit-identical results on macOS arm64.
 - **Training:** about 40 minutes per seed for 3 million steps on SlipMPC.
 
-Details: [docs/performance_profile.md](docs/performance_profile.md).
+Details: [Phase V-A](docs/phase5a.md) for the first three, [where the computing time went before it](docs/performance_baseline.md), and the [first report](docs/performance_profile.md) with the Rust core.
 
 ![Replay of both controllers in Austin's first corner at low friction](docs/assets/phase1_replay.png)
 
@@ -191,7 +194,7 @@ Details: [docs/performance_profile.md](docs/performance_profile.md).
 
 ## Roadmap
 
-Phases I to IV are done. What comes after them is a direction to explore, not a commitment.
+Phases I to IV and Phase V-A are done. What comes after them is a direction to explore, not a commitment.
 
 **Phase I: Robust racing under model mismatch (completed).** Stages 1 to 10 above.
 
@@ -202,6 +205,8 @@ Phases I to IV are done. What comes after them is a direction to explore, not a 
 **Phase IV-A: When does the network help, and when does it hurt? (analysis completed).** 3,000 saved runs were driven again with the network's correction switched off, halved or taken from another policy from one moment on. With the best policy, it saves about eight times as many pushed cars as it loses, and most of the cars that still fail would fail without it as well. Even with perfect hindsight, switching it off or down after a push would save only a fifth of the failed ones, no more than a small nudge chosen in the same way. So a controller that does that is [not worth building now](docs/phase4a.md).
 
 **Phase IV-B: How fast does the chance to intervene go away? (analysis completed).** The same pushes with the change made 0 to 200 ms after the push. About 40% of what another correction could save is gone within 50 ms, before a controller can notice anything. Most of what could be saved at 0 ms, a small steering nudge saves as well. After that the steering is already turning as fast as it can, so another correction from the network arrives late. The danger is visible at 50 ms, but not which correction would be better. So an online choice between them is [not justified, and Phase IV ends here](docs/phase4b.md).
+
+**Phase V-A: The same driving with less computing (completed).** A lap is computed up to 1.76 times as fast, and driving no longer needs PyTorch. A faster implementation of SlipMPC drives by default. In 6,814 hard cases it gave the same runs to the last bit. The network can now be evaluated in NumPy. That changes the last digits, so it is a choice and not the default. The [report](docs/phase5a.md) has what was measured and compared, and what takes the time now.
 
 **Later: A small racing game and simulation engine (not started).** The simulation side of the console works without its page, so a game can build on it.
 - A backend that runs in real time, on the controller interface, telemetry and replay of Phase I.
@@ -220,6 +225,8 @@ Phases I to IV are done. What comes after them is a direction to explore, not a 
 - [Debugging console](docs/console.md): the guide. Watch a controller, step through a failure, push the car, branch, compare
 - [Phase IV-A](docs/phase4a.md): when the network's correction helps and when it hurts, from 28,000 branched runs
 - [Phase IV-B](docs/phase4b.md): how fast the chance to intervene goes away after a push, from 47,000 branched runs
+- [Phase V-A](docs/phase5a.md): the same driving with less computing, measured before and after
+- [Driving without PyTorch](docs/inference.md): the smaller installation, and the policy in your own program
 - [Documentation index](docs/README.md): all experiment records by stage and topic, and a glossary of controller names
 - Former READMEs: [linear tires](docs/history/linear_tire_study.md), [Pacejka stage](docs/history/pacejka_stage.md)
 
