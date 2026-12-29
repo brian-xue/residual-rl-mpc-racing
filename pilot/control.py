@@ -22,7 +22,8 @@ BACKENDS = {  # who computes a part of a controller, by name. The first one driv
     "policy": ("sb3", "numpy"),  # Stable-Baselines3 with its archive, and pilot.policy with an exported file: the same up to rounding
 }
 
-OPT_IN = {"mpc": ("shifted", "equality", "equality-shifted")}  # experiments of Phase V-B, pilot.optin. Never a default: only for who asks for them by name
+OPT_IN = {"mpc": ("shifted", "equality", "equality-shifted",  # experiments of Phase V-B, pilot.optin. Never a default: only for who asks for them by name
+                  "structured", "structured-fused")}  # and of Phase V-C, pilot.structured
 
 
 @dataclass(frozen=True)
@@ -110,7 +111,12 @@ class SlipMPCController:
         if self.backends["mpc"] in OPT_IN["mpc"]:
             from . import optin
 
-            self.mpc_class = optin.BACKENDS[self.backends["mpc"]]
+            known = optin.BACKENDS
+            if self.backends["mpc"] not in known:
+                from . import structured
+
+                known = structured.BACKENDS
+            self.mpc_class = known[self.backends["mpc"]]
         else:
             self.mpc_class = {"fast": FastSlipMPC, "reference": SlipMPC}[self.backends["mpc"]]
         set_plant(cfg.get("model", "st"), cfg.get("tire"))

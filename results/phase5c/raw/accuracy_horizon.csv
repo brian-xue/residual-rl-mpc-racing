@@ -1,0 +1,1201 @@
+set,run,step,way,stage_1,stage_10,stage_20,largest
+hard cases,L0-laps-1139,200,N1,5.718e-16,1.976e-16,1.326e-16,5.718e-16
+hard cases,L0-laps-1139,200,S,1.668e-17,1.976e-16,4.726e-16,4.726e-16
+hard cases,L0-laps-1139,200,T_4,0.0004636,0.000634,0.0002086,0.0009121
+hard cases,L0-laps-1139,200,T_8,1.082e-08,3.316e-08,1.086e-08,5.914e-08
+hard cases,L0-laps-1139,200,nonlinear model,0.0004827,0.0005214,0.0002978,0.0006263
+hard cases,L0-laps-1139,200,today,1.86e-10,2.465e-10,5.503e-10,5.503e-10
+hard cases,L0-laps-807,323,N1,4.871e-17,1.598e-16,2.351e-16,3.909e-16
+hard cases,L0-laps-807,323,S,3.807e-16,6.174e-16,4.84e-16,6.174e-16
+hard cases,L0-laps-807,323,T_4,0.0005311,0.0006321,8.661e-05,0.00246
+hard cases,L0-laps-807,323,T_8,1.557e-07,1.674e-07,7.927e-09,7.166e-07
+hard cases,L0-laps-807,323,nonlinear model,0.0003362,0.0009078,0.001886,0.001886
+hard cases,L0-laps-807,323,today,9.814e-10,2.02e-09,1.707e-09,2.03e-09
+hard cases,L0-p2-2560,44,N1,3.027e-17,9.092e-17,2.736e-16,3.075e-16
+hard cases,L0-p2-2560,44,S,2.183e-16,3.686e-16,6.171e-16,6.171e-16
+hard cases,L0-p2-2560,44,T_4,0.005626,0.00183,0.0009486,0.005626
+hard cases,L0-p2-2560,44,T_8,4.882e-06,9.13e-07,5.32e-07,4.882e-06
+hard cases,L0-p2-2560,44,nonlinear model,0.0001756,0.001496,0.001158,0.001496
+hard cases,L0-p2-2560,44,today,1.899e-09,9.499e-10,1.994e-09,2.873e-09
+hard cases,L0-p2-5217,11,N1,2.325e-16,5.917e-17,4.285e-16,4.285e-16
+hard cases,L0-p2-5217,11,S,4.545e-16,1.81e-16,4.285e-16,4.545e-16
+hard cases,L0-p2-5217,11,T_4,0.0007878,0.0005581,0.0001112,0.001182
+hard cases,L0-p2-5217,11,T_8,8.331e-08,3.606e-08,3.849e-09,1.039e-07
+hard cases,L0-p2-5217,11,nonlinear model,0.0007815,0.0006503,0.0009166,0.001481
+hard cases,L0-p2-5217,11,today,3.282e-10,1.266e-09,9.509e-10,1.267e-09
+hard cases,L0-pushes-10853,27,N1,7.126e-17,9.563e-17,2.77e-16,2.77e-16
+hard cases,L0-pushes-10853,27,S,7.126e-17,7.402e-17,3.047e-16,3.047e-16
+hard cases,L0-pushes-10853,27,T_4,0.0001054,7.736e-05,3.39e-05,0.0002621
+hard cases,L0-pushes-10853,27,T_8,7.801e-09,9.619e-09,7.219e-10,1.83e-08
+hard cases,L0-pushes-10853,27,nonlinear model,3.094e-09,3.17e-06,1.237e-06,3.919e-06
+hard cases,L0-pushes-10853,27,today,1.75e-12,3.919e-10,3.506e-10,3.932e-10
+hard cases,L0-pushes-11151,48,N1,8.777e-17,6.8e-17,1.938e-16,5.203e-16
+hard cases,L0-pushes-11151,48,S,3.341e-16,1.83e-16,2.121e-16,7.738e-16
+hard cases,L0-pushes-11151,48,T_4,0.0002544,0.0009925,0.0004256,0.0009925
+hard cases,L0-pushes-11151,48,T_8,9.089e-09,2.434e-08,7.438e-08,1.22e-07
+hard cases,L0-pushes-11151,48,nonlinear model,7.46e-05,0.0003084,0.001332,0.001332
+hard cases,L0-pushes-11151,48,today,4.015e-10,5.518e-09,5.936e-09,6.353e-09
+hard cases,L0-pushes-126,23,N1,5.287e-17,1.903e-16,2.168e-16,2.643e-16
+hard cases,L0-pushes-126,23,S,5.287e-17,1.903e-16,2.168e-16,2.643e-16
+hard cases,L0-pushes-126,23,T_4,2.028e-06,2.532e-05,1.267e-05,2.582e-05
+hard cases,L0-pushes-126,23,T_8,2.028e-10,1.503e-09,4.378e-10,1.657e-09
+hard cases,L0-pushes-126,23,nonlinear model,1.477e-10,5.245e-09,2.381e-09,6.297e-09
+hard cases,L0-pushes-126,23,today,1.089e-14,5.498e-12,5.306e-12,5.607e-12
+hard cases,L0-pushes-2798,15,N1,9.516e-17,1.375e-16,2.326e-16,2.538e-16
+hard cases,L0-pushes-2798,15,S,9.516e-17,1.375e-16,2.326e-16,2.538e-16
+hard cases,L0-pushes-2798,15,T_4,4.094e-05,0.0001607,2.009e-06,0.0002325
+hard cases,L0-pushes-2798,15,T_8,1.459e-09,1.114e-08,5.114e-10,1.652e-08
+hard cases,L0-pushes-2798,15,nonlinear model,4.3e-09,4.387e-06,2.431e-06,6.429e-06
+hard cases,L0-pushes-2798,15,today,2.373e-12,5.14e-10,4.816e-10,5.276e-10
+hard cases,L0-pushes-2999,22,N1,8.459e-17,1.269e-16,6.873e-17,2.115e-16
+hard cases,L0-pushes-2999,22,S,8.459e-17,1.269e-16,6.873e-17,2.115e-16
+hard cases,L0-pushes-2999,22,T_4,2.483e-05,6.234e-05,1.226e-05,9.221e-05
+hard cases,L0-pushes-2999,22,T_8,1.828e-09,5.167e-09,5.122e-10,6.468e-09
+hard cases,L0-pushes-2999,22,nonlinear model,7.679e-11,2.177e-07,2.826e-07,3.413e-07
+hard cases,L0-pushes-2999,22,today,1.143e-13,7.378e-11,6.867e-11,7.542e-11
+hard cases,L0-pushes-4140,22,N1,6.344e-17,1.586e-16,2.168e-16,2.168e-16
+hard cases,L0-pushes-4140,22,S,1.371e-16,1.586e-16,2.168e-16,2.403e-16
+hard cases,L0-pushes-4140,22,T_4,7.926e-05,0.00025,3.059e-06,0.0003425
+hard cases,L0-pushes-4140,22,T_8,1.768e-09,1.698e-08,6.367e-10,2.439e-08
+hard cases,L0-pushes-4140,22,nonlinear model,1.659e-08,1.258e-05,7.839e-06,1.884e-05
+hard cases,L0-pushes-4140,22,today,4.791e-12,1.052e-09,9.934e-10,1.08e-09
+hard cases,L0-pushes-4287,23,N1,5.286e-17,1.48e-16,1.375e-16,2.326e-16
+hard cases,L0-pushes-4287,23,S,6.455e-17,1.48e-16,1.58e-16,2.326e-16
+hard cases,L0-pushes-4287,23,T_4,3.778e-05,4.937e-05,1.1e-05,8.617e-05
+hard cases,L0-pushes-4287,23,T_8,2.038e-10,7.282e-10,1.299e-10,5.656e-09
+hard cases,L0-pushes-4287,23,nonlinear model,1.773e-07,4.686e-08,1.866e-07,1.866e-07
+hard cases,L0-pushes-4287,23,today,9.285e-13,3.702e-12,3.827e-12,6.447e-12
+hard cases,L0-pushes-4287,44,N1,5.203e-17,1.944e-16,6.069e-16,7.017e-16
+hard cases,L0-pushes-4287,44,S,5.203e-17,1.944e-16,6.069e-16,6.069e-16
+hard cases,L0-pushes-4287,44,T_4,0.0004721,0.0008954,9.616e-05,0.001516
+hard cases,L0-pushes-4287,44,T_8,1.648e-08,1.837e-08,8.123e-09,6.419e-08
+hard cases,L0-pushes-4287,44,nonlinear model,4.435e-06,0.0003069,0.0003418,0.0003418
+hard cases,L0-pushes-4287,44,today,2.751e-10,6.109e-09,6.78e-09,7.353e-09
+hard cases,L0-pushes-4481,24,N1,5.298e-17,3.279e-16,6.188e-16,6.188e-16
+hard cases,L0-pushes-4481,24,S,5.298e-17,3.279e-16,6.188e-16,6.188e-16
+hard cases,L0-pushes-4481,24,T_4,1.826e-05,1.565e-05,1.59e-05,0.0001607
+hard cases,L0-pushes-4481,24,T_8,2.661e-10,3.964e-09,5.044e-10,1.046e-08
+hard cases,L0-pushes-4481,24,nonlinear model,3.392e-06,2.991e-06,1.048e-05,1.048e-05
+hard cases,L0-pushes-4481,24,today,4.606e-12,7.371e-12,9.976e-12,2.957e-11
+hard cases,L0-pushes-4579,33,N1,1.057e-16,8.459e-17,2.168e-16,2.168e-16
+hard cases,L0-pushes-4579,33,S,1.057e-16,8.459e-17,2.168e-16,2.168e-16
+hard cases,L0-pushes-4579,33,T_4,8.41e-06,1.999e-05,1.741e-05,5.523e-05
+hard cases,L0-pushes-4579,33,T_8,7.498e-10,1.328e-09,8.986e-10,3.53e-09
+hard cases,L0-pushes-4579,33,nonlinear model,8.582e-08,1.304e-08,1.847e-08,1.164e-07
+hard cases,L0-pushes-4579,33,today,7.157e-14,4.676e-12,4.119e-12,4.813e-12
+hard cases,L0-pushes-5107,3,N1,3.172e-17,1.375e-16,2.749e-16,2.749e-16
+hard cases,L0-pushes-5107,3,S,3.172e-17,1.375e-16,2.749e-16,2.749e-16
+hard cases,L0-pushes-5107,3,T_4,3.309e-06,3.763e-05,7.759e-05,8.193e-05
+hard cases,L0-pushes-5107,3,T_8,5.024e-10,3.425e-09,3.053e-09,5.18e-09
+hard cases,L0-pushes-5107,3,nonlinear model,3.26e-11,1.326e-09,2.812e-10,1.61e-09
+hard cases,L0-pushes-5107,3,today,3.103e-15,1.383e-13,4.676e-13,1.145e-12
+hard cases,L0-pushes-5871,6,N1,5.287e-17,2.855e-16,4.199e-16,5.181e-16
+hard cases,L0-pushes-5871,6,S,4.469e-16,2.855e-16,1.364e-15,1.364e-15
+hard cases,L0-pushes-5871,6,T_4,7.824e-05,7.605e-05,4.628e-05,0.0002275
+hard cases,L0-pushes-5871,6,T_8,1.061e-09,7.592e-09,1.502e-09,1.593e-08
+hard cases,L0-pushes-5871,6,nonlinear model,5.175e-08,6.336e-07,4.981e-08,8.261e-07
+hard cases,L0-pushes-5871,6,today,1.036e-11,1.269e-10,1.197e-10,1.304e-10
+hard cases,L0-pushes-6279,65,N1,1.63e-16,1.097e-16,2.104e-16,3.389e-16
+hard cases,L0-pushes-6279,65,S,1.701e-16,1.332e-16,5.434e-16,5.609e-16
+hard cases,L0-pushes-6279,65,T_4,0.0001733,0.0002574,7.969e-05,0.0004521
+hard cases,L0-pushes-6279,65,T_8,8.712e-09,4.722e-09,1.414e-09,5.167e-08
+hard cases,L0-pushes-6279,65,nonlinear model,4.323e-05,0.0005247,0.0009257,0.0009257
+hard cases,L0-pushes-6279,65,today,3.25e-10,6.278e-09,5.923e-09,6.37e-09
+hard cases,L0-pushes-8373,0,N1,2.88e-17,6.641e-17,2.427e-16,2.427e-16
+hard cases,L0-pushes-8373,0,S,2.88e-17,2.367e-17,2.575e-17,7.917e-17
+hard cases,L0-pushes-8373,0,T_4,4.418e-07,8.729e-07,2.132e-06,4.235e-06
+hard cases,L0-pushes-8373,0,T_8,1.131e-10,4.299e-12,6.811e-11,3.284e-10
+hard cases,L0-pushes-8373,0,nonlinear model,1.863e-13,9.365e-12,7.387e-11,7.387e-11
+hard cases,L0-pushes-8373,0,today,5.354e-14,2.908e-14,6.507e-14,7.498e-14
+hard cases,L0-pushes-8558,77,N1,5.669e-17,1.653e-16,2.296e-16,7.198e-16
+hard cases,L0-pushes-8558,77,S,2.044e-16,4.058e-16,5.461e-16,5.461e-16
+hard cases,L0-pushes-8558,77,T_4,0.01003,0.003395,0.0006192,0.01037
+hard cases,L0-pushes-8558,77,T_8,5.634e-06,1.266e-06,1.118e-07,5.634e-06
+hard cases,L0-pushes-8558,77,nonlinear model,0.003021,0.0005842,0.001422,0.003021
+hard cases,L0-pushes-8558,77,today,8.548e-10,9.547e-10,7.053e-10,1.509e-09
+hard cases,L2-laps-1032,102,N1,5.514e-17,2.82e-16,1.78e-16,4.588e-16
+hard cases,L2-laps-1032,102,S,1.478e-17,1.71e-16,3.216e-16,5.024e-16
+hard cases,L2-laps-1032,102,T_4,0.0004695,0.0002723,0.0001222,0.0009209
+hard cases,L2-laps-1032,102,T_8,4.369e-08,3.025e-08,1.362e-08,1.685e-07
+hard cases,L2-laps-1032,102,nonlinear model,0.0006696,0.0003865,0.0005632,0.0006696
+hard cases,L2-laps-1032,102,today,3.741e-11,2.482e-11,9.378e-10,9.378e-10
+hard cases,L2-laps-1032,1131,N1,7.481e-17,6.009e-16,2.734e-16,6.009e-16
+hard cases,L2-laps-1032,1131,S,4.803e-16,6.009e-16,1.056e-15,1.056e-15
+hard cases,L2-laps-1032,1131,T_4,0.003547,0.0007898,0.0002732,0.003547
+hard cases,L2-laps-1032,1131,T_8,1.451e-06,2.459e-07,8.299e-09,1.451e-06
+hard cases,L2-laps-1032,1131,nonlinear model,0.001694,0.0002988,6.521e-05,0.001694
+hard cases,L2-laps-1032,1131,today,1.212e-09,4.758e-10,9.812e-10,1.232e-09
+hard cases,L2-laps-1032,125,N1,3.817e-16,3.924e-16,4.705e-16,6.812e-16
+hard cases,L2-laps-1032,125,S,1.734e-16,2.765e-16,4.705e-16,7.237e-16
+hard cases,L2-laps-1032,125,T_4,0.001429,0.002101,0.0002395,0.007065
+hard cases,L2-laps-1032,125,T_8,3.948e-07,8.228e-07,1.403e-07,2.158e-06
+hard cases,L2-laps-1032,125,nonlinear model,0.001114,0.002011,0.005842,0.005842
+hard cases,L2-laps-1032,125,today,1.461e-10,2.208e-09,1.661e-09,2.208e-09
+hard cases,L2-laps-1032,416,N1,9.955e-18,2.883e-16,5.528e-16,7.183e-16
+hard cases,L2-laps-1032,416,S,1.058e-16,2.883e-16,7.978e-16,8.258e-16
+hard cases,L2-laps-1032,416,T_4,0.000388,0.0002168,3.49e-05,0.0006089
+hard cases,L2-laps-1032,416,T_8,4.418e-08,1.531e-08,4.201e-09,4.829e-08
+hard cases,L2-laps-1032,416,nonlinear model,8.68e-05,0.000795,0.0003989,0.0008077
+hard cases,L2-laps-1032,416,today,1.404e-10,3.747e-10,1.139e-09,1.139e-09
+hard cases,L2-laps-1032,490,N1,7.885e-17,3.256e-16,3.311e-16,4.358e-16
+hard cases,L2-laps-1032,490,S,7.885e-17,3.256e-16,3.311e-16,4.358e-16
+hard cases,L2-laps-1032,490,T_4,0.0001783,2.922e-05,3.666e-05,0.0004509
+hard cases,L2-laps-1032,490,T_8,8.091e-09,3.968e-09,4.528e-09,4.721e-08
+hard cases,L2-laps-1032,490,nonlinear model,0.0002838,0.0004169,0.0003912,0.0004949
+hard cases,L2-laps-1032,490,today,8.026e-12,2.668e-10,1.388e-09,1.388e-09
+hard cases,L2-laps-1032,514,N1,3.255e-17,2.153e-16,4.701e-16,5.427e-16
+hard cases,L2-laps-1032,514,S,1.436e-16,1.879e-16,9.142e-16,9.142e-16
+hard cases,L2-laps-1032,514,T_4,0.0008957,0.000403,0.0001376,0.0008957
+hard cases,L2-laps-1032,514,T_8,2.484e-07,6.445e-08,9.501e-09,2.484e-07
+hard cases,L2-laps-1032,514,nonlinear model,0.0006336,0.0002391,0.0001296,0.0006336
+hard cases,L2-laps-1032,514,today,6.516e-10,2.972e-10,7.343e-10,7.737e-10
+hard cases,L2-laps-1032,548,N1,1.189e-16,2.507e-16,5.197e-16,5.197e-16
+hard cases,L2-laps-1032,548,S,1.088e-16,4.15e-16,4.289e-16,5.037e-16
+hard cases,L2-laps-1032,548,T_4,0.0004535,0.0005823,3.155e-05,0.0009908
+hard cases,L2-laps-1032,548,T_8,4.465e-08,5.146e-08,2.752e-09,7.14e-08
+hard cases,L2-laps-1032,548,nonlinear model,0.0004284,0.0003503,0.0008127,0.0008127
+hard cases,L2-laps-1032,548,today,3.166e-11,1.185e-10,3.507e-10,3.507e-10
+hard cases,L2-laps-1032,65,N1,4.446e-17,2.933e-16,5.754e-16,8.629e-16
+hard cases,L2-laps-1032,65,S,7.221e-17,1.823e-16,2.403e-16,8.246e-16
+hard cases,L2-laps-1032,65,T_4,0.001687,0.002677,0.0002239,0.002793
+hard cases,L2-laps-1032,65,T_8,7.603e-07,1.837e-06,5.489e-08,1.995e-06
+hard cases,L2-laps-1032,65,nonlinear model,0.001601,0.001198,0.0002564,0.001601
+hard cases,L2-laps-1032,65,today,4.039e-10,2.036e-09,8.871e-10,2.341e-09
+hard cases,L2-laps-1032,68,N1,5.696e-17,4.198e-16,3.073e-16,5.577e-16
+hard cases,L2-laps-1032,68,S,5.696e-17,1.978e-16,3.628e-16,5.519e-16
+hard cases,L2-laps-1032,68,T_4,0.00163,0.003115,0.0002771,0.003197
+hard cases,L2-laps-1032,68,T_8,2.812e-07,2.227e-06,8.911e-08,2.325e-06
+hard cases,L2-laps-1032,68,nonlinear model,0.0001892,0.001101,0.0003787,0.001355
+hard cases,L2-laps-1032,68,today,1.095e-10,2.954e-09,2.172e-09,2.972e-09
+hard cases,L2-laps-194,1117,N1,2.363e-17,2.886e-16,4.679e-16,4.679e-16
+hard cases,L2-laps-194,1117,S,2.363e-17,2.886e-16,4.679e-16,4.679e-16
+hard cases,L2-laps-194,1117,T_4,0.0005162,0.0001611,5.679e-05,0.0005162
+hard cases,L2-laps-194,1117,T_8,7.027e-08,1.886e-08,7.187e-09,7.027e-08
+hard cases,L2-laps-194,1117,nonlinear model,0.0005773,0.0001594,0.0004179,0.0005773
+hard cases,L2-laps-194,1117,today,2.41e-11,1.085e-10,1.775e-10,2.648e-10
+hard cases,L2-laps-194,152,N1,2.102e-17,7.725e-17,6.484e-16,6.484e-16
+hard cases,L2-laps-194,152,S,2.102e-17,1.363e-16,4.263e-16,4.841e-16
+hard cases,L2-laps-194,152,T_4,0.0008243,0.0004552,0.0001952,0.00196
+hard cases,L2-laps-194,152,T_8,3.472e-07,2.44e-07,1.366e-07,9.075e-07
+hard cases,L2-laps-194,152,nonlinear model,0.0006376,0.0004206,0.001206,0.001761
+hard cases,L2-laps-194,152,today,6.44e-11,2.001e-09,2.065e-09,2.065e-09
+hard cases,L2-laps-194,205,N1,3.132e-16,2.131e-16,7.737e-16,7.737e-16
+hard cases,L2-laps-194,205,S,3.132e-16,2.157e-16,8.508e-16,8.508e-16
+hard cases,L2-laps-194,205,T_4,0.001133,0.001784,0.0001803,0.002632
+hard cases,L2-laps-194,205,T_8,3.777e-07,6.746e-07,2.706e-08,1.058e-06
+hard cases,L2-laps-194,205,nonlinear model,0.0007674,0.0005834,0.0001085,0.001128
+hard cases,L2-laps-194,205,today,8.603e-10,1.107e-09,2.184e-09,2.269e-09
+hard cases,L2-laps-194,339,N1,2.224e-16,1.149e-16,6.328e-17,2.224e-16
+hard cases,L2-laps-194,339,S,1.107e-16,1.149e-16,3.684e-16,3.684e-16
+hard cases,L2-laps-194,339,T_4,0.001868,0.0003041,0.0001308,0.001976
+hard cases,L2-laps-194,339,T_8,5.064e-07,8.583e-08,1.48e-08,5.064e-07
+hard cases,L2-laps-194,339,nonlinear model,0.0004263,0.001046,0.001318,0.001318
+hard cases,L2-laps-194,339,today,9.195e-10,3.579e-10,2.076e-10,9.347e-10
+hard cases,L2-laps-194,657,N1,5.08e-17,1.067e-16,6.266e-17,3.259e-16
+hard cases,L2-laps-194,657,S,2.173e-16,1.144e-16,5.623e-16,5.623e-16
+hard cases,L2-laps-194,657,T_4,0.0001538,3.549e-06,2.573e-05,0.0005164
+hard cases,L2-laps-194,657,T_8,2.394e-08,1.165e-09,5.482e-09,8.37e-08
+hard cases,L2-laps-194,657,nonlinear model,0.0001615,0.0005064,0.002093,0.002093
+hard cases,L2-laps-194,657,today,1.529e-10,8.96e-10,9.921e-10,9.921e-10
+hard cases,L2-laps-344,240,N1,2.773e-16,1.483e-16,3.098e-16,4.393e-16
+hard cases,L2-laps-344,240,S,1.663e-16,1.006e-16,3.208e-16,3.262e-16
+hard cases,L2-laps-344,240,T_4,0.0006005,0.004319,0.0003121,0.005109
+hard cases,L2-laps-344,240,T_8,3.477e-07,3.663e-06,3.786e-07,4.061e-06
+hard cases,L2-laps-344,240,nonlinear model,0.0002081,0.00105,0.0007133,0.002289
+hard cases,L2-laps-344,240,today,1.689e-09,2.185e-09,2.407e-09,2.407e-09
+hard cases,L2-laps-344,35,N1,1.408e-16,5.876e-17,1.533e-16,2.575e-16
+hard cases,L2-laps-344,35,S,8.531e-17,1.385e-16,1.554e-16,2.575e-16
+hard cases,L2-laps-344,35,T_4,0.0005899,0.0004508,0.0002106,0.002072
+hard cases,L2-laps-344,35,T_8,1.373e-07,1.507e-07,1.495e-07,9.824e-07
+hard cases,L2-laps-344,35,nonlinear model,0.0002523,0.005613,0.01576,0.01576
+hard cases,L2-laps-344,35,today,1.967e-10,1.133e-09,2.088e-09,2.088e-09
+hard cases,L2-laps-704,301,N1,3.572e-16,1.774e-16,2.654e-16,3.572e-16
+hard cases,L2-laps-704,301,S,8.688e-17,1.774e-16,2.654e-16,4.191e-16
+hard cases,L2-laps-704,301,T_4,0.0001354,0.0001093,0.0001678,0.001023
+hard cases,L2-laps-704,301,T_8,5.126e-08,2.602e-08,2.35e-08,2.268e-07
+hard cases,L2-laps-704,301,nonlinear model,0.0001195,0.0008633,0.001176,0.001691
+hard cases,L2-laps-704,301,today,8.11e-10,1.002e-09,1.203e-09,1.203e-09
+hard cases,L2-laps-704,339,N1,1.35e-16,1.812e-16,3.8e-16,6.023e-16
+hard cases,L2-laps-704,339,S,1.35e-16,2.355e-16,4.102e-16,7.56e-16
+hard cases,L2-laps-704,339,T_4,0.001456,0.001433,0.0002561,0.00489
+hard cases,L2-laps-704,339,T_8,9.129e-07,1.424e-06,3.013e-07,3.58e-06
+hard cases,L2-laps-704,339,nonlinear model,0.0006103,0.0006104,0.001525,0.001525
+hard cases,L2-laps-704,339,today,9.213e-10,2.307e-09,1.795e-09,2.374e-09
+hard cases,L2-laps-704,482,N1,5.224e-17,1.277e-16,1.795e-16,1.795e-16
+hard cases,L2-laps-704,482,S,5.224e-17,1.277e-16,4.541e-16,4.541e-16
+hard cases,L2-laps-704,482,T_4,1.042e-05,2.708e-05,1.739e-05,0.0001272
+hard cases,L2-laps-704,482,T_8,4.676e-10,2.987e-09,3.41e-09,2.058e-08
+hard cases,L2-laps-704,482,nonlinear model,4.864e-06,1.248e-05,0.001158,0.001158
+hard cases,L2-laps-704,482,today,8.703e-13,8.976e-12,6.984e-10,6.984e-10
+hard cases,L2-laps-777,421,N1,3.704e-17,2.069e-16,2.895e-16,2.895e-16
+hard cases,L2-laps-777,421,S,3.704e-17,3.549e-16,2.841e-16,3.772e-16
+hard cases,L2-laps-777,421,T_4,8.662e-06,1.71e-05,1.932e-05,2.536e-05
+hard cases,L2-laps-777,421,T_8,1.808e-10,3.516e-10,4.872e-10,4.872e-10
+hard cases,L2-laps-777,421,nonlinear model,1.812e-06,4.319e-07,1.635e-05,1.877e-05
+hard cases,L2-laps-777,421,today,1.783e-12,1.673e-12,3.15e-11,3.15e-11
+hard cases,L2-laps-869,108,N1,7.994e-17,7.994e-17,1.066e-16,1.688e-16
+hard cases,L2-laps-869,108,S,7.994e-17,7.994e-17,7.105e-17,1.688e-16
+hard cases,L2-laps-869,108,T_4,9.607e-06,1.204e-05,8.198e-06,8.965e-05
+hard cases,L2-laps-869,108,T_8,3.461e-10,1.317e-09,1.223e-10,2.215e-09
+hard cases,L2-laps-869,108,nonlinear model,1.36e-10,2.194e-07,4.572e-07,4.572e-07
+hard cases,L2-laps-869,108,today,2.023e-13,9.07e-11,8.431e-11,9.417e-11
+hard cases,L2-laps-869,118,N1,1.821e-17,3.553e-17,1.332e-16,1.688e-16
+hard cases,L2-laps-869,118,S,1.821e-17,3.553e-17,1.332e-16,1.688e-16
+hard cases,L2-laps-869,118,T_4,7.204e-06,9.943e-06,5.083e-06,7.094e-05
+hard cases,L2-laps-869,118,T_8,3.259e-10,1.054e-09,6.426e-11,1.75e-09
+hard cases,L2-laps-869,118,nonlinear model,5.987e-11,1.086e-07,1.896e-07,2.039e-07
+hard cases,L2-laps-869,118,today,1.033e-13,5.445e-11,5.048e-11,5.631e-11
+hard cases,L2-p2-2548,5,N1,5.63e-16,3.066e-16,8.933e-16,8.933e-16
+hard cases,L2-p2-2548,5,S,3.572e-16,5.206e-16,2.337e-15,2.337e-15
+hard cases,L2-p2-2548,5,T_4,0.001152,5.497e-05,0.0007505,0.001338
+hard cases,L2-p2-2548,5,T_8,6.257e-08,5.025e-09,9.514e-08,1.593e-07
+hard cases,L2-p2-2548,5,nonlinear model,0.001302,0.004485,0.01328,0.01334
+hard cases,L2-p2-2548,5,today,2.486e-10,6.785e-09,2.119e-08,2.316e-08
+hard cases,L2-pushes-10207,61,N1,5.574e-17,5.84e-16,3.409e-16,5.84e-16
+hard cases,L2-pushes-10207,61,S,1.663e-16,2.184e-16,7.295e-16,7.295e-16
+hard cases,L2-pushes-10207,61,T_4,0.0001674,9.034e-05,2.503e-05,0.0007816
+hard cases,L2-pushes-10207,61,T_8,2.078e-09,1.637e-09,7.151e-11,1.19e-08
+hard cases,L2-pushes-10207,61,nonlinear model,3.383e-05,7.66e-06,6.471e-05,9.164e-05
+hard cases,L2-pushes-10207,61,today,3.476e-10,2.802e-10,1.653e-10,4.593e-10
+hard cases,L2-pushes-10207,87,N1,8.251e-17,6.432e-16,9.34e-16,9.513e-16
+hard cases,L2-pushes-10207,87,S,5.705e-17,1.087e-15,2.044e-15,2.044e-15
+hard cases,L2-pushes-10207,87,T_4,5.924e-05,6.967e-06,0.0001305,0.0006375
+hard cases,L2-pushes-10207,87,T_8,5.396e-09,1.01e-09,3.956e-08,9.393e-08
+hard cases,L2-pushes-10207,87,nonlinear model,2.417e-05,0.003158,0.01155,0.01155
+hard cases,L2-pushes-10207,87,today,1.085e-10,1.095e-09,2.156e-09,2.156e-09
+hard cases,L2-pushes-10375,20,N1,8.97e-17,6.488e-18,3.417e-17,1.371e-16
+hard cases,L2-pushes-10375,20,S,8.97e-17,1.511e-17,3.417e-17,1.371e-16
+hard cases,L2-pushes-10375,20,T_4,0.000898,0.0001457,4.006e-05,0.000898
+hard cases,L2-pushes-10375,20,T_8,1.452e-07,1.24e-08,2.627e-09,1.452e-07
+hard cases,L2-pushes-10375,20,nonlinear model,0.0007867,0.0004889,0.001013,0.001013
+hard cases,L2-pushes-10375,20,today,9.239e-12,8.945e-11,1.245e-10,2.132e-10
+hard cases,L2-pushes-10375,4,N1,7.034e-17,8.992e-17,1.391e-16,2.849e-16
+hard cases,L2-pushes-10375,4,S,2.314e-16,2.009e-16,3.43e-16,3.673e-16
+hard cases,L2-pushes-10375,4,T_4,0.0008516,0.0001063,0.000304,0.001193
+hard cases,L2-pushes-10375,4,T_8,2.944e-07,3.307e-08,2.479e-08,2.944e-07
+hard cases,L2-pushes-10375,4,nonlinear model,0.0003745,0.0006147,0.001427,0.001427
+hard cases,L2-pushes-10375,4,today,6.057e-10,3.012e-10,4.253e-10,6.057e-10
+hard cases,L2-pushes-10375,40,N1,6.432e-17,3.746e-16,6.169e-16,6.169e-16
+hard cases,L2-pushes-10375,40,S,8.036e-17,6.383e-16,9.5e-16,9.875e-16
+hard cases,L2-pushes-10375,40,T_4,1.962e-05,0.000263,0.0001919,0.001435
+hard cases,L2-pushes-10375,40,T_8,1.312e-10,2.752e-08,1.895e-08,2.232e-07
+hard cases,L2-pushes-10375,40,nonlinear model,5.97e-05,0.008266,0.0255,0.0255
+hard cases,L2-pushes-10375,40,today,2.781e-11,1.623e-09,2.002e-09,2.002e-09
+hard cases,L2-pushes-10581,6,N1,4.441e-17,2.961e-17,1.337e-16,1.337e-16
+hard cases,L2-pushes-10581,6,S,4.441e-17,2.961e-17,1.184e-16,1.184e-16
+hard cases,L2-pushes-10581,6,T_4,2.035e-06,1.864e-05,2.489e-05,4.502e-05
+hard cases,L2-pushes-10581,6,T_8,3.75e-11,3.241e-10,3.995e-10,7.881e-10
+hard cases,L2-pushes-10581,6,nonlinear model,1.729e-11,3.089e-09,3.968e-10,3.089e-09
+hard cases,L2-pushes-10581,6,today,2.771e-14,2.55e-12,3.221e-12,3.5e-12
+hard cases,L2-pushes-11085,40,N1,7.321e-17,2.286e-16,1.69e-16,2.784e-16
+hard cases,L2-pushes-11085,40,S,7.321e-17,2.286e-16,1.69e-16,2.784e-16
+hard cases,L2-pushes-11085,40,T_4,5.356e-05,0.0002798,1.19e-05,0.0006658
+hard cases,L2-pushes-11085,40,T_8,1.002e-08,7.941e-08,2.619e-09,1.361e-07
+hard cases,L2-pushes-11085,40,nonlinear model,0.0001022,0.001812,0.004755,0.004755
+hard cases,L2-pushes-11085,40,today,6.643e-11,1.598e-10,3.888e-10,4.179e-10
+hard cases,L2-pushes-11085,85,N1,3.58e-16,6.228e-16,3.3e-16,8.685e-16
+hard cases,L2-pushes-11085,85,S,7.086e-17,1.922e-16,3.097e-16,6.136e-16
+hard cases,L2-pushes-11085,85,T_4,0.01348,0.003292,0.0009509,0.01348
+hard cases,L2-pushes-11085,85,T_8,6.411e-05,1.302e-05,1.355e-06,6.411e-05
+hard cases,L2-pushes-11085,85,nonlinear model,0.0003189,0.0001087,0.0006353,0.0006353
+hard cases,L2-pushes-11085,85,today,2.255e-09,2.648e-09,3.253e-09,3.818e-09
+hard cases,L2-pushes-11287,2,N1,5.529e-17,7.279e-17,2.246e-16,2.246e-16
+hard cases,L2-pushes-11287,2,S,6.378e-17,7.279e-17,2.246e-16,2.246e-16
+hard cases,L2-pushes-11287,2,T_4,0.001283,7.352e-05,0.0002461,0.001283
+hard cases,L2-pushes-11287,2,T_8,2.121e-07,1.619e-08,2.059e-08,2.121e-07
+hard cases,L2-pushes-11287,2,nonlinear model,0.001443,0.0006414,0.001425,0.001443
+hard cases,L2-pushes-11287,2,today,7.745e-11,1.128e-10,1.469e-10,4.825e-10
+hard cases,L2-pushes-1293,17,N1,6.731e-17,1.685e-16,2.779e-16,3.062e-16
+hard cases,L2-pushes-1293,17,S,6.731e-17,3.163e-16,4.394e-16,4.591e-16
+hard cases,L2-pushes-1293,17,T_4,0.0001664,2.916e-05,2.049e-05,0.000196
+hard cases,L2-pushes-1293,17,T_8,4.904e-09,1.856e-10,1.535e-09,8.661e-09
+hard cases,L2-pushes-1293,17,nonlinear model,0.000129,1.807e-05,9.357e-05,0.000129
+hard cases,L2-pushes-1293,17,today,1.908e-12,1.188e-11,1.93e-10,1.93e-10
+hard cases,L2-pushes-1420,15,N1,2.22e-17,4.441e-17,1.48e-17,8.882e-17
+hard cases,L2-pushes-1420,15,S,2.22e-17,4.441e-17,2.48e-17,8.882e-17
+hard cases,L2-pushes-1420,15,T_4,2.367e-06,2.276e-05,9.042e-06,7.319e-05
+hard cases,L2-pushes-1420,15,T_8,2.657e-11,3.053e-10,1.539e-10,1.226e-09
+hard cases,L2-pushes-1420,15,nonlinear model,7.285e-11,8.162e-08,4.306e-07,4.306e-07
+hard cases,L2-pushes-1420,15,today,8.859e-14,6.788e-11,6.173e-11,7.157e-11
+hard cases,L2-pushes-1934,12,N1,3.151e-17,2.316e-16,3.092e-16,3.092e-16
+hard cases,L2-pushes-1934,12,S,1.342e-16,2.872e-16,6.527e-16,6.527e-16
+hard cases,L2-pushes-1934,12,T_4,0.0002411,0.0001689,6.096e-05,0.0004182
+hard cases,L2-pushes-1934,12,T_8,4.142e-08,1.268e-08,1.491e-09,6.298e-08
+hard cases,L2-pushes-1934,12,nonlinear model,0.0002779,0.0002315,0.0001062,0.0003103
+hard cases,L2-pushes-1934,12,today,2.361e-10,1.528e-10,5.875e-10,5.875e-10
+hard cases,L2-pushes-197,12,N1,4.473e-16,1.782e-16,7.638e-17,4.473e-16
+hard cases,L2-pushes-197,12,S,2.531e-16,1.002e-16,4.55e-16,4.55e-16
+hard cases,L2-pushes-197,12,T_4,5.506e-05,0.0001643,4.299e-05,0.0004984
+hard cases,L2-pushes-197,12,T_8,4.373e-09,1.334e-08,1.871e-09,3.593e-08
+hard cases,L2-pushes-197,12,nonlinear model,0.0002268,7.478e-05,0.0002593,0.0002979
+hard cases,L2-pushes-197,12,today,4.304e-11,2.653e-10,8.251e-10,8.251e-10
+hard cases,L2-pushes-2117,49,N1,4.379e-16,5.61e-16,1.685e-15,2.143e-15
+hard cases,L2-pushes-2117,49,S,6.728e-16,1.653e-15,2.158e-15,2.615e-15
+hard cases,L2-pushes-2117,49,T_4,0.0001802,0.0005732,0.0002754,0.004455
+hard cases,L2-pushes-2117,49,T_8,1.112e-08,1.079e-07,5.651e-08,4.379e-07
+hard cases,L2-pushes-2117,49,nonlinear model,0.0006936,0.06942,0.4658,0.4658
+hard cases,L2-pushes-2117,49,today,3.672e-10,3.244e-09,6.645e-10,5.594e-09
+hard cases,L2-pushes-2270,15,N1,4.156e-17,4.804e-17,1.146e-16,2.194e-16
+hard cases,L2-pushes-2270,15,S,1.111e-16,8.105e-17,3.067e-16,3.067e-16
+hard cases,L2-pushes-2270,15,T_4,9.918e-05,8.731e-05,3.852e-05,0.0005429
+hard cases,L2-pushes-2270,15,T_8,4.763e-09,4.138e-09,1.334e-09,3.245e-08
+hard cases,L2-pushes-2270,15,nonlinear model,0.0001648,4.191e-05,8.827e-05,0.0003469
+hard cases,L2-pushes-2270,15,today,1.315e-11,1.49e-10,1.6e-10,1.6e-10
+hard cases,L2-pushes-2342,45,N1,1.306e-16,2.575e-16,1.626e-16,5.173e-16
+hard cases,L2-pushes-2342,45,S,4.231e-16,7.016e-16,8.107e-16,1.259e-15
+hard cases,L2-pushes-2342,45,T_4,0.0001279,0.0004715,5.283e-05,0.001005
+hard cases,L2-pushes-2342,45,T_8,2.412e-09,6.103e-09,7.002e-10,1.875e-08
+hard cases,L2-pushes-2342,45,nonlinear model,3.685e-05,0.00341,0.002768,0.003688
+hard cases,L2-pushes-2342,45,today,1.028e-09,7.484e-09,1.109e-08,1.543e-08
+hard cases,L2-pushes-2410,42,N1,2.709e-16,4.809e-16,4.465e-16,1.106e-15
+hard cases,L2-pushes-2410,42,S,3.952e-16,1.369e-15,2.115e-15,2.115e-15
+hard cases,L2-pushes-2410,42,T_4,0.0006263,0.0008137,0.0001175,0.001026
+hard cases,L2-pushes-2410,42,T_8,1.004e-07,1.822e-07,3.294e-08,2.264e-07
+hard cases,L2-pushes-2410,42,nonlinear model,0.0006953,0.02264,0.04414,0.04414
+hard cases,L2-pushes-2410,42,today,3.992e-10,1.024e-09,1.437e-09,1.495e-09
+hard cases,L2-pushes-2803,102,N1,2.806e-16,3.035e-16,2.109e-16,6.053e-16
+hard cases,L2-pushes-2803,102,S,1.141e-16,3.035e-16,8.925e-16,8.925e-16
+hard cases,L2-pushes-2803,102,T_4,0.001253,0.0007772,6.969e-05,0.001959
+hard cases,L2-pushes-2803,102,T_8,9.153e-08,4.847e-08,1.611e-08,1.158e-07
+hard cases,L2-pushes-2803,102,nonlinear model,0.0001362,3.823e-05,2.184e-05,0.0002339
+hard cases,L2-pushes-2803,102,today,5.386e-11,8.854e-10,9.342e-10,9.342e-10
+hard cases,L2-pushes-2926,28,N1,5.734e-17,7.612e-17,7.198e-17,1.163e-16
+hard cases,L2-pushes-2926,28,S,5.734e-17,9.208e-17,2.697e-16,2.697e-16
+hard cases,L2-pushes-2926,28,T_4,0.0002608,0.0001678,3.289e-05,0.0006044
+hard cases,L2-pushes-2926,28,T_8,9.884e-09,4.762e-09,1.219e-09,3.774e-08
+hard cases,L2-pushes-2926,28,nonlinear model,0.000176,9.421e-05,0.0001219,0.0003455
+hard cases,L2-pushes-2926,28,today,3.163e-12,1.365e-10,1.672e-10,1.672e-10
+hard cases,L2-pushes-3299,35,N1,5.83e-17,7.548e-17,3.999e-16,3.999e-16
+hard cases,L2-pushes-3299,35,S,1.637e-16,1.466e-16,6.992e-16,6.992e-16
+hard cases,L2-pushes-3299,35,T_4,5.297e-06,8.507e-05,4.127e-05,0.0002262
+hard cases,L2-pushes-3299,35,T_8,1.034e-10,1.384e-09,7.422e-10,4.225e-09
+hard cases,L2-pushes-3299,35,nonlinear model,1.945e-06,4.109e-06,1.345e-05,1.345e-05
+hard cases,L2-pushes-3299,35,today,8.428e-12,2.523e-10,2.39e-10,2.615e-10
+hard cases,L2-pushes-3559,35,N1,2.022e-17,6.309e-16,1.111e-15,1.424e-15
+hard cases,L2-pushes-3559,35,S,2.022e-17,3.672e-16,1.763e-15,1.763e-15
+hard cases,L2-pushes-3559,35,T_4,7.063e-05,0.0003494,0.0001627,0.001518
+hard cases,L2-pushes-3559,35,T_8,3.14e-09,4.434e-08,2.219e-08,2.318e-07
+hard cases,L2-pushes-3559,35,nonlinear model,5.123e-05,0.0125,0.0332,0.0332
+hard cases,L2-pushes-3559,35,today,5.72e-11,2.239e-09,1.577e-09,2.313e-09
+hard cases,L2-pushes-3660,5,N1,3.72e-16,1.614e-16,1.103e-16,3.72e-16
+hard cases,L2-pushes-3660,5,S,1.5e-16,1.614e-16,5.613e-16,5.613e-16
+hard cases,L2-pushes-3660,5,T_4,0.0001377,0.0001105,8.242e-05,0.0002488
+hard cases,L2-pushes-3660,5,T_8,2.605e-08,2.721e-08,9.03e-09,4.477e-08
+hard cases,L2-pushes-3660,5,nonlinear model,3.41e-05,0.0001161,0.0001588,0.0006825
+hard cases,L2-pushes-3660,5,today,6.979e-10,2.892e-10,5.235e-10,7.459e-10
+hard cases,L2-pushes-3967,44,N1,1.081e-15,8.928e-16,7.746e-16,1.831e-15
+hard cases,L2-pushes-3967,44,S,6.929e-16,1.507e-15,1.33e-15,3.316e-15
+hard cases,L2-pushes-3967,44,T_4,0.0006813,0.0005672,0.001752,0.00644
+hard cases,L2-pushes-3967,44,T_8,9.275e-08,1.242e-07,4.458e-07,1.03e-06
+hard cases,L2-pushes-3967,44,nonlinear model,0.002166,0.1003,0.3471,0.3471
+hard cases,L2-pushes-3967,44,today,1.503e-09,2.227e-08,2.569e-08,3.786e-08
+hard cases,L2-pushes-4115,61,N1,4.11e-16,2.587e-16,6.883e-16,7.214e-16
+hard cases,L2-pushes-4115,61,S,7.791e-17,1.653e-16,6.64e-16,6.64e-16
+hard cases,L2-pushes-4115,61,T_4,0.0003867,0.004501,0.0003273,0.004501
+hard cases,L2-pushes-4115,61,T_8,7.301e-08,1.535e-06,1.869e-07,1.535e-06
+hard cases,L2-pushes-4115,61,nonlinear model,0.0003086,0.001945,0.001185,0.003719
+hard cases,L2-pushes-4115,61,today,3.327e-10,6.741e-10,1.963e-09,2.198e-09
+hard cases,L2-pushes-4557,41,N1,3.882e-16,1.423e-15,1.17e-15,1.567e-15
+hard cases,L2-pushes-4557,41,S,1.964e-16,2.2e-15,1.392e-15,2.233e-15
+hard cases,L2-pushes-4557,41,T_4,0.001564,0.000447,7.847e-05,0.001848
+hard cases,L2-pushes-4557,41,T_8,2.145e-07,1.068e-07,2.316e-08,2.679e-07
+hard cases,L2-pushes-4557,41,nonlinear model,0.0009791,0.03642,0.0769,0.0769
+hard cases,L2-pushes-4557,41,today,5.468e-10,2.06e-09,1.418e-09,2.381e-09
+hard cases,L2-pushes-4627,0,N1,9.171e-17,2.943e-16,4.594e-16,4.594e-16
+hard cases,L2-pushes-4627,0,S,9.171e-17,1.555e-16,4.594e-16,4.594e-16
+hard cases,L2-pushes-4627,0,T_4,0.0001751,0.0004438,0.0001075,0.0004438
+hard cases,L2-pushes-4627,0,T_8,1.806e-08,1.575e-08,1.141e-08,4.878e-08
+hard cases,L2-pushes-4627,0,nonlinear model,0.0001887,0.0002415,0.004492,0.00461
+hard cases,L2-pushes-4627,0,today,6.22e-12,8.35e-11,1.823e-09,1.823e-09
+hard cases,L2-pushes-4708,45,N1,6.248e-16,5.336e-16,2.127e-15,2.127e-15
+hard cases,L2-pushes-4708,45,S,2.123e-16,3.558e-16,1.128e-15,1.128e-15
+hard cases,L2-pushes-4708,45,T_4,0.003979,0.001675,0.0005465,0.01696
+hard cases,L2-pushes-4708,45,T_8,9.351e-07,6.248e-07,4.81e-07,4.093e-06
+hard cases,L2-pushes-4708,45,nonlinear model,0.001708,0.01594,0.03835,0.03835
+hard cases,L2-pushes-4708,45,today,8.624e-10,7.035e-09,1.085e-08,1.42e-08
+hard cases,L2-pushes-4807,43,N1,4.857e-16,2.764e-16,1.306e-16,4.857e-16
+hard cases,L2-pushes-4807,43,S,1.561e-16,7.28e-16,8.179e-16,9.635e-16
+hard cases,L2-pushes-4807,43,T_4,0.0008803,5.723e-05,9.097e-05,0.0008803
+hard cases,L2-pushes-4807,43,T_8,2.37e-08,7.144e-10,1.79e-09,2.37e-08
+hard cases,L2-pushes-4807,43,nonlinear model,0.0003944,0.004041,0.006542,0.006542
+hard cases,L2-pushes-4807,43,today,7.154e-10,9.547e-09,4.945e-09,1.02e-08
+hard cases,L2-pushes-5292,18,N1,3.784e-17,1.463e-17,1.83e-16,1.946e-16
+hard cases,L2-pushes-5292,18,S,7.387e-18,1.985e-17,1.83e-16,1.946e-16
+hard cases,L2-pushes-5292,18,T_4,4.315e-06,2.58e-05,6.108e-06,6.97e-05
+hard cases,L2-pushes-5292,18,T_8,8.556e-11,4.321e-10,1.621e-10,1.231e-09
+hard cases,L2-pushes-5292,18,nonlinear model,2.575e-07,3.646e-06,8.084e-05,8.084e-05
+hard cases,L2-pushes-5292,18,today,2.259e-13,4.177e-11,3.924e-11,4.466e-11
+hard cases,L2-pushes-5647,4,N1,1.431e-16,1.78e-16,3.09e-16,3.09e-16
+hard cases,L2-pushes-5647,4,S,7.556e-17,1.313e-16,8.363e-16,8.363e-16
+hard cases,L2-pushes-5647,4,T_4,0.00113,0.0008356,2.902e-05,0.0023
+hard cases,L2-pushes-5647,4,T_8,8.638e-08,3.472e-08,4.159e-09,1.626e-07
+hard cases,L2-pushes-5647,4,nonlinear model,0.0004438,0.0004216,0.0003579,0.001403
+hard cases,L2-pushes-5647,4,today,1.442e-10,1.733e-10,3.228e-11,2.603e-10
+hard cases,L2-pushes-5822,69,N1,3.883e-17,6.663e-16,5.105e-16,6.663e-16
+hard cases,L2-pushes-5822,69,S,1.499e-16,3.332e-16,4.887e-16,6.151e-16
+hard cases,L2-pushes-5822,69,T_4,0.0007278,0.0007197,0.0004977,0.002677
+hard cases,L2-pushes-5822,69,T_8,8.266e-08,1.272e-07,1.777e-07,4.284e-07
+hard cases,L2-pushes-5822,69,nonlinear model,0.0006752,0.004838,0.01464,0.01464
+hard cases,L2-pushes-5822,69,today,3.021e-10,4.513e-09,3.696e-09,5.487e-09
+hard cases,L2-pushes-5900,31,N1,3.12e-16,5.549e-17,2.576e-16,4.025e-16
+hard cases,L2-pushes-5900,31,S,2.287e-16,6.372e-17,4.797e-16,7.315e-16
+hard cases,L2-pushes-5900,31,T_4,0.0004514,5.579e-05,0.0002725,0.0007158
+hard cases,L2-pushes-5900,31,T_8,3.223e-08,1.034e-08,1.656e-08,6.116e-08
+hard cases,L2-pushes-5900,31,nonlinear model,0.0002902,0.0001746,0.0003116,0.0004446
+hard cases,L2-pushes-5900,31,today,5.275e-11,1.262e-10,9.432e-10,9.432e-10
+hard cases,L2-pushes-6150,41,N1,7.827e-17,3.214e-16,4.269e-16,6.423e-16
+hard cases,L2-pushes-6150,41,S,4.436e-17,2.104e-16,5.88e-16,6.423e-16
+hard cases,L2-pushes-6150,41,T_4,0.0004409,0.0002305,2.713e-05,0.0006483
+hard cases,L2-pushes-6150,41,T_8,7.976e-09,3.93e-09,9.126e-10,1.161e-08
+hard cases,L2-pushes-6150,41,nonlinear model,3.336e-05,0.001569,0.004737,0.004737
+hard cases,L2-pushes-6150,41,today,2.597e-10,1.047e-09,6.124e-10,1.098e-09
+hard cases,L2-pushes-6468,7,N1,1.48e-17,1.332e-16,4.959e-16,4.959e-16
+hard cases,L2-pushes-6468,7,S,3.63e-17,1.332e-16,4.959e-16,4.959e-16
+hard cases,L2-pushes-6468,7,T_4,1.875e-05,2.784e-05,7.423e-06,8.892e-05
+hard cases,L2-pushes-6468,7,T_8,3.294e-10,3.769e-10,1.182e-10,1.492e-09
+hard cases,L2-pushes-6468,7,nonlinear model,1.396e-09,4.407e-08,3.685e-07,3.685e-07
+hard cases,L2-pushes-6468,7,today,1.104e-12,5.317e-11,4.541e-11,5.613e-11
+hard cases,L2-pushes-7079,33,N1,5.377e-17,9.791e-17,2.032e-16,2.032e-16
+hard cases,L2-pushes-7079,33,S,5.377e-17,9.791e-17,2.285e-16,2.285e-16
+hard cases,L2-pushes-7079,33,T_4,7.198e-06,2.87e-05,1.953e-05,0.0001336
+hard cases,L2-pushes-7079,33,T_8,3.229e-10,3.456e-09,3.014e-09,2.001e-08
+hard cases,L2-pushes-7079,33,nonlinear model,4.158e-06,0.001466,0.004941,0.004941
+hard cases,L2-pushes-7079,33,today,3.723e-12,2.532e-11,4.82e-11,4.82e-11
+hard cases,L2-pushes-7220,71,N1,3.19e-16,3.747e-16,6.44e-16,1.338e-15
+hard cases,L2-pushes-7220,71,S,3.19e-16,3.554e-16,1.31e-15,1.672e-15
+hard cases,L2-pushes-7220,71,T_4,0.001148,0.0005666,0.0005858,0.01138
+hard cases,L2-pushes-7220,71,T_8,3.616e-07,1.733e-08,5.711e-08,8.234e-07
+hard cases,L2-pushes-7220,71,nonlinear model,0.001492,0.002128,0.004372,0.01656
+hard cases,L2-pushes-7220,71,today,9.15e-10,1.271e-08,6.045e-08,6.045e-08
+hard cases,L2-pushes-7484,14,N1,7.704e-18,2.741e-16,1.147e-16,3.097e-16
+hard cases,L2-pushes-7484,14,S,7.704e-18,2.741e-16,1.147e-16,3.097e-16
+hard cases,L2-pushes-7484,14,T_4,0.0001679,0.0001445,8.396e-06,0.0001993
+hard cases,L2-pushes-7484,14,T_8,3.118e-09,1.48e-08,3.017e-10,1.91e-08
+hard cases,L2-pushes-7484,14,nonlinear model,0.0002149,7.952e-05,5.755e-05,0.0002149
+hard cases,L2-pushes-7484,14,today,2.328e-11,3.256e-11,5.129e-11,5.129e-11
+hard cases,L2-pushes-7484,81,N1,2.018e-16,4.976e-16,3.706e-16,7.21e-16
+hard cases,L2-pushes-7484,81,S,2.012e-16,1.913e-16,6.646e-16,6.646e-16
+hard cases,L2-pushes-7484,81,T_4,0.002292,0.003625,0.0004518,0.00777
+hard cases,L2-pushes-7484,81,T_8,3.185e-06,2.488e-06,1.142e-08,1.072e-05
+hard cases,L2-pushes-7484,81,nonlinear model,0.000201,0.0004475,0.0002908,0.0006727
+hard cases,L2-pushes-7484,81,today,1.152e-09,2.142e-09,1.377e-09,2.394e-09
+hard cases,L2-pushes-7734,69,N1,1.418e-16,1.975e-16,2.682e-16,3.882e-16
+hard cases,L2-pushes-7734,69,S,6.153e-17,1.975e-16,1.016e-15,1.016e-15
+hard cases,L2-pushes-7734,69,T_4,0.0001647,3.72e-05,3.42e-05,0.0002534
+hard cases,L2-pushes-7734,69,T_8,2.773e-09,7.408e-10,5.912e-10,4.41e-09
+hard cases,L2-pushes-7734,69,nonlinear model,7.535e-06,1.333e-05,3.202e-05,3.202e-05
+hard cases,L2-pushes-7734,69,today,3.803e-11,2.836e-10,2.735e-10,3.294e-10
+hard cases,L2-pushes-7831,21,N1,6.652e-17,7.022e-17,2.852e-16,2.852e-16
+hard cases,L2-pushes-7831,21,S,8.827e-17,2.298e-16,8.638e-16,8.638e-16
+hard cases,L2-pushes-7831,21,T_4,2.794e-05,0.0001021,3.108e-05,0.0003678
+hard cases,L2-pushes-7831,21,T_8,5.478e-10,1.253e-09,4.327e-09,6.634e-09
+hard cases,L2-pushes-7831,21,nonlinear model,2.622e-06,2.133e-06,0.0007048,0.0007048
+hard cases,L2-pushes-7831,21,today,8.039e-12,7.779e-10,6.72e-10,8.17e-10
+hard cases,L2-pushes-8596,77,N1,5.208e-17,9.931e-17,3.536e-16,5.559e-16
+hard cases,L2-pushes-8596,77,S,5.208e-17,3.033e-16,3.92e-16,7.205e-16
+hard cases,L2-pushes-8596,77,T_4,0.0002468,0.0002468,0.0006316,0.001923
+hard cases,L2-pushes-8596,77,T_8,1.551e-07,2.42e-08,1.387e-07,5.619e-07
+hard cases,L2-pushes-8596,77,nonlinear model,6.438e-05,5.456e-05,0.0001932,0.0009601
+hard cases,L2-pushes-8596,77,today,1.278e-09,9.56e-10,5.946e-10,1.574e-09
+hard cases,L2-pushes-8746,27,N1,1.76e-16,1.516e-16,1.428e-16,3.389e-16
+hard cases,L2-pushes-8746,27,S,4.607e-17,4.845e-16,9.904e-16,9.904e-16
+hard cases,L2-pushes-8746,27,T_4,1.577e-05,8.568e-05,4.078e-05,0.0004451
+hard cases,L2-pushes-8746,27,T_8,5.624e-10,1.673e-09,3.194e-09,1.069e-08
+hard cases,L2-pushes-8746,27,nonlinear model,4.608e-06,0.0002441,0.001112,0.001112
+hard cases,L2-pushes-8746,27,today,9.859e-12,1.819e-09,1.624e-09,1.819e-09
+hard cases,L2-pushes-9154,1,N1,2.22e-17,1.85e-16,2.146e-16,3.183e-16
+hard cases,L2-pushes-9154,1,S,2.22e-17,4.058e-17,1.982e-16,1.982e-16
+hard cases,L2-pushes-9154,1,T_4,5.017e-05,1.388e-05,3.587e-06,6.473e-05
+hard cases,L2-pushes-9154,1,T_8,8.661e-10,2.474e-10,6.991e-11,1.087e-09
+hard cases,L2-pushes-9154,1,nonlinear model,1.946e-09,2.957e-06,7.643e-06,7.643e-06
+hard cases,L2-pushes-9154,1,today,1.136e-12,1.196e-12,1.334e-12,2.524e-12
+hard cases,L2-pushes-9189,2,N1,2.22e-17,1.998e-16,1.184e-16,2.517e-16
+hard cases,L2-pushes-9189,2,S,2.22e-17,1.998e-16,1.184e-16,2.517e-16
+hard cases,L2-pushes-9189,2,T_4,2.911e-05,1.021e-06,1.795e-06,2.992e-05
+hard cases,L2-pushes-9189,2,T_8,4.885e-10,1.676e-11,3.259e-11,4.885e-10
+hard cases,L2-pushes-9189,2,nonlinear model,1.416e-10,9.521e-08,2.703e-07,2.703e-07
+hard cases,L2-pushes-9189,2,today,2.234e-13,3.139e-12,2.464e-12,3.204e-12
+hard cases,L2-pushes-9678,4,N1,7.464e-17,1.781e-16,2.29e-17,2.287e-16
+hard cases,L2-pushes-9678,4,S,7.464e-17,1.781e-16,3.678e-17,2.287e-16
+hard cases,L2-pushes-9678,4,T_4,0.0004876,0.0003501,4.536e-05,0.001981
+hard cases,L2-pushes-9678,4,T_8,1.72e-07,6.642e-08,6.535e-09,4.741e-07
+hard cases,L2-pushes-9678,4,nonlinear model,0.001558,0.0006403,0.00145,0.001558
+hard cases,L2-pushes-9678,4,today,1.172e-10,1.251e-10,2.75e-10,5.484e-10
+hard cases,L2-pushes-9887,3,N1,9.913e-17,1.138e-16,5.79e-16,5.79e-16
+hard cases,L2-pushes-9887,3,S,9.913e-17,1.971e-16,7.594e-16,7.594e-16
+hard cases,L2-pushes-9887,3,T_4,0.0003215,9.289e-05,0.0001313,0.0008347
+hard cases,L2-pushes-9887,3,T_8,1.601e-07,1.26e-08,1.037e-08,1.601e-07
+hard cases,L2-pushes-9887,3,nonlinear model,0.0005606,0.0003763,0.0009261,0.0009261
+hard cases,L2-pushes-9887,3,today,4.335e-10,1.975e-10,3.958e-10,4.335e-10
+hard cases,L2-recovery-204,319,N1,1.332e-16,1.466e-16,3.418e-16,3.418e-16
+hard cases,L2-recovery-204,319,S,2.442e-16,1.466e-16,4.39e-16,4.706e-16
+hard cases,L2-recovery-204,319,T_4,0.00147,0.0003295,5.865e-05,0.00147
+hard cases,L2-recovery-204,319,T_8,2.046e-07,1.806e-07,7.387e-09,3.67e-07
+hard cases,L2-recovery-204,319,nonlinear model,0.0003303,0.0005743,0.001086,0.001086
+hard cases,L2-recovery-204,319,today,3.426e-10,3.693e-10,4.539e-10,9.144e-10
+hard cases,L2-recovery-204,621,N1,5.921e-17,6.177e-17,7.401e-17,2.066e-16
+hard cases,L2-recovery-204,621,S,5.921e-17,2.283e-16,3.751e-16,3.751e-16
+hard cases,L2-recovery-204,621,T_4,5.396e-05,6.334e-05,6.365e-06,0.0001064
+hard cases,L2-recovery-204,621,T_8,8.556e-10,1.087e-09,8.882e-11,1.777e-09
+hard cases,L2-recovery-204,621,nonlinear model,7.033e-09,5.841e-07,1.871e-06,1.871e-06
+hard cases,L2-recovery-204,621,today,3.846e-12,2.393e-12,2.226e-12,2.644e-11
+hard cases,L2-recovery-528,1101,N1,4.612e-17,4.468e-16,2.065e-16,7.541e-16
+hard cases,L2-recovery-528,1101,S,3.115e-16,1.138e-16,2.242e-16,6.221e-16
+hard cases,L2-recovery-528,1101,T_4,0.01425,0.004708,0.0004496,0.01651
+hard cases,L2-recovery-528,1101,T_8,5.28e-06,8.007e-06,7.692e-07,1.516e-05
+hard cases,L2-recovery-528,1101,nonlinear model,0.001383,0.001055,0.0008628,0.003931
+hard cases,L2-recovery-528,1101,today,2.803e-10,5.948e-09,4.17e-09,6.699e-09
+hard cases,L2-recovery-528,1164,N1,4.306e-17,5.191e-17,8.077e-17,2.102e-16
+hard cases,L2-recovery-528,1164,S,4.306e-17,5.815e-17,1.482e-16,2.102e-16
+hard cases,L2-recovery-528,1164,T_4,4.918e-05,0.0001734,3.825e-05,0.0002487
+hard cases,L2-recovery-528,1164,T_8,1.804e-08,1.356e-08,6.623e-09,4.01e-08
+hard cases,L2-recovery-528,1164,nonlinear model,0.0002084,0.0003021,0.0001972,0.0004671
+hard cases,L2-recovery-528,1164,today,3.319e-10,1.547e-10,3.813e-10,3.813e-10
+hard cases,L2-recovery-528,1167,N1,5.822e-17,8.706e-17,2.284e-16,2.858e-16
+hard cases,L2-recovery-528,1167,S,3.877e-17,8.706e-17,2.284e-16,2.858e-16
+hard cases,L2-recovery-528,1167,T_4,0.0003902,7.234e-05,2.304e-05,0.0003902
+hard cases,L2-recovery-528,1167,T_8,6.353e-08,5.756e-09,3.881e-09,6.353e-08
+hard cases,L2-recovery-528,1167,nonlinear model,0.0004357,0.0003266,0.0007181,0.0007181
+hard cases,L2-recovery-528,1167,today,9.737e-11,9.87e-11,2.329e-10,2.329e-10
+hard cases,L2-recovery-528,177,N1,6.77e-18,2.613e-16,5.397e-16,5.397e-16
+hard cases,L2-recovery-528,177,S,4.989e-17,2.613e-16,5.397e-16,5.397e-16
+hard cases,L2-recovery-528,177,T_4,0.0003172,0.0002951,1.994e-05,0.001092
+hard cases,L2-recovery-528,177,T_8,2.924e-08,1.851e-08,3.723e-09,8.837e-08
+hard cases,L2-recovery-528,177,nonlinear model,6.225e-05,0.0002095,3.63e-05,0.0006816
+hard cases,L2-recovery-528,177,today,6.517e-11,1.877e-10,1.925e-10,1.929e-10
+hard cases,L2-recovery-528,495,N1,4.46e-16,4.727e-16,3.886e-16,5.208e-16
+hard cases,L2-recovery-528,495,S,2.239e-16,3.617e-16,3.886e-16,6.594e-16
+hard cases,L2-recovery-528,495,T_4,3.18e-06,0.0001677,3.919e-06,0.0003492
+hard cases,L2-recovery-528,495,T_8,1.766e-10,8.064e-09,6.663e-10,3.076e-08
+hard cases,L2-recovery-528,495,nonlinear model,1.888e-05,6.4e-05,4.966e-05,0.0005135
+hard cases,L2-recovery-528,495,today,3.49e-10,1.948e-10,2.524e-10,3.837e-10
+hard cases,L2-recovery-528,729,N1,4.376e-17,1.831e-17,9.161e-17,1.835e-16
+hard cases,L2-recovery-528,729,S,4.376e-17,1.831e-17,2.715e-16,2.715e-16
+hard cases,L2-recovery-528,729,T_4,7.435e-05,5.569e-05,2.369e-05,0.0002399
+hard cases,L2-recovery-528,729,T_8,3.135e-09,2.459e-09,2.57e-09,2.371e-08
+hard cases,L2-recovery-528,729,nonlinear model,6.467e-05,3.673e-05,0.001028,0.001028
+hard cases,L2-recovery-528,729,today,3.176e-12,5.019e-12,7.006e-10,7.006e-10
+hard cases,L2-recovery-528,746,N1,6.065e-17,3.059e-16,3.507e-16,7.909e-16
+hard cases,L2-recovery-528,746,S,1.162e-16,4.709e-16,8.003e-16,8.003e-16
+hard cases,L2-recovery-528,746,T_4,0.0001859,0.0001289,2.84e-06,0.000248
+hard cases,L2-recovery-528,746,T_8,2.675e-08,1.928e-08,3.153e-10,3.735e-08
+hard cases,L2-recovery-528,746,nonlinear model,0.0003056,0.0002795,0.000431,0.0004381
+hard cases,L2-recovery-528,746,today,1.069e-10,8.041e-10,1.034e-09,1.034e-09
+hard cases,L2-recovery-528,748,N1,7.511e-17,1.167e-16,2.141e-16,3.657e-16
+hard cases,L2-recovery-528,748,S,2.775e-16,1.767e-16,9.357e-16,9.357e-16
+hard cases,L2-recovery-528,748,T_4,0.0001653,0.0002883,2.916e-05,0.0003959
+hard cases,L2-recovery-528,748,T_8,2.457e-08,4.234e-08,4.601e-09,5.948e-08
+hard cases,L2-recovery-528,748,nonlinear model,0.0002945,0.0006889,0.002703,0.002703
+hard cases,L2-recovery-528,748,today,1.63e-10,7.211e-10,1.049e-09,1.049e-09
+laps with the residual,Austin low,567,N1,1.543e-16,1.31e-16,6.55e-17,1.543e-16
+laps with the residual,Austin low,567,S,4.378e-17,1.31e-16,2.042e-17,1.458e-16
+laps with the residual,Austin low,567,T_4,0.0011,0.000473,5.251e-05,0.00234
+laps with the residual,Austin low,567,T_8,2.829e-07,7.439e-08,1.152e-08,4.661e-07
+laps with the residual,Austin low,567,nonlinear model,0.001358,0.0005751,0.001216,0.002778
+laps with the residual,Austin low,567,today,1.008e-09,1.857e-10,1.385e-10,1.008e-09
+laps with the residual,Austin low,598,N1,5.287e-17,6.343e-17,4.705e-16,4.705e-16
+laps with the residual,Austin low,598,S,5.287e-17,6.343e-17,4.705e-16,4.705e-16
+laps with the residual,Austin low,598,T_4,4.712e-06,1.251e-05,6.446e-06,1.832e-05
+laps with the residual,Austin low,598,T_8,5.124e-10,7.297e-10,3.338e-10,1.347e-09
+laps with the residual,Austin low,598,nonlinear model,5.292e-08,2.656e-08,1.116e-07,1.116e-07
+laps with the residual,Austin low,598,today,3.54e-14,8.924e-12,8.52e-12,9.302e-12
+laps with the residual,Austin low,98,N1,3.813e-17,1.404e-16,8.569e-17,3.74e-16
+laps with the residual,Austin low,98,S,3.813e-17,1.16e-16,4.694e-16,5.96e-16
+laps with the residual,Austin low,98,T_4,0.0002516,0.002482,0.000133,0.002817
+laps with the residual,Austin low,98,T_8,8.458e-08,1.349e-06,1.19e-07,1.509e-06
+laps with the residual,Austin low,98,nonlinear model,2.334e-05,0.002613,0.001803,0.002789
+laps with the residual,Austin low,98,today,1.783e-10,1.298e-09,3.001e-09,3.001e-09
+laps with the residual,Austin normal,1181,N1,1.251e-16,1.281e-16,2.765e-16,3.014e-16
+laps with the residual,Austin normal,1181,S,3.463e-17,1.281e-16,2.765e-16,2.765e-16
+laps with the residual,Austin normal,1181,T_4,9.634e-05,0.0004741,7.264e-05,0.0005409
+laps with the residual,Austin normal,1181,T_8,1.643e-07,1.17e-07,1.6e-08,1.643e-07
+laps with the residual,Austin normal,1181,nonlinear model,0.000526,0.0005992,0.0001472,0.001837
+laps with the residual,Austin normal,1181,today,1.06e-09,4.467e-10,3.762e-10,1.06e-09
+laps with the residual,Austin normal,358,N1,3.33e-16,2.14e-16,3.206e-16,3.33e-16
+laps with the residual,Austin normal,358,S,1.111e-16,2.14e-16,4.351e-16,4.351e-16
+laps with the residual,Austin normal,358,T_4,0.0002105,0.0001987,0.0002872,0.0008548
+laps with the residual,Austin normal,358,T_8,3.428e-08,1.023e-07,9.055e-08,1.862e-07
+laps with the residual,Austin normal,358,nonlinear model,0.0002166,0.0002538,0.0005143,0.001047
+laps with the residual,Austin normal,358,today,6.39e-10,2.987e-10,8.01e-10,1.051e-09
+laps with the residual,Austin normal,474,N1,1.191e-16,1.692e-16,1.242e-16,2.432e-16
+laps with the residual,Austin normal,474,S,9.516e-17,1.692e-16,1.381e-16,2.432e-16
+laps with the residual,Austin normal,474,T_4,6.585e-06,8.7e-05,1.935e-06,0.0001037
+laps with the residual,Austin normal,474,T_8,1.663e-09,2.412e-09,2.814e-10,6.193e-09
+laps with the residual,Austin normal,474,nonlinear model,9.989e-09,2.313e-08,2.087e-08,4.021e-08
+laps with the residual,Austin normal,474,today,1.303e-12,1.478e-11,1.459e-11,1.604e-11
+laps with the residual,Austin normal,739,N1,4.28e-17,2.67e-16,5.935e-16,5.935e-16
+laps with the residual,Austin normal,739,S,3.157e-17,2.67e-16,5.935e-16,5.935e-16
+laps with the residual,Austin normal,739,T_4,3.106e-05,1.241e-05,6.073e-05,0.0001631
+laps with the residual,Austin normal,739,T_8,1.226e-09,2.568e-09,3.476e-08,7.783e-08
+laps with the residual,Austin normal,739,nonlinear model,1.278e-06,0.0001222,0.0005698,0.0005698
+laps with the residual,Austin normal,739,today,4.292e-14,2.091e-11,2.862e-10,2.862e-10
+laps with the residual,Austin pushes,600,N1,2.115e-17,3.172e-17,1.85e-16,1.85e-16
+laps with the residual,Austin pushes,600,S,2.115e-17,3.172e-17,1.85e-16,1.85e-16
+laps with the residual,Austin pushes,600,T_4,6.191e-06,8.562e-06,3.983e-05,4.271e-05
+laps with the residual,Austin pushes,600,T_8,3.54e-10,1.067e-09,1.522e-09,2.656e-09
+laps with the residual,Austin pushes,600,nonlinear model,5.518e-09,1.36e-08,5.48e-08,5.501e-08
+laps with the residual,Austin pushes,600,today,5.121e-15,4.74e-12,5.285e-12,5.937e-12
+laps with the residual,Austin pushes,783,N1,3.033e-17,2.324e-16,4.554e-16,6.451e-16
+laps with the residual,Austin pushes,783,S,1.476e-16,4.253e-16,8.995e-16,9.64e-16
+laps with the residual,Austin pushes,783,T_4,0.002506,0.003258,0.0002501,0.004785
+laps with the residual,Austin pushes,783,T_8,2.337e-06,5.413e-07,2.912e-08,4.104e-06
+laps with the residual,Austin pushes,783,nonlinear model,2.493e-05,0.0007058,0.0007108,0.0007108
+laps with the residual,Austin pushes,783,today,1.211e-10,1.986e-09,1.154e-09,1.986e-09
+laps with the residual,Austin pushes,911,N1,3.095e-16,4.342e-16,1.415e-16,8.137e-16
+laps with the residual,Austin pushes,911,S,1.985e-16,4.342e-16,2.47e-16,4.916e-16
+laps with the residual,Austin pushes,911,T_4,0.00165,0.002765,0.0004487,0.004797
+laps with the residual,Austin pushes,911,T_8,1.484e-06,4.242e-06,7.885e-07,7.379e-06
+laps with the residual,Austin pushes,911,nonlinear model,0.0003899,0.0003115,0.000325,0.0009315
+laps with the residual,Austin pushes,911,today,1.589e-09,2.76e-09,2.406e-09,2.791e-09
+laps with the residual,Austin pushes,993,N1,1.181e-16,5.64e-16,6.772e-16,6.772e-16
+laps with the residual,Austin pushes,993,S,1.181e-16,3.419e-16,4.6e-16,4.6e-16
+laps with the residual,Austin pushes,993,T_4,0.0005014,0.0004271,3.594e-05,0.0007692
+laps with the residual,Austin pushes,993,T_8,2.128e-08,2.436e-08,3.415e-09,1.115e-07
+laps with the residual,Austin pushes,993,nonlinear model,1.805e-05,0.0001065,0.0003354,0.0003354
+laps with the residual,Austin pushes,993,today,7.849e-11,3.88e-10,4.678e-10,4.678e-10
+laps with the residual,Catalunya low,1093,N1,3.172e-17,1.269e-16,1.48e-16,3.066e-16
+laps with the residual,Catalunya low,1093,S,3.172e-17,1.269e-16,1.48e-16,3.066e-16
+laps with the residual,Catalunya low,1093,T_4,1.213e-05,7.318e-05,3.204e-06,7.318e-05
+laps with the residual,Catalunya low,1093,T_8,1.792e-09,3.201e-09,4.88e-11,4.498e-09
+laps with the residual,Catalunya low,1093,nonlinear model,3.207e-07,8.137e-08,4e-07,4e-07
+laps with the residual,Catalunya low,1093,today,1.226e-12,3.106e-11,2.923e-11,3.184e-11
+laps with the residual,Catalunya normal,101,N1,1.057e-17,2.115e-17,2.538e-16,2.538e-16
+laps with the residual,Catalunya normal,101,S,1.057e-17,2.115e-17,2.538e-16,2.538e-16
+laps with the residual,Catalunya normal,101,T_4,9.901e-06,2.637e-05,3.722e-06,5.048e-05
+laps with the residual,Catalunya normal,101,T_8,7.807e-10,2.135e-09,3.092e-11,3.487e-09
+laps with the residual,Catalunya normal,101,nonlinear model,1.647e-11,3.419e-08,4.924e-08,5.675e-08
+laps with the residual,Catalunya normal,101,today,2.185e-14,2.239e-11,2.092e-11,2.291e-11
+laps with the residual,Catalunya normal,369,N1,1.315e-16,5.103e-16,3.001e-16,5.57e-16
+laps with the residual,Catalunya normal,369,S,2.425e-16,5.103e-16,5.607e-16,6.088e-16
+laps with the residual,Catalunya normal,369,T_4,0.0002072,0.0003422,0.0001688,0.002168
+laps with the residual,Catalunya normal,369,T_8,5.929e-08,1.181e-07,8.253e-08,6.601e-07
+laps with the residual,Catalunya normal,369,nonlinear model,0.0002188,0.0007215,0.002255,0.002255
+laps with the residual,Catalunya normal,369,today,3.273e-10,1.36e-09,1.429e-09,1.574e-09
+laps with the residual,Catalunya normal,805,N1,1e-16,4.717e-17,1.93e-16,3.937e-16
+laps with the residual,Catalunya normal,805,S,2.33e-16,2.549e-16,3.896e-16,5.619e-16
+laps with the residual,Catalunya normal,805,T_4,0.001629,0.002514,0.0001398,0.00271
+laps with the residual,Catalunya normal,805,T_8,1.176e-06,2.672e-06,1.505e-07,3.053e-06
+laps with the residual,Catalunya normal,805,nonlinear model,0.0005583,0.0003824,0.0008605,0.0009787
+laps with the residual,Catalunya normal,805,today,1.308e-09,2.194e-09,2.271e-09,2.617e-09
+laps with the residual,Catalunya normal,902,N1,3.406e-16,3.975e-16,6.465e-16,6.864e-16
+laps with the residual,Catalunya normal,902,S,5.78e-17,3.975e-16,8.64e-16,8.64e-16
+laps with the residual,Catalunya normal,902,T_4,0.0002414,0.001245,0.0001216,0.002473
+laps with the residual,Catalunya normal,902,T_8,1.661e-07,3.24e-08,6.368e-09,2.406e-07
+laps with the residual,Catalunya normal,902,nonlinear model,8.566e-05,0.000371,0.0008772,0.0008772
+laps with the residual,Catalunya normal,902,today,3.748e-10,7.281e-10,1.374e-09,1.374e-09
+laps with the residual,Catalunya normal,914,N1,8.241e-17,9.261e-17,2.791e-16,6.136e-16
+laps with the residual,Catalunya normal,914,S,4.277e-17,3.592e-16,4.148e-16,7.32e-16
+laps with the residual,Catalunya normal,914,T_4,0.000939,0.0007393,3.836e-05,0.001073
+laps with the residual,Catalunya normal,914,T_8,2.037e-08,2.119e-07,5.481e-09,3.549e-07
+laps with the residual,Catalunya normal,914,nonlinear model,6.233e-05,0.0006499,0.001439,0.001439
+laps with the residual,Catalunya normal,914,today,5.315e-10,7.493e-10,1.157e-09,1.157e-09
+laps with the residual,Catalunya pushes,735,N1,1.057e-16,3.172e-16,9.562e-17,4.335e-16
+laps with the residual,Catalunya pushes,735,S,1.057e-16,3.172e-16,9.562e-17,4.335e-16
+laps with the residual,Catalunya pushes,735,T_4,1.773e-05,4.342e-05,1.215e-06,7.332e-05
+laps with the residual,Catalunya pushes,735,T_8,1.53e-09,3.622e-09,6.608e-11,5.084e-09
+laps with the residual,Catalunya pushes,735,nonlinear model,2.001e-09,1.12e-07,1.742e-07,1.848e-07
+laps with the residual,Catalunya pushes,735,today,3.043e-14,4.949e-11,4.591e-11,5.057e-11
+laps with the residual,Silverstone low,1204,N1,2.52e-16,3.912e-16,4.388e-16,5.181e-16
+laps with the residual,Silverstone low,1204,S,3e-17,3.912e-16,4.388e-16,5.181e-16
+laps with the residual,Silverstone low,1204,T_4,5.941e-05,0.0002848,2.567e-05,0.0002848
+laps with the residual,Silverstone low,1204,T_8,6.13e-09,1.376e-08,1.316e-10,1.819e-08
+laps with the residual,Silverstone low,1204,nonlinear model,1.722e-05,2.382e-06,2.386e-06,1.722e-05
+laps with the residual,Silverstone low,1204,today,1.736e-11,5.283e-11,4.097e-11,5.283e-11
+laps with the residual,Silverstone low,1206,N1,7.404e-17,1.797e-16,6.341e-17,3.172e-16
+laps with the residual,Silverstone low,1206,S,7.404e-17,1.797e-16,2.543e-16,3.858e-16
+laps with the residual,Silverstone low,1206,T_4,9.778e-06,0.0002116,1.054e-05,0.0002116
+laps with the residual,Silverstone low,1206,T_8,2.442e-09,8.169e-09,1.243e-09,1.338e-08
+laps with the residual,Silverstone low,1206,nonlinear model,3.06e-06,9.459e-07,2.356e-06,3.06e-06
+laps with the residual,Silverstone low,1206,today,3.178e-12,4.522e-11,3.949e-11,4.747e-11
+laps with the residual,Silverstone low,634,N1,1.315e-16,9.522e-17,3.619e-16,3.619e-16
+laps with the residual,Silverstone low,634,S,3.167e-17,7.086e-17,5.851e-16,7.48e-16
+laps with the residual,Silverstone low,634,T_4,1.335e-05,5.623e-05,8.572e-06,0.0002448
+laps with the residual,Silverstone low,634,T_8,3.384e-09,4.989e-09,4.598e-10,1.591e-08
+laps with the residual,Silverstone low,634,nonlinear model,3.112e-06,1.539e-05,0.0003801,0.0003801
+laps with the residual,Silverstone low,634,today,6.416e-12,5.107e-10,5.019e-10,5.222e-10
+laps with the residual,Silverstone low,778,N1,7.389e-17,1.908e-16,2.091e-16,5.185e-16
+laps with the residual,Silverstone low,778,S,7.389e-17,3.385e-17,9.808e-17,2.857e-16
+laps with the residual,Silverstone low,778,T_4,5.592e-05,0.0003333,3.698e-05,0.0003434
+laps with the residual,Silverstone low,778,T_8,1.105e-08,1.699e-08,6.293e-09,3.129e-08
+laps with the residual,Silverstone low,778,nonlinear model,3.303e-05,0.0002975,0.0001291,0.0003975
+laps with the residual,Silverstone low,778,today,1.579e-11,1.349e-10,7.574e-10,7.878e-10
+laps with the residual,Silverstone normal,344,N1,9.516e-17,2.115e-17,8.988e-17,2.009e-16
+laps with the residual,Silverstone normal,344,S,9.516e-17,2.115e-17,8.988e-17,2.009e-16
+laps with the residual,Silverstone normal,344,T_4,7.061e-07,1.344e-05,3.26e-06,1.584e-05
+laps with the residual,Silverstone normal,344,T_8,7.72e-11,9.109e-10,6.339e-11,1.003e-09
+laps with the residual,Silverstone normal,344,nonlinear model,1.999e-12,1.348e-09,1.618e-09,2.406e-09
+laps with the residual,Silverstone normal,344,today,1.566e-14,2.576e-12,2.568e-12,2.708e-12
+laps with the residual,Silverstone normal,461,N1,2.689e-16,6.187e-16,3.728e-16,7.391e-16
+laps with the residual,Silverstone normal,461,S,3.799e-16,2.062e-16,5.532e-16,1.016e-15
+laps with the residual,Silverstone normal,461,T_4,0.0003094,0.0004923,0.0003189,0.006675
+laps with the residual,Silverstone normal,461,T_8,3.636e-07,6.119e-07,1.944e-07,8.12e-06
+laps with the residual,Silverstone normal,461,nonlinear model,3.311e-05,0.000247,0.000248,0.0009088
+laps with the residual,Silverstone normal,461,today,1.769e-09,5.167e-10,1.484e-09,1.835e-09
+laps with the residual,Silverstone normal,599,N1,8.459e-17,3.384e-16,4.335e-16,4.335e-16
+laps with the residual,Silverstone normal,599,S,8.459e-17,3.384e-16,4.335e-16,4.335e-16
+laps with the residual,Silverstone normal,599,T_4,4.011e-05,3.604e-05,4.44e-06,0.0001128
+laps with the residual,Silverstone normal,599,T_8,1.357e-09,3.999e-09,5.303e-11,7.804e-09
+laps with the residual,Silverstone normal,599,nonlinear model,1.365e-09,9.062e-08,6.289e-08,1.267e-07
+laps with the residual,Silverstone normal,599,today,1.028e-12,3.745e-11,3.422e-11,3.835e-11
+laps with the residual,Silverstone normal,925,N1,3.034e-17,2.855e-16,8.935e-16,8.935e-16
+laps with the residual,Silverstone normal,925,S,1.057e-17,2.855e-16,8.935e-16,8.935e-16
+laps with the residual,Silverstone normal,925,T_4,3.203e-05,5.59e-05,8.394e-06,0.0001145
+laps with the residual,Silverstone normal,925,T_8,1.119e-09,4.949e-09,3.043e-10,8.034e-09
+laps with the residual,Silverstone normal,925,nonlinear model,2.031e-10,2.365e-07,9.634e-08,3.459e-07
+laps with the residual,Silverstone normal,925,today,1.003e-13,7.144e-11,6.809e-11,7.427e-11
+laps with the residual,Silverstone pushes,1157,N1,4.676e-17,1.253e-16,5.091e-16,7.031e-16
+laps with the residual,Silverstone pushes,1157,S,1.72e-16,2.641e-16,1.175e-15,1.175e-15
+laps with the residual,Silverstone pushes,1157,T_4,0.0002041,0.0004255,6.301e-05,0.002062
+laps with the residual,Silverstone pushes,1157,T_8,3.055e-07,9.575e-08,1.022e-08,6.042e-07
+laps with the residual,Silverstone pushes,1157,nonlinear model,0.0009619,0.0006675,0.001157,0.001503
+laps with the residual,Silverstone pushes,1157,today,6.734e-10,1.08e-09,1.481e-09,1.481e-09
+laps with the residual,Silverstone pushes,307,N1,5.076e-17,2.432e-16,1.903e-16,2.538e-16
+laps with the residual,Silverstone pushes,307,S,5.076e-17,2.432e-16,1.903e-16,2.538e-16
+laps with the residual,Silverstone pushes,307,T_4,0.0001273,1.505e-05,1.363e-05,0.0001879
+laps with the residual,Silverstone pushes,307,T_8,1.631e-09,3.813e-09,2.5e-10,1.337e-08
+laps with the residual,Silverstone pushes,307,nonlinear model,5.823e-07,1.353e-07,4.412e-07,9.814e-07
+laps with the residual,Silverstone pushes,307,today,3.958e-12,3.079e-12,8.403e-13,2.035e-11
+laps with the residual,Silverstone pushes,41,N1,2.115e-17,1.375e-16,3.331e-16,3.331e-16
+laps with the residual,Silverstone pushes,41,S,2.115e-17,1.375e-16,3.331e-16,3.331e-16
+laps with the residual,Silverstone pushes,41,T_4,2.21e-05,0.0001251,6.023e-06,0.0002349
+laps with the residual,Silverstone pushes,41,T_8,1.401e-10,1.341e-08,1.197e-09,1.448e-08
+laps with the residual,Silverstone pushes,41,nonlinear model,1.688e-09,1.705e-07,8.955e-08,2.996e-07
+laps with the residual,Silverstone pushes,41,today,1.827e-13,6.094e-11,6.655e-11,7.195e-11
+laps with the residual,Silverstone pushes,672,N1,7.436e-17,3.381e-16,2.642e-16,3.593e-16
+laps with the residual,Silverstone pushes,672,S,2.223e-16,3.381e-16,5.684e-16,5.684e-16
+laps with the residual,Silverstone pushes,672,T_4,3.343e-05,8.826e-05,6.749e-06,0.0001917
+laps with the residual,Silverstone pushes,672,T_8,7.451e-10,9.49e-09,1.714e-09,1.161e-08
+laps with the residual,Silverstone pushes,672,nonlinear model,8.371e-06,1.642e-05,2.723e-05,2.723e-05
+laps with the residual,Silverstone pushes,672,today,2.171e-11,8.838e-11,1.086e-10,1.217e-10
+laps with the residual,Silverstone pushes,733,N1,7.401e-17,2.009e-16,4.335e-16,4.494e-16
+laps with the residual,Silverstone pushes,733,S,7.401e-17,2.009e-16,4.335e-16,4.494e-16
+laps with the residual,Silverstone pushes,733,T_4,2.195e-05,2.296e-06,1.261e-05,9.764e-05
+laps with the residual,Silverstone pushes,733,T_8,9.34e-10,5.795e-10,9.494e-10,6.658e-09
+laps with the residual,Silverstone pushes,733,nonlinear model,1.328e-08,2.895e-09,1.602e-08,2.962e-08
+laps with the residual,Silverstone pushes,733,today,4.209e-13,4.606e-12,3.836e-12,4.805e-12
+laps with the residual,Silverstone pushes,837,N1,2.902e-17,9.472e-17,2.982e-16,3.329e-16
+laps with the residual,Silverstone pushes,837,S,2.135e-16,8.085e-17,4.786e-16,4.786e-16
+laps with the residual,Silverstone pushes,837,T_4,0.0006234,8.513e-05,0.0001653,0.0008334
+laps with the residual,Silverstone pushes,837,T_8,9.511e-08,6.465e-08,1.774e-08,2.002e-07
+laps with the residual,Silverstone pushes,837,nonlinear model,8.131e-05,0.0004919,0.001042,0.001098
+laps with the residual,Silverstone pushes,837,today,2.603e-10,2.196e-10,9.02e-11,6.873e-10
+laps with the residual,Silverstone pushes,841,N1,1.8e-16,2.008e-16,6.338e-16,6.338e-16
+laps with the residual,Silverstone pushes,841,S,1.245e-16,2.161e-16,5.782e-16,5.782e-16
+laps with the residual,Silverstone pushes,841,T_4,0.0001485,0.0002542,0.0001317,0.0007039
+laps with the residual,Silverstone pushes,841,T_8,6.819e-08,2.404e-08,1.027e-08,8.728e-08
+laps with the residual,Silverstone pushes,841,nonlinear model,0.0001793,0.0007645,0.001069,0.001075
+laps with the residual,Silverstone pushes,841,today,3.934e-10,3.373e-10,6.629e-11,4.557e-10
+laps with the residual,Silverstone pushes,855,N1,7.6e-17,1.113e-16,2.367e-16,2.367e-16
+laps with the residual,Silverstone pushes,855,S,7.6e-17,1.668e-16,2.367e-16,2.54e-16
+laps with the residual,Silverstone pushes,855,T_4,0.0001231,0.0001455,6.086e-05,0.0003292
+laps with the residual,Silverstone pushes,855,T_8,3.139e-09,9.386e-09,2.024e-09,2.096e-08
+laps with the residual,Silverstone pushes,855,nonlinear model,0.0001522,3.373e-05,0.0001295,0.0001522
+laps with the residual,Silverstone pushes,855,today,6.737e-11,1.223e-10,1.454e-10,1.454e-10
+laps with the residual,Silverstone pushes,90,N1,8.467e-17,2.645e-16,1.164e-16,2.681e-16
+laps with the residual,Silverstone pushes,90,S,8.467e-17,2.645e-16,2.319e-16,2.681e-16
+laps with the residual,Silverstone pushes,90,T_4,6.658e-05,0.0001512,6.841e-05,0.0001797
+laps with the residual,Silverstone pushes,90,T_8,7.3e-09,1.138e-08,2.109e-09,1.138e-08
+laps with the residual,Silverstone pushes,90,nonlinear model,8.949e-06,4.445e-06,6.462e-06,8.949e-06
+laps with the residual,Silverstone pushes,90,today,6.947e-12,1.341e-10,1.297e-10,1.38e-10
+laps with the residual,Spielberg low,252,N1,1.137e-17,2.126e-16,1.405e-16,4.423e-16
+laps with the residual,Spielberg low,252,S,1.237e-17,1.016e-16,1.593e-16,4.758e-16
+laps with the residual,Spielberg low,252,T_4,0.0004016,0.0014,0.0003911,0.002205
+laps with the residual,Spielberg low,252,T_8,1.707e-07,9.815e-07,4.497e-07,2.012e-06
+laps with the residual,Spielberg low,252,nonlinear model,0.0002691,0.001438,0.002566,0.002566
+laps with the residual,Spielberg low,252,today,1.879e-11,2.321e-09,3.868e-09,3.868e-09
+laps with the residual,Spielberg low,325,N1,7.423e-17,1.69e-16,3.171e-16,3.171e-16
+laps with the residual,Spielberg low,325,S,7.423e-17,1.69e-16,3.171e-16,3.171e-16
+laps with the residual,Spielberg low,325,T_4,1.674e-05,2.895e-05,3.307e-06,6.017e-05
+laps with the residual,Spielberg low,325,T_8,1.333e-09,2.753e-09,1.567e-10,4.16e-09
+laps with the residual,Spielberg low,325,nonlinear model,1.207e-06,1.632e-06,4.242e-06,4.3e-06
+laps with the residual,Spielberg low,325,today,8.866e-13,2.4e-11,2.219e-11,2.444e-11
+laps with the residual,Spielberg low,379,N1,7.4e-18,2.432e-16,6.753e-17,2.432e-16
+laps with the residual,Spielberg low,379,S,1.434e-17,2.432e-16,1.033e-16,2.432e-16
+laps with the residual,Spielberg low,379,T_4,2.154e-05,4.512e-05,1.741e-05,0.0001211
+laps with the residual,Spielberg low,379,T_8,1.301e-09,4.114e-09,4.073e-10,8.237e-09
+laps with the residual,Spielberg low,379,nonlinear model,1.304e-10,2.701e-07,5.081e-07,5.081e-07
+laps with the residual,Spielberg low,379,today,1.46e-13,9.26e-11,8.531e-11,9.492e-11
+laps with the residual,Spielberg low,438,N1,4.602e-17,4.499e-16,5.139e-16,6.593e-16
+laps with the residual,Spielberg low,438,S,2.871e-16,1.377e-16,5.139e-16,7.846e-16
+laps with the residual,Spielberg low,438,T_4,0.0001195,0.0009258,0.0002115,0.002747
+laps with the residual,Spielberg low,438,T_8,6.329e-08,6.867e-07,1.72e-07,1.832e-06
+laps with the residual,Spielberg low,438,nonlinear model,0.0001438,0.0005774,0.001585,0.001685
+laps with the residual,Spielberg low,438,today,8.423e-10,2.127e-09,1.844e-09,2.298e-09
+laps with the residual,Spielberg low,479,N1,1.04e-16,1.151e-16,5.351e-17,4.741e-16
+laps with the residual,Spielberg low,479,S,6.916e-17,2.838e-16,5.821e-16,5.821e-16
+laps with the residual,Spielberg low,479,T_4,0.000405,4.463e-05,1.228e-05,0.0008244
+laps with the residual,Spielberg low,479,T_8,1.657e-07,4.286e-08,1.178e-09,1.657e-07
+laps with the residual,Spielberg low,479,nonlinear model,0.0003003,0.0003804,0.0006828,0.0006828
+laps with the residual,Spielberg low,479,today,5.358e-10,1.318e-10,8.061e-11,5.358e-10
+laps with the residual,Spielberg low,7,N1,2.45e-17,6.344e-17,2.22e-16,2.643e-16
+laps with the residual,Spielberg low,7,S,2.45e-17,6.344e-17,2.22e-16,2.643e-16
+laps with the residual,Spielberg low,7,T_4,1.738e-05,3.904e-05,4.421e-06,8.886e-05
+laps with the residual,Spielberg low,7,T_8,2.915e-10,3.035e-09,2.466e-11,6.137e-09
+laps with the residual,Spielberg low,7,nonlinear model,1.064e-09,5.621e-08,1.491e-07,1.491e-07
+laps with the residual,Spielberg low,7,today,6.672e-13,3.554e-11,3.263e-11,3.673e-11
+laps with the residual,Spielberg low,735,N1,2.115e-17,2.123e-17,1.163e-16,2.22e-16
+laps with the residual,Spielberg low,735,S,2.115e-17,2.115e-17,1.163e-16,2.22e-16
+laps with the residual,Spielberg low,735,T_4,2.603e-05,5.575e-05,4.042e-06,0.0001034
+laps with the residual,Spielberg low,735,T_8,1.044e-09,4.428e-09,3.414e-11,7.267e-09
+laps with the residual,Spielberg low,735,nonlinear model,2.018e-10,2.073e-07,1.439e-07,3.018e-07
+laps with the residual,Spielberg low,735,today,6.533e-14,6.743e-11,6.318e-11,6.909e-11
+laps with the residual,Spielberg normal,414,N1,6.317e-17,6.352e-17,4.121e-17,1.441e-16
+laps with the residual,Spielberg normal,414,S,6.317e-17,6.352e-17,1.031e-16,1.266e-16
+laps with the residual,Spielberg normal,414,T_4,3.176e-05,1.422e-05,0.0001336,0.0004558
+laps with the residual,Spielberg normal,414,T_8,1.11e-09,3.905e-10,6.259e-08,1.75e-07
+laps with the residual,Spielberg normal,414,nonlinear model,4.201e-06,3.087e-05,0.0008606,0.0009442
+laps with the residual,Spielberg normal,414,today,5.958e-13,2.562e-11,1.27e-09,1.27e-09
+laps with the residual,Spielberg normal,481,N1,1.247e-16,1.397e-16,4.381e-16,4.381e-16
+laps with the residual,Spielberg normal,481,S,2.084e-16,1.397e-16,5.769e-16,5.769e-16
+laps with the residual,Spielberg normal,481,T_4,0.0003508,0.0001446,2.043e-05,0.0006914
+laps with the residual,Spielberg normal,481,T_8,6.116e-08,5.466e-08,1.947e-09,1.417e-07
+laps with the residual,Spielberg normal,481,nonlinear model,0.0001451,0.0004444,0.0007961,0.001003
+laps with the residual,Spielberg normal,481,today,4.419e-10,2.456e-10,2.064e-10,5.596e-10
+laps with the residual,Spielberg normal,782,N1,3.348e-16,2.676e-16,2.978e-16,6.09e-16
+laps with the residual,Spielberg normal,782,S,2.238e-16,2.676e-16,1.874e-16,2.893e-16
+laps with the residual,Spielberg normal,782,T_4,0.0002171,0.0004524,6.148e-05,0.001476
+laps with the residual,Spielberg normal,782,T_8,2.211e-08,4.131e-08,8.124e-09,1.017e-07
+laps with the residual,Spielberg normal,782,nonlinear model,0.0001651,0.0001289,0.0001375,0.001038
+laps with the residual,Spielberg normal,782,today,8.883e-11,8.721e-10,6.341e-10,9.017e-10
+laps with the residual,Spielberg pushes,93,N1,2.112e-17,3.494e-16,7.168e-16,7.168e-16
+laps with the residual,Spielberg pushes,93,S,2.531e-17,3.494e-16,7.168e-16,7.168e-16
+laps with the residual,Spielberg pushes,93,T_4,8.655e-06,5.762e-05,4.392e-05,9.93e-05
+laps with the residual,Spielberg pushes,93,T_8,1.27e-09,1.883e-09,1.533e-08,2.974e-08
+laps with the residual,Spielberg pushes,93,nonlinear model,4.207e-06,8.299e-06,0.0002409,0.0002409
+laps with the residual,Spielberg pushes,93,today,1.802e-12,5.263e-11,2.808e-10,2.808e-10
+laps without the residual,Austin low,1056,N1,8.919e-17,2.942e-16,5.612e-16,5.612e-16
+laps without the residual,Austin low,1056,S,5.97e-17,2.942e-16,7.693e-16,7.693e-16
+laps without the residual,Austin low,1056,T_4,4.735e-05,9.079e-05,0.0001185,0.0005502
+laps without the residual,Austin low,1056,T_8,4.825e-09,8.942e-09,3.594e-09,5.271e-08
+laps without the residual,Austin low,1056,nonlinear model,1.713e-05,0.0001221,0.000207,0.0008638
+laps without the residual,Austin low,1056,today,2.984e-10,6.85e-11,2.295e-10,3.6e-10
+laps without the residual,Austin low,206,N1,1.321e-16,2.271e-16,2.743e-16,3.111e-16
+laps without the residual,Austin low,206,S,3.349e-17,2.271e-16,3.168e-16,3.168e-16
+laps without the residual,Austin low,206,T_4,0.0001334,8.308e-06,7.795e-05,0.000456
+laps without the residual,Austin low,206,T_8,1.15e-08,9.005e-10,1.91e-09,3.761e-08
+laps without the residual,Austin low,206,nonlinear model,0.0001762,0.0001807,0.0002272,0.0006307
+laps without the residual,Austin low,206,today,2.904e-10,8.542e-11,1.683e-11,2.975e-10
+laps without the residual,Austin low,437,N1,4.172e-17,2.6e-16,3.233e-16,4.612e-16
+laps without the residual,Austin low,437,S,3.387e-17,1.8e-16,1.082e-16,2.57e-16
+laps without the residual,Austin low,437,T_4,0.0001577,0.0001855,8.124e-05,0.0008032
+laps without the residual,Austin low,437,T_8,7.281e-09,5.815e-09,2.402e-09,4.875e-08
+laps without the residual,Austin low,437,nonlinear model,4.264e-05,0.0001186,0.0001662,0.0003011
+laps without the residual,Austin low,437,today,2.115e-11,7.038e-11,4.603e-11,1.552e-10
+laps without the residual,Austin low,496,N1,4.19e-18,3.108e-16,3.861e-16,4.075e-16
+laps without the residual,Austin low,496,S,7.205e-19,3.108e-16,3.861e-16,4.075e-16
+laps without the residual,Austin low,496,T_4,4.243e-06,1.455e-05,3.056e-05,9.144e-05
+laps without the residual,Austin low,496,T_8,4.44e-11,3.28e-09,1.909e-08,4.719e-08
+laps without the residual,Austin low,496,nonlinear model,2.998e-07,1.632e-05,0.0001295,0.0001424
+laps without the residual,Austin low,496,today,1.3e-13,4.835e-12,1.665e-10,1.665e-10
+laps without the residual,Austin normal,1107,N1,1.204e-16,1.293e-16,1.804e-16,2.194e-16
+laps without the residual,Austin normal,1107,S,1.387e-17,1.293e-16,2.185e-16,2.185e-16
+laps without the residual,Austin normal,1107,T_4,4.965e-05,6.039e-05,0.0002649,0.0004352
+laps without the residual,Austin normal,1107,T_8,5.748e-09,3.019e-09,1.738e-08,3.838e-08
+laps without the residual,Austin normal,1107,nonlinear model,1.1e-05,6.082e-05,9.568e-05,0.000471
+laps without the residual,Austin normal,1107,today,3.824e-10,1.436e-10,3.212e-10,4.735e-10
+laps without the residual,Austin normal,729,N1,7.401e-17,1.586e-16,3.705e-16,3.705e-16
+laps without the residual,Austin normal,729,S,7.401e-17,1.586e-16,3.705e-16,3.705e-16
+laps without the residual,Austin normal,729,T_4,2.713e-06,1.445e-05,1.135e-06,1.476e-05
+laps without the residual,Austin normal,729,T_8,4.43e-10,8.56e-10,5.795e-12,9.662e-10
+laps without the residual,Austin normal,729,nonlinear model,1.658e-08,1.09e-07,4.271e-07,4.271e-07
+laps without the residual,Austin normal,729,today,1.013e-13,1.418e-12,1.227e-12,1.66e-12
+laps without the residual,Austin normal,947,N1,1.622e-16,8.51e-17,1.455e-16,4.244e-16
+laps without the residual,Austin normal,947,S,1.622e-16,1.08e-16,2.257e-16,3.036e-16
+laps without the residual,Austin normal,947,T_4,0.002951,0.000823,0.0002344,0.003224
+laps without the residual,Austin normal,947,T_8,4.652e-07,6.018e-07,4.111e-08,8.227e-07
+laps without the residual,Austin normal,947,nonlinear model,0.00132,0.0009562,0.00105,0.00154
+laps without the residual,Austin normal,947,today,2.698e-09,3.898e-10,8.942e-10,2.698e-09
+laps without the residual,Austin pushes,1066,N1,8.83e-17,5.765e-17,5.647e-16,6.108e-16
+laps without the residual,Austin pushes,1066,S,6.402e-17,4.531e-17,5.647e-16,5.647e-16
+laps without the residual,Austin pushes,1066,T_4,2.161e-05,0.0001912,2.695e-05,0.0002195
+laps without the residual,Austin pushes,1066,T_8,5.477e-09,9.582e-10,4.505e-09,1.951e-08
+laps without the residual,Austin pushes,1066,nonlinear model,5.017e-05,0.0001227,0.0001606,0.0003023
+laps without the residual,Austin pushes,1066,today,5.219e-12,7.926e-11,1.243e-09,1.243e-09
+laps without the residual,Austin pushes,1088,N1,2.056e-16,2.056e-16,1.799e-16,4.202e-16
+laps without the residual,Austin pushes,1088,S,2.611e-16,2.36e-16,3.568e-16,6.945e-16
+laps without the residual,Austin pushes,1088,T_4,4.811e-05,6.808e-05,0.0001312,0.001423
+laps without the residual,Austin pushes,1088,T_8,1.124e-08,1.35e-08,1.546e-08,3.17e-07
+laps without the residual,Austin pushes,1088,nonlinear model,0.0001186,0.0001238,0.0004168,0.0008418
+laps without the residual,Austin pushes,1088,today,2.52e-10,1.435e-10,4.881e-10,5.99e-10
+laps without the residual,Austin pushes,568,N1,2.143e-16,1.849e-16,4.674e-16,4.674e-16
+laps without the residual,Austin pushes,568,S,8.753e-18,1.849e-16,4.674e-16,4.674e-16
+laps without the residual,Austin pushes,568,T_4,7.905e-05,0.0004644,1.267e-05,0.001631
+laps without the residual,Austin pushes,568,T_8,8.182e-08,7.129e-08,1.891e-09,3.382e-07
+laps without the residual,Austin pushes,568,nonlinear model,0.0001426,0.0004689,0.0009439,0.001844
+laps without the residual,Austin pushes,568,today,5.905e-10,6.532e-11,8.614e-11,6.547e-10
+laps without the residual,Austin pushes,630,N1,4.229e-17,3.172e-17,2.009e-16,3.066e-16
+laps without the residual,Austin pushes,630,S,4.229e-17,3.172e-17,2.009e-16,3.066e-16
+laps without the residual,Austin pushes,630,T_4,1.187e-05,1.029e-05,3.581e-06,6.867e-05
+laps without the residual,Austin pushes,630,T_8,1.769e-09,2.601e-09,2.027e-11,4.65e-09
+laps without the residual,Austin pushes,630,nonlinear model,8.028e-11,1.167e-07,1.85e-07,1.85e-07
+laps without the residual,Austin pushes,630,today,2.555e-13,8.913e-12,7.72e-12,9.076e-12
+laps without the residual,Austin pushes,953,N1,1.183e-16,3.08e-17,2.57e-16,4.706e-16
+laps without the residual,Austin pushes,953,S,4.084e-16,1.557e-16,5.496e-16,5.496e-16
+laps without the residual,Austin pushes,953,T_4,0.0007663,0.001246,0.0003534,0.003347
+laps without the residual,Austin pushes,953,T_8,4.009e-07,1.085e-07,9.303e-08,2.546e-06
+laps without the residual,Austin pushes,953,nonlinear model,0.002088,0.001715,0.003273,0.007648
+laps without the residual,Austin pushes,953,today,2.778e-09,3.453e-10,1.467e-10,3.876e-09
+laps without the residual,Catalunya low,1100,N1,6.345e-17,1.586e-16,5.287e-16,5.287e-16
+laps without the residual,Catalunya low,1100,S,6.345e-17,1.586e-16,5.287e-16,5.287e-16
+laps without the residual,Catalunya low,1100,T_4,1.728e-05,6.708e-06,2.669e-07,4.844e-05
+laps without the residual,Catalunya low,1100,T_8,1.911e-09,1.03e-10,5.322e-12,2.559e-09
+laps without the residual,Catalunya low,1100,nonlinear model,1.608e-07,4.779e-09,4.202e-08,1.608e-07
+laps without the residual,Catalunya low,1100,today,5.367e-13,4.262e-13,2.951e-13,5.367e-13
+laps without the residual,Catalunya low,1109,N1,2.115e-17,1.586e-16,6.873e-17,2.432e-16
+laps without the residual,Catalunya low,1109,S,2.115e-17,1.586e-16,6.873e-17,2.432e-16
+laps without the residual,Catalunya low,1109,T_4,2.752e-06,7.495e-06,8.705e-07,1.341e-05
+laps without the residual,Catalunya low,1109,T_8,5.654e-10,1.639e-10,5.929e-11,7.77e-10
+laps without the residual,Catalunya low,1109,nonlinear model,7.214e-09,7.279e-10,9.845e-10,7.214e-09
+laps without the residual,Catalunya low,1109,today,2.966e-14,1.425e-13,1.406e-13,1.51e-13
+laps without the residual,Catalunya low,277,N1,4.401e-17,1.303e-16,5.02e-16,5.105e-16
+laps without the residual,Catalunya low,277,S,4.401e-17,3.162e-16,6.685e-16,6.685e-16
+laps without the residual,Catalunya low,277,T_4,3.169e-05,0.0001234,2.039e-05,0.0003927
+laps without the residual,Catalunya low,277,T_8,1.69e-08,1.676e-08,5.295e-10,4.75e-08
+laps without the residual,Catalunya low,277,nonlinear model,0.0001793,0.000254,0.0004982,0.0004982
+laps without the residual,Catalunya low,277,today,2.523e-10,1.394e-10,3.53e-11,2.523e-10
+laps without the residual,Catalunya low,296,N1,1.359e-16,2.86e-16,7.239e-16,7.239e-16
+laps without the residual,Catalunya low,296,S,8.614e-17,2.86e-16,8.592e-16,8.592e-16
+laps without the residual,Catalunya low,296,T_4,1.6e-05,4.28e-05,6.822e-06,0.0001612
+laps without the residual,Catalunya low,296,T_8,4.077e-09,2e-09,2.287e-10,1.11e-08
+laps without the residual,Catalunya low,296,nonlinear model,3.453e-05,3.856e-06,2.056e-05,3.453e-05
+laps without the residual,Catalunya low,296,today,3.501e-11,1.773e-11,1.11e-11,3.501e-11
+laps without the residual,Catalunya low,350,N1,5.272e-17,1.188e-16,3.187e-16,3.187e-16
+laps without the residual,Catalunya low,350,S,5.272e-17,1.188e-16,2.077e-16,2.077e-16
+laps without the residual,Catalunya low,350,T_4,6.4e-06,0.0001508,1.979e-05,0.0002613
+laps without the residual,Catalunya low,350,T_8,7.091e-10,2.239e-09,2.231e-09,3.98e-08
+laps without the residual,Catalunya low,350,nonlinear model,7.153e-07,0.0001098,0.0003382,0.0004831
+laps without the residual,Catalunya low,350,today,9.933e-14,3.576e-11,1.245e-09,1.245e-09
+laps without the residual,Catalunya low,626,N1,4.401e-17,3.229e-16,4.869e-16,5.127e-16
+laps without the residual,Catalunya low,626,S,4.401e-17,3.229e-16,4.869e-16,5.127e-16
+laps without the residual,Catalunya low,626,T_4,0.0004308,1.622e-05,2.902e-05,0.0004308
+laps without the residual,Catalunya low,626,T_8,6.527e-08,1.175e-09,3.556e-09,6.527e-08
+laps without the residual,Catalunya low,626,nonlinear model,0.0002888,3.545e-05,0.0001747,0.0002888
+laps without the residual,Catalunya low,626,today,2.017e-10,5.583e-11,1.488e-10,2.626e-10
+laps without the residual,Catalunya low,690,N1,3.076e-16,2.145e-16,3.224e-16,3.9e-16
+laps without the residual,Catalunya low,690,S,8.559e-17,2.145e-16,2.394e-16,5.385e-16
+laps without the residual,Catalunya low,690,T_4,3.826e-05,9.157e-05,4.75e-05,0.0004702
+laps without the residual,Catalunya low,690,T_8,4.211e-10,2.119e-09,3.35e-09,4.984e-08
+laps without the residual,Catalunya low,690,nonlinear model,1.613e-05,8.816e-05,0.000143,0.000421
+laps without the residual,Catalunya low,690,today,1.275e-10,7.361e-11,1.991e-10,3.168e-10
+laps without the residual,Catalunya low,878,N1,1.867e-16,4.562e-16,4.817e-16,4.817e-16
+laps without the residual,Catalunya low,878,S,4.088e-16,5.672e-16,6.066e-16,6.336e-16
+laps without the residual,Catalunya low,878,T_4,0.001072,0.001622,0.0001487,0.001622
+laps without the residual,Catalunya low,878,T_8,4.118e-07,8.371e-07,9.55e-08,8.371e-07
+laps without the residual,Catalunya low,878,nonlinear model,0.0007582,0.0008189,0.001193,0.001193
+laps without the residual,Catalunya low,878,today,5.813e-10,1.74e-09,1.892e-09,1.924e-09
+laps without the residual,Catalunya low,999,N1,1.01e-16,1.987e-16,1.752e-16,7.033e-16
+laps without the residual,Catalunya low,999,S,1.211e-16,5.041e-16,3.182e-16,5.923e-16
+laps without the residual,Catalunya low,999,T_4,0.0002008,0.001295,0.0006059,0.001951
+laps without the residual,Catalunya low,999,T_8,8.398e-08,4.957e-07,8.009e-08,9.367e-07
+laps without the residual,Catalunya low,999,nonlinear model,7.986e-05,0.0002773,0.0005546,0.0009263
+laps without the residual,Catalunya low,999,today,6.328e-10,1.047e-09,1.513e-09,1.625e-09
+laps without the residual,Catalunya normal,308,N1,1.284e-16,1.804e-16,2.961e-16,2.961e-16
+laps without the residual,Catalunya normal,308,S,2.046e-16,9.515e-17,2.961e-16,2.961e-16
+laps without the residual,Catalunya normal,308,T_4,1.678e-05,3.304e-05,3.889e-05,8.636e-05
+laps without the residual,Catalunya normal,308,T_8,8.941e-11,1.787e-10,1.579e-09,5.686e-09
+laps without the residual,Catalunya normal,308,nonlinear model,2.117e-07,2.548e-07,7.273e-07,7.273e-07
+laps without the residual,Catalunya normal,308,today,2.048e-12,9.707e-12,1.412e-11,1.412e-11
+laps without the residual,Catalunya normal,454,N1,4.975e-17,1.178e-16,3.803e-16,3.803e-16
+laps without the residual,Catalunya normal,454,S,4.281e-17,1.178e-16,3.248e-16,3.283e-16
+laps without the residual,Catalunya normal,454,T_4,1.861e-05,0.0001246,5.516e-05,0.0001953
+laps without the residual,Catalunya normal,454,T_8,2.225e-09,1.327e-08,2.446e-08,6.95e-08
+laps without the residual,Catalunya normal,454,nonlinear model,3.596e-06,0.0001614,0.0004894,0.0006348
+laps without the residual,Catalunya normal,454,today,8.801e-13,1.23e-10,1.544e-09,1.544e-09
+laps without the residual,Catalunya pushes,1049,N1,1.075e-16,1.976e-16,4.265e-16,4.926e-16
+laps without the residual,Catalunya pushes,1049,S,5.1e-17,1.976e-16,3.506e-16,3.506e-16
+laps without the residual,Catalunya pushes,1049,T_4,2.41e-05,2.678e-05,3.462e-05,0.000229
+laps without the residual,Catalunya pushes,1049,T_8,1.733e-08,5.902e-09,2.557e-09,3.212e-08
+laps without the residual,Catalunya pushes,1049,nonlinear model,9.416e-05,1.865e-05,5.233e-05,0.0001038
+laps without the residual,Catalunya pushes,1049,today,1.481e-10,3.734e-11,1.16e-10,1.991e-10
+laps without the residual,Catalunya pushes,292,N1,2.838e-16,3.123e-16,4.18e-16,4.18e-16
+laps without the residual,Catalunya pushes,292,S,1.603e-16,2.013e-16,6.886e-16,6.886e-16
+laps without the residual,Catalunya pushes,292,T_4,8.483e-05,2.567e-05,3.026e-05,0.0001308
+laps without the residual,Catalunya pushes,292,T_8,4.233e-09,7.364e-10,8.417e-10,7.879e-09
+laps without the residual,Catalunya pushes,292,nonlinear model,8.531e-05,2.166e-05,7.567e-05,0.0001501
+laps without the residual,Catalunya pushes,292,today,1.507e-10,2.078e-11,2.848e-12,1.507e-10
+laps without the residual,Catalunya pushes,751,N1,7.401e-17,5.387e-18,3.701e-17,1.586e-16
+laps without the residual,Catalunya pushes,751,S,7.401e-17,6.471e-18,3.701e-17,1.586e-16
+laps without the residual,Catalunya pushes,751,T_4,1.851e-06,1.107e-05,2.704e-06,1.783e-05
+laps without the residual,Catalunya pushes,751,T_8,1.093e-11,1.024e-09,1.455e-10,1.096e-09
+laps without the residual,Catalunya pushes,751,nonlinear model,3.043e-11,2.021e-11,1.002e-11,3.043e-11
+laps without the residual,Catalunya pushes,751,today,1.743e-15,1.337e-14,1.132e-13,1.309e-13
+laps without the residual,Catalunya pushes,818,N1,4.811e-17,7.483e-16,4.298e-16,7.483e-16
+laps without the residual,Catalunya pushes,818,S,3.314e-16,7.871e-16,8.011e-16,8.011e-16
+laps without the residual,Catalunya pushes,818,T_4,0.003431,0.001741,0.0004101,0.007329
+laps without the residual,Catalunya pushes,818,T_8,3.921e-06,1.754e-06,1.619e-07,8.683e-06
+laps without the residual,Catalunya pushes,818,nonlinear model,0.0004934,5.585e-05,0.0001141,0.0005336
+laps without the residual,Catalunya pushes,818,today,1.463e-09,5.066e-10,1.551e-09,1.761e-09
+laps without the residual,Catalunya pushes,886,N1,4.54e-16,1.524e-16,4.177e-16,4.54e-16
+laps without the residual,Catalunya pushes,886,S,7.671e-17,1.455e-16,6.669e-16,6.669e-16
+laps without the residual,Catalunya pushes,886,T_4,0.00413,0.003418,0.0001787,0.005005
+laps without the residual,Catalunya pushes,886,T_8,2.092e-06,2.01e-06,6.963e-08,2.879e-06
+laps without the residual,Catalunya pushes,886,nonlinear model,0.001682,0.0009184,0.001334,0.001682
+laps without the residual,Catalunya pushes,886,today,1.137e-09,1.695e-09,3.471e-09,3.471e-09
+laps without the residual,Silverstone low,1041,N1,1.315e-16,2.515e-16,2.391e-16,3.878e-16
+laps without the residual,Silverstone low,1041,S,9.059e-17,2.564e-16,9.683e-16,9.683e-16
+laps without the residual,Silverstone low,1041,T_4,0.0003446,7.533e-05,0.0001127,0.001131
+laps without the residual,Silverstone low,1041,T_8,1.129e-07,4.031e-08,1.186e-08,2.842e-07
+laps without the residual,Silverstone low,1041,nonlinear model,0.000322,0.0003915,0.001026,0.001026
+laps without the residual,Silverstone low,1041,today,5.804e-10,2.242e-10,1.152e-10,8.034e-10
+laps without the residual,Silverstone low,1052,N1,3.819e-17,1.052e-16,3.68e-16,3.68e-16
+laps without the residual,Silverstone low,1052,S,7.866e-17,1.052e-16,5.484e-16,5.484e-16
+laps without the residual,Silverstone low,1052,T_4,0.0002016,0.0001324,0.0002686,0.0004228
+laps without the residual,Silverstone low,1052,T_8,9.471e-09,1.242e-08,9.557e-09,5.134e-08
+laps without the residual,Silverstone low,1052,nonlinear model,0.0003322,0.0004042,0.0004996,0.0005715
+laps without the residual,Silverstone low,1052,today,3.797e-10,5.102e-11,1.415e-10,3.797e-10
+laps without the residual,Silverstone low,1158,N1,8.993e-17,1.144e-16,6.896e-17,4.593e-16
+laps without the residual,Silverstone low,1158,S,3.461e-16,3.365e-16,4.379e-16,5.212e-16
+laps without the residual,Silverstone low,1158,T_4,0.0008233,0.0003115,6.659e-05,0.001901
+laps without the residual,Silverstone low,1158,T_8,1.133e-07,7.957e-08,5.28e-09,3.849e-07
+laps without the residual,Silverstone low,1158,nonlinear model,0.0002313,0.0002434,0.0006031,0.0009531
+laps without the residual,Silverstone low,1158,today,9.062e-10,4.796e-10,5.659e-10,1.108e-09
+laps without the residual,Silverstone low,1211,N1,1.43e-16,9.519e-17,1.374e-16,2.961e-16
+laps without the residual,Silverstone low,1211,S,8.752e-17,9.519e-17,1.374e-16,2.961e-16
+laps without the residual,Silverstone low,1211,T_4,1.988e-05,5.233e-05,2.4e-05,0.0001837
+laps without the residual,Silverstone low,1211,T_8,5.01e-09,1.532e-09,9.401e-10,1.141e-08
+laps without the residual,Silverstone low,1211,nonlinear model,3.219e-06,8.039e-07,2.221e-06,3.219e-06
+laps without the residual,Silverstone low,1211,today,2e-12,1.039e-11,1.202e-11,1.284e-11
+laps without the residual,Silverstone low,262,N1,4.717e-17,8.829e-17,3.913e-16,4.142e-16
+laps without the residual,Silverstone low,262,S,4.717e-17,5.222e-17,3.547e-16,3.637e-16
+laps without the residual,Silverstone low,262,T_4,0.0001547,0.0001456,7.365e-05,0.0004618
+laps without the residual,Silverstone low,262,T_8,7.228e-09,1.494e-08,2.775e-09,3.955e-08
+laps without the residual,Silverstone low,262,nonlinear model,0.0002249,0.0002566,0.0002116,0.0005353
+laps without the residual,Silverstone low,262,today,2.735e-10,4.762e-10,5.232e-10,5.232e-10
+laps without the residual,Silverstone low,518,N1,4.687e-17,9.773e-17,2.64e-16,4.379e-16
+laps without the residual,Silverstone low,518,S,1.53e-16,2.088e-16,2.64e-16,4.379e-16
+laps without the residual,Silverstone low,518,T_4,0.0003774,0.0002242,1.824e-05,0.0008216
+laps without the residual,Silverstone low,518,T_8,5.126e-08,1.308e-08,3.59e-09,1.072e-07
+laps without the residual,Silverstone low,518,nonlinear model,0.0004209,0.0001175,0.0001739,0.0009435
+laps without the residual,Silverstone low,518,today,2.471e-10,1.642e-10,2.471e-10,2.471e-10
+laps without the residual,Silverstone low,571,N1,9.516e-17,1.029e-16,3.227e-16,3.227e-16
+laps without the residual,Silverstone low,571,S,9.516e-17,1.307e-16,3.505e-16,3.505e-16
+laps without the residual,Silverstone low,571,T_4,1.046e-05,2.891e-05,1.172e-05,6.208e-05
+laps without the residual,Silverstone low,571,T_8,1.943e-10,2.794e-10,4.702e-10,4.015e-09
+laps without the residual,Silverstone low,571,nonlinear model,4.968e-10,1.269e-06,2.493e-06,2.493e-06
+laps without the residual,Silverstone low,571,today,2.732e-13,1.336e-11,1.263e-11,1.454e-11
+laps without the residual,Silverstone low,93,N1,9.521e-17,1.479e-16,3.516e-16,3.516e-16
+laps without the residual,Silverstone low,93,S,9.521e-17,1.479e-16,1.418e-16,2.329e-16
+laps without the residual,Silverstone low,93,T_4,1.722e-07,0.0001226,0.0001055,0.0001502
+laps without the residual,Silverstone low,93,T_8,4.45e-11,7.251e-09,3.122e-09,7.541e-09
+laps without the residual,Silverstone low,93,nonlinear model,1.612e-07,9.007e-07,4.62e-05,7.228e-05
+laps without the residual,Silverstone low,93,today,5.754e-13,4.44e-12,2.334e-10,2.334e-10
+laps without the residual,Silverstone normal,1027,N1,9.575e-17,4.483e-16,9.877e-17,5.957e-16
+laps without the residual,Silverstone normal,1027,S,9.575e-17,1.338e-16,4.891e-16,5.524e-16
+laps without the residual,Silverstone normal,1027,T_4,0.0001911,0.0001614,0.0001031,0.0005881
+laps without the residual,Silverstone normal,1027,T_8,4.268e-08,1.624e-08,1.204e-08,1.109e-07
+laps without the residual,Silverstone normal,1027,nonlinear model,8.585e-05,3.747e-05,8.903e-05,0.0001878
+laps without the residual,Silverstone normal,1027,today,4.299e-10,3.66e-10,3.737e-10,5.412e-10
+laps without the residual,Silverstone normal,166,N1,6.546e-17,1.752e-16,1.184e-16,5.774e-16
+laps without the residual,Silverstone normal,166,S,2.651e-16,2.882e-16,3.933e-16,5.644e-16
+laps without the residual,Silverstone normal,166,T_4,0.0002577,0.001176,0.000613,0.002603
+laps without the residual,Silverstone normal,166,T_8,2.412e-07,1.021e-06,9.665e-08,2.661e-06
+laps without the residual,Silverstone normal,166,nonlinear model,5.221e-05,2.444e-05,0.0001149,0.0004517
+laps without the residual,Silverstone normal,166,today,1.82e-09,5.786e-10,1.535e-09,2.239e-09
+laps without the residual,Silverstone normal,246,N1,9.01e-17,1.594e-16,2.387e-16,3.719e-16
+laps without the residual,Silverstone normal,246,S,2.093e-17,3.957e-16,6.55e-16,6.55e-16
+laps without the residual,Silverstone normal,246,T_4,7.989e-05,0.0002476,5.384e-05,0.0005631
+laps without the residual,Silverstone normal,246,T_8,1.332e-08,6.464e-08,4.668e-09,1.308e-07
+laps without the residual,Silverstone normal,246,nonlinear model,0.0001995,0.0003325,0.0004749,0.001023
+laps without the residual,Silverstone normal,246,today,1.099e-09,2.265e-10,1.021e-10,1.099e-09
+laps without the residual,Silverstone normal,379,N1,6.349e-17,1.354e-16,4.848e-16,4.848e-16
+laps without the residual,Silverstone normal,379,S,6.349e-17,1.354e-16,2.227e-16,4.824e-16
+laps without the residual,Silverstone normal,379,T_4,3.527e-06,4.086e-05,8.386e-05,0.0005419
+laps without the residual,Silverstone normal,379,T_8,1.946e-10,1.142e-08,2.549e-08,7.818e-08
+laps without the residual,Silverstone normal,379,nonlinear model,4.548e-06,0.0004478,0.0005291,0.0007237
+laps without the residual,Silverstone normal,379,today,3.301e-12,8.581e-10,1.349e-09,1.349e-09
+laps without the residual,Silverstone normal,52,N1,1.379e-16,3.546e-16,2.331e-16,3.806e-16
+laps without the residual,Silverstone normal,52,S,4.223e-17,3.546e-16,4.394e-16,5.139e-16
+laps without the residual,Silverstone normal,52,T_4,3.47e-05,4.7e-05,1.131e-05,0.0001861
+laps without the residual,Silverstone normal,52,T_8,4.988e-09,7.077e-10,8.821e-10,1.177e-08
+laps without the residual,Silverstone normal,52,nonlinear model,2.094e-06,3.651e-05,5.505e-05,0.0001558
+laps without the residual,Silverstone normal,52,today,6.61e-13,1.039e-10,2.959e-10,3.41e-10
+laps without the residual,Silverstone normal,597,N1,9.516e-17,2.115e-16,5.187e-17,2.643e-16
+laps without the residual,Silverstone normal,597,S,9.516e-17,2.115e-16,4.229e-17,2.643e-16
+laps without the residual,Silverstone normal,597,T_4,3.848e-05,4.885e-06,9.284e-06,6.047e-05
+laps without the residual,Silverstone normal,597,T_8,1.826e-09,1.215e-09,2.836e-10,4.432e-09
+laps without the residual,Silverstone normal,597,nonlinear model,2.906e-10,5.396e-10,2.282e-10,9.585e-10
+laps without the residual,Silverstone normal,597,today,4.457e-13,2.188e-12,2.238e-12,2.238e-12
+laps without the residual,Silverstone pushes,271,N1,7.54e-17,1.531e-16,2.414e-16,2.58e-16
+laps without the residual,Silverstone pushes,271,S,1.187e-16,1.692e-16,6.052e-16,6.052e-16
+laps without the residual,Silverstone pushes,271,T_4,1.619e-05,3.497e-05,1.53e-05,6.807e-05
+laps without the residual,Silverstone pushes,271,T_8,1.695e-09,3.763e-09,1.644e-10,4.846e-09
+laps without the residual,Silverstone pushes,271,nonlinear model,3.854e-05,7.954e-06,3.606e-06,3.854e-05
+laps without the residual,Silverstone pushes,271,today,9.333e-11,5.565e-11,4.327e-11,9.333e-11
+laps without the residual,Silverstone pushes,383,N1,9.72e-17,2.828e-16,4.968e-16,4.968e-16
+laps without the residual,Silverstone pushes,383,S,9.72e-17,1.718e-16,3.933e-16,3.933e-16
+laps without the residual,Silverstone pushes,383,T_4,0.0002206,0.0001231,5.946e-05,0.000564
+laps without the residual,Silverstone pushes,383,T_8,1.599e-08,2.888e-08,1.965e-08,1.093e-07
+laps without the residual,Silverstone pushes,383,nonlinear model,0.0002004,0.0002002,0.0008054,0.0008054
+laps without the residual,Silverstone pushes,383,today,2.793e-11,1.219e-09,1.629e-09,1.629e-09
+laps without the residual,Silverstone pushes,431,N1,2.695e-16,2.045e-16,1.716e-16,5.188e-16
+laps without the residual,Silverstone pushes,431,S,8.608e-17,2.045e-16,2.41e-16,2.507e-16
+laps without the residual,Silverstone pushes,431,T_4,0.0004678,5.676e-05,0.0002753,0.002741
+laps without the residual,Silverstone pushes,431,T_8,2.99e-07,4.294e-08,1.544e-07,1.451e-06
+laps without the residual,Silverstone pushes,431,nonlinear model,0.0006996,0.00107,0.001349,0.004269
+laps without the residual,Silverstone pushes,431,today,1.629e-09,1.513e-09,2.104e-09,2.274e-09
+laps without the residual,Silverstone pushes,948,N1,7.401e-17,3.172e-16,1.269e-16,3.489e-16
+laps without the residual,Silverstone pushes,948,S,7.401e-17,3.172e-16,1.269e-16,3.489e-16
+laps without the residual,Silverstone pushes,948,T_4,7.645e-06,1.168e-05,1.136e-05,1.902e-05
+laps without the residual,Silverstone pushes,948,T_8,5.644e-10,2.88e-10,3.647e-10,1.306e-09
+laps without the residual,Silverstone pushes,948,nonlinear model,1.141e-11,3.832e-11,1e-10,1.502e-10
+laps without the residual,Silverstone pushes,948,today,5.149e-14,9.527e-14,9.629e-14,1.052e-13
+laps without the residual,Spielberg low,601,N1,3.439e-17,9.12e-17,1.177e-16,3.415e-16
+laps without the residual,Spielberg low,601,S,1.004e-16,9.12e-17,2.726e-16,2.726e-16
+laps without the residual,Spielberg low,601,T_4,0.0001488,5.294e-05,0.000127,0.0003343
+laps without the residual,Spielberg low,601,T_8,1.872e-08,6.311e-09,1.639e-08,3.461e-08
+laps without the residual,Spielberg low,601,nonlinear model,0.0001276,0.0001827,0.0002097,0.000472
+laps without the residual,Spielberg low,601,today,3.184e-10,2.938e-10,4.873e-10,4.873e-10
+laps without the residual,Spielberg low,707,N1,4.229e-17,1.903e-16,6.027e-16,6.027e-16
+laps without the residual,Spielberg low,707,S,4.947e-17,1.903e-16,6.027e-16,6.027e-16
+laps without the residual,Spielberg low,707,T_4,4.378e-06,3.96e-05,2.146e-05,4.673e-05
+laps without the residual,Spielberg low,707,T_8,2.477e-10,1.77e-09,6.417e-10,2.88e-09
+laps without the residual,Spielberg low,707,nonlinear model,1.449e-10,4.677e-08,1.051e-07,1.051e-07
+laps without the residual,Spielberg low,707,today,6.355e-13,1.194e-12,1.35e-12,1.677e-12
+laps without the residual,Spielberg normal,162,N1,1.057e-16,2.115e-17,8.988e-17,1.586e-16
+laps without the residual,Spielberg normal,162,S,1.057e-16,2.115e-17,8.988e-17,1.586e-16
+laps without the residual,Spielberg normal,162,T_4,5.064e-06,1.138e-05,4.871e-06,1.226e-05
+laps without the residual,Spielberg normal,162,T_8,1.582e-10,7.382e-10,1.469e-10,7.553e-10
+laps without the residual,Spielberg normal,162,nonlinear model,1.03e-11,1.256e-09,1.955e-09,1.955e-09
+laps without the residual,Spielberg normal,162,today,3.023e-14,6.257e-13,6.075e-13,6.406e-13
+laps without the residual,Spielberg normal,518,N1,6.347e-17,3.067e-16,1.5e-16,4.97e-16
+laps without the residual,Spielberg normal,518,S,6.347e-17,3.067e-16,4.171e-16,4.97e-16
+laps without the residual,Spielberg normal,518,T_4,1.57e-06,5.412e-05,4.618e-05,9.662e-05
+laps without the residual,Spielberg normal,518,T_8,4.007e-10,1.507e-09,1.82e-09,6.127e-09
+laps without the residual,Spielberg normal,518,nonlinear model,2.055e-07,1.213e-07,5.449e-07,5.449e-07
+laps without the residual,Spielberg normal,518,today,1.139e-12,3.698e-12,4.256e-12,5.079e-12
+laps without the residual,Spielberg normal,835,N1,7.164e-17,7.185e-17,4.154e-16,4.154e-16
+laps without the residual,Spielberg normal,835,S,3.024e-16,1.807e-16,4.794e-16,4.794e-16
+laps without the residual,Spielberg normal,835,T_4,0.0001767,1.671e-05,6.249e-05,0.0006731
+laps without the residual,Spielberg normal,835,T_8,2.687e-08,9.833e-09,6.365e-09,9.123e-08
+laps without the residual,Spielberg normal,835,nonlinear model,4.972e-05,0.0001226,0.0003688,0.0003688
+laps without the residual,Spielberg normal,835,today,1.177e-10,2.498e-10,9.112e-11,3.61e-10
+laps without the residual,Spielberg normal,873,N1,4.231e-17,1.374e-16,2.379e-16,3.595e-16
+laps without the residual,Spielberg normal,873,S,4.231e-17,1.374e-16,2.379e-16,3.595e-16
+laps without the residual,Spielberg normal,873,T_4,1.728e-05,2.883e-06,2.121e-06,2.114e-05
+laps without the residual,Spielberg normal,873,T_8,1.075e-10,6.672e-10,7.2e-11,1.537e-09
+laps without the residual,Spielberg normal,873,nonlinear model,4.203e-07,6.052e-08,8.501e-08,4.203e-07
+laps without the residual,Spielberg normal,873,today,1.252e-13,1.702e-12,1.522e-12,1.702e-12
+laps without the residual,Spielberg pushes,281,N1,1.499e-16,5.406e-17,1.808e-16,2.319e-16
+laps without the residual,Spielberg pushes,281,S,1.499e-16,1.179e-16,3.336e-16,3.336e-16
+laps without the residual,Spielberg pushes,281,T_4,0.0001709,0.0005783,8.257e-05,0.001437
+laps without the residual,Spielberg pushes,281,T_8,2.521e-08,4.42e-08,6.332e-09,1.368e-07
+laps without the residual,Spielberg pushes,281,nonlinear model,0.0001013,0.0005357,9.482e-05,0.001871
+laps without the residual,Spielberg pushes,281,today,5.925e-10,1.794e-10,4.64e-10,6.641e-10
+laps without the residual,Spielberg pushes,291,N1,4.29e-17,1.185e-16,1.841e-16,2.073e-16
+laps without the residual,Spielberg pushes,291,S,6.605e-17,3.284e-16,8.19e-16,8.19e-16
+laps without the residual,Spielberg pushes,291,T_4,1.535e-05,1.605e-05,5.023e-05,0.0001838
+laps without the residual,Spielberg pushes,291,T_8,3.094e-09,3.455e-09,9.464e-09,3.359e-08
+laps without the residual,Spielberg pushes,291,nonlinear model,4.578e-05,7.932e-05,0.0001145,0.0002505
+laps without the residual,Spielberg pushes,291,today,2.248e-11,5.947e-10,1.331e-09,1.331e-09
+laps without the residual,Spielberg pushes,555,N1,1.772e-16,3.17e-17,4.761e-17,1.797e-16
+laps without the residual,Spielberg pushes,555,S,1.772e-16,3.17e-17,7.296e-17,1.797e-16
+laps without the residual,Spielberg pushes,555,T_4,0.0001844,2.054e-05,1.407e-05,0.0002551
+laps without the residual,Spielberg pushes,555,T_8,1.643e-09,5.196e-09,3.665e-10,1.837e-08
+laps without the residual,Spielberg pushes,555,nonlinear model,4.803e-06,1.308e-06,3.59e-06,4.825e-06
+laps without the residual,Spielberg pushes,555,today,9.936e-12,2.74e-11,2.463e-11,2.77e-11
+laps without the residual,Spielberg pushes,741,N1,7.401e-17,1.365e-17,1.639e-16,1.639e-16
+laps without the residual,Spielberg pushes,741,S,7.401e-17,1.057e-17,1.639e-16,1.639e-16
+laps without the residual,Spielberg pushes,741,T_4,5.664e-05,9.926e-06,8.88e-06,8.763e-05
+laps without the residual,Spielberg pushes,741,T_8,3.297e-10,8.979e-10,2.33e-10,6.208e-09
+laps without the residual,Spielberg pushes,741,nonlinear model,2.93e-08,1.827e-08,4.516e-08,6.025e-08
+laps without the residual,Spielberg pushes,741,today,1.531e-12,4.432e-12,4.671e-12,4.671e-12

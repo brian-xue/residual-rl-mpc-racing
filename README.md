@@ -194,7 +194,7 @@ Details: [Phase V-A](docs/phase5a.md) for the first three, [where the computing 
 
 ## Roadmap
 
-Phases I to IV and Phases V-A and V-B are done. What comes after them is a direction to explore, not a commitment.
+Phases I to IV and Phases V-A to V-C are done. What comes after them is a direction to explore, not a commitment.
 
 **Phase I: Robust racing under model mismatch (completed).** Stages 1 to 10 above.
 
@@ -209,6 +209,8 @@ Phases I to IV and Phases V-A and V-B are done. What comes after them is a direc
 **Phase V-A: The same driving with less computing (completed).** A lap is computed up to 1.76 times as fast, and driving no longer needs PyTorch. A faster implementation of SlipMPC drives by default. In 6,814 hard cases it gave the same runs to the last bit. The network can now be evaluated in NumPy. That changes the last digits, so it is a choice and not the default. The [report](docs/phase5a.md) has what was measured and compared, and what takes the time now.
 
 **Phase V-B: The MPC's solver (completed, nothing adopted yet).** In 98% of the control steps no limit of the MPC matters. If it first solves its problem without them, in 6 µs, checks every limit, and asks the solver OSQP only for the rest, a lap is computed 2.5 to 3.0 times as fast. All correctness criteria are met, and one of 6,814 hard cases ends differently. The slowest steps do not get faster, so by the rule fixed beforehand it is an option (`--mpc-backend equality`) and not the default. Starting OSQP from a shifted plan gains little on its own and nothing on top. The [report](docs/phase5b.md) has the proof, the comparisons and what takes the time now.
+
+**Phase V-C: The vehicle model inside the MPC (completed, nothing adopted yet).** Linearising and discretising it took 60% of what was left. The model is a chain with a single coupled 2 × 2 block, so the same matrices have a closed form that takes 2 µs instead of 160 and is exact to the last digits. Laps are computed 2.6 to 2.8 times as fast as with `equality`, and 3.5 to 4.1 times without the network. No outcome changed in 7,214 runs. The slowest steps stay slow, because the solver makes them slow. Both versions are options (`--mpc-backend structured-fused`). The [report](docs/phase5c.md) has the mathematics, what did not work, and why there is nothing left to gain here.
 
 **Later: A small racing game and simulation engine (not started).** The simulation side of the console works without its page, so a game can build on it.
 - A backend that runs in real time, on the controller interface, telemetry and replay of Phase I.
@@ -229,6 +231,7 @@ Phases I to IV and Phases V-A and V-B are done. What comes after them is a direc
 - [Phase IV-B](docs/phase4b.md): how fast the chance to intervene goes away after a push, from 47,000 branched runs
 - [Phase V-A](docs/phase5a.md): the same driving with less computing, measured before and after
 - [Phase V-B](docs/phase5b.md): the MPC's problem solved without its limits first, what it gains and why it is not the default
+- [Phase V-C](docs/phase5c.md): the vehicle model inside the MPC in closed form, and how far that goes
 - [Driving without PyTorch](docs/inference.md): the smaller installation, and the policy in your own program
 - [Documentation index](docs/README.md): all experiment records by stage and topic, and a glossary of controller names
 - Former READMEs: [linear tires](docs/history/linear_tire_study.md), [Pacejka stage](docs/history/pacejka_stage.md)

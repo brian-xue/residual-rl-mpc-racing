@@ -1,0 +1,280 @@
+{
+ "consistent": {
+  "timed_runs": 3657,
+  "not_as_noted": 0,
+  "c_against_phase5b": {
+   "runs": 6814,
+   "other": 0
+  }
+ },
+ "criteria": {
+  "entry": {
+   "found": 2.109e-14,
+   "of": 9200,
+   "limit": 1e-12,
+   "met": true
+  },
+  "horizon": {
+   "found": 3.316e-15,
+   "of": 200,
+   "limit": 1e-11,
+   "met": true
+  },
+  "not_worse": {
+   "found": 0,
+   "of": 8000,
+   "limit": 0,
+   "met": true
+  },
+  "command": {
+   "found": 2.963e-08,
+   "of": 55419,
+   "limit": 1e-05,
+   "met": true
+  },
+  "S": {
+   "laps": {
+    "found": 0,
+    "of": 48,
+    "limit": 0,
+    "met": true
+   },
+   "phase1": {
+    "found": 0,
+    "of": 352,
+    "limit": 0,
+    "met": true
+   },
+   "recorded_percent": {
+    "found": 0.0,
+    "changed": 0,
+    "verdicts": 0,
+    "of": 6814,
+    "limit": 0.1,
+    "met": true
+   },
+   "recorded_failures": {
+    "found": 0,
+    "of": 6814,
+    "limit": 0,
+    "met": true
+   }
+  },
+  "F": {
+   "laps": {
+    "found": 0,
+    "of": 48,
+    "limit": 0,
+    "met": true
+   },
+   "phase1": {
+    "found": 0,
+    "of": 352,
+    "limit": 0,
+    "met": true
+   },
+   "recorded_percent": {
+    "found": 0.0,
+    "changed": 0,
+    "verdicts": 0,
+    "of": 6814,
+    "limit": 0.1,
+    "met": true
+   },
+   "recorded_failures": {
+    "found": 0,
+    "of": 6814,
+    "limit": 0,
+    "met": true
+   },
+   "bits_of_s": {
+    "found": 0,
+    "of": 7214,
+    "limit": 0,
+    "met": true
+   }
+  },
+  "H": {
+   "laps": {
+    "found": 0,
+    "of": 48,
+    "limit": 0,
+    "met": true
+   },
+   "phase1": {
+    "found": 1,
+    "of": 352,
+    "limit": 0,
+    "met": false
+   },
+   "recorded_percent": {
+    "found": 0.0,
+    "changed": 0,
+    "verdicts": 0,
+    "of": 6814,
+    "limit": 0.1,
+    "met": true
+   },
+   "recorded_failures": {
+    "found": 0,
+    "of": 6814,
+    "limit": 0,
+    "met": true
+   }
+  }
+ },
+ "hypotheses": {
+  "H1": {
+   "us": {
+    "none: stages": 2.380145187846131,
+    "none: delay": 7.466368141828403,
+    "numpy: stages": 2.508116273832758,
+    "numpy: delay": 7.591529883734507
+   },
+   "holds": true
+  },
+  "H2": {
+   "laps": 2.5622757821770263,
+   "mpc_only": 3.464742456703217,
+   "holds": false
+  },
+  "H3": {
+   "points": 4000,
+   "entry": {
+    "worse": 0,
+    "times_median": 74799326.29219387,
+    "times_min": 22822.665267576078,
+    "under_1000": 0
+   },
+   "delay": {
+    "worse": 0,
+    "times_median": 1446790.1305482723,
+    "times_min": 0.02688648977540186,
+    "under_1000": 290
+   },
+   "left_with_exact_v": 0.028658166363084395,
+   "left_of_the_largest": 0.4018218623481781,
+   "holds": true
+  },
+  "H4": {
+   "digits_lost": {
+    "E eigenvalues": 8.890400923377221,
+    "E inverse": 8.707936648629781
+   },
+   "holds": true
+  },
+  "H5": {
+   "saves_more_than_s_us": {
+    "T_4": 0.5589400000000069,
+    "T_6": 0.5381399999999985,
+    "T_8": 0.5263300000000015,
+    "T_12": 0.4626300000000185
+   },
+   "holds": true
+  },
+  "H6": {
+   "share_of_what_s_saves": {
+    "N1": 0.24228690365766115,
+    "N2": -0.060170567982189976
+   },
+   "holds": true
+  },
+  "H7": {
+   "accepted_points": {
+    "twelve laps": 0.0,
+    "Phase I": 0.0,
+    "recorded hard cases": 0.0
+   },
+   "iterations_percent": {
+    "twelve laps": 0.0,
+    "Phase I": 0.0,
+    "recorded hard cases": 0.017100735963060387
+   },
+   "holds": true
+  },
+  "H8": {
+   "S": 0,
+   "H": 0,
+   "of": 6814,
+   "holds": true
+  },
+  "H9": {
+   "laps": 1.1053789859152587,
+   "mpc_only": 1.1662858467000594,
+   "holds": true
+  },
+  "H10": {
+   "none": {
+    "share": 1.0095139216252904,
+    "slowest_times": 1.072745404196452,
+    "median_times": 6.266750948166878
+   },
+   "numpy": {
+    "share": 1.014392544463423,
+    "slowest_times": 1.125241743973485,
+    "median_times": 3.1904520060944646
+   },
+   "holds": true
+  },
+  "H11": {
+   "largest": {
+    "S": "Residual: observation",
+    "F": "Residual: observation"
+   },
+   "share": {
+    "S": 0.30851247239560464,
+    "F": 0.3373620350597153
+   },
+   "holds": true
+  }
+ },
+ "recommend": {
+  "S": {
+   "correct": true,
+   "missed": [],
+   "laps": {
+    "none": 3.464742456703217,
+    "numpy": 2.5622757821770263
+   },
+   "longer": {
+    "none": {
+     "p99": 0.8828282822878143,
+     "largest": 0.989806465131043
+    },
+    "numpy": {
+     "p99": 0.8233547304343762,
+     "largest": 0.97264909718842
+    }
+   },
+   "tail_longer": [],
+   "unstable": [],
+   "by_the_rule": "adopt"
+  },
+  "F": {
+   "correct": true,
+   "missed": [],
+   "laps": {
+    "none": 4.110710939527422,
+    "numpy": 2.839692089243618
+   },
+   "longer": {
+    "none": {
+     "p99": 0.8771298543315943,
+     "largest": 0.9933653676255585
+    },
+    "numpy": {
+     "p99": 0.8119841482673298,
+     "largest": 0.9695817784267823
+    }
+   },
+   "tail_longer": [],
+   "unstable": [],
+   "by_the_rule": "adopt",
+   "adds_to_S": {
+    "none": 1.1662858467000594,
+    "numpy": 1.1053789859152587
+   }
+  }
+ },
+ "unstable": []
+}

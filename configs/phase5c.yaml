@@ -1,0 +1,108 @@
+# Phase V-C: the vehicle dynamics inside the MPC. Plan, criteria and expectations (docs/phase5c_plan.md has the mathematics, docs/phase5c.md the results, results/phase5c/)
+# Written before anything was implemented. Known at that time: Phases V-A and V-B with their saved raw results, and a first look at what the parts of today's
+# code cost on the linearisation points of four laps (docs/phase5c_plan.md, "What is known").
+#
+# The problem stays what it is: model, linearisation points, zero-order hold, horizon, cost, limits, control rate, OSQP's settings, policies, plant.
+# This is research: there is no speedup that has to be reached, and no candidate has to be adopted.
+seed: 20261231                     # order of processes, laps and variants, and the random points of "accuracy"
+
+baseline: {commit: 220e956, laps: configs/performance.yaml, before: configs/phase5b.yaml}   # laps, starts, pushes, warm-up, quiet rule and statistics are taken from there, unchanged
+
+backends:                          # what is driven and timed. Only who asks for S or F by name gets it
+  C: equality                      # Phase V-B. The reference of this phase
+  S: structured                    # C with the closed forms: one compiled call for the 20 stages, one for the delay
+  F: structured-fused              # S, with everything from the measured state to the attempt without limits in one compiled call
+control:                           # not a candidate and not a backend: C with another finite-difference step. What an equally valid change of the same size does by itself
+  H: {of: C, step: 5.0e-7}         # today: 1e-6
+
+prototypes:                        # small benchmarks on recorded linearisation points, one process, the ways in turns
+  problems: every 10th control step of the four laps "few" of the baseline, driven by C without the residual
+  compared: [today, N1, N2, S, T_4, T_6, T_8, T_12, E]   # docs/phase5c_plan.md, "Candidates"
+  go_on: >-
+    a candidate becomes a backend if its two parts together (20 stages and delay) save at least 5% of C's control interval of 305 us, so 15 us, and no other candidate that is at least as
+    accurate is as fast. An approximation has to save at least 5% more than S does, otherwise it stops here: it would give up accuracy for nothing
+
+accuracy:                          # against 50 digits (mpmath): the model differentiated by itself, the exponential of the full 8 x 8 matrix
+  points:
+    recorded: 2000                 # drawn from the linearisation points of the twelve laps and of every 20th recorded hard case
+    wide: 2000                     # random: v 0 to 20 m/s (a third of them below 1), sideslip up to 1.2 rad, heading up to 1.5 rad, yaw rate up to 15 rad/s, curvature up to 1.5 1/m, all steering, all accelerations
+    built: 600                     # S singular, eigenvalues equal, both to within 0, 1e-12, 1e-8 and 1e-4; v at 0.5 m/s exactly and just above and below
+  intervals: [0.05, 0.03]
+  horizon: 200                     # recorded control steps whose 20 stages are propagated one after the other, with the solution's own commands
+  limits:
+    entry: 1.0e-12                 # largest error of an entry of Phi, Gam, w, and of the state after the delay, divided by max(1, its size). On all points
+    horizon: 1.0e-11               # largest error of a state in the whole horizon, divided by max(1, its size)
+    # and on every recorded point the error must not be larger than today's
+
+same_problems:                     # offline: the linearisation points of the replay of Phase V-B (twelve laps with and without the residual, every 20th hard case), driven by C
+  compared: [Phi Gam w, first command of the exact solution of both QPs, what the attempt says, iterations of OSQP after the same history]
+
+same_driving:                      # not timed. C, S, F and the control H with the same policy backend. C is the reference
+  policies: [numpy]                # and the MPC alone. That SB3 and NumPy agree up to rounding was the subject of Phase V-A
+  laps: the twelve laps of the baseline, without the residual and with the policies 0, 1, 2
+  phase1: the 352 laps of `pilot.baseline check --full`
+  recorded: 6814                   # all hard cases of Phases V-A and V-B
+  different: configs/phase5a_review.yaml   # seven things, each asked by itself
+  fused: F has to give the bits of S in every run
+
+criteria:                          # correctness. None of them depends on a time
+  accuracy: above
+  command: 1.0e-5                  # same_problems: largest difference of the first steering command between the exact solutions of both QPs [rad]
+  laps: 0                          # of the twelve laps: other outcome, verdict, number of solver failures or of control steps, or a lap time that differs by more than 5 ms
+  phase1: 0                        # of the 352 laps: the same
+  recorded_percent: 0.1            # of the recorded runs: at most this share with another outcome or verdict, the limit of Phases V-A and V-B
+  recorded_failures: 0             # recorded runs with more solver failures than C
+  # Every changed outcome or verdict is looked at step by step and reported, whatever the count, and so is the count of the control H
+
+timing:                            # every process is fresh and the kinds take turns, as in the baseline. Marks only in "stages"
+  laps: {backends: [C, S, F], residual: [none, numpy], processes: 5}        # twelve laps
+  stages: {backends: [C, S, F], residual: [none, numpy], processes: 3}      # the same laps with marks
+  hard: {backends: [C, S, F], residual: as recorded, evaluated with numpy, processes: 3}   # every 20th recorded hard case
+  paced: {backends: [C, S, F], residual: [numpy], processes: 4}             # one lap in real time, asleep between the steps. Reported by itself
+  cold: {backends: [C, F], residual: [numpy], processes: 10, first_ever: 3}
+
+stable:                            # as in the baseline
+  spread_percent: 5.0              # median step of the processes of one variant, largest against smallest. More: reported as unstable, and used for no verdict
+
+recommend:                         # for S and F, against C with the same policy backend. The first that fits
+  adopt: >-
+    all criteria met, laps at least 1.10 times as fast with and without the residual, and neither the 99th percentile nor the largest step that comes back more than 5% longer than with C.
+    Then it is the better choice wherever C is chosen today. The default of the repository is not C and is not decided here
+  optional: all criteria met, and laps at least 1.05 times as fast
+  research: faster by that much, but a criterion is missed for a reason that can be named and removed
+  not worth it: everything else. Also F if it adds less than 1.02 to S
+
+hypotheses:                        # "times as fast": laps, against C, with the residual in NumPy if nothing else is said
+  H1:
+    claim: the closed forms make the 20 stages cost less than 10 us and the delay compensation less than 15 us (with the lookup of the curvature), from 139 and 43
+    read: timing stages, S
+  H2:
+    claim: laps are at least 1.8 times as fast with S. More than 2.48 is not possible by removing these two parts
+    read: timing laps
+  H3:
+    claim: on the recorded points S is at least 1,000 times closer to the 50-digit reference than today's code, and today's error is that of the derivative in v
+    read: accuracy
+  H4:
+    claim: a closed form with eigenvalues or with the inverse of S loses at least 6 digits on some recorded points
+    read: accuracy, E
+  H5:
+    claim: no approximation passes "go_on". A lower degree saves less than 1 us per control step
+    read: prototypes
+  H6:
+    claim: without compiling, N1 and N2 save less than half of what S saves
+    read: prototypes
+  H7:
+    claim: the attempt without limits accepts the same share of steps with S as with C, within 0.1 percentage points, and OSQP needs the same iterations within 2%
+    read: same_driving
+  H8:
+    claim: S changes the outcome or verdict of at most 0.1% of the recorded runs, and not of more than twice as many as the control H, or 3 if that is more
+    read: same_driving, recorded
+  H9:
+    claim: F is at least 1.05 times as fast as S, because calls from Python then cost more than the arithmetic in them
+    read: timing laps
+  H10:
+    claim: the slowest 1% of the steps get shorter by about what every step gets shorter by, not by the same factor. OSQP makes them slow, and nothing changes there
+    read: timing laps and stages
+  H11:
+    claim: with S or F the observation of the residual is the largest part of the control interval
+    read: timing stages

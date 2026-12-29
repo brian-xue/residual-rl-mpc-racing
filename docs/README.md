@@ -10,6 +10,7 @@ New here? Read the [main README](../README.md), then the [research journey](rese
 | [architecture.md](architecture.md) | The parts of the code, the controller interface, design decisions |
 | [telemetry.md](telemetry.md) | The saved-lap format |
 | [inference.md](inference.md) | **Driving without PyTorch**, a guide: the light installation, the exported policies, how to use them in another program |
+| [phase5c.md](phase5c.md) | **Phase V-C:** the vehicle model inside the MPC linearised and discretised in closed form: 2 µs instead of 160, laps 2.6 to 2.8 times as fast as with `equality`, as an option. What was tried and dropped, and why the slowest steps stay. The [plan with the derivation](phase5c_plan.md) |
 | [phase5b.md](phase5b.md) | **Phase V-B:** the MPC's QP solved faster. First without its limits, OSQP only if one matters: laps 2.5 to 3.0 times as fast, as an option. A shifted start for OSQP, and why it does not help. The [plan with the proofs](phase5b_plan.md) |
 | [phase5a.md](phase5a.md) | **Phase V-A:** the same driving with less computing. The faster MPC as the default, the first step without its wait, the policy without PyTorch: what each of them gains, and what was compared |
 | [performance_baseline.md](performance_baseline.md) | **Performance baseline**, the measurement before Phase V-A: where the computing time of a control step and of a lap goes, what makes slow steps slow, and which optimisations would pay off |
@@ -66,7 +67,7 @@ These are the original records. They were written at the time, so branch names, 
 | Speed planning | [plant_reward_audit.md](plant_reward_audit.md) sections 4–5, [accel_limiter_plan.md](accel_limiter_plan.md) |
 | SlipMPC | [pacejka_stage.md](history/pacejka_stage.md), [slip_rl_plan.md](slip_rl_plan.md) Stage 0, [generalization_plan.md](generalization_plan.md) Experiment 3 |
 | Policy, observation, reward | [slip_rl_plan.md](slip_rl_plan.md), [plant_reward_audit.md](plant_reward_audit.md) section 2, [residual_env.py](../pilot/residual_env.py) |
-| Performance and Rust core | [phase5b.md](phase5b.md), [phase5a.md](phase5a.md), [performance_baseline.md](performance_baseline.md), [performance_profile.md](performance_profile.md) (November, the stack of that time), [pilot_core/README.md](../pilot_core/README.md) |
+| Performance and Rust core | [phase5c.md](phase5c.md), [phase5b.md](phase5b.md), [phase5a.md](phase5a.md), [performance_baseline.md](performance_baseline.md), [performance_profile.md](performance_profile.md) (November, the stack of that time), [pilot_core/README.md](../pilot_core/README.md) |
 | Analysis scripts | [results/analysis/README.md](../results/analysis/README.md) |
 
 ## Controller names

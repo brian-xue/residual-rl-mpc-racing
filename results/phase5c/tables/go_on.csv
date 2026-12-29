@@ -1,0 +1,11 @@
+way,both_us,saves_us,share_of_interval,enough,goes_on
+today,162.198,0,0,False,False
+N1,123.393,38.805,0.12723,True,False
+N2,171.835,-9.637,-0.0315967,False,False
+S,2.03664,160.161,0.525119,True,True
+T_4,1.4777,160.72,0.526952,True,False
+T_6,1.4985,160.699,0.526884,True,False
+T_8,1.51031,160.688,0.526845,True,False
+T_12,1.57401,160.624,0.526636,True,False
+E eigenvalues,2.61135,159.587,0.523235,True,False
+E inverse,2.27839,159.92,0.524327,True,False

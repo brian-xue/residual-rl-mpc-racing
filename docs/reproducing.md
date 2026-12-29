@@ -148,7 +148,7 @@ The two programs must agree **exactly**: start state, speed plan, policy inputs,
 **Skipped is not passed.** 24 unit tests need the real policy files. Without them they are skipped, and `tests/run.py` lists each of them with the reason at the end. `--no-skips` makes a skipped test a failure. With the files in place, this drives the [failures and branches of Phase III](console.md#a-first-tour) with the real policies (about 3.5 min):
 
 ```bash
-uv run python tests/run.py --no-skips -k test_phase1. -k test_phase3_policies -k test_phase4a -k test_phase4b -k test_performance -k test_phase5a -k test_phase5b
+uv run python tests/run.py --no-skips -k test_phase1. -k test_phase3_policies -k test_phase4a -k test_phase4b -k test_performance -k test_phase5a -k test_phase5b -k test_phase5c
 ```
 
 CI does both, and a third job tests the installation without PyTorch. The first runs all tests as in a fresh clone, the second downloads the three policy files of the [release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0), compares their SHA-256 and accepts no skipped test.

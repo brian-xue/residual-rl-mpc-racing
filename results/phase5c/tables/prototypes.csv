@@ -1,0 +1,32 @@
+part,way,median,min,max,rounds,saves_us
+20 stages,T_6,1.2085,1.1925,1.2353,15,130.522
+20 stages,E eigenvalues,2.2676,2.228,2.2914,15,129.462
+20 stages,E inverse,1.9511,1.9152,1.9716,15,129.779
+20 stages,N1,92.847,91.055,93.912,15,38.883
+20 stages,T_12,1.2765,1.2391,1.2918,15,130.453
+20 stages,S,1.7127,1.6617,1.7463,15,130.017
+20 stages,T_4,1.1896,1.1623,1.208,15,130.54
+20 stages,today,131.73,129.44,133.74,15,0
+20 stages,N2,88.889,87.515,89.687,15,42.841
+20 stages,T_8,1.219,1.1882,1.2406,15,130.511
+delay,today,30.468,29.598,68.482,15,0
+delay,T_4,0.2881,0.28527,0.30396,15,30.1799
+delay,N1,30.546,29.744,31.098,15,-0.078
+delay,E inverse,0.32729,0.32252,0.54653,15,30.1407
+delay,S,0.32394,0.31794,0.34339,15,30.1441
+delay,T_6,0.29,0.28142,0.29743,15,30.178
+delay,T_12,0.29751,0.29164,0.3141,15,30.1705
+delay,E eigenvalues,0.34375,0.3393,0.35447,15,30.1242
+delay,N2,82.946,81.754,128.32,15,-52.478
+delay,T_8,0.29131,0.28677,0.30251,15,30.1767
+inside,today: copies,5.2533,5.0426,5.4429,15,
+inside,"today: exponential, 20 of 8 x 8",64.593,63.845,64.943,15,
+inside,today: differences and affine term,40.353,39.793,40.942,15,
+inside,"delay today: exponential, one 8 x 8",4.462,4.2458,4.5539,15,
+inside,"today: model, 160 states",14.625,14.206,16.307,15,
+inside,"closed form: phi functions, degree 4",0.15084,0.1474,0.15851,15,
+inside,"closed form: phi functions, 20 stages",0.33041,0.32075,0.33715,15,
+inside,"closed form: compiled call, 20 stages",1.3166,1.2818,1.3469,15,
+inside,closed form: a compiled call that does nothing,0.24039,0.23452,0.24395,15,
+inside,"delay today: model, one state",1.3355,1.2596,1.4511,15,
+inside,"closed form: derivatives, 20 stages",0.28991,0.28501,0.2938,15,
