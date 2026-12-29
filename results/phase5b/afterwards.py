@@ -12,6 +12,7 @@ with the one that the problem itself has, without the tolerance of any solver.
 ``first_...``  the first step in which the commands of the two runs are further apart than the exact solutions of their two problems, by more than ten times and by
                more than 1e-6 rad or 1e-4 m/s^2. From there on they drive apart for a reason that is in a solver. ``first_error_a`` and ``first_error``: how far the
                command of A and that of the other one are from the exact one of their own problem.
+               ``first_slip``: how far the car slides there [rad].
 """
 
 import os
@@ -104,7 +105,7 @@ def look(task) -> list[dict]:
                 k = int(apart.argmax())
                 ea = np.abs(first[1][k, :2] - first[2][k])
                 about.update(first_t=log.t.iloc[k], first_steer=a[k, 0], first_accel=a[k, 1], first_exact=b[k, 0], first_error_a=ea[0], first_error=error[k, 0], first_error_a_accel=ea[1], first_error_accel=error[k, 1],
-                             first_polished_a=int(first[1][k, 4]), first_polished=int(said[k, 4]), first_iterations_a=int(first[1][k, 3]), first_iterations=int(said[k, 3]), first_code=int(said[k, 2]), first_slip=abs(log.beta.iloc[k]) if "beta" in log else np.nan)
+                             first_polished_a=int(first[1][k, 4]), first_polished=int(said[k, 4]), first_iterations_a=int(first[1][k, 3]), first_iterations=int(said[k, 3]), first_code=int(said[k, 2]), first_slip=abs(log.slip.iloc[k]))
         out.append(about)
     return out
 

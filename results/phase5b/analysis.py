@@ -124,6 +124,24 @@ def same_driving(D) -> tuple[pd.DataFrame, pd.DataFrame]:
     return pd.DataFrame(rows), pd.concat(others, ignore_index=True)
 
 
+def against_exact(D) -> pd.DataFrame:
+    """The hard cases that B, C or D changes (afterwards.py): how each of the four ends them, against the same run with every QP solved exactly, and what set B, C and D apart from A."""
+    d, rows = D["differences"].assign(failure=D["differences"].failure.fillna("")), []
+    x = d[d.backend == "exact"].set_index(["case", "by"])
+    for b in LETTERS:
+        y = d[d.backend == b].set_index(["case", "by"]).loc[x.index]
+        end = (y.outcome != x.outcome) | (y.failure != x.failure) | (y.safe != x.safe)
+        other = dict(other_end=int(end.sum()), other_verdict=int((y.safe != x.safe).sum()), other_time=int((y.time_s != x.time_s).sum()), inexact_steps=int(y.inexact.sum()), error_max=y.error_max.max())
+        z = y[y.first_t.notna()]
+        a, own = z.first_error_a > 1e-6, z.first_error > 1e-6
+        if b != "A":
+            # OSQP's solution there: polishing failed, or stopped at the limit of the iterations
+            bad = (a & ((z.first_polished_a != 1) | (z.first_iterations_a >= 4000))) | (own & ((z.first_polished != 1) | (z.first_iterations >= 4000)))
+            other.update(apart=len(z), by_a_only=int((a & ~own).sum()), by_it_only=int((own & ~a).sum()), by_both=int((a & own).sum()), osqp_inexact=int(bad.sum()), after_accepted=int((z.first_code == 0).sum()), slip_median=z.first_slip.median())
+        rows.append(dict(backend=b, runs=len(y), cases=y.index.get_level_values(0).nunique(), **other))
+    return pd.DataFrame(rows)
+
+
 def acceptance(D) -> pd.DataFrame:
     """How many steps need no limit, by kind of run and friction."""
     rows = []
@@ -399,7 +417,7 @@ def report(D, T, J) -> dict:
     r = T["replayed"].set_index(["set", "solver", "how"])
     rows = [["QPs", *(f"{r.loc[('all', b, 'all')].problems:,.0f}" for b in LETTERS)], ["solved without limits", "–", "–", *(f"{r.loc[('all', b, 'accepted')].problems:,.0f}" for b in "CD")], ["not solved", *(f"{r.loc[('all', b, 'all')].problems - r.loc[('all', b, 'all')].solved:.0f}" for b in LETTERS)]]
     for k, n in (("iterations", "Iterations of OSQP per QP"), ("unpolished", "Solutions whose polishing failed"), ("out_of_iterations", "OSQP stopped at its limit of 4,000 iterations"), ("inexact", "Steering command more than 1e-6 rad from the exact one")):
-        rows.append([n, *(num(r.loc[("all", b, "all"), k]) for b in LETTERS)])
+        rows.append([n, *(num(r.loc[("all", b, "all"), k]) if k == "iterations" else f"{r.loc[('all', b, 'all'), k]:,.0f}" for b in LETTERS)])
     for k, n in (("steer_exact_max", "Largest error of the steering command, rad"), ("accel_exact_max", "of the acceleration command, m/s²"), ("violation_max", "Largest violation of a constraint"), ("stationary_max", "Largest residual of stationarity"), ("complementary_max", "of complementarity"), ("steer_a_max", "Largest steering difference from A, rad")):
         rows.append([n, *(e(r.loc[("all", b, "all"), k]) for b in LETTERS)])
     out["replay"] = md(["The same QPs", *(NAMES[b] for b in LETTERS)], rows)
@@ -413,6 +431,22 @@ def report(D, T, J) -> dict:
             x = v.loc[(name, by, b)]
             rows.append([name if name != "Phase I" else "352 laps of Phase I", {"none": "none", "sb3": "SB3", "numpy": "NumPy"}[by], b, f"{x.runs:,.0f}", *(f"{x[f'other_{k}']:.0f}" for k in ("outcome", "verdict", "solver_failures", "steps", "end_time", "lap_time", "steering")), e(x.steer_off_p99), e(x.steer_off_max), e(x.position_off_max)])
     out["same"] = md(["Runs", "Residual", "", "Compared", "Outcome or failure", "Verdict", "Solver failures", "Steps", "End time", "Lap time", "Steering by > 1e-4 rad", "Steering difference, p99, rad", "largest", "Largest distance, m"], rows)
+
+    d = D["differences"].assign(failure=D["differences"].failure.fillna(""))
+    o = d[d.backend == "A"].set_index(["case", "by"])
+    d = d.join(o[["outcome", "failure", "safe"]].add_suffix("_a"), on=["case", "by"])
+    who = d[(d.backend != "exact") & ((d.outcome != d.outcome_a) | (d.failure != d.failure_a) | (d.safe != d.safe_a))].case.unique()
+    d, rows = d.set_index(["case", "by", "backend"]), []
+    says = lambda x: f"{'safe' if x.safe else (x.failure or x.outcome).replace('_', ' ')}{'' if x.outcome == 'running' else f', {x.time_s:.2f} s'}"  # noqa: E731
+    for c in sorted(who):
+        for by in ("sb3", "numpy"):
+            if (c, by, "A") in d.index:
+                v = {b: says(d.loc[(c, by, b)]) for b in (*LETTERS, "exact")}
+                rows.append([c, f"{d.loc[(c, by, 'A')].mu_scale:g}", {"sb3": "SB3", "numpy": "NumPy"}[by], v["exact"], *(v[b] if v[b].split(",")[0] == v["exact"].split(",")[0] else f"**{v[b]}**" for b in LETTERS)])
+    out["changed"] = md(["Hard case", "Friction", "Residual", "Every QP solved exactly", *LETTERS], rows)
+    x = T["against_exact"].set_index("backend")
+    out["exact"] = md([f"{x.runs.iloc[0]} runs in {x.cases.iloc[0]} cases", *LETTERS], [[n, *(f"{x.loc[b, k]:,.0f}" if pd.notna(x.loc[b, k]) else "–" for b in LETTERS)] for k, n in (("other_end", "Ends otherwise than with exact solutions"), ("other_verdict", "Another verdict"), ("other_time", "Another time at the end"), ("inexact_steps", "Steps with an inexact steering command"),
+                                                                                       ("apart", "A solver sets the run apart from A"), ("by_a_only", "... because A is inexact"), ("by_it_only", "... because the other one is"), ("by_both", "... because both are"), ("after_accepted", "... in a step that was solved without limits"))])
 
     rows = []
     for r in RESIDUAL:
@@ -486,7 +520,7 @@ def report(D, T, J) -> dict:
 def everything(D) -> tuple[dict, dict, dict]:
     """(tables, verdicts, tables of the report as Markdown)."""
     same, others = same_driving(D)
-    T = dict(ways=ways(D), starts=starts(D), replayed=replayed(D), same_driving=same, other_endings=others, acceptance=acceptance(D), latency=latency(D), gains=gains(D), fallback=fallback(D), hard_runs=hard_runs(D), spread=spread(D), breakdown=breakdown(D), solver=solver(D), paced=paced(D), cold=cold(D))
+    T = dict(ways=ways(D), starts=starts(D), replayed=replayed(D), same_driving=same, other_endings=others, against_exact=against_exact(D), acceptance=acceptance(D), latency=latency(D), gains=gains(D), fallback=fallback(D), hard_runs=hard_runs(D), spread=spread(D), breakdown=breakdown(D), solver=solver(D), paced=paced(D), cold=cold(D))
     J = dict(consistent=consistent(D), criteria=criteria(D, T))
     J.update(hypotheses=hypotheses(D, T), recommend=recommend(T, J), unstable=[" ".join(x) for x in T["spread"][T["spread"].spread_percent > C["stable"]["spread_percent"]][["part", "backend", "residual"]].to_numpy()])
     return T, J, report(D, T, J)
