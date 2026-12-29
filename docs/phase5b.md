@@ -217,6 +217,37 @@ All four are pushes at friction 0.60 or 0.65, and all four begin in a car that s
 
 **For comparison: noise of the size of a rounding error in the policy changes as much.** In Phase V-A, noise of 6e-8 in the actions changed the end of 1 of the 6,496 cases with the residual, and so did NumPy in place of SB3. C changes 1 with SB3 and none with NumPy.
 
+### Far apart, but the same end
+
+*Added for the review.* The section above leaves out runs that end alike, however far apart the cars were on the way. In 36 of them, from 12 cases, the car was more than 3 cm from that of A at the same control step. They were driven again, had to come out as saved, and then parts of the solver were exchanged for the exact solution. The five largest, over 10 cm:
+
+| Hard case |  | Farthest apart, m | Steering, rad | Inexact steps: A | the other | Largest error in one step, rad | at | Slip there | Iterations there: A | the other | This one step alone, m | All accepted attempts, m |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| L2-pushes-11469 | D | **0.492** | 0.595 | 2 | 2 | 2.6e-04 | 2.80 s | 20° | 2,150 | 4,000 | 0.092 | 2.8e-06 |
+| L2-pushes-9924 | D | **0.366** | 0.105 | 0 | 6 | 5.5e-04 | 2.20 s | 21° | 1,400 | 4,000 | 0.022 | 1.4e-07 |
+| L2-pushes-7236 | C | **0.214** | 0.227 | 0 | 3 | 4.7e-04 | 2.20 s | 22° | 1,275 | 4,000 | 0.214 | 2.1e-08 |
+| L2-pushes-7236 | D | **0.209** | 0.217 | 0 | 3 | 4.6e-04 | 2.20 s | 22° | 1,275 | 4,000 | 0.207 | 5.3e-08 |
+| L0-pushes-702 | B | **0.126** | 0.090 | 0 | 2 | 1.4e-04 | 2.15 s | 12° | 150 | 150 | 0.127 | – |
+
+*Of the two policy backends the one with the larger distance. "This one step alone": every QP solved exactly, only in that step once A's solution and once the other one. "All accepted attempts": the attempts as they were, everything that OSQP solved replaced by the exact solution, against exact solutions everywhere.*
+
+**`L2-pushes-7236`, C against A.** A push at friction 0.65; both cars spin at 3.85 s.
+
+- **Where they part:** at 2.20 s. Until then the cars are less than 1e-11 m apart. The car slides at 22°, the attempt is rejected, and OSQP gets the same QP from both. A's solution is exact after 1,275 iterations. C's stops at the limit of 4,000, reported as polished, with the steering 4.7e-4 rad and the acceleration 0.034 m/s² off.
+- **What that one answer does:** with exact solutions in every other step it makes 0.2141 of the 0.2142 m. The distance is below 1 mm for half a second, 1 cm after 0.85 s and 21 cm after 1.6 s, just before the spin. Two more inexact answers, at 3.70 and 3.80 s, come too late to matter.
+- **The 0.227 rad** are at 3.55 s, when the slide swings back. C steers back from full lock about one control step later than A.
+- **The accepted attempts** have no part in it: 42 of C's 77 steps, and together they move the car by less than 1e-7 m.
+
+So the cause is the fallback, one inexact answer of OSQP, and the sliding car and its controller make it large. The same holds for all 36 runs:
+
+- **All begin with an inexact answer of OSQP,** not polished or stopped at the limit, in A or in the other one. None begins in an accepted step. Before that the cars are at most 4e-9 m apart.
+- **The accepted attempts alone** move the car by at most 5e-6 m, over a whole run.
+- **One single answer** makes the whole distance, within 5%, in 18 of the 36. In the others there are several, as in `L2-pushes-9924` with six.
+- **A is not always the better one:** in 10 of the 36, A was further from the run with exact solutions than the other one.
+- **It is not only low friction.** `L2-pushes-1999` (9 cm) has full friction, `L2-pushes-3230` (7 cm) 0.8.
+
+None of this changes a criterion: those ask for the end of a run, and these ends are the same. But "the same end" does not mean "the same path" where OSQP is asked in a sliding car.
+
 ## What it gains
 
 |  |  | Laps | single laps | single rounds | Step, median | p95 | p99 | p99 that comes back | largest that comes back |
@@ -409,6 +440,21 @@ An installed program starts as fast as before, and its first two control steps a
 
 *Setup happens once per lap, in the first step, also with C and D: otherwise the first step that needs a limit would pay for it.*
 
+### Solver time in the first step
+
+**The solver time that the log reports, `solve_ms`, was too small in one step per lap. That is corrected.** Where C or D accepted the attempt of the first step, OSQP was still set up in that step, but after the solver's clock had stopped. `FastSlipMPC` counts the setup. Now C and D do too, and the assembly of the matrix is left out, as there. A rejected first step and all later steps were right before.
+
+| First step of a lap, solver time | A | C and D as measured | C and D now |
+| --- | --- | --- | --- |
+| Median, µs | 1,185 | 9 | about 500 |
+
+*A and "as measured": the timed laps. "Now": a short check of 18 starts, not a new measurement; A took 1,080 µs in it.*
+
+- **The saved measurements stay as they are.** In `steps.csv.xz` and `hard_steps.csv.xz` the column `solve` lacks the setup in step 0 of C and D where `code` is 0: all timed laps, and 909 of the 1,023 timed runs of hard cases.
+- **No number in this report changes.** The solver times here leave out the first step, or come from the marks, where the setup always was a stage of its own (569 and 561 µs above). With these values removed, every table and every verdict comes out the same.
+- **Control steps, intervals and laps were always complete:** their clocks run around the whole step.
+- **The controller computes the same.** Only the place where the clock is read moved.
+
 ### Projected and measured
 
 |  | Projected in the [baseline](performance_baseline.md) | Measured |
@@ -460,6 +506,8 @@ Committed before anything was implemented ([configs/phase5b.yaml](../configs/pha
 | The rule | B | C | D |
 | --- | --- | --- | --- |
 | All correctness criteria met | yes | yes | yes |
+| ... the margin of the attempt too | – | yes | yes |
+| Times stable: the processes of both sides at most 5% apart | yes: 0.7% | yes: 1.1% | yes: 1.1%, C included |
 | Laps, smallest gain of the three (MPC only, NumPy, SB3) | 1.25× | 2.47× | 2.47× |
 | p99 and largest step at most 5% longer than with A: needed for the default | no: largest +16% (MPC only) | no: largest +26 to +28% | no: largest +26 to +32% |
 | Adds at least 1.02 to C | – | – | no: 1.00 to 1.00 |
@@ -476,6 +524,14 @@ Committed before anything was implemented ([configs/phase5b.yaml](../configs/pha
 - **The comparison with Phase I** drove the original program once per lap instead of four times. A is compared with it, and B, C and D with A.
 - **The look at the changed runs** was run a second time after the timed run, because a column with the slip angle was empty. All other values came out the same.
 - **The analysis** got two tables after the timed run: what makes slow steps slow, and the acceptance per policy. The programs that were timed are those that were committed before.
+
+### What was corrected after the review
+
+- **The program for the recommendations** did not look at two things that the plan asks for: the margin of the attempt, and whether the times are stable. A missed margin now counts as a missed criterion of C and D. Times that are not stable, of a candidate or of what it is compared with, give "no verdict", since the plan uses them for none. The rules are the same, and so are the three recommendations: the margin is met, and no time was unstable.
+- **The solver time in the first step** of C and D, [above](#solver-time-in-the-first-step).
+- **Runs that end alike but drove apart** were looked at, [above](#far-apart-but-the-same-end).
+
+Nothing was timed again. All saved measurements are unchanged; `deviations.csv` and `deviation_steps.csv.xz` are new.
 
 *Background work:* in 80 of the 1,008 timed laps other programs used more than one and a half cores. They are spread over all solvers, and their times are the same in the median. All times in this report are medians over processes, or percentiles with thousands of steps.
 
@@ -526,6 +582,12 @@ Then the closer look at every hard case that ends differently:
 
 ```bash
 PYTHONPATH=. uv run python results/phase5b/afterwards.py --out runs/phase5b
+```
+
+And at the runs that end alike but were far apart, about 6 minutes:
+
+```bash
+PYTHONPATH=. uv run python results/phase5b/deviations.py --raw runs/phase5b
 ```
 
 The times, on a Mac: the measuring programs use functions of macOS. First what the solvers do in each step, which is not timed. Then about 70 minutes in which the computer should do nothing else:
