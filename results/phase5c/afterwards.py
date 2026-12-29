@@ -1,6 +1,7 @@
 """Why does a run end differently? Every recorded hard case that S, F or the control H changes, looked at step by step (docs/phase5c.md).
 
-    PYTHONPATH=. uv run python results/phase5c/afterwards.py --out runs/phase5c          # after driving.py
+    PYTHONPATH=. uv run python results/phase5c/afterwards.py --out runs/phase5c          # after driving.py: differences.csv
+    PYTHONPATH=. uv run python results/phase5c/afterwards.py --far --out runs/phase5c    # runs that end alike, but were more than 1 mm or 1e-4 rad apart: deviations.csv
 
 As in Phase V-B (results/phase5b/afterwards.py): looked at is every run with another outcome, kind of failure, safety verdict, number of solver failures or of control steps, time at the end
 or lap time than C. It is driven again by all four. What driving.py saved about it has to come out again, every value, or nothing is written.
@@ -11,6 +12,8 @@ sets them apart is the dynamics alone, 1e-7 in the matrices.
 ``first_...``  the first step in which the commands of the two runs are further apart than the exact solutions of their two problems, by more than ten times and by more than 1e-6 rad or
                1e-4 m/s^2: there a solver sets them apart. ``first_error_c`` and ``first_error``: how far the command of C and that of the other one are from the exact one of their own problem.
                ``first_before``: how far apart the two cars were at that step [m]. ``first_slip``: how far the car slides there [rad].
+``stop_...``   the first step in which the wheels of the two cars are at least 100 times further apart than any two commands before it were, and by more than 1e-5 rad: there the simulated car
+               sets them apart. ``stop_command``: how far the command before it was from the steering stop [rad].
 """
 
 import os
@@ -93,6 +96,12 @@ def look(row) -> list[dict]:
             apart = ((a > 10 * b) & (a > [STEER, ACCEL])).any(axis=1)
             place = np.hypot(log.x[:n] - first[0].log.x[:n], log.y[:n] - first[0].log.y[:n]).to_numpy()
             over = np.flatnonzero(place > 1e-3)
+            wheel, command = (np.abs(log[c][:n].to_numpy() - first[0].log[c][:n].to_numpy()) for c in ("delta", "delta_cmd"))
+            before = np.r_[0.0, np.maximum.accumulate(command)[:-1]]
+            jump = np.flatnonzero((wheel > 100 * before) & (wheel > 1e-5))
+            if len(jump):
+                j = int(jump[0])
+                about.update(stop_t=log.t.iloc[j], stop_wheel=wheel[j], stop_before=before[j], stop_command=m.p["s_max"] - abs(log.delta_cmd.iloc[j - 1]))
             about.update(over_1_mm_t=log.t.iloc[over[0]] if len(over) else np.nan)
             if apart.any() and not v.startswith("exact"):
                 k = int(apart.argmax())
@@ -106,6 +115,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", default=str(V.ROOT / "runs/phase5c"))
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--far", action="store_true", help="the runs that end alike, but were far apart")
     ap.add_argument("--cases", nargs="*", help="look at these instead, and write nothing. To try it")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
@@ -113,7 +123,8 @@ def main():
     rows = rows.astype(object).where(rows.notna(), None).set_index("case", drop=False)
     d = pd.read_csv(out / "driving_recorded.csv.xz", low_memory=False)
     f = analysis.what_differs(d.assign(failure=d.failure.fillna("")).reset_index(drop=True))
-    who = a.cases or sorted(set(d.case[f.drop(columns="steering").any(axis=1).to_numpy()]))
+    other = f.drop(columns="steering").any(axis=1).to_numpy()
+    who = a.cases or sorted(set(d.case[other]) if not a.far else set(d.case[(d.position_off > 1e-3) | (d.steer_off > 1e-4)]) - set(d.case[other]))
     print(f"{len(who)} runs to look at", flush=True)
     t = pd.DataFrame([x for r in same5a.spread(look, [rows.loc[c].to_dict() for c in who], min(a.workers, max(len(who), 1)), "runs") for x in r])
     if len(t):
@@ -121,9 +132,9 @@ def main():
         bad = noise5a.unlike(x[[c for c in d if c in x and c != "accepted"]], d[[c for c in d if c in x and c != "accepted"]], by=("case", "backend"))
         if bad:
             sys.exit(f"error: driven again, these runs are not those of the comparison: {bad}")
-        print(t[["case", "by", "backend", "failure", "outcome", "time_s", "steps", "steer_off", "position_off", "over_1_mm_t", *[c for c in ("first_t", "first_error_c", "first_error") if c in t], "inexact", "error_max"]].to_string())
+        print(t[["case", "by", "backend", "failure", "outcome", "time_s", "steps", "steer_off", "position_off", "over_1_mm_t", *[c for c in ("first_t", "first_error_c", "first_error") if c in t], "inexact", "error_max", *[c for c in t if c.startswith("stop_")]]].to_string())
     if not a.cases:
-        t.to_csv(out / "differences.csv", index=False, float_format="%.6g")
+        t.to_csv(out / ("deviations.csv" if a.far else "differences.csv"), index=False, float_format="%.6g")
 
 
 if __name__ == "__main__":

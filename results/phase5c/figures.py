@@ -66,7 +66,7 @@ def tail(D, path):
         for b, c in COLORS.items():
             x = np.sort(d[d.backend == b].groupby([run, "step"]).act.median().to_numpy()) / 1e3
             ax.step(x, 100 * (1 - np.arange(len(x)) / len(x)), color=c, lw=2, where="post", label=analysis.NAMES[b])
-        ax.set(xscale="log", yscale="log", xlim=(0.05, 40), ylim=(0.01, 130))
+        ax.set(xscale="log", yscale="log", xlim=(0.02, 40), ylim=(0.01, 130))
         ax.set_xlabel("Control step (ms)", fontsize=9.5, color=F5.MUTED)
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}%"))
@@ -87,7 +87,7 @@ def main():
     D = analysis.read(a.raw)
     b = analysis.breakdown(D)
     b = b[b.residual == "numpy"].set_index(["backend", "part"]).mean_us
-    F5.figure([analysis.NAMES[k] for k in V.BACKENDS], PARTS, [[sum(b[k, n] for n in names) for *_, names in PARTS] for k in V.BACKENDS], "Computing time per control interval of 50 ms, mean over 12 laps with marks, policy in NumPy (µs)", a.out / "interval.png")
+    F5.figure([f"{analysis.NAMES[k]}\ndynamics: {sum(b[k, n] for n in PARTS[0][2]):.0f} µs" for k in V.BACKENDS], PARTS, [[sum(b[k, n] for n in names) for *_, names in PARTS] for k in V.BACKENDS], "Computing time per control interval of 50 ms, mean over 12 laps with marks, policy in NumPy (µs)", a.out / "interval.png")
     errors(D, a.out / "errors.png")
     tail(D, a.out / "tail.png")
     print("wrote", *(p.name for p in sorted(a.out.glob("*.png"))))

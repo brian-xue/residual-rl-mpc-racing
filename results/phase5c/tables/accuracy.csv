@@ -1,0 +1,46 @@
+way,where,entry_median,entry_max,delay_median,delay_max,points
+E eigenvalues,built: S singular,2.70363e+18,inf,2.33004e+19,inf,200
+E eigenvalues,built: clamp,4.836e-16,3.378e-15,1.0091e-15,1.48e-14,200
+E eigenvalues,built: equal eigenvalues,5.782e-15,inf,6.2935e-15,inf,200
+E eigenvalues,recorded,8.0605e-16,3.501e-06,9.711e-17,1.133e-05,2000
+E eigenvalues,wide,4.218e-16,9.845e-10,4.901e-16,6.274e-09,2000
+E inverse,built: S singular,1.146e+25,inf,4.1695e+25,inf,200
+E inverse,built: clamp,5.0325e-16,3.378e-15,1.1225e-15,1.16e-14,200
+E inverse,built: equal eigenvalues,3.9395e-16,3.686e-15,4.141e-16,7.932e-15,200
+E inverse,recorded,8.2315e-16,2.3e-06,9.8265e-17,7.442e-06,2000
+E inverse,wide,4.4425e-16,5.477e-09,5.224e-16,3.49e-08,2000
+N1,built: S singular,4.281e-16,2.078e-15,2.94e-16,1.024e-14,200
+N1,built: clamp,8.127e-16,9.391e-15,1.309e-15,2.717e-14,200
+N1,built: equal eigenvalues,6.4865e-16,9.082e-15,5.8555e-16,1.164e-14,200
+N1,recorded,5.552e-16,4.506e-15,1.132e-16,2.583e-15,2000
+N1,wide,4.723e-16,1.806e-14,4.3635e-16,3.912e-14,2000
+N2,built: S singular,3.667e-16,1.833e-15,2.4275e-16,7.58e-15,200
+N2,built: clamp,4.81e-16,3.392e-15,2.9165e-16,3.442e-15,200
+N2,built: equal eigenvalues,4.0485e-16,2.309e-15,3.7485e-16,6.932e-15,200
+N2,recorded,5.1545e-16,4.506e-15,1.003e-16,1.751e-15,2000
+N2,wide,3.556e-16,4.809e-15,2.459e-16,5.831e-15,2000
+S,built: S singular,4.7625e-16,3.302e-15,1.9275e-16,5.045e-15,200
+S,built: clamp,5.372e-16,3.283e-15,1.0915e-15,2.109e-14,200
+S,built: equal eigenvalues,4.7765e-16,4.13e-15,3.717e-16,6.488e-15,200
+S,recorded,6.5275e-16,4.506e-15,8.7355e-17,1.759e-15,2000
+S,wide,4.0485e-16,4.499e-15,4.1545e-16,1.977e-14,2000
+T_12,built: S singular,1.00075e-10,5.153e-07,7.788e-11,2.53e-06,200
+T_12,built: clamp,2039.7,91030,547.9,349100,200
+T_12,built: equal eigenvalues,2.861e-09,8.015e-06,4.2265e-09,1.197e-05,200
+T_12,recorded,6.384e-13,1.87e-05,5.354e-14,4.977e-07,2000
+T_12,wide,4.6855e-10,111100,4.431e-10,538100,2000
+T_4,built: S singular,0.0084495,0.1899,0.005063,1.271,200
+T_4,built: clamp,372.5,2443,627.9,8793,200
+T_4,built: equal eigenvalues,0.074875,3.074,0.07954,5.243,200
+T_4,recorded,0.0017675,1.31,9.733e-05,0.06835,2000
+T_4,wide,0.01645,3629,0.01953,14000,2000
+T_8,built: S singular,2.218e-06,0.000767,1.476e-06,0.004393,200
+T_8,built: clamp,2027.55,36410,1350.5,139700,200
+T_8,built: equal eigenvalues,3.9835e-05,0.01392,5.6265e-05,0.02155,200
+T_8,recorded,1.013e-07,0.01215,5.9255e-09,0.0004154,2000
+T_8,wide,6.4305e-06,43710,6.9685e-06,215700,2000
+today,built: S singular,1.867e-07,1.068e-06,1.0455e-08,1.883e-07,200
+today,built: clamp,3.7365e-06,28.8,2.0315e-06,8.652,200
+today,built: equal eigenvalues,3.363e-07,1.872e-06,2.401e-08,3.585e-07,200
+today,recorded,4.9025e-08,4.298e-07,2.444e-10,1.388e-08,2000
+today,wide,2.24e-07,9.262e-06,2.1485e-08,3.295e-06,2000

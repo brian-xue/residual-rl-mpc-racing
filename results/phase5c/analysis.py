@@ -150,7 +150,34 @@ def endings(D) -> pd.DataFrame:
     return D["differences"].assign(failure=D["differences"].failure.fillna(""))
 
 
+def drift(D) -> pd.DataFrame:
+    """The recorded runs that end alike, but were more than 1 mm or 1e-4 rad from C, by what set them apart first (afterwards.py --far). Added after the driving was known."""
+    d = D["deviations"]
+    d = d[d.backend.isin(OTHERS) & ((d.position_off > 1e-3) | (d.steer_off > 1e-4))]
+    stop = d.stop_t.notna() & ~(d.first_t < d.stop_t)
+    solver = ~stop & d.first_t.notna() & ~(d.first_t > d.over_1_mm_t)
+    d = d.assign(cause=np.select([stop, solver], ["stop", "solver"], "growth"))
+    return d.groupby(["cause", "backend"]).agg(runs=("case", "size"), position_max=("position_off", "max"), steer_max=("steer_off", "max"), before_max=("stop_before", "max"), wheel_max=("stop_wheel", "max")).reset_index()
+
+
 # --------------------------------------------------------------------------------------------------------------------------- timing
+def twice(D) -> pd.DataFrame:
+    """The timed laps of the first run, six of whose 30 processes shared the computer with other programs, next to the repetition that everything else uses."""
+    old, new = D["laps_disturbed"], D["steps"]
+    new = new[(new.part == "laps") & (new.step > 0)].groupby(["backend", "residual", "round", "scenario"]).act.median().rename("step_median_us").reset_index()
+    wall = {"first": old, "again": D["laps"][D["laps"].part == "laps"]}
+    out = []
+    for r in RESIDUAL:
+        lap = {k: w[w.residual == r].groupby(["backend", "scenario"]).wall_ms.median() for k, w in wall.items()}
+        for b in LETTERS:
+            row = dict(residual=r, backend=b)
+            for k, s in (("first", old), ("again", new)):
+                m = s[(s.residual == r) & (s.backend == b)].groupby("round").step_median_us.median()
+                row |= {f"{k}_smallest": m.min(), f"{k}_median": m.median(), f"{k}_largest": m.max(), f"{k}_laps": float((lap[k]["C"] / lap[k][b]).mean())}
+            out.append(row)
+    return pd.DataFrame(out)
+
+
 def latency(D) -> pd.DataFrame:
     """Control step, control interval and lap. ``own``: of the medians over the processes, the program without the computer's interruptions."""
     rows = []
@@ -458,6 +485,13 @@ def report(D, T, J) -> dict:
         says = lambda x: f"{'safe' if x.safe else (x.failure or x.outcome).replace('_', ' ')}{'' if x.outcome == 'running' else f', {x.time_s:.2f} s'}"  # noqa: E731
         out["endings"] = md(["Hard case", "Friction", "Residual", *LETTERS, "H", "Every QP solved exactly, C's dynamics", "S's dynamics"], [[k, f"{d.loc[(k, 'C')].mu_scale:g}", {"none": "none", "numpy": "NumPy"}[d.loc[(k, "C")].by], *(says(d.loc[(k, b)]) for b in (*LETTERS, "H", "exact C", "exact S"))] for k in d.index.get_level_values(0).unique()])
 
+    d, rows = T["drift"].set_index(["cause", "backend"]), []
+    for c, n in (("stop", "the wheels reach the steering stop, and the simulated car sets them apart"), ("solver", "OSQP stops at another point"), ("growth", "nothing sudden was found: a small difference grows")):
+        rows.append([n, *(f"{d.runs[c, b]:.0f}" if (c, b) in d.index else "0" for b in OTHERS), *(f"{1e3 * d.position_max[c, b]:.1f} mm" if (c, b) in d.index else "–" for b in ("S", "H"))])
+    out["drift"] = md(["What set them apart first", *OTHERS, "Largest distance from C: S", "H"], rows)
+    out["twice"] = md(["Median step of a process, µs", "", "First time: smallest", "median", "largest", "Again: smallest", "median", "largest", "Laps against C, first time", "again"],
+                      [[RESIDUAL[x.residual], x.backend, *(f"{x[f'{k}_{c}']:.3g}" for k in ("first", "again") for c in ("smallest", "median", "largest")), *("" if x.backend == "C" else f2(x[c]) for c in ("first_laps", "again_laps"))] for _, x in T["twice"].iterrows()])
+
     K, rows = J["criteria"], []
     for k, n in (("entry", "Largest error of an entry of Φ, Γ, w or of the state after the delay, all points"), ("horizon", "Largest error of a state in 20 stages"), ("not_worse", "Recorded points where S is further from the reference than today"), ("command", "Largest difference of the exact steering commands, rad")):
         v = K[k]
@@ -478,7 +512,7 @@ def report(D, T, J) -> dict:
 def everything(D) -> tuple[dict, dict, dict]:
     """(tables, verdicts, tables of the report as Markdown)."""
     same, others = same_driving(D)
-    T = dict(block=D["block"], prototypes=prototypes(D), go_on=go_on(D), accuracy=accuracy(D), horizon=horizon(D), problems=problems(D), same_driving=same, other_endings=others, endings=endings(D), latency=latency(D), gains=gains(D), fallback=fallback(D), hard_runs=hard_runs(D), spread=A5B.spread(D),
+    T = dict(block=D["block"], prototypes=prototypes(D), go_on=go_on(D), accuracy=accuracy(D), horizon=horizon(D), problems=problems(D), same_driving=same, other_endings=others, endings=endings(D), drift=drift(D), twice=twice(D), latency=latency(D), gains=gains(D), fallback=fallback(D), hard_runs=hard_runs(D), spread=A5B.spread(D),
              breakdown=breakdown(D), stages=stages(D), slow=slow(D), paced=paced(D), cold=A5B.cold(D))
     J = dict(consistent=consistent(D), criteria=criteria(D, T))
     J.update(hypotheses=hypotheses(D, T, J), recommend=recommend(T, J), unstable=[" ".join(x) for x in unstable(T)])

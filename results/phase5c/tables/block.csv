@@ -1,0 +1,4 @@
+set,control_steps,stages,radius_median,radius_max,norm_median,norm_max,norm_8x8_median,norm_8x8_max,halved_percent,slowest,unstable_percent,through_singular_percent,complex_percent,through_equal_percent
+laps,26708,534160,0.676,1.615,2.795,9.227,16.03,18.98,0,3.319,0,0,75.41,29.77
+hard cases,28711,574220,0.7181,2.266,2.795,12.87,16.03,22.82,0.05973,2.402,7.681,18.36,62.5,32.59
+all,55419,1108380,0.7013,2.266,2.795,12.87,16.03,22.82,0.03095,2.402,3.979,9.511,68.72,31.23

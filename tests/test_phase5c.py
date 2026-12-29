@@ -1,4 +1,4 @@
-"""Tests of Phase V-C: the dynamics of the MPC in closed form (docs/phase5c.md). About half a minute:
+"""Tests of Phase V-C: the dynamics of the MPC in closed form (docs/phase5c.md). About a minute:
 
     uv run python tests/run.py -k phase5c
 
@@ -6,12 +6,18 @@ What they promise: nobody gets them who does not ask, the matrices are those of 
 number is rejected as before. No test looks at how long something takes.
 """
 
+import copy
+import functools
+import hashlib
+import importlib.util
+import json
 import subprocess
 import sys
 import unittest
 from unittest import mock
 
 import numpy as np
+import pandas as pd
 from scipy.linalg import expm
 
 from pilot import checkpoints, demo, dynamics, fastmpc, mpc, optin, riccati, runner, structured
@@ -23,8 +29,34 @@ from pilot.runner import load_config
 sys.path[:0] = [str(ROOT / "results/performance")]
 import bench  # noqa: E402, the laps of the performance baseline
 
+RAW = ROOT / "results/phase5c/raw"
 KERNEL = "rust" if rust_available() else "python"
 NAMES = ("structured", "structured-fused")
+PLAN = "67ae1ec0a736c06e1ebdd59d494e802ca6d2ef7186156b51ad84ebe846079810"
+
+
+@functools.lru_cache(maxsize=None)
+def program(name):
+    """A program of results/phase5c by its path. The earlier phases have programs of the same names, and their tests may run in this process: what they imported stays as it is."""
+    keep = {n: sys.modules[n] for n in ("replay", "backends") if n in sys.modules}
+    try:
+        if name == "backends":
+            s = importlib.util.spec_from_file_location("phase5c_backends", ROOT / "results/phase5c/backends.py")
+            m = importlib.util.module_from_spec(s)
+            s.loader.exec_module(m)
+            return m
+        return program("backends").load(f"phase5c_{name}", f"results/phase5c/{name}.py")
+    finally:
+        for n in ("replay", "backends"):
+            sys.modules.pop(n, None)
+        sys.modules.update(keep)
+
+
+@functools.lru_cache(maxsize=1)
+def everything():
+    """(results/phase5c/analysis.py, its tables, its verdicts, the tables of the report), from the raw results."""
+    analysis = program("analysis")
+    return analysis, *analysis.everything(analysis.read(RAW))
 
 
 def an_mpc(backend="structured", **config):
@@ -269,6 +301,167 @@ class Phase5cDriving(Base):
                     x, cmd = pred[0, :5].copy(), (steer, accel)
                     got.append((steer, accel, *pred.ravel()))
             self.assertTrue(np.array_equal(got[:4], got[4:]), (tau, scale, v_min))
+
+
+class Phase5cStudy(Base):
+    def test_the_plan_was_not_changed_afterwards(self):
+        """The file of the commit in which nothing was implemented yet."""
+        self.assertEqual(hashlib.sha256((ROOT / "configs/phase5c.yaml").read_bytes()).hexdigest(), PLAN)
+
+    def test_the_programs_that_were_timed(self):
+        """The measurements are those of the programs that are here."""
+        for r in json.loads((RAW / "machine.json").read_text()):
+            for name, sha in r["source_sha256"].items():
+                if "/" in name:
+                    self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), sha, name)
+
+    def test_the_marks_still_fit_the_code(self):
+        """The program with marks drives the same lap, and every stage is found. Which core a step ran on is read with a function that only macOS has: elsewhere it is left out here."""
+        m = program("timing").marks()
+        if not hasattr(m._lib, "pthread_cpu_number_np"):
+            self.enterContext(mock.patch.object(m, "cpu", lambda: 0))
+        for name in NAMES:
+            with m.Marks("stages") as tape:
+                sc = bench.scenarios()["Spielberg pushes"]
+                track = bench.tracks_of(["Spielberg pushes"], KERNEL)[sc["track"]]
+                a = bench.one(tape.run, track, of(name)(track.cfg), sc, duration=12.0)[0]
+            b, _ = drive("Spielberg pushes", of(name), 12.0)
+            self.assertEqual(bench.digest(a.log), bench.digest(b.log))
+            t = tape.take(bench.clock())
+            fused, solved = t.n[1:-1, m.ID["mpc/fused"]] > 0, t.n[1:-1, m.ID["mpc/solve"]] > 0
+            if name == "structured-fused":
+                self.assertEqual((bool(fused[0]), bool(fused[1:].all())), (False, True))  # the first step has no last solution, and is left to the class before it
+            else:
+                self.assertFalse(fused.any())
+            self.assertGreater(solved.sum(), 5)
+            self.assertLess(solved.sum(), len(solved) / 2)
+
+    def test_the_control_differs_only_in_the_step(self):
+        V = program("backends")
+        cfg = load_config()
+        c, h = V.make("C", cfg), V.make("H", cfg)
+        self.assertEqual({k for k in vars(h.mpc_class) if not k.startswith("__")}, {"_disc_all", "_disc"})
+        self.assertIs(h.mpc_class.__bases__[0], c.mpc_class)
+        (X, U, kap), m = random_points(50, 8), an_mpc("equality")
+        X[:, 4] += 1.0  # not at the clamp
+        exact = [compiled(self_, X, U, kap, 0.05) for self_ in (an_mpc(), m)]
+        n = object.__new__(h.mpc_class)
+        n.__dict__.update(m.__dict__)
+        other = compiled(n, X, U, kap, 0.05)
+        ratio = np.median(np.abs(other - exact[0])[np.abs(exact[1] - exact[0]) > 1e-8]) / np.median(np.abs(exact[1] - exact[0])[np.abs(exact[1] - exact[0]) > 1e-8])
+        self.assertTrue(0.3 < ratio < 0.8, ratio)  # half the step, half the error
+
+    def test_a_missed_criterion_is_never_hidden(self):
+        """Any single one. A criterion that S and F share counts for both."""
+        analysis, T, J, _ = everything()
+        for who, k in [*(("", k) for k in analysis.SHARED), *((b, k) for b in "SF" for k in J["criteria"][b])]:
+            x = copy.deepcopy(J)
+            (x["criteria"][who] if who else x["criteria"])[k]["met"] = False
+            r = analysis.recommend(T, x)
+            for b in "SF":
+                hit = who in ("", b)
+                with self.subTest(criterion=k, of=who or "both", backend=b):
+                    self.assertEqual((r[b]["correct"], r[b]["missed"]), (not hit, [k] if hit else []))
+                    if hit:
+                        self.assertNotIn(r[b]["by_the_rule"], ("adopt", "optional"))
+                    else:
+                        self.assertEqual(r[b]["by_the_rule"], J["recommend"][b]["by_the_rule"])
+
+    def test_times_that_are_not_stable_support_nothing(self):
+        """configs/phase5c.yaml, "stable": more than 5% between the processes is used for no verdict. What is said about F rests on S too."""
+        analysis, T, J, _ = everything()
+        limit, valid = analysis.C["stable"]["spread_percent"], {b: J["recommend"][b]["by_the_rule"] for b in "SF"}
+        shaky = set(J["unstable"])
+        for residual in analysis.RESIDUAL:
+            for who, hit in (("C", "SF"), ("S", "SF"), ("F", "F")):
+                for value in (limit + 0.1, np.nan):
+                    s = T["spread"].copy()
+                    at = (s.part == "laps") & (s.backend == who) & (s.residual == residual)
+                    self.assertEqual(at.sum(), 1)
+                    s.loc[at, "spread_percent"] = value
+                    r = analysis.recommend({**T, "spread": s}, J)
+                    self.assertEqual({b: r[b]["by_the_rule"] for b in "SF"}, {b: "no verdict" if b in hit else valid[b] for b in "SF"}, (who, residual, value))
+        self.assertFalse({x for x in shaky if x.startswith("laps")} and "no verdict" not in valid.values())
+
+    def test_the_report_says_what_the_tables_say(self):
+        """Every table with measured numbers comes out of the raw results again, and the verdicts are those that were saved."""
+        _, _, verdicts, tables = everything()
+        text = (ROOT / "docs/phase5c.md").read_text()
+        for name, t in tables.items():
+            with self.subTest(table=name):
+                self.assertIn(t, text)
+        saved = json.loads((ROOT / "results/phase5c/tables/checks.json").read_text())
+
+        def compare(a, b, at=""):
+            if isinstance(b, dict):
+                self.assertEqual(set(a), set(b), at)
+                for k in b:
+                    compare(a[k], b[k], f"{at} {k}")
+            elif isinstance(b, float):
+                self.assertLessEqual(abs(a - b), 1e-9 * max(abs(b), 1e-300), at)
+            else:
+                self.assertEqual(a, b, at)
+
+        compare(json.loads(json.dumps(verdicts, default=float)), saved)
+
+    def test_the_runs_are_those_of_before(self):
+        """The timed runs are the runs of the notes, and C ends every recorded hard case as it did in Phase V-B."""
+        x = everything()[2]["consistent"]
+        self.assertEqual((x["not_as_noted"], x["c_against_phase5b"]), (0, dict(runs=6814, other=0)))
+
+    def test_every_run_that_ends_differently_was_looked_at(self):
+        analysis = everything()[0]
+        d = pd.read_csv(RAW / "driving_recorded.csv.xz", low_memory=False)
+        f = analysis.what_differs(d.assign(failure=d.failure.fillna("")))
+        want = set(d.case[f.drop(columns="steering").any(axis=1)])
+        got = pd.read_csv(RAW / "differences.csv") if (RAW / "differences.csv").exists() else pd.DataFrame(dict(case=[]))
+        self.assertEqual(set(got.case), want)
+
+    def test_every_run_that_drifts_apart_was_looked_at(self):
+        d, far = pd.read_csv(RAW / "driving_recorded.csv.xz", low_memory=False), pd.read_csv(RAW / "deviations.csv")
+        want = set(d.case[(d.position_off > 1e-3) | (d.steer_off > 1e-4)]) - set(pd.read_csv(RAW / "differences.csv").case)
+        self.assertEqual(set(far.case), want)
+        x = far[far.backend.isin(["S", "F", "H"])].merge(d[["case", "backend", "position_off"]], on=["case", "backend"], suffixes=("", "_saved"))
+        self.assertEqual(len(x), 3 * len(want))
+        self.assertLess((x.position_off / x.position_off_saved - 1).abs().max(), 1e-3)  # driven again, they are the same runs
+
+    @unittest.skipUnless(KERNEL == "rust", "the simulated car in Rust")
+    def test_the_simulated_car_sets_two_runs_apart_at_the_steering_stop(self):
+        """Not a property of the MPC, and nothing to change here: it explains why no other rounding reproduces every hard case (docs/phase5c.md)."""
+        import pilot_core
+
+        from pilot.sim import vehicle_params
+
+        p, dt, sv = vehicle_params(0.8), 0.01, 1.5
+        x = np.array([0.0, 0.0, p["s_max"] - dt * sv, 4.0, 0.1, -1.5, 0.5])
+        short, there = (p["s_max"] - pilot_core.rk4_step(x, np.array([sv + e / dt, -1.5]), dt, p)[2] for e in (-1e-12, 1e-12))
+        self.assertLess(short, 1e-11)
+        self.assertAlmostEqual(there, dt * sv / 6, places=9)
+
+    def test_recorded_hard_cases_end_as_saved(self):
+        """A few of the 6,814, with many fallbacks and little grip, among those that all end in the same way: outcome, verdict and number of control steps."""
+        import warnings
+
+        from pilot.session.cases import setup_of
+        from pilot.session.setup import track_of
+
+        points = program("points")
+        d = pd.read_csv(RAW / "driving_recorded.csv.xz", low_memory=False)
+        d = d[d.by == "numpy"]
+        same = d.groupby("case").agg(ends=("outcome", "nunique"), verdicts=("safe", "nunique"), steps=("steps", "nunique"), off=("steer_off", "max"), solves=("solves", "min"))
+        pick = same[(same.ends == 1) & (same.verdicts == 1) & (same.steps == 1) & (same.off < 1e-6)].sort_values("solves").index[-3:]
+        rows = points.same5a.recorded_rows().set_index("case", drop=False).loc[pick]
+        d = d.set_index(["case", "backend"])
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for row in rows.astype(object).where(rows.notna(), None).to_dict("records"):
+                s = setup_of(row)
+                track = points.same5a.on_rust(track_of(s)) if KERNEL == "rust" else track_of(s)
+                for b in "SF":
+                    r, pushes = points.Driver(b, int(row["controller"].partition(":")[2]), "numpy").drive(s, track)
+                    got, want = points.same5a.judged(row, s, track, r, pushes), d.loc[(row["case"], b)]
+                    with self.subTest(case=row["case"], backend=b):
+                        self.assertEqual((got["outcome"], got["safe"], got["solver_failures"], len(r.log)), (want.outcome, want.safe, want.solver_failures, want.steps))
 
 
 if __name__ == "__main__":
