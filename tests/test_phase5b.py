@@ -8,6 +8,7 @@ solution, and whatever is uncertain goes to OSQP with everything OSQP needs. No 
 
 import functools
 import hashlib
+import json
 import platform
 import subprocess
 import sys
@@ -404,6 +405,60 @@ class Phase5bStudy(Base):
             self.assertLess(solved.sum(), len(solved) / 2)
 
 
+    def test_the_programs_that_were_timed(self):
+        """The measurements are those of the programs that are here."""
+        runs = json.loads((RAW / "machine.json").read_text())
+        for r in runs:
+            for name, sha in r["source_sha256"].items():
+                if "/" in name:
+                    self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), sha, name)
+
+    def test_the_report_says_what_the_tables_say(self):
+        """Every table with measured numbers comes out of the raw results again, and the verdicts are those that were saved."""
+        analysis = replay.V.load("phase5b_analysis", "results/phase5b/analysis.py")  # by its path: earlier phases have an analysis.py too
+        _, verdicts, tables = analysis.everything(analysis.read(RAW))
+        text = (ROOT / "docs/phase5b.md").read_text()
+        for name, t in tables.items():
+            with self.subTest(table=name):
+                self.assertIn(t, text)
+        saved = json.loads((ROOT / "results/phase5b/tables/checks.json").read_text())
+        same = lambda a, b: a == b if not isinstance(b, float) else abs(a - b) <= 1e-9 * max(abs(b), 1e-300)  # noqa: E731
+
+        def compare(a, b, at=""):
+            if isinstance(b, dict):
+                self.assertEqual(set(a), set(b), at)
+                for k in b:
+                    compare(a[k], b[k], f"{at} {k}")
+            else:
+                self.assertTrue(same(a, b), (at, a, b))
+
+        compare(json.loads(json.dumps(verdicts, default=float)), saved)
+
+    def test_recorded_hard_cases_end_as_saved(self):
+        """A few of the 6,814, with many fallbacks and little grip, among those that all four end in the same way: outcome, verdict and number of control steps."""
+        import warnings
+
+        from pilot.session.cases import setup_of
+        from pilot.session.setup import track_of
+
+        d = pd.read_csv(RAW / "driving_recorded_numpy.csv.xz", low_memory=False)
+        same = d.groupby("case").agg(ends=("outcome", "nunique"), verdicts=("safe", "nunique"), steps=("steps", "nunique"), off=("steer_off", "max"), solves=("solves", "min"), track=("case", "size"))
+        pick = same[(same.ends == 1) & (same.verdicts == 1) & (same.steps == 1) & (same.off < 1e-6)].sort_values("solves").index[-3:]
+        rows = replay.same5a.recorded_rows().set_index("case", drop=False).loc[pick]
+        d = d.set_index(["case", "backend"])
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for row in rows.astype(object).where(rows.notna(), None).to_dict("records"):
+                s = setup_of(row)
+                track = replay.same5a.on_rust(track_of(s)) if KERNEL == "rust" else track_of(s)
+                for b in "CD":
+                    r, pushes = replay.Driver(b, int(row["controller"].partition(":")[2]), "numpy").drive(s, track)
+                    got, want = replay.same5a.judged(row, s, track, r, pushes), d.loc[(row["case"], b)]
+                    with self.subTest(case=row["case"], backend=b):
+                        self.assertEqual((got["outcome"], got["safe"], got["solver_failures"], len(r.log)), (want.outcome, want.safe, want.solver_failures, want.steps))
+
+
+RAW = ROOT / "results/phase5b/raw"
 PLAN = "e500421d002763af53ba1a342a898ad225294523ceaa237721321f56f8aa699f"
 
 if __name__ == "__main__":
