@@ -147,9 +147,9 @@ def acceptance(D) -> pd.DataFrame:
     rows = []
     d = D["driving_laps"]
     for b in ("C", "D"):
-        for r, x in d[d.backend == b].groupby("by"):
-            for k, y in x.groupby(kind(x.scenario)):
-                rows.append(dict(runs="twelve laps", by=r, backend=b, kind=k, steps=int(y.steps.sum()), accepted_percent=100 * y.accepted.sum() / y.steps.sum()))
+        for (r, who), x in d[d.backend == b].groupby(["by", "policy"]):
+            for k, y in (*x.groupby(kind(x.scenario)), ("all", x)):
+                rows.append(dict(runs="twelve laps", by=r, policy=who, backend=b, kind=k, steps=int(y.steps.sum()), accepted_percent=100 * y.accepted.sum() / y.steps.sum()))
         x = D["driving_recorded_sb3"]
         x = x[x.backend == b]
         for by in ("set", "kind", "mu_scale"):
@@ -242,6 +242,19 @@ def breakdown(D) -> pd.DataFrame:
                 x = s[cols].sum(axis=1)
                 rows.append(dict(residual=r, backend=b, part=name, mean_us=x.mean(), median_us=x.median(), share_of_interval=x.mean() / s.interval_us.mean(), rejected_us=no[cols].sum(axis=1).mean() if len(no) else np.nan))
     return pd.DataFrame(rows)
+
+
+def slow(D) -> pd.DataFrame:
+    """What makes slow steps slow: the slowest 1% against a typical step, each step with its median over the processes, as in Phase V-A."""
+    rows, osqp = [], ["mpc/update", "mpc/start", "mpc/solve"]
+    for r in T_STAGES:
+        for b in LETTERS:
+            s = D["stages"][(D["stages"].backend == b) & (D["stages"].residual == r) & (D["stages"].step > 0)]
+            own = s.groupby(["scenario", "step"])[["step_us", "osqp_iter", *osqp]].median()
+            most, typ = own[own.step_us >= np.percentile(own.step_us, 99)], B.typical(own)
+            rows.append(dict(residual=r, backend=b, typical_us=typ.step_us.mean(), slowest_us=most.step_us.mean(), osqp_typical_us=typ[osqp].sum(axis=1).mean(), osqp_slowest_us=most[osqp].sum(axis=1).mean(), iterations_typical=typ.osqp_iter.mean(), iterations_slowest=most.osqp_iter.mean()))
+    t = pd.DataFrame(rows)
+    return t.assign(osqp_share_of_difference=(t.osqp_slowest_us - t.osqp_typical_us) / (t.slowest_us - t.typical_us))
 
 
 T_STAGES = C["timing"]["stages"]["residual"]
@@ -465,7 +478,7 @@ def report(D, T, J) -> dict:
     a, rows = T["acceptance"], []
     for r in ("none", "numpy"):
         for k, n in (("normal", "friction 1.0"), ("low", "friction 0.65"), ("pushes", "pushes, friction 0.8 and 1.0")):
-            q = a[(a.runs == "twelve laps") & (a.by == r) & (a.backend == "C") & (a.kind == k)].accepted_percent.iloc[0]
+            q = a[(a.runs == "twelve laps") & (a.by == r) & (a.backend == "C") & (a.kind == k) & (a.policy.astype(str) == ("none" if r == "none" else str(V.RELEASED)))].accepted_percent.iloc[0]
             rows.append([RESIDUAL[r], n, f"{q:.1f}%", *(f2(G.loc[(r, k, b, "A")].lap) for b in "BCD"), *(num(L.loc[(r, b, k, "control step")].p99) for b in LETTERS)])
     out["kinds"] = md(["", "Laps", "Accepted by C", "Laps: B against A", "C", "D", "Step, p99, µs: A", "B", "C", "D"], rows)
 
@@ -492,6 +505,9 @@ def report(D, T, J) -> dict:
     q = T["breakdown"].set_index(["residual", "backend", "part"])
     rows = [[n if n not in ("Control interval", "Control step") else f"**{n}**", *(x for b in LETTERS for x in (num(q.loc[("numpy", b, n)].mean_us), f"{100 * q.loc[('numpy', b, n)].share_of_interval:.1f}%")), num(q.loc[("numpy", "C", n)].rejected_us)] for n in ("Control interval", "Control step", *GROUPS)]
     out["breakdown"] = md(["Mean, µs", *(x for b in LETTERS for x in (b, "")), "C, steps with a rejected attempt"], rows)
+
+    out["slow"] = md(["", "", "Typical step, µs", "Slowest 1%, µs", "OSQP's share of the difference", "Iterations, typical", "Iterations, slowest 1%"],
+                     [[RESIDUAL[x.residual], x.backend, num(x.typical_us), num(x.slowest_us), f"{100 * x.osqp_share_of_difference:.0f}%", f"{x.iterations_typical:.0f}", f"{x.iterations_slowest:.0f}"] for x in T["slow"].itertuples()])
 
     p = T["paced"].set_index(["backend", "how"])
     out["paced"] = md(["One lap with pushes, NumPy, µs", *(f"{h}: {k}" for h in ("back to back", "in real time") for k in ("median", "p95", "p99"))], [[NAMES[b], *(num(p.loc[(b, h), k]) for h in ("back to back", "in real time") for k in ("median", "p95", "p99"))] for b in LETTERS])
@@ -520,7 +536,7 @@ def report(D, T, J) -> dict:
 def everything(D) -> tuple[dict, dict, dict]:
     """(tables, verdicts, tables of the report as Markdown)."""
     same, others = same_driving(D)
-    T = dict(ways=ways(D), starts=starts(D), replayed=replayed(D), same_driving=same, other_endings=others, against_exact=against_exact(D), acceptance=acceptance(D), latency=latency(D), gains=gains(D), fallback=fallback(D), hard_runs=hard_runs(D), spread=spread(D), breakdown=breakdown(D), solver=solver(D), paced=paced(D), cold=cold(D))
+    T = dict(ways=ways(D), starts=starts(D), replayed=replayed(D), same_driving=same, other_endings=others, against_exact=against_exact(D), acceptance=acceptance(D), latency=latency(D), gains=gains(D), fallback=fallback(D), hard_runs=hard_runs(D), spread=spread(D), breakdown=breakdown(D), slow=slow(D), solver=solver(D), paced=paced(D), cold=cold(D))
     J = dict(consistent=consistent(D), criteria=criteria(D, T))
     J.update(hypotheses=hypotheses(D, T), recommend=recommend(T, J), unstable=[" ".join(x) for x in T["spread"][T["spread"].spread_percent > C["stable"]["spread_percent"]][["part", "backend", "residual"]].to_numpy()])
     return T, J, report(D, T, J)

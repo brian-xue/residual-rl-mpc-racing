@@ -1,0 +1,137 @@
+residual,backend,part,mean_us,median_us,share_of_interval,rejected_us
+none,A,Control interval,792.906,910.125,1,
+none,A,Control step,774.302,892.229,0.976537,
+none,A,OSQP,528.138,649.083,0.666079,
+none,A,"Solver, all of it",528.138,649.083,0.666079,
+none,A,Attempt without limits,0,0,0,
+none,A,Linearise and discretise 20 stages,141.256,140.625,0.17815,
+none,A,Build the QP,36.2181,36.0417,0.0456776,
+none,A,OSQP: solve,462.964,584.167,0.583883,
+none,A,OSQP: update,65.1737,64.8333,0.082196,
+none,A,Delay compensation,45.5346,45.25,0.0574275,
+none,A,Rest of the MPC,20.8984,20.7917,0.0263567,
+none,A,Residual: observation,0,0,0,
+none,A,Residual: network,0,0,0,
+none,A,"Residual: clip, scale, add",0,0,0,
+none,A,Rest of the control step,2.25716,2.25,0.00284669,
+none,A,"Plant, in Rust",8.26054,7.875,0.0104181,
+none,A,"Simulation loop, log",10.3433,10.2083,0.0130448,
+none,B,Control interval,626.18,581.792,1,
+none,B,Control step,607.156,563.125,0.969618,
+none,B,OSQP,353.093,311.833,0.563885,
+none,B,"Solver, all of it",353.255,312,0.564143,
+none,B,Attempt without limits,0.16193,0.166667,0.0002586,
+none,B,Linearise and discretise 20 stages,140.809,139.292,0.22487,
+none,B,Build the QP,42.044,41.5,0.0671437,
+none,B,OSQP: solve,284.425,243.75,0.454222,
+none,B,OSQP: update,68.6683,67.9583,0.109662,
+none,B,Delay compensation,46.4612,45.6667,0.0741979,
+none,B,Rest of the MPC,22.2493,21.4583,0.0355318,
+none,B,Residual: observation,0,0,0,
+none,B,Residual: network,0,0,0,
+none,B,"Residual: clip, scale, add",0,0,0,
+none,B,Rest of the control step,2.33685,2.29167,0.00373192,
+none,B,"Plant, in Rust",8.3338,7.91667,0.013309,
+none,B,"Simulation loop, log",10.6905,10.2917,0.0170726,
+none,C,Control interval,271.949,226.042,1,1523.12
+none,C,Control step,254.165,208.458,0.934607,1504.79
+none,C,OSQP,43.1087,0,0.158518,1244.1
+none,C,"Solver, all of it",48.9337,5.79167,0.179937,1249.9
+none,C,Attempt without limits,5.82492,5.79167,0.0214192,5.79677
+none,C,Linearise and discretise 20 stages,138.338,137.542,0.508692,140.865
+none,C,Build the QP,5.18183,3.79167,0.0190544,43.4906
+none,C,OSQP: solve,40.7176,0,0.149725,1175.09
+none,C,OSQP: update,2.39115,0,0.00879266,69.0077
+none,C,Delay compensation,42.7248,42.4583,0.157106,45.9804
+none,C,Rest of the MPC,16.767,16.5,0.061655,22.2292
+none,C,Residual: observation,0,0,0,0
+none,C,Residual: network,0,0,0,0
+none,C,"Residual: clip, scale, add",0,0,0,0
+none,C,Rest of the control step,2.21959,2.20833,0.0081618,2.32256
+none,C,"Plant, in Rust",8.10874,7.66667,0.0298172,7.63598
+none,C,"Simulation loop, log",9.67492,9.5,0.0355763,10.697
+none,D,Control interval,270.072,225.417,1,1498.74
+none,D,Control step,252.458,207.875,0.934779,1480.42
+none,D,OSQP,42.2771,0,0.15654,1220.1
+none,D,"Solver, all of it",48.0922,5.79167,0.178072,1225.88
+none,D,Attempt without limits,5.81505,5.79167,0.0215315,5.77472
+none,D,Linearise and discretise 20 stages,137.733,137.125,0.509986,140.658
+none,D,Build the QP,5.1441,3.75,0.0190471,43.4188
+none,D,OSQP: solve,39.8549,0,0.147571,1150.2
+none,D,OSQP: update,2.42226,0,0.00896895,69.9055
+none,D,Delay compensation,42.4884,42.2917,0.157322,45.8957
+none,D,Rest of the MPC,16.7697,16.5,0.0620934,22.2288
+none,D,Residual: observation,0,0,0,0
+none,D,Residual: network,0,0,0,0
+none,D,"Residual: clip, scale, add",0,0,0,0
+none,D,Rest of the control step,2.23019,2.20833,0.00825777,2.33771
+none,D,"Plant, in Rust",8.03868,7.66667,0.029765,7.67324
+none,D,"Simulation loop, log",9.57581,9.41667,0.0354565,10.6541
+numpy,A,Control interval,835.827,968.208,1,
+numpy,A,Control step,814.846,947.833,0.974897,
+numpy,A,OSQP,513.491,650.25,0.614351,
+numpy,A,"Solver, all of it",513.491,650.25,0.614351,
+numpy,A,Attempt without limits,0,0,0,
+numpy,A,Linearise and discretise 20 stages,141.993,141.417,0.169883,
+numpy,A,Build the QP,36.3956,36.25,0.0435444,
+numpy,A,OSQP: solve,448.211,585.375,0.536249,
+numpy,A,OSQP: update,65.2796,64.9583,0.0781018,
+numpy,A,Delay compensation,44.6964,44.4583,0.0534757,
+numpy,A,Rest of the MPC,20.5822,20.4583,0.024625,
+numpy,A,Residual: observation,42.9752,42.7917,0.0514163,
+numpy,A,Residual: network,6.713,6.66667,0.00803156,
+numpy,A,"Residual: clip, scale, add",5.80498,5.75,0.00694519,
+numpy,A,Rest of the control step,2.19469,2.16667,0.00262576,
+numpy,A,"Plant, in Rust",9.37764,9,0.0112196,
+numpy,A,"Simulation loop, log",11.6038,11.4583,0.0138831,
+numpy,B,Control interval,660.005,640.708,1,
+numpy,B,Control step,638.902,619.708,0.968025,
+numpy,B,OSQP,331.355,311.958,0.502049,
+numpy,B,"Solver, all of it",331.515,312.125,0.502292,
+numpy,B,Attempt without limits,0.160289,0.166667,0.000242861,
+numpy,B,Linearise and discretise 20 stages,140.741,140.208,0.213242,
+numpy,B,Build the QP,42.1037,41.9167,0.0637929,
+numpy,B,OSQP: solve,263.165,243.958,0.398732,
+numpy,B,OSQP: update,68.1894,67.875,0.103316,
+numpy,B,Delay compensation,45.1414,44.875,0.0683955,
+numpy,B,Rest of the MPC,21.3679,21.25,0.0323753,
+numpy,B,Residual: observation,43.0747,42.875,0.0652642,
+numpy,B,Residual: network,6.79031,6.75,0.0102883,
+numpy,B,"Residual: clip, scale, add",5.88988,5.875,0.00892399,
+numpy,B,Rest of the control step,2.2782,2.25,0.00345179,
+numpy,B,"Plant, in Rust",9.36078,9,0.0141829,
+numpy,B,"Simulation loop, log",11.7426,11.5833,0.0177917,
+numpy,C,Control interval,305.16,284.542,1,1322.36
+numpy,C,Control step,284.551,263.958,0.932465,1301.57
+numpy,C,OSQP,18.8483,0,0.0617653,984.694
+numpy,C,"Solver, all of it",24.7369,5.83333,0.0810621,990.464
+numpy,C,Attempt without limits,5.88861,5.83333,0.0192968,5.77021
+numpy,C,Linearise and discretise 20 stages,138.915,138.25,0.455221,140.815
+numpy,C,Build the QP,4.65045,3.875,0.0152394,44.0309
+numpy,C,OSQP: solve,17.5155,0,0.0573979,915.065
+numpy,C,OSQP: update,1.33277,0,0.00436746,69.6282
+numpy,C,Delay compensation,43.2299,43.0833,0.141663,45.0971
+numpy,C,Rest of the MPC,16.8522,16.6667,0.0552243,22.259
+numpy,C,Residual: observation,41.4578,41.25,0.135856,43.8291
+numpy,C,Residual: network,6.65846,6.625,0.0218196,6.77173
+numpy,C,"Residual: clip, scale, add",5.77953,5.75,0.0189394,5.97696
+numpy,C,Rest of the control step,2.27059,2.25,0.00744066,2.32745
+numpy,C,"Plant, in Rust",9.38243,9.04167,0.030746,8.79314
+numpy,C,"Simulation loop, log",11.2264,11.0833,0.0367885,11.9956
+numpy,D,Control interval,307.526,285.833,1,1379.51
+numpy,D,Control step,286.867,265.292,0.932824,1358.77
+numpy,D,OSQP,19.9239,0,0.0647878,1040.89
+numpy,D,"Solver, all of it",25.8385,5.875,0.0840206,1046.68
+numpy,D,Attempt without limits,5.91458,5.875,0.0192328,5.79259
+numpy,D,Linearise and discretise 20 stages,139.523,138.875,0.453694,141.457
+numpy,D,Build the QP,4.67454,3.875,0.0152005,44.1851
+numpy,D,OSQP: solve,18.5725,0,0.0603934,970.287
+numpy,D,OSQP: update,1.35137,0,0.00439434,70.5999
+numpy,D,Delay compensation,43.3944,43.25,0.141108,45.2425
+numpy,D,Rest of the MPC,16.9461,16.7917,0.0551047,22.2103
+numpy,D,Residual: observation,41.7415,41.5417,0.135733,43.9365
+numpy,D,Residual: network,6.69218,6.66667,0.0217614,6.78039
+numpy,D,"Residual: clip, scale, add",5.77476,5.75,0.0187782,5.97952
+numpy,D,Rest of the control step,2.28257,2.25,0.00742236,2.30016
+numpy,D,"Plant, in Rust",9.35177,9,0.0304097,8.74542
+numpy,D,"Simulation loop, log",11.3067,11.1667,0.0367668,11.9956

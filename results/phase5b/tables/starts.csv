@@ -1,0 +1,9 @@
+set,steps,n,as it is (A),repeat,rollout,last (C),shifted,"shifted, rollout",attempt
+all,all steps,37610,102.992,88.2937,89.2116,,,,
+all,rejected steps,7504,299.41,332.219,337.697,310.931,346.678,347.735,362.886
+laps without the residual,all steps,4459,58.7912,34.3126,34.094,,,,
+laps without the residual,rejected steps,232,190.194,167.996,167.888,183.621,176.724,183.836,198.06
+laps with the residual,all steps,4445,55.5006,29.9719,29.8088,,,,
+laps with the residual,rejected steps,138,133.152,130.435,130.616,141.304,157.79,157.609,161.232
+hard cases,all steps,28706,117.212,105.71,106.972,,,,
+hard cases,rejected steps,7134,306.178,341.463,347.225,318.352,355.859,356.742,372.147
