@@ -1,11 +1,11 @@
-"""The same SlipMPC, computed faster: for large batches of runs only, off unless ``enable()`` is called.
+"""The same SlipMPC, computed faster. It drives if nobody chooses another backend (``pilot.control.BACKENDS``).
 
-``pilot.mpc.SlipMPC`` is frozen and stays what every command line tool uses. ``FastSlipMPC`` does its arithmetic on arrays instead of in
-Python loops, operation by operation in the same order, so that every number it hands to the solver, and hence every lap, is the same to the
-last bit. tests/test_phase2_step2b1.py compares both on laps, disturbed starts and pushes. About 1.7 times as fast per control step.
+``FastSlipMPC`` does the arithmetic of the frozen ``pilot.mpc.SlipMPC`` on arrays instead of in Python loops, operation by operation in the same
+order, so that every number it hands to the solver, and hence every lap, is the same to the last bit. A whole control step takes about 0.6 times as long.
+The tests compare both on laps, disturbed starts and pushes; docs/phase5a.md has the comparison on several thousand hard cases.
 
-    from pilot import fastmpc
-    fastmpc.enable()      # in every process: from now on new controllers use it
+    make_controller("slip-mpc", cfg)                            # this one
+    make_controller("slip-mpc", cfg, mpc_backend="reference")   # the frozen one
 """
 
 from __future__ import annotations
@@ -17,9 +17,9 @@ import osqp
 import scipy.sparse as sp
 from scipy.linalg import expm
 
-from . import mpc
+from .mpc import SlipMPC  # the frozen one
 
-SlipMPC = mpc.SlipMPC  # the frozen one
+FOR_STUDIES = None  # see enable()
 
 
 class FastSlipMPC(SlipMPC):
@@ -135,6 +135,8 @@ class FastSlipMPC(SlipMPC):
         return float(delta_prev + u0[0]), float(a_prev + u0[1]), True, dt, x[:nz * N].reshape(N, nz)
 
 
-def enable(on=True):
-    """New controllers of this process use the fast code (or, with ``on=False``, the frozen one again)."""
-    mpc.SlipMPC = FastSlipMPC if on else SlipMPC
+def enable(on: bool | None = True):
+    """Only for the programs of finished studies, which are frozen and call it: which backend this process takes where neither the caller nor the config
+    chooses. True: "fast", False: "reference", None: as if it had never been called. New code says ``mpc_backend=...`` instead."""
+    global FOR_STUDIES
+    FOR_STUDIES = None if on is None else "fast" if on else "reference"

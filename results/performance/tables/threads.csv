@@ -1,0 +1,5 @@
+controller,median_default_threads,median_one_thread,ratio,p99_default_threads,p99_one_thread
+slip,1308.62,1322.33,0.989633,2446.29,2610.85
+slip_rl,1573.58,1567.83,1.00367,2065.75,2218.62
+fast,732.021,730.792,1.00168,1872.05,1871.9
+fast_rl,999.167,1000.92,0.998252,1485.37,1645.12

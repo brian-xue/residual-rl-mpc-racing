@@ -1,0 +1,8 @@
+group,block,unit,calls_per_step,ns,ns_min,ns_max,passes,inputs
+"plant, Rust",tire forces,state,20,54.301,51.11,62.928,15,1134
+"plant, Rust",state derivative,state,20,61.58,57.354,64.168,15,1134
+"plant, Rust",RK4 step,physics step,5,331.932,327.511,335.777,15,1134
+"plant, Rust",track limits and walls,physics step,5,535.817,534.831,626.475,15,1134
+"plant, Rust",projection on the line,physics step,5,130.94,128.906,134.601,15,1134
+"plant, Rust",planned speed,call,5,10.622,10.091,11.299,15,1134
+"plant, Rust",5 physics steps,interval,1,5711.44,5672.48,5781.39,15,1134

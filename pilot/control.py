@@ -17,6 +17,10 @@ import numpy as np
 
 SLIP_MPC, SLIP_RL = "slip-mpc", "slip-rl"
 CONTROLLERS = (SLIP_MPC, SLIP_RL)
+BACKENDS = {  # who computes a part of a controller, by name. The first one drives if nobody chooses (docs/architecture.md, "Backends")
+    "mpc": ("fast", "reference"),  # pilot.fastmpc.FastSlipMPC, and the frozen pilot.mpc.SlipMPC: the same commands to the last bit
+    "policy": ("sb3", "numpy"),  # Stable-Baselines3 with its archive, and pilot.policy with an exported file: the same up to rounding
+}
 
 
 @dataclass(frozen=True)
@@ -61,6 +65,8 @@ class Command:
 
 
 class Controller(Protocol):
+    """``prepare(ref)`` is not part of it: a controller that has something to compute once per track offers it, and its ``reset`` calls it."""
+
     name: str
 
     def reset(self, ref: ReferenceData, steer: float, accel: float) -> None: ...
@@ -68,12 +74,28 @@ class Controller(Protocol):
     def act(self, obs: Observation) -> Command: ...
 
 
+def backends_of(cfg: dict, **asked) -> dict:
+    """{part: name} for every part in ``BACKENDS``: what the caller asks for, else what the config says (``backends: {mpc: reference}``), else the default.
+    For the policy the default is None: the file decides, and ``pilot.checkpoints.find`` gives the archive of Stable-Baselines3."""
+    from . import fastmpc
+
+    said, default = cfg.get("backends") or {}, {"mpc": fastmpc.FOR_STUDIES or BACKENDS["mpc"][0], "policy": None}
+    if other := sorted(set(said) - set(BACKENDS)):
+        raise ValueError(f"backends in the config: there is no {', '.join(other)}, only {', '.join(BACKENDS)}")
+    out = {part: asked.get(part) or said.get(part) or default[part] for part in BACKENDS}
+    for part, name in out.items():
+        if name and name not in BACKENDS[part]:
+            raise ValueError(f"unknown backend for {part}: {name!r}; choose from {', '.join(BACKENDS[part])}")
+    return out
+
+
 class SlipMPCController:
-    """``pilot.mpc.SlipMPC`` with nominal vehicle parameters, set up from a config as in ``LapSim``."""
+    """The MPC with nominal vehicle parameters, set up from a config as in ``LapSim``. ``mpc_backend``: who computes it, see ``BACKENDS``."""
 
     name = SLIP_MPC
 
-    def __init__(self, cfg: dict):
+    def __init__(self, cfg: dict, mpc_backend: str | None = None):
+        from .fastmpc import FastSlipMPC, SlipMPC
         from .sim import set_plant, vehicle_params
 
         if cfg["longitudinal"].get("mode") != "slip":
@@ -82,6 +104,8 @@ class SlipMPCController:
         extra = [k for k in ("oracle_mu_limits", "limit_scale", "speed_scale") if k in w] + ["friction_ellipse"] * bool(w.get("friction_ellipse"))
         if extra:
             raise ValueError(f"slip_mpc options for experiments are not supported here: {extra}")
+        self.backends = {"mpc": backends_of(cfg, mpc=mpc_backend)["mpc"]}
+        self.mpc_class = {"fast": FastSlipMPC, "reference": SlipMPC}[self.backends["mpc"]]
         set_plant(cfg.get("model", "st"), cfg.get("tire"))
         self.params = vehicle_params(1.0)  # nominal friction, whatever the plant has
         self.mc, self.w, self.s_max = cfg["mpc"], w, cfg["limits"]["s_max"]
@@ -90,11 +114,9 @@ class SlipMPCController:
         self.ref = None
 
     def reset(self, ref, steer=0.0, accel=0.0):
-        from .mpc import SlipMPC
-
         # a new MPC each lap: the warm start and the previous prediction must not leak into the next lap
-        self.mpc = SlipMPC(self.params, self.mc["Ts"], self.mc["N"], {k: self.mc[k] for k in ("q_y", "q_psi", "r_du", "q_terminal")},
-                           self.w, self.s_max, self.du_max)
+        self.mpc = self.mpc_class(self.params, self.mc["Ts"], self.mc["N"], {k: self.mc[k] for k in ("q_y", "q_psi", "r_du", "q_terminal")},
+                                  self.w, self.s_max, self.du_max)
         self.ref, self.steer_prev, self.accel_prev = ref, steer, accel
 
     def act(self, obs):
@@ -132,9 +154,8 @@ class SteeringResidualController:
 
     name = SLIP_RL
 
-    def __init__(self, base, checkpoint, cfg: dict):
-        from .checkpoints import check_compatible
-        from .residual_env import ResidualPolicy
+    def __init__(self, base, checkpoint, cfg: dict, policy_backend: str | None = None):
+        from .checkpoints import load_compatible
 
         rc = cfg["residual"]
         if rc.get("apply_accel", False):
@@ -143,10 +164,19 @@ class SteeringResidualController:
             raise ValueError("this controller supports the arm R observation and action layout only")
         self.base, self.checkpoint = base, str(checkpoint)
         self.s_max, self.ts = cfg["limits"]["s_max"], cfg["mpc"]["Ts"]
-        check_compatible(checkpoint, rc)
-        self.policy = ResidualPolicy.from_rc(self.checkpoint, rc)()
+        self.policy, who = load_compatible(checkpoint, rc, backends_of(cfg, policy=policy_backend)["policy"])
+        self.backends = {**getattr(base, "backends", {}), "policy": who}
+
+    def prepare(self, ref):
+        """What can be computed as soon as the track is known: the distances to the walls, if the policy observes them. About 0.1 s for a new track, which
+        then keeps them. ``reset`` calls this, so that no control step has to wait for it; who loads a track ahead of the start can call it then."""
+        from .residual_env import WALL_CAP
+
+        if self.policy.wall_obs:
+            ref.wall_clearance(WALL_CAP)
 
     def reset(self, ref, steer=0.0, accel=0.0):
+        self.prepare(ref)
         self.base.reset(ref, steer, accel)
         self.policy.reset()
         self.view = _PolicyView(ref, self.s_max, self.ts)
@@ -158,14 +188,16 @@ class SteeringResidualController:
         return Command(cmd.steer + d_res, cmd.accel, cmd.ok, cmd.solve_s, {**cmd.info, "delta_res": d_res, "a_res": 0.0})
 
 
-def make_controller(name: str, cfg: dict, checkpoint=None):
-    """``checkpoint`` is required for ``slip-rl``; there is no fallback to another controller."""
+def make_controller(name: str, cfg: dict, checkpoint=None, mpc_backend: str | None = None, policy_backend: str | None = None):
+    """``checkpoint`` is required for ``slip-rl``; there is no fallback to another controller.
+    ``mpc_backend``: "fast" or "reference"; None: what the config says in ``backends``, else "fast".
+    ``policy_backend``: "sb3" or "numpy"; None: what the config says, else whichever ``checkpoint`` is for. A file for the other one is an error."""
     if name == SLIP_MPC:
-        if checkpoint is not None:
-            raise ValueError(f"{SLIP_MPC} takes no checkpoint")
-        return SlipMPCController(cfg)
+        if checkpoint is not None or policy_backend is not None:
+            raise ValueError(f"{SLIP_MPC} takes no checkpoint and no policy backend")
+        return SlipMPCController(cfg, mpc_backend)
     if name == SLIP_RL:
         if checkpoint is None:
             raise ValueError(f"{SLIP_RL} needs a policy checkpoint (see pilot.checkpoints)")
-        return SteeringResidualController(SlipMPCController(cfg), checkpoint, cfg)
+        return SteeringResidualController(SlipMPCController(cfg, mpc_backend), checkpoint, cfg, policy_backend)
     raise ValueError(f"unknown controller {name!r}; choose from {', '.join(CONTROLLERS)}")

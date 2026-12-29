@@ -1,0 +1,166 @@
+{
+ "criteria": {
+  "mpc": {
+   "limit": 0,
+   "laps": 0,
+   "recorded": 0,
+   "phase1": 0,
+   "met": true
+  },
+  "wall": {
+   "limit": 0,
+   "tables": 0,
+   "of": 32,
+   "laps": 0,
+   "met": true
+  },
+  "policy_action": {
+   "limit": 1e-05,
+   "steering": 1.19209e-07,
+   "acceleration": 1.78814e-07,
+   "observations": 944169,
+   "met": true
+  },
+  "policy_laps": {
+   "limit": 0,
+   "numpy": 0,
+   "all": 0,
+   "met": true
+  },
+  "policy_recorded_percent": {
+   "limit": 0.1,
+   "runs": 6496,
+   "other_end": 1,
+   "percent": 0.01539408866995074,
+   "met": true
+  },
+  "interface_percent": {
+   "limit": 2.0,
+   "median_step_percent": -0.08206703023241335,
+   "laps_percent": 0.07060130771268103,
+   "met": true
+  },
+  "first_step_ms": {
+   "limit": 10.0,
+   "cold, wall": 3.0522099999999996,
+   "cold, default": 2.734895,
+   "cold, all": 2.4217899999999997,
+   "light, all": 2.42177,
+   "met": true
+  },
+  "spread_percent": {
+   "limit": 5.0,
+   "largest": 35.09696746510868,
+   "where": "paced before",
+   "met": false
+  }
+ },
+ "hypotheses": {
+  "H1": {
+   "laps": 1.6495303088156874,
+   "holds": true
+  },
+  "H2": {
+   "laps": 1.0665472940211858,
+   "holds": true
+  },
+  "H3": {
+   "laps": 1.7581094388385237,
+   "holds": true
+  },
+  "H4": {
+   "first_step_ms_before": 95.4374,
+   "first_step_ms": 3.0522099999999996,
+   "end_of_first_interval_percent": 0.08487013139988342,
+   "holds": true
+  },
+  "H5": {
+   "time_percent": 30.63231067159289,
+   "memory_percent": 33.60093838197407,
+   "holds": true
+  },
+  "H6": {
+   "percent": 56.05034778241363,
+   "holds": true
+  },
+  "H7": {
+   "runs": 6496,
+   "other_end": 1,
+   "holds": false
+  },
+  "H8": {
+   "p99": 1.5821361948511714,
+   "holds": true
+  }
+ },
+ "starts_again": {
+  "first_step_ms": {
+   "limit": 10.0,
+   "cold, wall": 2.990085,
+   "cold, default": 2.7102899999999996,
+   "cold, all": 2.4331050000000003,
+   "light, all": 2.419375,
+   "met": true
+  },
+  "H4": {
+   "first_step_ms_before": 95.0596,
+   "first_step_ms": 2.990085,
+   "end_of_first_interval_percent": -0.04675247240447655,
+   "holds": true
+  },
+  "H5": {
+   "time_percent": 30.375743554178158,
+   "memory_percent": 33.5657989830697,
+   "holds": true
+  }
+ },
+ "review": {
+  "replay": {
+   "runs": 44,
+   "differ": 0,
+   "limit": 0,
+   "met": true
+  },
+  "groups": {
+   "runs": 260,
+   "differ": 0,
+   "limit": 0,
+   "met": true
+  },
+  "reference": {
+   "runs": 6496,
+   "differ": 0,
+   "limit": 0,
+   "met": true
+  },
+  "E1": {
+   "runs": 1,
+   "first": 1,
+   "numpy": 1,
+   "holds": true
+  },
+  "E2": {
+   "runs": 19,
+   "first": 14,
+   "numpy": 9,
+   "holds": true
+  },
+  "E3": {
+   "rad": 2.1709915000000096e-05,
+   "first": 2.1994980000000065e-05,
+   "numpy": 6.73169900000002e-06,
+   "holds": true
+  },
+  "E4": {
+   "now": {
+    "criteria": [
+     "spread_percent"
+    ],
+    "hypotheses": [
+     "H7"
+    ]
+   },
+   "holds": true
+  }
+ }
+}

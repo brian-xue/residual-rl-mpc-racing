@@ -14,7 +14,7 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
-from pilot import bench, disturb, families, final, mpc, room
+from pilot import bench, disturb, families, fastmpc, final, room
 from pilot.closedloop import Track
 from pilot.control import make_controller
 from pilot.runner import load_config, run
@@ -83,7 +83,7 @@ class Step5Tracks(unittest.TestCase):
 
     def registered(self, *a, **kw):
         """``register`` in a copy of the shared tables, so that no other test sees it."""
-        for p in (mock.patch.dict(bench._C), mock.patch.object(mpc, "SlipMPC", mpc.SlipMPC)):
+        for p in (mock.patch.dict(bench._C), mock.patch.object(fastmpc, "FOR_STUDIES", None)):
             p.start()
             self.addCleanup(p.stop)
         final.register(self.folder, *a, **kw)

@@ -1969,7 +1969,7 @@ wheels = [
 name = "residual-rl-mpc-racing"
 version = "0.1.0"
 source = { virtual = "." }
-default-groups = ["rust"]
+default-groups = ["rust", "train"]
 dependencies = [
     { name = "gymkhana" },
     { name = "gymnasium" },
@@ -1982,13 +1982,15 @@ dependencies = [
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "shapely" },
-    { name = "stable-baselines3" },
-    { name = "torch" },
 ]
 
 [package.dev-dependencies]
 rust = [
     { name = "pilot-core" },
+]
+train = [
+    { name = "stable-baselines3" },
+    { name = "torch" },
 ]
 
 [package.metadata]
@@ -2002,12 +2004,14 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "scipy", specifier = ">=1.17.1" },
     { name = "shapely", specifier = ">=2.2.0" },
-    { name = "stable-baselines3", specifier = ">=2.4" },
-    { name = "torch", specifier = ">=2.5" },
 ]
 
 [package.metadata.requires-dev]
 rust = [{ name = "pilot-core", directory = "pilot_core" }]
+train = [
+    { name = "stable-baselines3", specifier = ">=2.4" },
+    { name = "torch", specifier = ">=2.5" },
+]
 
 [[package]]
 name = "scipy"

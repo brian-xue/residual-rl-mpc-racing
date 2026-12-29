@@ -1,0 +1,2320 @@
+controller,kernel,group,library,function,phase,samples
+slip,rust,osqp,ext_builtin,QDLDL_solve,iterations,1516
+slip,rust,Python,python3.11,_PyEval_EvalFrameDefault,,644
+slip,rust,math,libsystem_m.dylib,fetestexcept,,427
+slip,rust,NumPy,_multiarray_umath,array_boolean_subscript,,134
+slip,rust,osqp,ext_builtin,solve_linsys_qdldl,iterations,107
+slip,rust,osqp,ext_builtin,QDLDL_solve,polishing,88
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,,87
+slip,rust,BLAS and LAPACK,libBLAS.dylib,???,,82
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memmove,,77
+slip,rust,NumPy,_multiarray_umath,PyArray_NewFromDescr_int,,74
+slip,rust,Python,python3.11,_PyObject_Malloc,,74
+slip,rust,osqp,ext_builtin,QDLDL_factor,new matrix,73
+slip,rust,osqp,ext_builtin,QDLDL_factor,polishing,72
+slip,rust,Python,python3.11,PyUnicode_FromFormatV,,71
+slip,rust,Python,python3.11,_PyObject_Free,,65
+slip,rust,osqp,ext_builtin,amd_2,polishing,61
+slip,rust,Python,python3.11,PyObject_GenericGetAttr,,58
+slip,rust,osqp,ext_builtin,csc_col_norm_inf,new matrix,55
+slip,rust,NumPy,_multiarray_umath,prepare_index_noarray,,53
+slip,rust,other,libsystem_c.dylib,__vfprintf,,52
+slip,rust,Python,python3.11,PyType_IsSubtype,,47
+slip,rust,osqp,ext_builtin,OSQPVectorf_add_scaled,iterations,46
+slip,rust,Python,python3.11,tupledealloc,,44
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strcmp$VARIANT$Base,,41
+slip,rust,NumPy,_multiarray_umath,raw_array_assign_array,,37
+slip,rust,osqp,ext_builtin,QDLDL_factor,new step size,36
+slip,rust,osqp,ext_builtin,csc_row_norm_inf,new matrix,36
+slip,rust,osqp,ext_builtin,csc_lmult_diag,new matrix,34
+slip,rust,NumPy,_multiarray_umath,PyArray_DiscoverDTypeAndShape_Recursive,,34
+slip,rust,osqp,ext_builtin,OSQPVectorf_add_scaled3,iterations,33
+slip,rust,Python,python3.11,_PyFrame_Clear,,33
+slip,rust,Python,python3.11,PyNumber_Multiply,,32
+slip,rust,osqp,ext_builtin,OSQPVectorf_ew_bound_vec,iterations,31
+slip,rust,NumPy,_multiarray_umath,PyArray_UpdateFlags,,30
+slip,rust,NumPy,_multiarray_umath,PyUFunc_GenericFunctionInternal,,30
+slip,rust,osqp,ext_builtin,QDLDL_etree,polishing,28
+slip,rust,Python,python3.11,PyType_GenericAlloc,,28
+slip,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,iterations,27
+slip,rust,osqp,ext_builtin,csc_rmult_diag,new matrix,27
+slip,rust,NumPy,_multiarray_umath,convert_to_double,,27
+slip,rust,NumPy,_multiarray_umath,PyArray_Scalar,,25
+slip,rust,NumPy,_multiarray_umath,discover_dtype_from_pyobject,,23
+slip,rust,NumPy,_multiarray_umath,array_assign_subscript,,23
+slip,rust,osqp,ext_builtin,csc_Axpy,polishing,22
+slip,rust,NumPy,_multiarray_umath,ufunc_generic_fastcall,,22
+slip,rust,NumPy,_multiarray_umath,legacy_same_dtype_resolve_descriptors,,21
+slip,rust,NumPy,_multiarray_umath,IsAligned,,19
+slip,rust,NumPy,_multiarray_umath,handle_scalar,,19
+slip,rust,Python,python3.11,PyCapsule_GetPointer,,19
+slip,rust,NumPy,_multiarray_umath,PyArray_AssignArray,,18
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyType_IsSubtype,,18
+slip,rust,NumPy,_multiarray_umath,gentype_alloc,,18
+slip,rust,NumPy,_multiarray_umath,convert_ufunc_arguments,,17
+slip,rust,NumPy,_multiarray_umath,PyUFunc_DefaultLegacyInnerLoopSelector,,17
+slip,rust,NumPy,_multiarray_umath,double_multiply,,17
+slip,rust,system calls,libsystem_kernel.dylib,madvise,,17
+slip,rust,BLAS and LAPACK,libLAPACK.dylib,???,,17
+slip,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_main,,16
+slip,rust,NumPy,_multiarray_umath,_npy_parse_arguments,,16
+slip,rust,NumPy,_multiarray_umath,array_dealloc,,16
+slip,rust,NumPy,_multiarray_umath,unpack_indices,,16
+slip,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_tiny,,15
+slip,rust,NumPy,_multiarray_umath,resolve_descriptors,,15
+slip,rust,SciPy,_matfuncs_expm,pade_UV_calc_d,,15
+slip,rust,Python,python3.11,_PyFunction_Vectorcall,,14
+slip,rust,osqp,ext_builtin,csc_Axpy,iterations,14
+slip,rust,NumPy,_multiarray_umath,PyArray_PrepareTwoRawArrayIter,,14
+slip,rust,Python,python3.11,PyDict_GetItemWithError,,14
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,__bzero,,14
+slip,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,iterations,13
+slip,rust,osqp,ext_builtin,OSQPVectorf_plus,iterations,13
+slip,rust,NumPy,_multiarray_umath,PyArray_FromAny_int,,13
+slip,rust,NumPy,_multiarray_umath,NpyIter_AdvancedNew,,13
+slip,rust,NumPy,_multiarray_umath,PyArray_Pack,,13
+slip,rust,NumPy,_multiarray_umath,get_view_from_index,,13
+slip,rust,NumPy,_multiarray_umath,PyArray_NewLikeArrayWithShape,,13
+slip,rust,Python,python3.11,slice_dealloc,,13
+slip,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,iterations,12
+slip,rust,osqp,ext_builtin,OSQPVectorf_scaled_norm_inf,iterations,12
+slip,rust,NumPy,_multiarray_umath,PyArray_GetCastingImpl,,12
+slip,rust,NumPy,_multiarray_umath,PyArray_CheckCastSafety,,12
+slip,rust,NumPy,_multiarray_umath,_array_fromobject_generic,,12
+slip,rust,Python,python3.11,list_dealloc,,12
+slip,rust,memory: malloc,libsystem_malloc.dylib,_free,,12
+slip,rust,osqp,ext_builtin,OSQPVectorf_set_scalar_if_lt,new matrix,11
+slip,rust,NumPy,_multiarray_umath,PyArray_MultiplyList,,11
+slip,rust,NumPy,_multiarray_umath,PyArrayIdentityHash_GetItem,,11
+slip,rust,Python,python3.11,PyObject_Malloc,,11
+slip,rust,NumPy,_multiarray_umath,PyUFunc_GeneralizedFunctionInternal,,11
+slip,rust,other,libsystem_c.dylib,__v2printf,,11
+slip,rust,plant in Rust,pilot_core.abi3.so,_RNvMs2_NtCsiDU3GiYpjCP_10pilot_core8geometryNtB5_8Geometry5check,,11
+slip,rust,osqp,ext_builtin,???,,10
+slip,rust,osqp,ext_builtin,csc_Atxpy,iterations,10
+slip,rust,NumPy,_multiarray_umath,PyArray_AssignFromCache_Recursive,,10
+slip,rust,NumPy,_multiarray_umath,DOUBLE_setitem,,10
+slip,rust,Python,python3.11,PyContextVar_Get,,10
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$bzero,,10
+slip,rust,NumPy,_multiarray_umath,PyArray_CastDescrToDType,,10
+slip,rust,NumPy,_multiarray_umath,promote_and_get_ufuncimpl,,10
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Free,,10
+slip,rust,BLAS and LAPACK,libBLAS.dylib,dgemv$NEWLAPACK,,10
+slip,rust,osqp,ext_builtin,csc_symperm,polishing,9
+slip,rust,NumPy,_multiarray_umath,scalar_value,,9
+slip,rust,NumPy,_multiarray_umath,is_anyscalar_exact,,9
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyTraceMalloc_Track,,9
+slip,rust,Python,python3.11,hamt_find,,9
+slip,rust,NumPy,_multiarray_umath,_extract_pyvals,,9
+slip,rust,NumPy,_multiarray_umath,solve_may_share_memory,,9
+slip,rust,NumPy,_multiarray_umath,broadcast_strides,,9
+slip,rust,Python,python3.11,PySlice_Unpack,,9
+slip,rust,Python,python3.11,builtin_max,,9
+slip,rust,NumPy,_multiarray_umath,array_subscript,,9
+slip,rust,Python,python3.11,PyObject_Free,,9
+slip,rust,osqp,ext_builtin,OSQPVectorf_set_scalar_if_gt,new matrix,8
+slip,rust,NumPy,_multiarray_umath,PyArray_GetDTypeTransferFunction,,8
+slip,rust,NumPy,_multiarray_umath,NPY_traverse_info_xfree,,8
+slip,rust,NumPy,_multiarray_umath,PyArray_SetBaseObject,,8
+slip,rust,NumPy,_multiarray_umath,_array_fill_strides,,8
+slip,rust,Python,python3.11,PyTuple_New,,8
+slip,rust,NumPy,_multiarray_umath,replace_with_wrapped_result_and_return,,8
+slip,rust,NumPy,_multiarray_umath,PyUFunc_CheckOverride,,8
+slip,rust,NumPy,_multiarray_umath,double_true_divide,,8
+slip,rust,Python,python3.11,_PyObject_Realloc,,8
+slip,rust,NumPy,_multiarray_umath,PyArray_PyIntAsIntp_ErrMsg,,8
+slip,rust,Python,python3.11,PyLong_AsLong,,8
+slip,rust,other,libsystem_c.dylib,__ultoa,,8
+slip,rust,osqp,ext_builtin,amd_post_tree,polishing,7
+slip,rust,osqp,ext_builtin,form_KKT,polishing,7
+slip,rust,osqp,ext_builtin,OSQPVectorf_ew_reciprocal,new matrix,7
+slip,rust,NumPy,_multiarray_umath,PyArray_GetStridedCopyFn,,7
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyContextVar_Get,,7
+slip,rust,memory: malloc,libsystem_malloc.dylib,<deduplicated_symbol>,,7
+slip,rust,NumPy,_multiarray_umath,array_array,,7
+slip,rust,NumPy,_multiarray_umath,simple_legacy_resolve_descriptors,,7
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memcmp,,7
+slip,rust,Python,python3.11,PyNumber_TrueDivide,,7
+slip,rust,NumPy,_multiarray_umath,npy_apply_wrap,,7
+slip,rust,Python,python3.11,_PyObject_Init,,7
+slip,rust,other,<unknown binary>,???,,7
+slip,rust,Python,python3.11,PyArg_ParseTupleAndKeywords,,7
+slip,rust,NumPy,_multiarray_umath,count_nonzero_int,,7
+slip,rust,Python,python3.11,iter_iternext,,7
+slip,rust,other,libsystem_c.dylib,_vsnprintf,,7
+slip,rust,other,libsystem_c.dylib,__sfvwrite,,7
+slip,rust,osqp,ext_builtin,polish,polishing,6
+slip,rust,osqp,ext_builtin,amd_1,polishing,6
+slip,rust,osqp,ext_builtin,amd_postorder,polishing,6
+slip,rust,osqp,ext_builtin,solve_linsys_qdldl,polishing,6
+slip,rust,osqp,ext_builtin,csc_submatrix_byrows,polishing,6
+slip,rust,NumPy,_multiarray_umath,init_cast_info,,6
+slip,rust,NumPy,_multiarray_umath,PyDataMem_GetHandler,,6
+slip,rust,NumPy,_multiarray_umath,PyArray_DiscoverDTypeAndShape,,6
+slip,rust,Python,python3.11,PyDict_SetItem,,6
+slip,rust,Python,python3.11,PyNumber_Float,,6
+slip,rust,Python,python3.11,object_vacall,,6
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyCapsule_GetPointer,,6
+slip,rust,NumPy,_multiarray_umath,default_malloc,,6
+slip,rust,NumPy,_multiarray_umath,PyDataMem_UserFREE,,6
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$fetestexcept,,6
+slip,rust,NumPy,_multiarray_umath,can_elide_temp,,6
+slip,rust,NumPy,_multiarray_umath,raw_array_is_aligned,,6
+slip,rust,NumPy,_multiarray_umath,PyArray_FailUnlessWriteable,,6
+slip,rust,NumPy,_multiarray_umath,_buffer_info_free,,6
+slip,rust,NumPy,_multiarray_umath,npy_free_cache_dim,,6
+slip,rust,Python,python3.11,module_getattro,,6
+slip,rust,SciPy,_matfuncs_expm,pick_pade_structure_d,,6
+slip,rust,Python,python3.11,tupleiter_next,,6
+slip,rust,other,libsystem_c.dylib,localeconv_l,,6
+slip,rust,Python,python3.11,_PyObject_GC_New,,6
+slip,rust,Python,python3.11,_PyObject_Calloc,,6
+slip,rust,osqp,ext_builtin,OSQPVectorf_dot_prod,iterations,5
+slip,rust,system calls,libsystem_kernel.dylib,__sigaction,iterations,5
+slip,rust,osqp,ext_builtin,OSQPVectorf_ew_max_vec,new matrix,5
+slip,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,new matrix,5
+slip,rust,osqp,ext_builtin,OSQPVectorf_ew_sqrt,new matrix,5
+slip,rust,NumPy,_multiarray_umath,get_byteswap_loop,,5
+slip,rust,NumPy,_multiarray_umath,PyDataMem_UserNEW,,5
+slip,rust,Python,python3.11,dict_dealloc,,5
+slip,rust,NumPy,_multiarray_umath,get_wrapped_legacy_ufunc_loop,,5
+slip,rust,NumPy,_multiarray_umath,should_use_min_scalar,,5
+slip,rust,Python,python3.11,contextvar_tp_hash,,5
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,DYLD-STUB$$_platform_strcmp,,5
+slip,rust,NumPy,_multiarray_umath,double_subtract,,5
+slip,rust,Python,python3.11,float_dealloc,,5
+slip,rust,NumPy,_multiarray_umath,array_zeros,,5
+slip,rust,BLAS and LAPACK,libBLAS.dylib,cblas_idamax$NEWLAPACK,,5
+slip,rust,Python,python3.11,PyObject_IsTrue,,5
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,os_unfair_lock_unlock,,5
+slip,rust,Python,python3.11,tuplecontains,,5
+slip,rust,Python,python3.11,rangeiter_next,,5
+slip,rust,osqp,ext_builtin,csc_Atxpy,polishing,4
+slip,rust,osqp,ext_builtin,OSQPVectorf_project_polar_reccone,iterations,4
+slip,rust,osqp,ext_builtin,OSQPVectorf_dot_prod_signed,iterations,4
+slip,rust,osqp,ext_builtin,OSQPVectorf_minus,iterations,4
+slip,rust,NumPy,_multiarray_umath,_contig_to_contig,,4
+slip,rust,NumPy,_multiarray_umath,PyArray_CanCastTypeTo,,4
+slip,rust,Python,python3.11,PyUnicode_FromString,,4
+slip,rust,NumPy,_multiarray_umath,PyArray_FromStructInterface,,4
+slip,rust,Python,python3.11,PyErr_Format,,4
+slip,rust,Python,python3.11,PyObject_GenericSetAttr,,4
+slip,rust,NumPy,_multiarray_umath,PyArray_DescrFromType,,4
+slip,rust,NumPy,_multiarray_umath,generic_wrapped_legacy_loop,,4
+slip,rust,NumPy,_multiarray_umath,"promote_and_get_info_and_ufuncimpl(_tagPyUFuncObject*, tagPyArrayObject* const*, PyArray_DTypeMeta**, PyArray_DTypeMeta**, unsigned char)",,4
+slip,rust,NumPy,_multiarray_umath,npy_find_array_wrap,,4
+slip,rust,Python,python3.11,PyNumber_Subtract,,4
+slip,rust,NumPy,_multiarray_umath,ensure_native_byteorder,,4
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset_pattern16,,4
+slip,rust,Python,python3.11,binary_iop1,,4
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$memmove,,4
+slip,rust,Python,python3.11,DYLD-STUB$$bzero,,4
+slip,rust,Python,python3.11,PySlice_AdjustIndices,,4
+slip,rust,NumPy,_multiarray_umath,double_richcompare,,4
+slip,rust,Python,python3.11,tuple_iter,,4
+slip,rust,Python,python3.11,builtin_min,,4
+slip,rust,Python,python3.11,list_vectorcall,,4
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Malloc,,4
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Init,,4
+slip,rust,Python,python3.11,tuplesubscript,,4
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,os_unfair_lock_lock,,4
+slip,rust,NumPy,_multiarray_umath,gentype_dealloc,,4
+slip,rust,plant in Rust,pilot_core.abi3.so,_RNvNtCsiDU3GiYpjCP_10pilot_core8geometry18segments_intersect,,4
+slip,rust,osqp,ext_builtin,amd_aat,polishing,3
+slip,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_tiny,polishing,3
+slip,rust,osqp,ext_builtin,csc_Axpy_sym_triu,polishing,3
+slip,rust,osqp,ext_builtin,update_KKT_A,new matrix,3
+slip,rust,NumPy,_multiarray_umath,dispatcher_vectorcall,,3
+slip,rust,NumPy,_multiarray_umath,npy_alloc_cache_dim,,3
+slip,rust,NumPy,_multiarray_umath,python_builtins_are_known_scalar_types,,3
+slip,rust,NumPy,_multiarray_umath,PyArray_CheckFromAny_int,,3
+slip,rust,NumPy,_multiarray_umath,PyArray_PromoteTypes,,3
+slip,rust,NumPy,_multiarray_umath,npy_clear_floatstatus_barrier,,3
+slip,rust,NumPy,_multiarray_umath,PyArray_NewFromDescr,,3
+slip,rust,Python,python3.11,PyTraceMalloc_Track,,3
+slip,rust,Python,python3.11,PyObject_CallFunctionObjArgs,,3
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$memcmp,,3
+slip,rust,NumPy,_multiarray_umath,PyUFuncOverride_GetNonDefaultArrayUfunc,,3
+slip,rust,NumPy,_multiarray_umath,PyArray_GetPriority,,3
+slip,rust,NumPy,_multiarray_umath,try_binary_elide,,3
+slip,rust,NumPy,_multiarray_umath,DOUBLE_matmul,,3
+slip,rust,NumPy,_multiarray_umath,npyiter_goto_iterindex,,3
+slip,rust,NumPy,_multiarray_umath,double_add,,3
+slip,rust,math,libsystem_m.dylib,pow,,3
+slip,rust,NumPy,_multiarray_umath,_aligned_contig_to_strided_size8,,3
+slip,rust,NumPy,_multiarray_umath,npy_free_coercion_cache,,3
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySlice_AdjustIndices,,3
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyLong_AsLong,,3
+slip,rust,NumPy,_multiarray_umath,iter_ass_subscript,,3
+slip,rust,other,libsystem_pthread.dylib,pthread_self,,3
+slip,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dgemm$NEWLAPACK,,3
+slip,rust,BLAS and LAPACK,libBLAS.dylib,dgemm$NEWLAPACK,,3
+slip,rust,BLAS and LAPACK,libBLAS.dylib,APL_dtrsm,,3
+slip,rust,SciPy,_matfuncs_expm,swap_cf_d,,3
+slip,rust,Python,python3.11,PyLong_FromLong,,3
+slip,rust,math,libsystem_m.dylib,atan,,3
+slip,rust,Python,_cyutility,__pyx_tp_new_memoryview,,3
+slip,rust,NumPy,_multiarray_umath,array_result_type,,3
+slip,rust,Python,python3.11,float_neg,,3
+slip,rust,Python,python3.11,builtin_any,,3
+slip,rust,Python,python3.11,cfunction_vectorcall_FASTCALL_KEYWORDS,,2
+slip,rust,osqp,ext_builtin,amd_valid,polishing,2
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,polishing,2
+slip,rust,osqp,ext_builtin,OSQPVectorf_dot_prod_signed,polishing,2
+slip,rust,osqp,ext_builtin,OSQPVectorf_plus,polishing,2
+slip,rust,osqp,ext_builtin,OSQPVectorf_norm_1,new matrix,2
+slip,rust,NumPy,_multiarray_umath,PyArray_FromArray,,2
+slip,rust,NumPy,_multiarray_umath,PyArray_SafeCast,,2
+slip,rust,NumPy,_multiarray_umath,NpyIter_Reset,,2
+slip,rust,Python,python3.11,member_get,,2
+slip,rust,Python,python3.11,cfunction_call,,2
+slip,rust,Python,python3.11,va_build_value,,2
+slip,rust,NumPy,_multiarray_umath,_array_from_array_like,,2
+slip,rust,Python,python3.11,type_call,,2
+slip,rust,Python,python3.11,unicode_dealloc,,2
+slip,rust,Python,python3.11,PyErr_GivenExceptionMatches,,2
+slip,rust,Python,python3.11,zip_new,,2
+slip,rust,NumPy,_multiarray_umath,_typenum_fromtypeobj,,2
+slip,rust,NumPy,_multiarray_umath,npy_find_descr_for_scalar,,2
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strlen,,2
+slip,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,,2
+slip,rust,NumPy,_multiarray_umath,array_true_divide,,2
+slip,rust,Python,python3.11,PyTraceMalloc_Untrack,,2
+slip,rust,Python,python3.11,PyObject_Init,,2
+slip,rust,NumPy,_multiarray_umath,binop_should_defer,,2
+slip,rust,NumPy,_multiarray_umath,PyArray_CheckAnyScalarExact,,2
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyMem_RawMalloc,,2
+slip,rust,Python,python3.11,DYLD-STUB$$malloc,,2
+slip,rust,memory: malloc,libsystem_malloc.dylib,_malloc_zone_malloc,,2
+slip,rust,Python,python3.11,PyNumber_Add,,2
+slip,rust,Python,python3.11,list_extend,,2
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,flsl,,2
+slip,rust,other,libsystem_c.dylib,_qsort,,2
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$memcpy,,2
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyDict_GetItemWithError,,2
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$malloc,,2
+slip,rust,Python,python3.11,PySequence_Fast,,2
+slip,rust,NumPy,_multiarray_umath,_convert_from_any,,2
+slip,rust,other,libdyld.dylib,_tlv_get_addr,,2
+slip,rust,SciPy,_matfuncs_expm,DYLD-STUB$$log2,,2
+slip,rust,math,libsystem_m.dylib,log2,,2
+slip,rust,Python,python3.11,_PyArg_ParseTuple_SizeT,,2
+slip,rust,Python,python3.11,property_descr_get,,2
+slip,rust,Python,python3.11,list_iter,,2
+slip,rust,NumPy,_multiarray_umath,_aligned_strided_to_contig_size8,,2
+slip,rust,Python,python3.11,PyNumber_AsSsize_t,,2
+slip,rust,NumPy,_multiarray_umath,array_item,,2
+slip,rust,other,libsystem_c.dylib,__sprintf_chk,,2
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyErr_Format,,2
+slip,rust,NumPy,_multiarray_umath,array_descr_get,,2
+slip,rust,NumPy,_multiarray_umath,PyArray_IntTupleFromIntp,,2
+slip,rust,NumPy,_multiarray_umath,array_size_get,,2
+slip,rust,math,libsystem_m.dylib,cos,,2
+slip,rust,SciPy,_cythonized_array_utils,__pyx_fuse_9__pyx_pw_5scipy_6linalg_23_cythonized_array_utils_49bandwidth_c,,2
+slip,rust,NumPy,_multiarray_umath,_buffer_get_info,,2
+slip,rust,Python,_csparsetools,__Pyx_CyFunction_CallMethod,,2
+slip,rust,NumPy,_multiarray_umath,DOUBLE_negative,,2
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyTraceMalloc_Untrack,,2
+slip,rust,Python,python3.11,make_range_object,,2
+slip,rust,Python,python3.11,long_richcompare,,2
+slip,rust,Python,python3.11,instancemethod_descr_get,,2
+slip,rust,Python,python3.11,DYLD-STUB$$strlen,,2
+slip,rust,NumPy,_multiarray_umath,default_free,,2
+slip,rust,Python,python3.11,PySeqIter_New,,2
+slip,rust,NumPy,_multiarray_umath,array_iter,,2
+slip,rust,Python,python3.11,object_richcompare,,2
+slip,rust,Python,python3.11,PyObject_SelfIter,,2
+slip,rust,Python,python3.11,object_recursive_isinstance,,2
+slip,rust,Python,python3.11,PyDict_New,,2
+slip,rust,osqp,ext_builtin,???,polishing,1
+slip,rust,osqp,ext_builtin,csc_pinv,polishing,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_dot_prod,polishing,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,polishing,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_scaled_norm_inf,polishing,1
+slip,rust,memory: malloc,libsystem_malloc.dylib,<deduplicated_symbol>,polishing,1
+slip,rust,osqp,ext_builtin,OSQPVectori_to_raw,polishing,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_to_raw,polishing,1
+slip,rust,memory: malloc,libsystem_malloc.dylib,_xzm_chunk_list_pop,polishing,1
+slip,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_main,polishing,1
+slip,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,polishing,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_ew_bound_vec,polishing,1
+slip,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_outlined,polishing,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_round_to_zero,iterations,1
+slip,rust,osqp,ext_builtin,csc_Axpy_sym_triu,iterations,1
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,iterations,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,new step size,1
+slip,rust,osqp,ext_builtin,osqp_is_interrupted,iterations,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_set_scalar,iterations,1
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,new matrix,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_set_scalar,new matrix,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,new matrix,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_mult_scalar,new matrix,1
+slip,rust,osqp,ext_builtin,csc_update_values,new matrix,1
+slip,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,new vectors,1
+slip,rust,Python,python3.11,PyUnicode_InternFromString,,1
+slip,rust,Python,python3.11,pysiphash,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_ConcatenateInto,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_ConcatenateArrays,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_GetSubType,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_FromAny,,1
+slip,rust,NumPy,_multiarray_umath,find_descriptor_from_array,,1
+slip,rust,Python,python3.11,PySequence_GetItem,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_AssignRawScalar,,1
+slip,rust,NumPy,_multiarray_umath,arr_interp,,1
+slip,rust,NumPy,_multiarray_umath,binary_search_with_guess,,1
+slip,rust,Python,python3.11,take_gil,,1
+slip,rust,Python,python3.11,DYLD-STUB$$pthread_mutex_lock,,1
+slip,rust,system calls,libsystem_kernel.dylib,__error,,1
+slip,rust,NumPy,_multiarray_umath,npyiter_find_buffering_setup,,1
+slip,rust,NumPy,_multiarray_umath,npyiter_copy_to_buffers,,1
+slip,rust,NumPy,_multiarray_umath,_get_dtype,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_DescrConverter,,1
+slip,rust,Python,python3.11,vgetargskeywords,,1
+slip,rust,Python,python3.11,PyObject_RichCompareBool,,1
+slip,rust,NumPy,_multiarray_umath,update_shape,,1
+slip,rust,NumPy,_multiarray_umath,array_asarray,,1
+slip,rust,Python,python3.11,_PyTuple_FromArray,,1
+slip,rust,Python,python3.11,gen_dealloc,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_DescrFromTypeObject,,1
+slip,rust,NumPy,_multiarray_umath,DOUBLE_remainder,,1
+slip,rust,math,libsystem_m.dylib,fmod,,1
+slip,rust,NumPy,_multiarray_umath,DOUBLE_maximum,,1
+slip,rust,Python,python3.11,unicode_startswith,,1
+slip,rust,Python,python3.11,cfunction_vectorcall_NOARGS,,1
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$_PyArg_VaParseTupleAndKeywords_SizeT,,1
+slip,rust,NumPy,_multiarray_umath,ufunc_generic_vectorcall,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_EquivTypes,,1
+slip,rust,NumPy,_multiarray_umath,npy_update_operand_for_scalar,,1
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyMem_RawFree,,1
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_CallFunctionObjArgs,,1
+slip,rust,NumPy,_multiarray_umath,array_subtract,,1
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyTuple_New,,1
+slip,rust,NumPy,_multiarray_umath,_get_fixed_signature,,1
+slip,rust,NumPy,_multiarray_umath,npyiter_new_temp_array,,1
+slip,rust,NumPy,_multiarray_umath,npyiter_replace_axisdata,,1
+slip,rust,other,libsystem_pthread.dylib,___chkstk_darwin,,1
+slip,rust,NumPy,_multiarray_umath,NpyIter_RemoveAxis,,1
+slip,rust,NumPy,_multiarray_umath,NpyIter_Deallocate,,1
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyErr_Occurred,,1
+slip,rust,NumPy,_multiarray_umath,NpyIter_EnableExternalLoop,,1
+slip,rust,NumPy,_multiarray_umath,npyiter_coalesce_axes,,1
+slip,rust,NumPy,_multiarray_umath,NpyIter_GetIterSize,,1
+slip,rust,NumPy,_multiarray_umath,NpyIter_GetInnerStrideArray,,1
+slip,rust,NumPy,_multiarray_umath,array_add,,1
+slip,rust,Python,python3.11,_PyNumber_PowerNoMod,,1
+slip,rust,NumPy,_multiarray_umath,double_power,,1
+slip,rust,memory: malloc,libsystem_malloc.dylib,_malloc_zone_realloc,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_CopyObject,,1
+slip,rust,other,libsystem_c.dylib,_isort,,1
+slip,rust,NumPy,_multiarray_umath,arrays_overlap,,1
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySlice_Unpack,,1
+slip,rust,Python,python3.11,PyErr_Occurred,,1
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$qsort,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_FromInterface,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_FromArrayAttr_int,,1
+slip,rust,Python,python3.11,_Py_HashPointer,,1
+slip,rust,Python,python3.11,PySequence_Size,,1
+slip,rust,NumPy,_multiarray_umath,npy_unlink_coercion_cache,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_NewCopy,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_NewLikeArray,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_Zeros_int,,1
+slip,rust,NumPy,_multiarray_umath,PyDataMem_UserNEW_ZEROED,,1
+slip,rust,NumPy,_multiarray_umath,default_calloc,,1
+slip,rust,memory: malloc,libsystem_malloc.dylib,_xzm_segment_group_find_and_allocate_chunk,,1
+slip,rust,memory: malloc,libsystem_malloc.dylib,_xzm_reclaim_mark_used_locked,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_IntpConverter,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_IntpFromIndexSequence,,1
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySequence_Fast,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_DTypeOrDescrConverterRequired,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_Empty_int,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_DTypeOrDescrConverterOptional,,1
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyNumber_Float,,1
+slip,rust,Python,python3.11,do_warn,,1
+slip,rust,Python,python3.11,_PyInterpreterFrame_GetLine,,1
+slip,rust,Python,python3.11,_PyObject_LookupAttr,,1
+slip,rust,BLAS and LAPACK,libBLAS.dylib,APPLE_NTHREADS,,1
+slip,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dger$NEWLAPACK,,1
+slip,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dtrsm$NEWLAPACK,,1
+slip,rust,BLAS and LAPACK,libBLAS.dylib,daxpy$NEWLAPACK,,1
+slip,rust,memory: malloc,libsystem_malloc.dylib,malloc,,1
+slip,rust,Python,python3.11,DYLD-STUB$$strchr,,1
+slip,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strchr,,1
+slip,rust,NumPy,_multiarray_umath,bool_arrtype_nonzero,,1
+slip,rust,Python,python3.11,slot_tp_init,,1
+slip,rust,Python,lib,__Pyx_PyObject_CompareBoolLt_object_int,,1
+slip,rust,Python,lib,__Pyx_PyComplex_As___pyx_t_double_complex,,1
+slip,rust,Python,lib,__pyx_pw_6pandas_5_libs_3lib_9fast_unique_multiple_list_gen,,1
+slip,rust,NumPy,_multiarray_umath,LONG_setitem,,1
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$_PyArg_ParseTupleAndKeywords_SizeT,,1
+slip,rust,Python,python3.11,convertitem,,1
+slip,rust,Python,python3.11,long_new,,1
+slip,rust,NumPy,_multiarray_umath,NpyIter_GetInnerLoopSizePtr,,1
+slip,rust,Python,python3.11,_PyUnicodeWriter_WriteASCIIString,,1
+slip,rust,Python,python3.11,DYLD-STUB$$memcpy,,1
+slip,rust,Python,python3.11,getset_get,,1
+slip,rust,osqp,ext_builtin,DYLD-STUB$$PyObject_GetItem,,1
+slip,rust,Python,python3.11,PyObject_GetAttrString,,1
+slip,rust,Python,python3.11,PyMem_RawFree,,1
+slip,rust,memory: malloc,libsystem_malloc.dylib,xzm_segment_group_free_chunk,,1
+slip,rust,memory: malloc,libsystem_malloc.dylib,_xzm_segment_group_span_mark_used,,1
+slip,rust,Python,python3.11,method_dealloc,,1
+slip,rust,Python,python3.11,listiter_dealloc,,1
+slip,rust,Python,python3.11,frame_dealloc,,1
+slip,rust,Python,python3.11,tupleiter_dealloc,,1
+slip,rust,plant in Rust,pilot_core.abi3.so,_RNvMsF_CsiDU3GiYpjCP_10pilot_coreNtB5_11PyLapKernel20___pymethod_advance__,,1
+slip,rust,plant in Rust,pilot_core.abi3.so,_RNvNtCsiDU3GiYpjCP_10pilot_core8dynamics8st_force,,1
+slip,rust,plant in Rust,pilot_core.abi3.so,_RNvMNtCsiDU3GiYpjCP_10pilot_core5trackNtB2_7RefLine7project,,1
+slip,rust,Python,python3.11,PyFloat_FromDouble,,1
+slip,rust,SciPy,_cythonized_array_utils,__pyx_pw_5scipy_6linalg_23_cythonized_array_utils_3bandwidth,,1
+slip,rust,Python,_csparsetools,__pyx_FusedFunction_call,,1
+slip,rust,NumPy,_multiarray_umath,array_getbuffer,,1
+slip,rust,other,libsystem_pthread.dylib,pthread_cond_signal,,1
+slip,rust,other,libsystem_pthread.dylib,pthread_mutex_lock,,1
+slip,rust,Python,python3.11,PyEval_SaveThread,,1
+slip,rust,SciPy,_cythonized_array_utils,__pyx_ff_map_fused_9b9181_2_13_8716ba__5numpy__dunder_pyx_t_5numpy_int8_t__and_5numpy__etc,,1
+slip,rust,Python,python3.11,PyUnicode_DecodeUTF8Stateful,,1
+slip,rust,Python,_csparsetools,DYLD-STUB$$_Py_Dealloc,,1
+slip,rust,SciPy,_cythonized_array_utils,__Pyx_PyObject_FastCallDict,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_ResultType,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_PromoteDTypeSequence,,1
+slip,rust,Python,python3.11,PyBytes_FromStringAndSize,,1
+slip,rust,Python,python3.11,PyUnicode_AsASCIIString,,1
+slip,rust,Python,python3.11,_Py_Dealloc,,1
+slip,rust,NumPy,_multiarray_umath,arrayflags_dealloc,,1
+slip,rust,NumPy,_multiarray_umath,array_copy,,1
+slip,rust,NumPy,_multiarray_umath,npy_default_get_strided_loop,,1
+slip,rust,NumPy,_multiarray_umath,DOUBLE_copyswap,,1
+slip,rust,Python,python3.11,DYLD-STUB$$strcmp,,1
+slip,rust,Python,python3.11,PyObject_GetIter,,1
+slip,rust,Python,python3.11,range_vectorcall,,1
+slip,rust,Python,python3.11,PyObject_Call,,1
+slip,rust,Python,python3.11,tb_dealloc,,1
+slip,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySeqIter_New,,1
+slip,rust,Python,python3.11,iter_dealloc,,1
+slip,rust,Python,python3.11,enum_dealloc,,1
+slip,rust,Python,python3.11,zip_dealloc,,1
+slip,rust,Python,python3.11,product_next,,1
+slip,rust,Python,python3.11,_operator_index,,1
+slip,rust,Python,python3.11,range_iter,,1
+slip,rust,Python,python3.11,object_get_class,,1
+slip,rust,NumPy,_multiarray_umath,arraydescr_richcompare,,1
+slip,rust,Python,python3.11,object_dealloc,,1
+slip,rust,Python,python3.11,sm_descr_get,,1
+slip,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_large_huge,,1
+slip,rust,Python,python3.11,_PyTuple_FromArraySteal,,1
+slip,rust,Python,python3.11,dict_pop,,1
+slip,rust,NumPy,_multiarray_umath,LONG_remainder,,1
+slip,rust,NumPy,_multiarray_umath,PyArray_DTypeFromObject,,1
+slip_rl,rust,osqp,ext_builtin,QDLDL_solve,iterations,1294
+slip_rl,rust,Python,python3.11,_PyEval_EvalFrameDefault,,700
+slip_rl,rust,math,libsystem_m.dylib,fetestexcept,,380
+slip_rl,rust,NumPy,_multiarray_umath,array_boolean_subscript,,116
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,,103
+slip_rl,rust,osqp,ext_builtin,solve_linsys_qdldl,iterations,96
+slip_rl,rust,osqp,ext_builtin,QDLDL_solve,polishing,80
+slip_rl,rust,BLAS and LAPACK,libBLAS.dylib,???,,79
+slip_rl,rust,Python,python3.11,PyObject_GenericGetAttr,,76
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_NewFromDescr_int,,70
+slip_rl,rust,Python,python3.11,PyUnicode_FromFormatV,,68
+slip_rl,rust,osqp,ext_builtin,QDLDL_factor,new matrix,66
+slip_rl,rust,Python,python3.11,tupledealloc,,64
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memmove,,63
+slip_rl,rust,Python,python3.11,_PyObject_Free,,58
+slip_rl,rust,NumPy,_multiarray_umath,prepare_index_noarray,,56
+slip_rl,rust,Python,python3.11,_PyObject_Malloc,,55
+slip_rl,rust,osqp,ext_builtin,csc_col_norm_inf,new matrix,51
+slip_rl,rust,Python,python3.11,PyType_IsSubtype,,47
+slip_rl,rust,osqp,ext_builtin,QDLDL_factor,polishing,46
+slip_rl,rust,osqp,ext_builtin,csc_row_norm_inf,new matrix,46
+slip_rl,rust,osqp,ext_builtin,amd_2,polishing,43
+slip_rl,rust,osqp,ext_builtin,QDLDL_factor,new step size,43
+slip_rl,rust,other,libsystem_c.dylib,__vfprintf,,43
+slip_rl,rust,osqp,ext_builtin,csc_lmult_diag,new matrix,41
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strcmp$VARIANT$Base,,40
+slip_rl,rust,NumPy,_multiarray_umath,raw_array_assign_array,,37
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_UpdateFlags,,35
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_bound_vec,iterations,33
+slip_rl,rust,NumPy,_multiarray_umath,ufunc_generic_fastcall,,33
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_add_scaled,iterations,32
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_DiscoverDTypeAndShape_Recursive,,32
+slip_rl,rust,Python,python3.11,_PyFrame_Clear,,31
+slip_rl,rust,NumPy,_multiarray_umath,PyUFunc_GenericFunctionInternal,,30
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,iterations,29
+slip_rl,rust,Python,python3.11,PyType_GenericAlloc,,29
+slip_rl,rust,NumPy,_multiarray_umath,PyUFunc_DefaultLegacyInnerLoopSelector,,28
+slip_rl,rust,NumPy,_multiarray_umath,gentype_alloc,,27
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_AssignArray,,25
+slip_rl,rust,NumPy,_multiarray_umath,resolve_descriptors,,25
+slip_rl,rust,Python,python3.11,tuplecontains,,23
+slip_rl,rust,BLAS and LAPACK,libLAPACK.dylib,???,,23
+slip_rl,rust,NumPy,_multiarray_umath,discover_dtype_from_pyobject,,22
+slip_rl,rust,NumPy,_multiarray_umath,handle_scalar,,22
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_tiny,,21
+slip_rl,rust,NumPy,_multiarray_umath,NpyIter_AdvancedNew,,21
+slip_rl,rust,Python,python3.11,PyCapsule_GetPointer,,21
+slip_rl,rust,osqp,ext_builtin,form_KKT,polishing,20
+slip_rl,rust,NumPy,_multiarray_umath,legacy_same_dtype_resolve_descriptors,,20
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_Scalar,,20
+slip_rl,rust,NumPy,_multiarray_umath,convert_to_double,,20
+slip_rl,rust,other,libsystem_c.dylib,_vsnprintf,,20
+slip_rl,rust,osqp,ext_builtin,csc_rmult_diag,new matrix,19
+slip_rl,rust,NumPy,_multiarray_umath,array_assign_subscript,,19
+slip_rl,rust,NumPy,_multiarray_umath,promote_and_get_ufuncimpl,,18
+slip_rl,rust,NumPy,_multiarray_umath,_npy_parse_arguments,,17
+slip_rl,rust,NumPy,_multiarray_umath,_extract_pyvals,,17
+slip_rl,rust,NumPy,_multiarray_umath,array_subscript,,17
+slip_rl,rust,NumPy,_multiarray_umath,array_dealloc,,16
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyType_IsSubtype,,16
+slip_rl,rust,NumPy,_multiarray_umath,IsAligned,,16
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_add_scaled3,iterations,15
+slip_rl,rust,Python,python3.11,PyNumber_Multiply,,15
+slip_rl,rust,NumPy,_multiarray_umath,double_multiply,,15
+slip_rl,rust,NumPy,_multiarray_umath,unpack_indices,,15
+slip_rl,rust,Python,python3.11,_PyFunction_Vectorcall,,14
+slip_rl,rust,osqp,ext_builtin,???,,14
+slip_rl,rust,Python,python3.11,PyLong_AsLong,,14
+slip_rl,rust,Python,python3.11,PyDict_GetItemWithError,,14
+slip_rl,rust,NumPy,_multiarray_umath,convert_ufunc_arguments,,14
+slip_rl,rust,Python,python3.11,PySlice_Unpack,,14
+slip_rl,rust,system calls,libsystem_kernel.dylib,madvise,,14
+slip_rl,rust,other,libsystem_c.dylib,__sfvwrite,,14
+slip_rl,rust,osqp,ext_builtin,csc_Atxpy,polishing,13
+slip_rl,rust,osqp,ext_builtin,csc_Axpy,polishing,13
+slip_rl,rust,osqp,ext_builtin,csc_Axpy,iterations,13
+slip_rl,rust,osqp,ext_builtin,csc_Atxpy,iterations,13
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_free,,13
+slip_rl,rust,NumPy,_multiarray_umath,_array_fill_strides,,13
+slip_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvMs2_NtCsiDU3GiYpjCP_10pilot_core8geometryNtB5_8Geometry5check,,13
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_GetDTypeTransferFunction,,12
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,__bzero,,12
+slip_rl,rust,NumPy,_multiarray_umath,PyUFunc_CheckOverride,,12
+slip_rl,rust,Python,python3.11,list_dealloc,,12
+slip_rl,rust,Python,python3.11,iter_iternext,,12
+slip_rl,rust,osqp,ext_builtin,amd_1,polishing,11
+slip_rl,rust,osqp,ext_builtin,csc_symperm,polishing,11
+slip_rl,rust,osqp,ext_builtin,QDLDL_etree,polishing,11
+slip_rl,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,iterations,11
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_plus,iterations,11
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_reciprocal,new matrix,11
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_FromAny_int,,11
+slip_rl,rust,NumPy,_multiarray_umath,_array_fromobject_generic,,11
+slip_rl,rust,NumPy,_multiarray_umath,get_view_from_index,,11
+slip_rl,rust,NumPy,_multiarray_umath,scalar_value,,11
+slip_rl,rust,other,<unknown binary>,???,,11
+slip_rl,rust,Python,python3.11,builtin_max,,11
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_DescrFromType,,10
+slip_rl,rust,NumPy,_multiarray_umath,is_anyscalar_exact,,10
+slip_rl,rust,NumPy,_multiarray_umath,PyUFunc_GeneralizedFunctionInternal,,10
+slip_rl,rust,other,libsystem_c.dylib,__v2printf,,10
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_main,,10
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_PyIntAsIntp_ErrMsg,,10
+slip_rl,rust,NumPy,_multiarray_umath,init_cast_info,,9
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_SetBaseObject,,9
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_DiscoverDTypeAndShape,,9
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_Pack,,9
+slip_rl,rust,Python,python3.11,PyContextVar_Get,,9
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_CheckCastSafety,,9
+slip_rl,rust,NumPy,_multiarray_umath,python_builtins_are_known_scalar_types,,9
+slip_rl,rust,NumPy,_multiarray_umath,PyArrayIdentityHash_GetItem,,9
+slip_rl,rust,NumPy,_multiarray_umath,npy_find_array_wrap,,9
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$bzero,,9
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Free,,9
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_PrepareTwoRawArrayIter,,8
+slip_rl,rust,NumPy,_multiarray_umath,broadcast_strides,,8
+slip_rl,rust,NumPy,_multiarray_umath,DOUBLE_setitem,,8
+slip_rl,rust,NumPy,_multiarray_umath,array_array,,8
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_MultiplyList,,8
+slip_rl,rust,Python,python3.11,PyErr_Format,,8
+slip_rl,rust,Python,python3.11,hamt_find,,8
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_CastDescrToDType,,8
+slip_rl,rust,Python,python3.11,_PyObject_Init,,8
+slip_rl,rust,Python,python3.11,PyNumber_Subtract,,8
+slip_rl,rust,Python,python3.11,PyObject_Malloc,,8
+slip_rl,rust,osqp,ext_builtin,polish,polishing,7
+slip_rl,rust,osqp,ext_builtin,amd_aat,polishing,7
+slip_rl,rust,osqp,ext_builtin,csc_submatrix_byrows,polishing,7
+slip_rl,rust,NumPy,_multiarray_umath,get_wrapped_legacy_ufunc_loop,,7
+slip_rl,rust,NumPy,_multiarray_umath,simple_legacy_resolve_descriptors,,7
+slip_rl,rust,Python,python3.11,PyObject_Free,,7
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$fetestexcept,,7
+slip_rl,rust,NumPy,_multiarray_umath,npy_alloc_cache_dim,,7
+slip_rl,rust,Python,python3.11,_PyObject_Realloc,,7
+slip_rl,rust,BLAS and LAPACK,libBLAS.dylib,dgemv$NEWLAPACK,,7
+slip_rl,rust,SciPy,_matfuncs_expm,pade_UV_calc_d,,7
+slip_rl,rust,SciPy,_matfuncs_expm,swap_cf_d,,7
+slip_rl,rust,Python,python3.11,tupleiter_next,,7
+slip_rl,rust,NumPy,_multiarray_umath,gentype_dealloc,,7
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,iterations,6
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_scaled_norm_inf,iterations,6
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_minus,iterations,6
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_sqrt,new matrix,6
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyCapsule_GetPointer,,6
+slip_rl,rust,NumPy,_multiarray_umath,_contig_to_contig,,6
+slip_rl,rust,Python,python3.11,module_getattro,,6
+slip_rl,rust,Python,python3.11,PyTuple_New,,6
+slip_rl,rust,Python,python3.11,object_vacall,,6
+slip_rl,rust,Python,python3.11,DYLD-STUB$$bzero,,6
+slip_rl,rust,Python,python3.11,PyTraceMalloc_Track,,6
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Malloc,,6
+slip_rl,rust,Python,python3.11,slot_tp_getattr_hook,,6
+slip_rl,rust,Python,python3.11,dict_dealloc,,6
+slip_rl,rust,Python,python3.11,getset_get,,6
+slip_rl,rust,NumPy,_multiarray_umath,raw_array_is_aligned,,6
+slip_rl,rust,other,libsystem_c.dylib,__ultoa,,6
+slip_rl,rust,Python,python3.11,member_get,,6
+slip_rl,rust,Python,python3.11,slice_dealloc,,6
+slip_rl,rust,Python,python3.11,rangeiter_next,,6
+slip_rl,rust,osqp,ext_builtin,csc_Axpy_sym_triu,polishing,5
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,new matrix,5
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_set_scalar_if_gt,new matrix,5
+slip_rl,rust,NumPy,_multiarray_umath,PyDataMem_UserFREE,,5
+slip_rl,rust,other,libsystem_pthread.dylib,pthread_mutex_lock,,5
+slip_rl,rust,NumPy,_multiarray_umath,PyDataMem_UserNEW,,5
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_FromArrayAttr_int,,5
+slip_rl,rust,NumPy,_multiarray_umath,PyDataMem_GetHandler,,5
+slip_rl,rust,NumPy,_multiarray_umath,get_array_function,,5
+slip_rl,rust,NumPy,_multiarray_umath,replace_with_wrapped_result_and_return,,5
+slip_rl,rust,NumPy,_multiarray_umath,npy_apply_wrap,,5
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyContextVar_Get,,5
+slip_rl,rust,NumPy,_multiarray_umath,PyUFuncOverride_GetNonDefaultArrayUfunc,,5
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memcmp,,5
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,DYLD-STUB$$_platform_strcmp,,5
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,<deduplicated_symbol>,,5
+slip_rl,rust,Python,python3.11,PyNumber_Add,,5
+slip_rl,rust,torch,libtorch_python.dylib,"torch::FunctionParameter::_check(_object*, std::vector<_object*>&, int, pybind11::object*)",,5
+slip_rl,rust,Python,python3.11,func_descr_get,,5
+slip_rl,rust,Python,python3.11,PyDict_SetItem,,5
+slip_rl,rust,Python,python3.11,dict_get,,5
+slip_rl,rust,Python,python3.11,DYLD-STUB$$memcpy,,5
+slip_rl,rust,NumPy,_multiarray_umath,double_richcompare,,5
+slip_rl,rust,Python,python3.11,PyArg_ParseTupleAndKeywords,,5
+slip_rl,rust,Python,python3.11,tuple_iter,,5
+slip_rl,rust,other,libsystem_c.dylib,_isort,,5
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_FailUnlessWriteable,,5
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyLong_AsLong,,5
+slip_rl,rust,NumPy,_multiarray_umath,count_nonzero_int,,5
+slip_rl,rust,other,libsystem_c.dylib,localeconv_l,,5
+slip_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvNtCsiDU3GiYpjCP_10pilot_core8geometry18segments_intersect,,5
+slip_rl,rust,Python,_cyutility,__pyx_tp_new_memoryview,,5
+slip_rl,rust,Python,python3.11,PyLong_FromLong,,5
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_dot_prod_signed,iterations,4
+slip_rl,rust,osqp,ext_builtin,csc_Axpy_sym_triu,iterations,4
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_set_scalar_if_lt,new matrix,4
+slip_rl,rust,Python,python3.11,PyObject_Vectorcall,,4
+slip_rl,rust,other,libsystem_c.dylib,_qsort,,4
+slip_rl,rust,Python,python3.11,cfunction_call,,4
+slip_rl,rust,NumPy,_multiarray_umath,default_free,,4
+slip_rl,rust,Python,python3.11,PyErr_GivenExceptionMatches,,4
+slip_rl,rust,NumPy,_multiarray_umath,can_elide_temp,,4
+slip_rl,rust,NumPy,_multiarray_umath,array_subtract,,4
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_CallFunctionObjArgs,,4
+slip_rl,rust,NumPy,_multiarray_umath,double_subtract,,4
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset_pattern16,,4
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_malloc_zone_malloc,,4
+slip_rl,rust,NumPy,_multiarray_umath,npyiter_coalesce_axes,,4
+slip_rl,rust,NumPy,_multiarray_umath,double_add,,4
+slip_rl,rust,Python,python3.11,wrapperdescr_get,,4
+slip_rl,rust,NumPy,_multiarray_umath,binary_search_with_guess,,4
+slip_rl,rust,Python,python3.11,type_getattro,,4
+slip_rl,rust,Python,python3.11,object_recursive_isinstance,,4
+slip_rl,rust,Python,python3.11,enum_next,,4
+slip_rl,rust,Python,python3.11,method_dealloc,,4
+slip_rl,rust,math,libsystem_m.dylib,pow,,4
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_CopyObject,,4
+slip_rl,rust,NumPy,_multiarray_umath,_buffer_info_free,,4
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_PromoteTypes,,4
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_FromInterface,,4
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_DTypeOrDescrConverterRequired,,4
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,os_unfair_lock_lock,,4
+slip_rl,rust,Python,python3.11,DYLD-STUB$$__sprintf_chk,,4
+slip_rl,rust,Python,python3.11,float_dealloc,,4
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Init,,4
+slip_rl,rust,Python,python3.11,PySeqIter_New,,4
+slip_rl,rust,Python,python3.11,_PyObject_GC_New,,4
+slip_rl,rust,Python,python3.11,cfunction_vectorcall_FASTCALL_KEYWORDS,,3
+slip_rl,rust,osqp,ext_builtin,???,polishing,3
+slip_rl,rust,osqp,ext_builtin,amd_valid,polishing,3
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_tiny,polishing,3
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,new step size,3
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_max_vec,new matrix,3
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,new matrix,3
+slip_rl,rust,Python,python3.11,PyUnicode_FromString,,3
+slip_rl,rust,NumPy,_multiarray_umath,dispatcher_vectorcall,,3
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_CreateSortedStridePerm,,3
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_PromoteDTypeSequence,,3
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_FromArray,,3
+slip_rl,rust,Python,python3.11,method_get,,3
+slip_rl,rust,NumPy,_multiarray_umath,arr_interp,,3
+slip_rl,rust,Python,python3.11,func_dealloc,,3
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_AssignFromCache_Recursive,,3
+slip_rl,rust,NumPy,_multiarray_umath,default_malloc,,3
+slip_rl,rust,NumPy,_multiarray_umath,"promote_and_get_info_and_ufuncimpl(_tagPyUFuncObject*, tagPyArrayObject* const*, PyArray_DTypeMeta**, PyArray_DTypeMeta**, unsigned char)",,3
+slip_rl,rust,NumPy,_multiarray_umath,npy_clear_floatstatus_barrier,,3
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyMem_RawFree,,3
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_GetPriority,,3
+slip_rl,rust,Python,python3.11,PyObject_Init,,3
+slip_rl,rust,NumPy,_multiarray_umath,_get_fixed_signature,,3
+slip_rl,rust,Python,python3.11,list_extend,,3
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_FromStructInterface,,3
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_NewLikeArrayWithShape,,3
+slip_rl,rust,Python,python3.11,PyDict_Contains,,3
+slip_rl,rust,Python,python3.11,PyUnicode_DecodeUTF8Stateful,,3
+slip_rl,rust,NumPy,_multiarray_umath,array_result_type,,3
+slip_rl,rust,Python,python3.11,object_richcompare,,3
+slip_rl,rust,Python,python3.11,object_get_class,,3
+slip_rl,rust,NumPy,_multiarray_umath,array_item,,3
+slip_rl,rust,SciPy,_matfuncs_expm,pick_pade_structure_d,,3
+slip_rl,rust,Python,python3.11,_PyArg_ParseTuple_SizeT,,3
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_GetStridedCopyFn,,3
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$memcpy,,3
+slip_rl,rust,NumPy,_multiarray_umath,NPY_traverse_info_xfree,,3
+slip_rl,rust,NumPy,_multiarray_umath,npy_free_cache_dim,,3
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyDict_GetItemWithError,,3
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_IntpFromIndexSequence,,3
+slip_rl,rust,Python,python3.11,sre_ucs1_match,,3
+slip_rl,rust,Python,python3.11,unicode_dealloc,,3
+slip_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvMNtCsiDU3GiYpjCP_10pilot_core5trackNtB2_7RefLine7project,,3
+slip_rl,rust,SciPy,_cythonized_array_utils,__pyx_pw_5scipy_6linalg_23_cythonized_array_utils_3bandwidth,,3
+slip_rl,rust,SciPy,_cythonized_array_utils,__pyx_fuse_9__pyx_pw_5scipy_6linalg_23_cythonized_array_utils_49bandwidth_c,,3
+slip_rl,rust,Python,python3.11,PyBytes_FromStringAndSize,,3
+slip_rl,rust,Python,python3.11,range_from_array,,3
+slip_rl,rust,osqp,ext_builtin,amd_post_tree,polishing,2
+slip_rl,rust,osqp,ext_builtin,csc_pinv,polishing,2
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,<deduplicated_symbol>,polishing,2
+slip_rl,rust,osqp,ext_builtin,solve_linsys_qdldl,polishing,2
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_copy,polishing,2
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_dot_prod_signed,polishing,2
+slip_rl,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,polishing,2
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_main,polishing,2
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_dot_prod,iterations,2
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_set_scalar,new matrix,2
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_norm_1,new matrix,2
+slip_rl,rust,osqp,ext_builtin,csc_scale,new matrix,2
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_NewFromDescr,,2
+slip_rl,rust,NumPy,_multiarray_umath,get_byteswap_loop,,2
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_FromAny,,2
+slip_rl,rust,Python,python3.11,meth_dealloc,,2
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_AssignFromCache,,2
+slip_rl,rust,NumPy,_multiarray_umath,array_asarray,,2
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_EquivTypes,,2
+slip_rl,rust,Python,python3.11,type_call,,2
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_SafeCast,,2
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_IntTupleFromIntp,,2
+slip_rl,rust,NumPy,_multiarray_umath,_typenum_fromtypeobj,,2
+slip_rl,rust,NumPy,_multiarray_umath,generic_wrapped_legacy_loop,,2
+slip_rl,rust,NumPy,_multiarray_umath,DOUBLE_copyswap,,2
+slip_rl,rust,Python,python3.11,PyNumber_TrueDivide,,2
+slip_rl,rust,Python,python3.11,PyObject_CallFunctionObjArgs,,2
+slip_rl,rust,NumPy,_multiarray_umath,should_use_min_scalar,,2
+slip_rl,rust,NumPy,_multiarray_umath,npy_update_operand_for_scalar,,2
+slip_rl,rust,NumPy,_multiarray_umath,double_true_divide,,2
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_CheckAnyScalarExact,,2
+slip_rl,rust,NumPy,_multiarray_umath,try_binary_elide,,2
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyTraceMalloc_Track,,2
+slip_rl,rust,Python,python3.11,PyNumber_Float,,2
+slip_rl,rust,NumPy,_multiarray_umath,DOUBLE_matmul,,2
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$cblas_dgemv$NEWLAPACK$ILP64,,2
+slip_rl,rust,Python,python3.11,PyMem_RawFree,,2
+slip_rl,rust,NumPy,_multiarray_umath,NpyIter_EnableExternalLoop,,2
+slip_rl,rust,NumPy,_multiarray_umath,NpyIter_Reset,,2
+slip_rl,rust,NumPy,_multiarray_umath,NpyIter_Deallocate,,2
+slip_rl,rust,NumPy,_multiarray_umath,npyiter_goto_iterindex,,2
+slip_rl,rust,NumPy,_multiarray_umath,PyUFunc_ValidateCasting,,2
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,free,,2
+slip_rl,rust,Python,python3.11,_PyNumber_PowerNoMod,,2
+slip_rl,rust,NumPy,_multiarray_umath,double_power,,2
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::native::linear(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&)",,2
+slip_rl,rust,torch,libtorch_cpu.dylib,at::OperandInfo::validate(),,2
+slip_rl,rust,torch,libtorch_cpu.dylib,at::TensorIteratorConfig::add_borrowed_output(at::TensorBase const&),,2
+slip_rl,rust,other,libc++abi.dylib,operator new(unsigned long),,2
+slip_rl,rust,torch,libtorch_cpu.dylib,at::_ops::tanh::call(at::Tensor const&),,2
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::intrusive_ptr<c10::VariableVersion::VersionCounter, c10::detail::intrusive_target_default_null_type<c10::VariableVersion::VersionCounter>>::reset_not_null_(c10::VariableVersion::VersionCounter*)",,2
+slip_rl,rust,torch,libtorch_python.dylib,"c10::intrusive_ptr<c10::TensorImpl, c10::UndefinedTensorImpl>::reset_not_null_(c10::TensorImpl*)",,2
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::native::_to_copy(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>)",,2
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::(anonymous namespace)::(anonymous namespace)::wrapper_CPU__empty_strided(c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>)",,2
+slip_rl,rust,other,libdyld.dylib,_tlv_get_addr,,2
+slip_rl,rust,Python,python3.11,subtype_dealloc,,2
+slip_rl,rust,Python,python3.11,PyObject_GC_Del,,2
+slip_rl,rust,torch,libtorch_python.dylib,"torch::autograd::THPVariable_numpy(_object*, _object*, _object*)",,2
+slip_rl,rust,Python,python3.11,super_init_impl,,2
+slip_rl,rust,Python,python3.11,slot_nb_multiply,,2
+slip_rl,rust,NumPy,_multiarray_umath,DOUBLE_square,,2
+slip_rl,rust,other,libsystem_c.dylib,__sprintf_chk,,2
+slip_rl,rust,Python,python3.11,_PyObject_Calloc,,2
+slip_rl,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dgemm$NEWLAPACK,,2
+slip_rl,rust,math,libsystem_m.dylib,log2,,2
+slip_rl,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dtrsm$NEWLAPACK,,2
+slip_rl,rust,Python,python3.11,PyObject_GenericSetAttr,,2
+slip_rl,rust,Python,python3.11,convertitem,,2
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_GetCastingImpl,,2
+slip_rl,rust,NumPy,_multiarray_umath,_aligned_contig_to_strided_size8,,2
+slip_rl,rust,other,libsystem_c.dylib,__memset_chk,,2
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_CanCastTypeTo,,2
+slip_rl,rust,NumPy,_multiarray_umath,solve_may_share_memory,,2
+slip_rl,rust,NumPy,_multiarray_umath,npy_free_coercion_cache,,2
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySlice_AdjustIndices,,2
+slip_rl,rust,Python,python3.11,PySlice_AdjustIndices,,2
+slip_rl,rust,Python,python3.11,_Py_Dealloc,,2
+slip_rl,rust,NumPy,_multiarray_umath,iter_ass_subscript,,2
+slip_rl,rust,NumPy,_multiarray_umath,nonparametric_discover_descr_from_pyobject,,2
+slip_rl,rust,Python,python3.11,_Py_HashPointer,,2
+slip_rl,rust,NumPy,_multiarray_umath,npy_unlink_coercion_cache,,2
+slip_rl,rust,NumPy,_multiarray_umath,default_calloc,,2
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySequence_Fast,,2
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_DeviceConverterOptional,,2
+slip_rl,rust,NumPy,_multiarray_umath,array_empty,,2
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_Empty_int,,2
+slip_rl,rust,Python,python3.11,_PyInterpreterFrame_GetLine,,2
+slip_rl,rust,NumPy,_multiarray_umath,_aligned_strided_to_contig_size8,,2
+slip_rl,rust,Python,python3.11,PyNumber_AsSsize_t,,2
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,os_unfair_lock_unlock,,2
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyErr_Format,,2
+slip_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvNtCsiDU3GiYpjCP_10pilot_core8dynamics8st_force,,2
+slip_rl,rust,math,libsystem_m.dylib,atan,,2
+slip_rl,rust,Python,_cyutility,__Pyx_BufFmt_ProcessTypeChunk,,2
+slip_rl,rust,SciPy,_cythonized_array_utils,__pyx_ff_map_fused_9b9181_2_13_8716ba__5numpy__dunder_pyx_t_5numpy_int8_t__and_5numpy__etc,,2
+slip_rl,rust,Python,python3.11,PyTraceMalloc_Untrack,,2
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyTraceMalloc_Untrack,,2
+slip_rl,rust,Python,python3.11,slot_tp_descr_get,,2
+slip_rl,rust,Python,python3.11,zip_next,,2
+slip_rl,rust,Python,python3.11,enum_dealloc,,2
+slip_rl,rust,Python,python3.11,product_dealloc,,2
+slip_rl,rust,Python,python3.11,listiter_next,,2
+slip_rl,rust,NumPy,_multiarray_umath,arraydescr_richcompare,,2
+slip_rl,rust,NumPy,_multiarray_umath,npyiter_allocate_transfer_functions,,2
+slip_rl,rust,math,libsystem_m.dylib,???,,2
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,polishing,1
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_from_freelist_chunk,polishing,1
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_malloc_zone_malloc,polishing,1
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_small_freelist,polishing,1
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_dot_prod,polishing,1
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_round_to_zero,polishing,1
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_scaled_norm_inf,polishing,1
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_to_raw,polishing,1
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_free,polishing,1
+slip_rl,rust,osqp,ext_builtin,DYLD-STUB$$PyMem_RawFree,polishing,1
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_from_raw,polishing,1
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_plus,polishing,1
+slip_rl,rust,osqp,ext_builtin,update_KKT_param2,new step size,1
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_round_to_zero,iterations,1
+slip_rl,rust,osqp,ext_builtin,update_y,iterations,1
+slip_rl,rust,osqp,ext_builtin,update_x,iterations,1
+slip_rl,rust,system calls,libsystem_kernel.dylib,mach_timebase_info,iterations,1
+slip_rl,rust,osqp,ext_builtin,osqp_is_interrupted,iterations,1
+slip_rl,rust,osqp,ext_builtin,solve_linsys_qdldl,,1
+slip_rl,rust,Python,python3.11,PyEval_AcquireThread,,1
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,new matrix,1
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_mult_scalar,new matrix,1
+slip_rl,rust,osqp,ext_builtin,update_KKT_P,new matrix,1
+slip_rl,rust,osqp,ext_builtin,update_KKT_A,new matrix,1
+slip_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,new vectors,1
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_ConcatenateInto,,1
+slip_rl,rust,Python,python3.11,PyEval_SaveThread,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_ResultType,,1
+slip_rl,rust,NumPy,_multiarray_umath,nonparametric_default_descr,,1
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_small_freelist,,1
+slip_rl,rust,NumPy,_multiarray_umath,find_descriptor_from_array,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_AssignRawScalar,,1
+slip_rl,rust,NumPy,_multiarray_umath,array_copyto,,1
+slip_rl,rust,NumPy,_multiarray_umath,raw_array_assign_scalar,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyUFunc_GenericReduction,,1
+slip_rl,rust,NumPy,_multiarray_umath,npyiter_new_temp_array,,1
+slip_rl,rust,NumPy,_multiarray_umath,_get_dtype,,1
+slip_rl,rust,Python,python3.11,PyObject_GetAttrString,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyUFunc_Accumulate,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_CheckFromAny_int,,1
+slip_rl,rust,Python,python3.11,DYLD-STUB$$pthread_self,,1
+slip_rl,rust,NumPy,_multiarray_umath,array_converter_new,,1
+slip_rl,rust,Python,python3.11,_PyArg_VaParseTupleAndKeywords_SizeT,,1
+slip_rl,rust,Python,python3.11,gen_iternext,,1
+slip_rl,rust,Python,python3.11,gen_dealloc,,1
+slip_rl,rust,Python,python3.11,frame_dealloc,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_DescrFromScalar,,1
+slip_rl,rust,NumPy,_multiarray_umath,DOUBLE_maximum,,1
+slip_rl,rust,NumPy,_multiarray_umath,get_implementing_args_and_methods,,1
+slip_rl,rust,Python,python3.11,cfunction_vectorcall_NOARGS,,1
+slip_rl,rust,NumPy,_multiarray_umath,legacy_array_method_auxdata_free,,1
+slip_rl,rust,NumPy,_multiarray_umath,array_true_divide,,1
+slip_rl,rust,NumPy,_multiarray_umath,_check_ufunc_fperr,,1
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyNumber_Float,,1
+slip_rl,rust,NumPy,_multiarray_umath,npy_find_descr_for_scalar,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_CompareLists,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_MinCastSafety,,1
+slip_rl,rust,Python,python3.11,float_mul,,1
+slip_rl,rust,Python,python3.11,binary_op,,1
+slip_rl,rust,NumPy,_multiarray_umath,array_matrix_multiply,,1
+slip_rl,rust,other,libsystem_pthread.dylib,___chkstk_darwin,,1
+slip_rl,rust,Python,python3.11,DYLD-STUB$$strcmp,,1
+slip_rl,rust,NumPy,_multiarray_umath,NpyIter_GetOperandArray,,1
+slip_rl,rust,Python,python3.11,PyMem_RawMalloc,,1
+slip_rl,rust,NumPy,_multiarray_umath,DOUBLE_add,,1
+slip_rl,rust,Python,python3.11,PyNumber_InPlaceAdd,,1
+slip_rl,rust,Python,python3.11,binary_iop1,,1
+slip_rl,rust,Python,python3.11,PyNumber_MatrixMultiply,,1
+slip_rl,rust,Python,python3.11,slot_tp_call,,1
+slip_rl,rust,torch,libtorch_python.dylib,"torch::autograd::THPVariable_linear(_object*, _object*, _object*)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::native::addmm_impl_cpu_(at::Tensor&, at::Tensor const&, at::Tensor, at::Tensor, c10::Scalar const&, c10::Scalar const&)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,at::TensorIteratorBase::build(at::TensorIteratorConfig&),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,at::TensorIteratorBase::compute_types(at::TensorIteratorConfig const&),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::native::DispatchStubImpl::try_get_call_ptr(c10::DeviceType, void*)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,at::native::DEFAULT::direct_copy_kernel(at::TensorIteratorBase&),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::native::resize_output(at::Tensor const&, c10::ArrayRef<long long>)",,1
+slip_rl,rust,BLAS and LAPACK,libBLAS.dylib,SGEMM,,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::expand_size(at::Tensor const&, c10::ArrayRef<long long>)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::detail::empty_generic(c10::ArrayRef<long long>, c10::Allocator*, c10::DispatchKeySet, c10::ScalarType, std::optional<c10::MemoryFormat>)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"DYLD-STUB$$c10::TensorImpl::_fw_grad(unsigned long long, at::TensorBase const&) const",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (c10::DispatchKeySet, at::Tensor const&), &torch::autograd::VariableType::(anonymous namespace)::t(c10::DispatchKeySet, at::Tensor const&)>, at::Tensor, c10::guts::typelist::typelist<c10::DispatchKeySet, at::Tensor const&>>, at::Tensor (c10::DispatchKeySet, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::(anonymous namespace)::(anonymous namespace)::wrapper_CPU__as_strided(at::Tensor const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, std::optional<c10::SymInt>)",,1
+slip_rl,rust,torch,libc10.dylib,"c10::TensorImpl::TensorImpl(c10::TensorImpl::ImplType, c10::Storage&&, c10::DispatchKeySet, caffe2::TypeMeta)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, long long, long long), &at::(anonymous namespace)::(anonymous namespace)::wrapper_CompositeExplicitAutograd_int_transpose(at::Tensor const&, long long, long long)>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, long long, long long>>, at::Tensor (at::Tensor const&, long long, long long)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, long long, long long)",,1
+slip_rl,rust,torch,libc10.dylib,c10::AutogradState::get_tls_state(),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,Sleef_tanhf4_u10,,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::SmallVector<at::OperandInfo, 4u>::~SmallVector()",,1
+slip_rl,rust,torch,libtorch_python.dylib,"torch::PythonArgParser::parse<2>(_object*, _object*, _object*, torch::ParsedArgs<2>&)",,1
+slip_rl,rust,torch,libtorch_python.dylib,"torch::PythonArgParser::raw_parse(_object*, _object*, _object*, _object**)",,1
+slip_rl,rust,torch,libtorch_python.dylib,"torch::FunctionSignature::parse(_object*, _object*, _object*, _object**, std::vector<_object*>&, bool)",,1
+slip_rl,rust,torch,libtorch_python.dylib,pybind11::gil_scoped_acquire::dec_ref(),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::_ops::flatten_using_ints::call(at::Tensor const&, long long, long long)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,at::getStepCallbacksUnlessEmpty(at::RecordScope),,1
+slip_rl,rust,Python,python3.11,PyObject_CallOneArg,,1
+slip_rl,rust,Python,python3.11,PyObject_GetIter,,1
+slip_rl,rust,Python,python3.11,dictvalues_iter,,1
+slip_rl,rust,Python,python3.11,dictiter_iternextvalue,,1
+slip_rl,rust,Python,python3.11,dict_length,,1
+slip_rl,rust,torch,libtorch_python.dylib,"pybind11::cpp_function::dispatcher(_object*, _object* const*, unsigned long, _object*)",,1
+slip_rl,rust,Python,python3.11,slot_tp_init,,1
+slip_rl,rust,torch,libtorch_python.dylib,torch::PythonArgs::tensorlist(int),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<std::vector<at::Tensor> (c10::ArrayRef<at::Tensor>), &at::(anonymous namespace)::(anonymous namespace)::wrapper_CompositeImplicitAutograd__broadcast_tensors(c10::ArrayRef<at::Tensor>)>, std::vector<at::Tensor>, c10::guts::typelist::typelist<c10::ArrayRef<at::Tensor>>>, std::vector<at::Tensor> (c10::ArrayRef<at::Tensor>)>::call(c10::OperatorKernel*, c10::DispatchKeySet, c10::ArrayRef<at::Tensor>)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::sym_equals(c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::get_overlap_status(c10::TensorImpl const*, c10::TensorImpl const*)",,1
+slip_rl,rust,Python,python3.11,PyEval_RestoreThread,,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::native::structured_all_all_out::impl(at::Tensor const&, at::Tensor const&)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,c10::TensorImpl::refresh_numel(),,1
+slip_rl,rust,torch,libc10.dylib,c10::TensorImpl::compute_contiguous() const,,1
+slip_rl,rust,torch,libtorch_cpu.dylib,at::TensorIteratorConfig::add_owned_output(at::TensorBase const&),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,at::TensorIteratorBase::compute_shape(at::TensorIteratorConfig const&),,1
+slip_rl,rust,torch,libc10.dylib,c10::GetAllocator(c10::DeviceType const&),,1
+slip_rl,rust,Python,python3.11,bool_vectorcall,,1
+slip_rl,rust,torch,libtorch_cpu.dylib,at::_ops::_local_scalar_dense::call(at::Tensor const&),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,at::native::_local_scalar_dense_cpu(at::Tensor const&),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,torch::jit::tracer::getTracingState(),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::native::structured_eq_Tensor_out::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&)",,1
+slip_rl,rust,Python,python3.11,Py_IsInitialized,,1
+slip_rl,rust,Python,python3.11,PyObject_GC_UnTrack,,1
+slip_rl,rust,torch,libtorch_cpu.dylib,at::TensorMaker::make_tensor(),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::computeDispatchKey(std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>)",,1
+slip_rl,rust,torch,libc10.dylib,c10::alloc_cpu(unsigned long),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor& (at::Tensor&, c10::Scalar const&), &at::(anonymous namespace)::(anonymous namespace)::wrapper_CPU_Scalar_fill_(at::Tensor&, c10::Scalar const&)>, at::Tensor&, c10::guts::typelist::typelist<at::Tensor&, c10::Scalar const&>>, at::Tensor& (at::Tensor&, c10::Scalar const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor&, c10::Scalar const&)",,1
+slip_rl,rust,NumPy,_multiarray_umath,npyiter_find_buffering_setup,,1
+slip_rl,rust,Python,python3.11,PyUnicode_Contains,,1
+slip_rl,rust,Python,python3.11,_PyObject_LookupAttr,,1
+slip_rl,rust,Python,python3.11,dict_merge,,1
+slip_rl,rust,NumPy,_multiarray_umath,_aligned_strided_to_contig_size4_srcstride0,,1
+slip_rl,rust,other,libsystem_pthread.dylib,pthread_cond_signal,,1
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_segment_group_span_mark_smaller,,1
+slip_rl,rust,Python,python3.11,DYLD-STUB$$free,,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (c10::DispatchKeySet, at::Tensor const&), &torch::ADInplaceOrView::detach(c10::DispatchKeySet, at::Tensor const&)>, at::Tensor, c10::guts::typelist::typelist<c10::DispatchKeySet, at::Tensor const&>>, at::Tensor (c10::DispatchKeySet, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&)",,1
+slip_rl,rust,torch,libc10.dylib,"c10::TensorImpl::shallow_copy_and_detach(c10::VariableVersion&&, bool) const",,1
+slip_rl,rust,torch,libc10.dylib,"c10::TensorImpl::copy_generic_tensor_metadata(c10::TensorImpl const*, c10::TensorImpl*)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"torch::autograd::make_variable_non_differentiable_view(at::Tensor const&, at::Tensor const&, bool, bool)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&), &at::(anonymous namespace)::(anonymous namespace)::wrapper_CompositeImplicitAutograd__resolve_neg(at::Tensor const&)>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&>>, at::Tensor (at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&)",,1
+slip_rl,rust,torch,libtorch_python.dylib,pybind11::gil_scoped_acquire::~gil_scoped_acquire(),,1
+slip_rl,rust,torch,libtorch_cpu.dylib,at::impl::PythonTorchFunctionTLS::exchange_skip_next(bool),,1
+slip_rl,rust,torch,libc10.dylib,"c10::ProfiledCPUMemoryReporter::New(void*, unsigned long)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::TensorIteratorBase::for_each(c10::function_ref<void (char**, long long const*, long long, long long)>, long long)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::function_ref<void (char**, long long const*, long long, long long)>::callback_fn<auto at::TensorIteratorBase::loop_2d_from_1d<at::native::DEFAULT::exp_kernel(at::TensorIteratorBase&)::$_0::operator()() const::'lambda0'()::operator()() const::'lambda'(char**, long long const*, long long)>(at::native::DEFAULT::exp_kernel(at::TensorIteratorBase&)::$_0::operator()() const::'lambda0'()::operator()() const::'lambda'(char**, long long const*, long long) const&)::'lambda'(char**, long long const*, long long, long long)>(long, char**, long long const*, long long, long long)",,1
+slip_rl,rust,Python,python3.11,super_vectorcall,,1
+slip_rl,rust,Python,python3.11,type___instancecheck__,,1
+slip_rl,rust,Python,python3.11,PyObject_GenericGetDict,,1
+slip_rl,rust,Python,python3.11,super_dealloc,,1
+slip_rl,rust,Python,python3.11,wrapper_call,,1
+slip_rl,rust,Python,python3.11,slot_tp_hash,,1
+slip_rl,rust,NumPy,_multiarray_umath,array_shape_get,,1
+slip_rl,rust,Python,python3.11,AttributeError_dealloc,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_ExtractDTypeAndDescriptor,,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (c10::DispatchKeySet, at::Tensor const&, at::Tensor const&), &torch::autograd::VariableType::(anonymous namespace)::mul_Tensor(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)>, at::Tensor, c10::guts::typelist::typelist<c10::DispatchKeySet, at::Tensor const&, at::Tensor const&>>, at::Tensor (c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::(anonymous namespace)::wrapper_CPU_mul_Tensor(at::Tensor const&, at::Tensor const&)",,1
+slip_rl,rust,torch,libtorch_cpu.dylib,"at::infer_size_dimvector(c10::ArrayRef<long long>, c10::ArrayRef<long long>)",,1
+slip_rl,rust,NumPy,_multiarray_umath,DOUBLE_subtract,,1
+slip_rl,rust,Python,python3.11,set_add,,1
+slip_rl,rust,Python,python3.11,PyObject_IsTrue,,1
+slip_rl,rust,torch,libtorch_python.dylib,"torch::PythonArgParser::parse<1>(_object*, _object*, _object*, torch::ParsedArgs<1>&)",,1
+slip_rl,rust,torch,libtorch_python.dylib,DYLD-STUB$$c10::WarningUtils::set_warning_handler(c10::WarningHandler*),,1
+slip_rl,rust,torch,libc10.dylib,c10::WarningUtils::set_warning_handler(c10::WarningHandler*),,1
+slip_rl,rust,torch,libtorch_python.dylib,"torch::autograd::is_grad_enabled(_object*, _object*)",,1
+slip_rl,rust,Python,python3.11,DYLD-STUB$$__error,,1
+slip_rl,rust,Python,python3.11,float_richcompare,,1
+slip_rl,rust,Python,python3.11,sm_descr_get,,1
+slip_rl,rust,Python,python3.11,tuplelength,,1
+slip_rl,rust,BLAS and LAPACK,libBLAS.dylib,dgemm$NEWLAPACK,,1
+slip_rl,rust,SciPy,_matfuncs_expm,DYLD-STUB$$dgemv$NEWLAPACK,,1
+slip_rl,rust,SciPy,_matfuncs_expm,DYLD-STUB$$pow,,1
+slip_rl,rust,BLAS and LAPACK,libBLAS.dylib,APL_dtrsm,,1
+slip_rl,rust,SciPy,_matfuncs_expm,DYLD-STUB$$_PyArg_ParseTuple_SizeT,,1
+slip_rl,rust,Python,python3.11,_Py_BuildValue_SizeT,,1
+slip_rl,rust,Python,python3.11,do_mkvalue,,1
+slip_rl,rust,NumPy,_multiarray_umath,bool_arrtype_nonzero,,1
+slip_rl,rust,Python,python3.11,builtin_min,,1
+slip_rl,rust,Python,lib,__pyx_pf_6pandas_5_libs_3lib_100maybe_convert_objects,,1
+slip_rl,rust,Python,python3.11,PyFloat_AsDouble,,1
+slip_rl,rust,Python,lib,__pyx_pw_6pandas_5_libs_3lib_11dicts_to_array,,1
+slip_rl,rust,Python,lib,__pyx_pw_6pandas_5_libs_3lib_9fast_unique_multiple_list_gen,,1
+slip_rl,rust,Python,python3.11,wrapperdescr_call,,1
+slip_rl,rust,Python,python3.11,wrap_setattr,,1
+slip_rl,rust,SciPy,_sparsetools,"call_thunk(char, char const*, long long (*)(int, int, void**), _object*)",,1
+slip_rl,rust,other,libsystem_pthread.dylib,pthread_mutex_unlock,,1
+slip_rl,rust,NumPy,_multiarray_umath,arraydescr_new,,1
+slip_rl,rust,Python,python3.11,_PyArg_ParseTupleAndKeywords_SizeT,,1
+slip_rl,rust,Python,python3.11,list_iter,,1
+slip_rl,rust,other,libsystem_c.dylib,qsort,,1
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$__memset_chk,,1
+slip_rl,rust,memory: malloc,libsystem_malloc.dylib,malloc,,1
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySlice_Unpack,,1
+slip_rl,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,,1
+slip_rl,rust,NumPy,_multiarray_umath,update_shape,,1
+slip_rl,rust,other,libsystem_pthread.dylib,pthread_self,,1
+slip_rl,rust,NumPy,_multiarray_umath,array_zeros,,1
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$malloc,,1
+slip_rl,rust,Python,python3.11,contextvar_tp_hash,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_IntpConverter,,1
+slip_rl,rust,Python,python3.11,PySequence_Check,,1
+slip_rl,rust,Python,python3.11,_PyObject_GetMethod,,1
+slip_rl,rust,Python,python3.11,BaseException_init,,1
+slip_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$qsort,,1
+slip_rl,rust,NumPy,_multiarray_umath,NpyIter_GetInnerLoopSizePtr,,1
+slip_rl,rust,Python,python3.11,_PyUnicodeWriter_WriteASCIIString,,1
+slip_rl,rust,Python,python3.11,DYLD-STUB$$strlen,,1
+slip_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strlen,,1
+slip_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvMsF_CsiDU3GiYpjCP_10pilot_coreNtB5_11PyLapKernel20___pymethod_advance__,,1
+slip_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvNtCsiDU3GiYpjCP_10pilot_core8dynamics3rk4,,1
+slip_rl,rust,plant in Rust,pilot_core.abi3.so,DYLD-STUB$$pow,,1
+slip_rl,rust,math,libsystem_m.dylib,sin,,1
+slip_rl,rust,math,libsystem_m.dylib,fmod,,1
+slip_rl,rust,Python,python3.11,PyTuple_SetItem,,1
+slip_rl,rust,Python,_csparsetools,__pyx_FusedFunction_call,,1
+slip_rl,rust,NumPy,_multiarray_umath,_buffer_format_string,,1
+slip_rl,rust,NumPy,_multiarray_umath,_buffer_get_info,,1
+slip_rl,rust,Python,_cyutility,DYLD-STUB$$PyObject_VectorcallDict,,1
+slip_rl,rust,Python,python3.11,DYLD-STUB$$pthread_cond_signal,,1
+slip_rl,rust,Python,python3.11,PyErr_Restore,,1
+slip_rl,rust,Python,python3.11,PyUnicode_FromStringAndSize,,1
+slip_rl,rust,Python,_csparsetools,DYLD-STUB$$_Py_Dealloc,,1
+slip_rl,rust,SciPy,_cythonized_array_utils,DYLD-STUB$$PyObject_VectorcallDict,,1
+slip_rl,rust,SciPy,_cythonized_array_utils,__Pyx_PyObject_FastCallDict,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_NewFlagsObject,,1
+slip_rl,rust,SciPy,_cythonized_array_utils,__Pyx_CyFunction_Vectorcall_FASTCALL_KEYWORDS,,1
+slip_rl,rust,Python,python3.11,cell_dealloc,,1
+slip_rl,rust,NumPy,_multiarray_umath,gentype_free,,1
+slip_rl,rust,Python,python3.11,dictresize,,1
+slip_rl,rust,Python,python3.11,_PyDict_GetItem_KnownHash,,1
+slip_rl,rust,NumPy,_multiarray_umath,array_copy,,1
+slip_rl,rust,NumPy,_multiarray_umath,_get_cast_safety_from_castingimpl,,1
+slip_rl,rust,NumPy,_multiarray_umath,PyArray_TransferNDimToStrided,,1
+slip_rl,rust,NumPy,_multiarray_umath,handle_promotion,,1
+slip_rl,rust,NumPy,_multiarray_umath,ufunc_reduce,,1
+slip_rl,rust,NumPy,_multiarray_umath,DOUBLE_negative,,1
+slip_rl,rust,Python,python3.11,_PyType_Lookup,,1
+slip_rl,rust,Python,python3.11,product_new,,1
+slip_rl,rust,Python,python3.11,long_richcompare,,1
+slip_rl,rust,Python,python3.11,make_range_object,,1
+slip_rl,rust,Python,python3.11,PyObject_RichCompareBool,,1
+slip_rl,rust,Python,python3.11,long_add,,1
+slip_rl,rust,Python,python3.11,PyObject_SelfIter,,1
+slip_rl,rust,NumPy,_multiarray_umath,double_float,,1
+slip_rl,rust,Python,python3.11,PyTuple_Pack,,1
+slip_rl,rust,Python,python3.11,PyNumber_Index,,1
+slip_rl,rust,Python,python3.11,product_next,,1
+slip_rl,rust,Python,python3.11,tupleiter_dealloc,,1
+slip_rl,rust,Python,python3.11,builtin_any,,1
+slip_rl,rust,Python,python3.11,_operator_index,,1
+slip_rl,rust,Python,python3.11,builtin_abs,,1
+slip_rl,rust,Python,python3.11,tuplerichcompare,,1
+slip_rl,rust,osqp,ext_builtin,DYLD-STUB$$operator delete(void*),,1
+slip_rl,rust,Python,python3.11,mappingproxy_dealloc,,1
+slip_rl,rust,Python,python3.11,range_iter,,1
+slip_rl,rust,Python,python3.11,PyDict_New,,1
+slip_rl,rust,Python,python3.11,_PyTuple_FromArraySteal,,1
+slip_rl,rust,NumPy,_multiarray_umath,LONG_remainder,,1
+slip_rl,rust,Python,python3.11,PyErr_Occurred,,1
+slip_rl,rust,NumPy,_multiarray_umath,IsUintAligned,,1
+fast,rust,osqp,ext_builtin,QDLDL_solve,iterations,2644
+fast,rust,Python,python3.11,_PyEval_EvalFrameDefault,,374
+fast,rust,osqp,ext_builtin,solve_linsys_qdldl,iterations,207
+fast,rust,BLAS and LAPACK,libBLAS.dylib,???,,141
+fast,rust,osqp,ext_builtin,QDLDL_factor,new matrix,133
+fast,rust,osqp,ext_builtin,QDLDL_solve,polishing,127
+fast,rust,osqp,ext_builtin,QDLDL_factor,polishing,96
+fast,rust,osqp,ext_builtin,OSQPVectorf_add_scaled,iterations,75
+fast,rust,osqp,ext_builtin,amd_2,polishing,75
+fast,rust,osqp,ext_builtin,csc_row_norm_inf,new matrix,70
+fast,rust,osqp,ext_builtin,csc_col_norm_inf,new matrix,66
+fast,rust,osqp,ext_builtin,QDLDL_factor,new step size,65
+fast,rust,math,libsystem_m.dylib,fetestexcept,,62
+fast,rust,osqp,ext_builtin,csc_lmult_diag,new matrix,61
+fast,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,iterations,59
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,,58
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memmove,,56
+fast,rust,osqp,ext_builtin,OSQPVectorf_add_scaled3,iterations,55
+fast,rust,NumPy,_multiarray_umath,PyArray_NewFromDescr_int,,51
+fast,rust,osqp,ext_builtin,OSQPVectorf_ew_bound_vec,iterations,50
+fast,rust,Python,python3.11,_PyObject_Free,,44
+fast,rust,osqp,ext_builtin,csc_rmult_diag,new matrix,41
+fast,rust,osqp,ext_builtin,QDLDL_etree,polishing,38
+fast,rust,Python,python3.11,tupledealloc,,31
+fast,rust,NumPy,_multiarray_umath,NpyIter_AdvancedNew,,27
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strcmp$VARIANT$Base,,27
+fast,rust,osqp,ext_builtin,csc_symperm,polishing,25
+fast,rust,Python,python3.11,_PyObject_Malloc,,25
+fast,rust,NumPy,_multiarray_umath,PyArray_UpdateFlags,,24
+fast,rust,NumPy,_multiarray_umath,prepare_index_noarray,,24
+fast,rust,NumPy,_multiarray_umath,PyUFunc_GeneralizedFunctionInternal,,23
+fast,rust,osqp,ext_builtin,csc_Axpy,polishing,22
+fast,rust,osqp,ext_builtin,csc_Axpy,iterations,22
+fast,rust,osqp,ext_builtin,OSQPVectorf_plus,iterations,21
+fast,rust,Python,python3.11,PyCapsule_GetPointer,,21
+fast,rust,osqp,ext_builtin,OSQPVectorf_scaled_norm_inf,iterations,20
+fast,rust,NumPy,_multiarray_umath,ufunc_generic_fastcall,,20
+fast,rust,NumPy,_multiarray_umath,PyUFunc_GenericFunctionInternal,,19
+fast,rust,osqp,ext_builtin,form_KKT,polishing,18
+fast,rust,osqp,ext_builtin,csc_Atxpy,polishing,18
+fast,rust,Python,python3.11,PyType_GenericAlloc,,18
+fast,rust,NumPy,_multiarray_umath,PyUFunc_DefaultLegacyInnerLoopSelector,,18
+fast,rust,BLAS and LAPACK,libLAPACK.dylib,???,,18
+fast,rust,plant in Rust,pilot_core.abi3.so,_RNvMs2_NtCsiDU3GiYpjCP_10pilot_core8geometryNtB5_8Geometry5check,,17
+fast,rust,Python,python3.11,_PyFunction_Vectorcall,,16
+fast,rust,osqp,ext_builtin,amd_1,polishing,16
+fast,rust,osqp,ext_builtin,OSQPVectorf_ew_reciprocal,new matrix,16
+fast,rust,Python,python3.11,PyType_IsSubtype,,16
+fast,rust,NumPy,_multiarray_umath,IsAligned,,16
+fast,rust,NumPy,_multiarray_umath,get_view_from_index,,16
+fast,rust,plant in Rust,pilot_core.abi3.so,_RNvNtCsiDU3GiYpjCP_10pilot_core8geometry18segments_intersect,,16
+fast,rust,osqp,ext_builtin,OSQPVectorf_set_scalar_if_gt,new matrix,15
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_tiny,,15
+fast,rust,Python,python3.11,PyObject_GenericGetAttr,,15
+fast,rust,NumPy,_multiarray_umath,raw_array_assign_array,,15
+fast,rust,osqp,ext_builtin,???,,14
+fast,rust,osqp,ext_builtin,csc_submatrix_byrows,polishing,14
+fast,rust,osqp,ext_builtin,OSQPVectorf_dot_prod_signed,iterations,14
+fast,rust,osqp,ext_builtin,csc_Atxpy,iterations,14
+fast,rust,Python,python3.11,PyUnicode_FromFormatV,,14
+fast,rust,Python,python3.11,PyContextVar_Get,,13
+fast,rust,NumPy,_multiarray_umath,array_dealloc,,13
+fast,rust,NumPy,_multiarray_umath,promote_and_get_ufuncimpl,,13
+fast,rust,osqp,ext_builtin,amd_aat,polishing,12
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_main,,12
+fast,rust,Python,python3.11,list_dealloc,,12
+fast,rust,BLAS and LAPACK,libBLAS.dylib,dgemv$NEWLAPACK,,12
+fast,rust,SciPy,_matfuncs_expm,pade_UV_calc_d,,12
+fast,rust,osqp,ext_builtin,OSQPVectorf_project_polar_reccone,iterations,11
+fast,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,new matrix,11
+fast,rust,memory: malloc,libsystem_malloc.dylib,<deduplicated_symbol>,,11
+fast,rust,NumPy,_multiarray_umath,PyArray_AssignArray,,11
+fast,rust,NumPy,_multiarray_umath,discover_dtype_from_pyobject,,11
+fast,rust,NumPy,_multiarray_umath,array_subscript,,11
+fast,rust,NumPy,_multiarray_umath,resolve_descriptors,,11
+fast,rust,Python,python3.11,slice_dealloc,,11
+fast,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,iterations,10
+fast,rust,Python,python3.11,_PyFrame_Clear,,10
+fast,rust,NumPy,_multiarray_umath,PyArray_SetBaseObject,,10
+fast,rust,Python,python3.11,PySlice_AdjustIndices,,10
+fast,rust,other,libsystem_c.dylib,__vfprintf,,10
+fast,rust,osqp,ext_builtin,OSQPVectorf_ew_sqrt,new matrix,9
+fast,rust,memory: malloc,libsystem_malloc.dylib,_free,,9
+fast,rust,NumPy,_multiarray_umath,PyArray_MultiplyList,,9
+fast,rust,Python,python3.11,DYLD-STUB$$bzero,,9
+fast,rust,Python,python3.11,PyTuple_New,,9
+fast,rust,NumPy,_multiarray_umath,convert_ufunc_arguments,,9
+fast,rust,NumPy,_multiarray_umath,npy_find_array_wrap,,9
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,__bzero,,9
+fast,rust,SciPy,_matfuncs_expm,swap_cf_d,,9
+fast,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,iterations,8
+fast,rust,osqp,ext_builtin,OSQPVectorf_norm_1,new matrix,8
+fast,rust,NumPy,_multiarray_umath,PyArray_CheckCastSafety,,8
+fast,rust,NumPy,_multiarray_umath,raw_array_is_aligned,,8
+fast,rust,Python,python3.11,PyDict_GetItemWithError,,8
+fast,rust,NumPy,_multiarray_umath,legacy_same_dtype_resolve_descriptors,,8
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memcmp,,8
+fast,rust,NumPy,_multiarray_umath,unpack_indices,,8
+fast,rust,Python,python3.11,enum_next,,8
+fast,rust,osqp,ext_builtin,amd_postorder,polishing,7
+fast,rust,osqp,ext_builtin,amd_post_tree,polishing,7
+fast,rust,osqp,ext_builtin,amd_valid,polishing,7
+fast,rust,osqp,ext_builtin,OSQPVectorf_minus,iterations,7
+fast,rust,osqp,ext_builtin,OSQPVectorf_set_scalar_if_lt,new matrix,7
+fast,rust,Python,python3.11,PyLong_FromLong,,7
+fast,rust,Python,python3.11,hamt_find,,7
+fast,rust,Python,python3.11,_PyArg_ParseTuple_SizeT,,7
+fast,rust,NumPy,_multiarray_umath,PyUFunc_CheckOverride,,7
+fast,rust,NumPy,_multiarray_umath,PyUFuncOverride_GetNonDefaultArrayUfunc,,7
+fast,rust,SciPy,_matfuncs_expm,pick_pade_structure_d,,7
+fast,rust,osqp,ext_builtin,solve_linsys_qdldl,polishing,6
+fast,rust,osqp,ext_builtin,update_KKT_A,new matrix,6
+fast,rust,NumPy,_multiarray_umath,handle_scalar,,6
+fast,rust,NumPy,_multiarray_umath,init_cast_info,,6
+fast,rust,NumPy,_multiarray_umath,PyArray_GetCastingImpl,,6
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyType_IsSubtype,,6
+fast,rust,other,<unknown binary>,???,,6
+fast,rust,Python,python3.11,PyObject_Free,,6
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyCapsule_GetPointer,,6
+fast,rust,NumPy,_multiarray_umath,npy_free_cache_dim,,6
+fast,rust,math,libsystem_m.dylib,???,,6
+fast,rust,osqp,ext_builtin,csc_Axpy_sym_triu,polishing,5
+fast,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,polishing,5
+fast,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,new step size,5
+fast,rust,osqp,ext_builtin,OSQPVectorf_ew_max_vec,new matrix,5
+fast,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,new matrix,5
+fast,rust,NumPy,_multiarray_umath,PyArray_FromAny,,5
+fast,rust,NumPy,_multiarray_umath,PyArray_DiscoverDTypeAndShape_Recursive,,5
+fast,rust,NumPy,_multiarray_umath,PyArray_NewLikeArrayWithShape,,5
+fast,rust,NumPy,_multiarray_umath,PyDataMem_UserNEW,,5
+fast,rust,NumPy,_multiarray_umath,npyiter_find_buffering_setup,,5
+fast,rust,Python,python3.11,dict_merge,,5
+fast,rust,NumPy,_multiarray_umath,PyArray_ExtractDTypeAndDescriptor,,5
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyMem_RawFree,,5
+fast,rust,NumPy,_multiarray_umath,PyArray_Pack,,5
+fast,rust,NumPy,_multiarray_umath,PyArray_CastDescrToDType,,5
+fast,rust,NumPy,_multiarray_umath,npyiter_goto_iterindex,,5
+fast,rust,other,libsystem_pthread.dylib,___chkstk_darwin,,5
+fast,rust,NumPy,_multiarray_umath,_array_fill_strides,,5
+fast,rust,NumPy,_multiarray_umath,simple_legacy_resolve_descriptors,,5
+fast,rust,NumPy,_multiarray_umath,DOUBLE_multiply,,5
+fast,rust,math,libsystem_m.dylib,pow,,5
+fast,rust,NumPy,_multiarray_umath,array_assign_subscript,,5
+fast,rust,NumPy,_multiarray_umath,mapiter_trivial_set,,5
+fast,rust,SciPy,_cythonized_array_utils,__pyx_fuse_9__pyx_pw_5scipy_6linalg_23_cythonized_array_utils_49bandwidth_c,,5
+fast,rust,Python,python3.11,member_get,,5
+fast,rust,Python,python3.11,PyTuple_Pack,,5
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_outlined,,5
+fast,rust,Python,python3.11,dict_dealloc,,5
+fast,rust,Python,python3.11,tupleiter_next,,5
+fast,rust,Python,python3.11,tuplecontains,,5
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_tiny,polishing,4
+fast,rust,osqp,ext_builtin,OSQPVectorf_dot_prod,iterations,4
+fast,rust,system calls,libsystem_kernel.dylib,__sigaction,iterations,4
+fast,rust,osqp,ext_builtin,csc_scale,new matrix,4
+fast,rust,NumPy,_multiarray_umath,PyArray_DiscoverDTypeAndShape,,4
+fast,rust,NumPy,_multiarray_umath,PyArray_DescrFromType,,4
+fast,rust,NumPy,_multiarray_umath,npy_fastrepeat,,4
+fast,rust,NumPy,_multiarray_umath,PyArrayIdentityHash_GetItem,,4
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strchr,,4
+fast,rust,NumPy,_multiarray_umath,_npy_parse_arguments,,4
+fast,rust,NumPy,_multiarray_umath,arr_interp,,4
+fast,rust,NumPy,_multiarray_umath,python_builtins_are_known_scalar_types,,4
+fast,rust,other,libsystem_c.dylib,_isort,,4
+fast,rust,NumPy,_multiarray_umath,broadcast_strides,,4
+fast,rust,NumPy,_multiarray_umath,DOUBLE_maximum,,4
+fast,rust,NumPy,_multiarray_umath,_extract_pyvals,,4
+fast,rust,Python,python3.11,object_vacall,,4
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_CallFunctionObjArgs,,4
+fast,rust,NumPy,_multiarray_umath,DOUBLE_subtract,,4
+fast,rust,NumPy,_multiarray_umath,ensure_native_byteorder,,4
+fast,rust,NumPy,_multiarray_umath,can_elide_temp,,4
+fast,rust,NumPy,_multiarray_umath,should_use_min_scalar,,4
+fast,rust,NumPy,_multiarray_umath,convert_to_double,,4
+fast,rust,Python,python3.11,PyNumber_Add,,4
+fast,rust,Python,python3.11,list_extend,,4
+fast,rust,Python,python3.11,PyDict_SetItem,,4
+fast,rust,NumPy,_multiarray_umath,PyArray_PrepareTwoRawArrayIter,,4
+fast,rust,Python,python3.11,PySlice_Unpack,,4
+fast,rust,plant in Rust,pilot_core.abi3.so,_RNvMNtCsiDU3GiYpjCP_10pilot_core5trackNtB2_7RefLine7project,,4
+fast,rust,Python,python3.11,property_descr_get,,4
+fast,rust,Python,python3.11,long_richcompare,,4
+fast,rust,Python,python3.11,builtin_any,,4
+fast,rust,osqp,ext_builtin,polish,polishing,3
+fast,rust,memory: malloc,libsystem_malloc.dylib,<deduplicated_symbol>,polishing,3
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,polishing,3
+fast,rust,osqp,ext_builtin,OSQPVectorf_copy,polishing,3
+fast,rust,osqp,ext_builtin,OSQPVectorf_to_raw,polishing,3
+fast,rust,osqp,ext_builtin,csc_Axpy_sym_triu,iterations,3
+fast,rust,osqp,ext_builtin,OSQPVectorf_to_raw,iterations,3
+fast,rust,NumPy,_multiarray_umath,PyArray_FromAny_int,,3
+fast,rust,NumPy,_multiarray_umath,PyArray_CheckFromAny_int,,3
+fast,rust,NumPy,_multiarray_umath,PyArray_Scalar,,3
+fast,rust,NumPy,_multiarray_umath,NpyIter_Reset,,3
+fast,rust,Python,python3.11,PyNumber_Multiply,,3
+fast,rust,Python,python3.11,PyTraceMalloc_Track,,3
+fast,rust,NumPy,_multiarray_umath,PyArray_PromoteDTypeSequence,,3
+fast,rust,Python,python3.11,getset_get,,3
+fast,rust,memory: malloc,libsystem_malloc.dylib,_malloc_zone_malloc,,3
+fast,rust,NumPy,_multiarray_umath,npyiter_new_temp_array,,3
+fast,rust,NumPy,_multiarray_umath,get_wrapped_legacy_ufunc_loop,,3
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyTraceMalloc_Track,,3
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyContextVar_Get,,3
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strlen,,3
+fast,rust,Python,python3.11,type_getattro,,3
+fast,rust,NumPy,_multiarray_umath,replace_with_wrapped_result_and_return,,3
+fast,rust,NumPy,_multiarray_umath,gentype_alloc,,3
+fast,rust,Python,python3.11,binary_op,,3
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset_pattern16,,3
+fast,rust,NumPy,_multiarray_umath,npyiter_replace_axisdata,,3
+fast,rust,NumPy,_multiarray_umath,try_binary_elide,,3
+fast,rust,NumPy,_multiarray_umath,npy_alloc_cache_dim,,3
+fast,rust,NumPy,_multiarray_umath,npy_apply_wrap,,3
+fast,rust,NumPy,_multiarray_umath,is_anyscalar_exact,,3
+fast,rust,NumPy,_multiarray_umath,double_multiply,,3
+fast,rust,NumPy,_multiarray_umath,PyArray_GetPriority,,3
+fast,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dgemm$NEWLAPACK,,3
+fast,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dger$NEWLAPACK,,3
+fast,rust,BLAS and LAPACK,libBLAS.dylib,cblas_idamax$NEWLAPACK,,3
+fast,rust,NumPy,_multiarray_umath,_aligned_strided_to_contig_size8,,3
+fast,rust,Python,python3.11,PyLong_AsLong,,3
+fast,rust,Python,python3.11,list_subscript,,3
+fast,rust,math,libsystem_m.dylib,atan,,3
+fast,rust,Python,python3.11,_PyObject_MakeTpCall,,3
+fast,rust,Python,_cyutility,__pyx_tp_new_memoryview,,3
+fast,rust,NumPy,_multiarray_umath,array_shape_get,,3
+fast,rust,Python,python3.11,dictresize,,3
+fast,rust,Python,python3.11,float_dealloc,,3
+fast,rust,other,libsystem_c.dylib,__sfvwrite,,3
+fast,rust,NumPy,_multiarray_umath,default_free,,3
+fast,rust,Python,python3.11,enum_dealloc,,3
+fast,rust,Python,python3.11,method_dealloc,,3
+fast,rust,osqp,ext_builtin,csc_pinv,polishing,2
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_freelist_outlined,polishing,2
+fast,rust,osqp,ext_builtin,OSQPVectorf_dot_prod,polishing,2
+fast,rust,osqp,ext_builtin,OSQPVectorf_project_polar_reccone,polishing,2
+fast,rust,osqp,ext_builtin,OSQPVectorf_from_raw,polishing,2
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,new matrix,2
+fast,rust,osqp,ext_builtin,OSQPVectorf_set_scalar,new matrix,2
+fast,rust,osqp,ext_builtin,csc_update_values,new matrix,2
+fast,rust,osqp,ext_builtin,OSQPVectorf_ew_bounds_type,new vectors,2
+fast,rust,osqp,ext_builtin,OSQPVectorf_all_leq,new vectors,2
+fast,rust,osqp,ext_builtin,OSQPVectorf_from_raw,new vectors,2
+fast,rust,NumPy,_multiarray_umath,array_array,,2
+fast,rust,NumPy,_multiarray_umath,_array_fromobject_generic,,2
+fast,rust,Python,python3.11,cfunction_call,,2
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_small_freelist,,2
+fast,rust,NumPy,_multiarray_umath,"promote_and_get_info_and_ufuncimpl(_tagPyUFuncObject*, tagPyArrayObject* const*, PyArray_DTypeMeta**, PyArray_DTypeMeta**, unsigned char)",,2
+fast,rust,Python,python3.11,unicode_hash,,2
+fast,rust,NumPy,_multiarray_umath,PyArray_Nonzero,,2
+fast,rust,NumPy,_multiarray_umath,PyArray_GetDTypeTransferFunction,,2
+fast,rust,other,libsystem_c.dylib,qsort,,2
+fast,rust,NumPy,_multiarray_umath,_aligned_contig_to_strided_size8,,2
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$bzero,,2
+fast,rust,NumPy,_multiarray_umath,binary_search_with_guess,,2
+fast,rust,other,libsystem_pthread.dylib,pthread_mutex_lock,,2
+fast,rust,Python,python3.11,type_call,,2
+fast,rust,Python,python3.11,list_iter,,2
+fast,rust,Python,python3.11,listiter_next,,2
+fast,rust,NumPy,_multiarray_umath,PyArray_SafeCast,,2
+fast,rust,NumPy,_multiarray_umath,PyArray_AssignRawScalar,,2
+fast,rust,Python,python3.11,tupleiter_dealloc,,2
+fast,rust,Python,python3.11,PyObject_GC_Del,,2
+fast,rust,NumPy,_multiarray_umath,DOUBLE_remainder,,2
+fast,rust,memory: malloc,libsystem_malloc.dylib,malloc,,2
+fast,rust,NumPy,_multiarray_umath,NPY_traverse_info_xfree,,2
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strncpy,,2
+fast,rust,NumPy,_multiarray_umath,get_implementing_args_and_methods,,2
+fast,rust,NumPy,_multiarray_umath,get_array_function,,2
+fast,rust,NumPy,_multiarray_umath,PyArray_IntpFromIndexSequence,,2
+fast,rust,NumPy,_multiarray_umath,PyDataMem_UserFREE,,2
+fast,rust,NumPy,_multiarray_umath,ufunc_generic_vectorcall,,2
+fast,rust,NumPy,_multiarray_umath,_typenum_fromtypeobj,,2
+fast,rust,NumPy,_multiarray_umath,_get_fixed_signature,,2
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$memcpy,,2
+fast,rust,NumPy,_multiarray_umath,NpyIter_Deallocate,,2
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$memmove,,2
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$fetestexcept,,2
+fast,rust,NumPy,_multiarray_umath,npyiter_copy_to_buffers,,2
+fast,rust,NumPy,_multiarray_umath,npyiter_find_best_axis_ordering,,2
+fast,rust,NumPy,_multiarray_umath,double_subtract,,2
+fast,rust,NumPy,_multiarray_umath,DOUBLE_setitem,,2
+fast,rust,NumPy,_multiarray_umath,DOUBLE_divide,,2
+fast,rust,Python,python3.11,float_div,,2
+fast,rust,NumPy,_multiarray_umath,array_add,,2
+fast,rust,NumPy,_multiarray_umath,double_power,,2
+fast,rust,SciPy,_matfuncs_expm,DYLD-STUB$$pow,,2
+fast,rust,Python,python3.11,PyMem_RawMalloc,,2
+fast,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dtrsm$NEWLAPACK,,2
+fast,rust,BLAS and LAPACK,libBLAS.dylib,APL_dtrsm,,2
+fast,rust,Python,python3.11,DYLD-STUB$$free,,2
+fast,rust,Python,lib,__Pyx_PyComplex_As___pyx_t_double_complex,,2
+fast,rust,Python,lib,__pyx_pw_6pandas_5_libs_3lib_11dicts_to_array,,2
+fast,rust,NumPy,_multiarray_umath,solve_may_share_memory,,2
+fast,rust,NumPy,_multiarray_umath,PyArray_PyIntAsIntp_ErrMsg,,2
+fast,rust,NumPy,_multiarray_umath,mapiter_get,,2
+fast,rust,Python,python3.11,tuplesubscript,,2
+fast,rust,Python,_cyutility,__Pyx_ValidateAndInit_memviewslice,,2
+fast,rust,NumPy,_multiarray_umath,_buffer_get_info,,2
+fast,rust,Python,_cyutility,__Pyx_PyLong_As_int,,2
+fast,rust,Python,_cyutility,__Pyx_BufFmt_ProcessTypeChunk,,2
+fast,rust,Python,_cyutility,__pyx_tp_dealloc_memoryview,,2
+fast,rust,Python,python3.11,PyErr_Fetch,,2
+fast,rust,SciPy,_cythonized_array_utils,__pyx_pw_5scipy_6linalg_23_cythonized_array_utils_5bandwidth_c,,2
+fast,rust,NumPy,_multiarray_umath,is_any_numpy_datetime,,2
+fast,rust,Python,python3.11,_PyType_Lookup,,2
+fast,rust,Python,python3.11,PyObject_CallOneArg,,2
+fast,rust,Python,python3.11,unicode_dealloc,,2
+fast,rust,Python,python3.11,cell_dealloc,,2
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Free,,2
+fast,rust,Python,python3.11,listiter_dealloc,,2
+fast,rust,Python,python3.11,iter_iternext,,2
+fast,rust,other,libsystem_c.dylib,__v2printf,,2
+fast,rust,Python,python3.11,zip_next,,2
+fast,rust,NumPy,_multiarray_umath,DOUBLE_copyswap,,2
+fast,rust,Python,python3.11,float_richcompare,,2
+fast,rust,Python,python3.11,PyDict_New,,2
+fast,rust,Python,python3.11,cfunction_vectorcall_FASTCALL_KEYWORDS,,1
+fast,rust,osqp,ext_builtin,???,polishing,1
+fast,rust,osqp,ext_builtin,SuiteSparse_free,polishing,1
+fast,rust,memory: malloc,libsystem_malloc.dylib,_malloc_zone_malloc,polishing,1
+fast,rust,osqp,ext_builtin,OSQPVectorf_plus,polishing,1
+fast,rust,osqp,ext_builtin,OSQPVectorf_scaled_norm_inf,polishing,1
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_main,polishing,1
+fast,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,polishing,1
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_from_freelist_chunk,polishing,1
+fast,rust,osqp,ext_builtin,OSQPVectori_to_raw,polishing,1
+fast,rust,osqp,ext_builtin,DYLD-STUB$$PyMem_RawFree,polishing,1
+fast,rust,memory: malloc,libsystem_malloc.dylib,_free,polishing,1
+fast,rust,osqp,ext_builtin,OSQPVectorf_set_scalar_conditional,new step size,1
+fast,rust,osqp,ext_builtin,update_info,iterations,1
+fast,rust,osqp,ext_builtin,OSQPVectorf_copy,iterations,1
+fast,rust,osqp,ext_builtin,is_dual_infeasible,iterations,1
+fast,rust,osqp,ext_builtin,c_strcpy,iterations,1
+fast,rust,system calls,libsystem_kernel.dylib,mach_timebase_info,iterations,1
+fast,rust,osqp,ext_builtin,solve_linsys_qdldl,,1
+fast,rust,osqp,ext_builtin,update_xz_tilde,,1
+fast,rust,osqp,ext_builtin,DYLD-STUB$$PyEval_SaveThread,,1
+fast,rust,Python,python3.11,PyEval_SaveThread,,1
+fast,rust,Python,python3.11,take_gil,,1
+fast,rust,Python,python3.11,DYLD-STUB$$__error,,1
+fast,rust,osqp,ext_builtin,OSQPVectorf_data,new matrix,1
+fast,rust,osqp,ext_builtin,OSQPMatrix_lmult_diag,new matrix,1
+fast,rust,osqp,ext_builtin,OSQPVectorf_mult_scalar,new matrix,1
+fast,rust,osqp,ext_builtin,update_KKT_P,new matrix,1
+fast,rust,osqp,ext_builtin,OSQPVectorf_set_scalar_conditional,new vectors,1
+fast,rust,osqp,ext_builtin,OSQPVectorf_ew_reciprocal,new vectors,1
+fast,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,new vectors,1
+fast,rust,Python,python3.11,PyUnicode_FromString,,1
+fast,rust,Python,python3.11,PyUnicode_InternFromString,,1
+fast,rust,NumPy,_multiarray_umath,dispatcher_vectorcall,,1
+fast,rust,Python,python3.11,PyObject_Vectorcall,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_FromArray,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_CanCastArrayTo,,1
+fast,rust,Python,python3.11,_PyMem_RawFree,,1
+fast,rust,NumPy,_multiarray_umath,PyUFunc_GenericReduction,,1
+fast,rust,NumPy,_multiarray_umath,_get_bufsize_errmask,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Call,,1
+fast,rust,Python,python3.11,_Py_BuildValue_SizeT,,1
+fast,rust,Python,python3.11,va_build_value,,1
+fast,rust,Python,python3.11,do_mkvalue,,1
+fast,rust,Python,python3.11,PyObject_GetAttrString,,1
+fast,rust,Python,python3.11,convertitem,,1
+fast,rust,Python,python3.11,DYLD-STUB$$memcmp,,1
+fast,rust,NumPy,_multiarray_umath,npyiter_iternext_itflags0_dims2_iters1,,1
+fast,rust,NumPy,_multiarray_umath,array_concatenate,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_ConcatenateArrays,,1
+fast,rust,NumPy,_multiarray_umath,get_byteswap_loop,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_GetStridedCopyFn,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_View,,1
+fast,rust,NumPy,_multiarray_umath,string_converter_helper,,1
+fast,rust,NumPy,_multiarray_umath,PyUFunc_ReduceWrapper,,1
+fast,rust,Python,python3.11,PyMem_Calloc,,1
+fast,rust,NumPy,_multiarray_umath,npyiter_allocate_buffers,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyLong_FromLong,,1
+fast,rust,Python,python3.11,slice_new,,1
+fast,rust,Python,python3.11,long_hash,,1
+fast,rust,Python,python3.11,meth_dealloc,,1
+fast,rust,Python,python3.11,PyObject_RichCompareBool,,1
+fast,rust,Python,python3.11,PyUnicode_RichCompare,,1
+fast,rust,NumPy,_multiarray_umath,_contig_to_contig,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$__memset_chk,,1
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_freelist_outlined,,1
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_find_and_malloc_from_freelist_chunk,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_ResultType,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$__memcpy_chk,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySequence_Check,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_AssignFromCache_Recursive,,1
+fast,rust,Python,python3.11,list_length,,1
+fast,rust,NumPy,_multiarray_umath,raw_array_assign_scalar,,1
+fast,rust,NumPy,_multiarray_umath,npy_update_operand_for_scalar,,1
+fast,rust,Python,python3.11,method_vectorcall_FASTCALL_KEYWORDS,,1
+fast,rust,NumPy,_multiarray_umath,signed_integers_is_known_scalar_types,,1
+fast,rust,Python,python3.11,zip_new,,1
+fast,rust,Python,python3.11,gen_iternext,,1
+fast,rust,math,libsystem_m.dylib,fmod,,1
+fast,rust,NumPy,_multiarray_umath,execute_ufunc_loop,,1
+fast,rust,Python,python3.11,builtin_hasattr,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Vectorcall,,1
+fast,rust,Python,python3.11,PyUnicode_DecodeUTF8Stateful,,1
+fast,rust,Python,python3.11,DYLD-STUB$$strchr,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_IntpConverter,,1
+fast,rust,Python,python3.11,cfunction_vectorcall_NOARGS,,1
+fast,rust,Python,python3.11,PyObject_CallFunctionObjArgs,,1
+fast,rust,NumPy,_multiarray_umath,DOUBLE_matmul,,1
+fast,rust,NumPy,_multiarray_umath,PyUFunc_ValidateCasting,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$memcmp,,1
+fast,rust,Python,python3.11,PyNumber_Subtract,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_TransferNDimToStrided,,1
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_from_freelist_chunk,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$malloc,,1
+fast,rust,NumPy,_multiarray_umath,IsUintAligned,,1
+fast,rust,NumPy,_multiarray_umath,npyiter_coalesce_axes,,1
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_free_freelist,,1
+fast,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_CompareLists,,1
+fast,rust,Python,python3.11,float_sub,,1
+fast,rust,NumPy,_multiarray_umath,array_multiply,,1
+fast,rust,Python,python3.11,DYLD-STUB$$strcmp,,1
+fast,rust,Python,python3.11,PyNumber_Long,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_EquivTypes,,1
+fast,rust,Python,python3.11,PyMem_RawFree,,1
+fast,rust,NumPy,_multiarray_umath,array_true_divide,,1
+fast,rust,NumPy,_multiarray_umath,double_true_divide,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyMem_RawMalloc,,1
+fast,rust,NumPy,_multiarray_umath,can_cast_pyscalar_scalar_to,,1
+fast,rust,memory: malloc,libsystem_malloc.dylib,xzm_malloc_zone_malloc_type_malloc_main,,1
+fast,rust,NumPy,_multiarray_umath,double_add,,1
+fast,rust,Python,python3.11,PyNumber_InPlaceAdd,,1
+fast,rust,Python,python3.11,binary_iop1,,1
+fast,rust,Python,python3.11,_PyNumber_PowerNoMod,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$pow,,1
+fast,rust,SciPy,_matfuncs_expm,pick_pade_structure,,1
+fast,rust,SciPy,_matfuncs_expm,dgemv_,,1
+fast,rust,SciPy,_matfuncs_expm,pade_UV_calc,,1
+fast,rust,BLAS and LAPACK,libLAPACK.dylib,dgetrf$NEWLAPACK,,1
+fast,rust,SciPy,_matfuncs_expm,DYLD-STUB$$daxpy$NEWLAPACK,,1
+fast,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dscal$NEWLAPACK,,1
+fast,rust,SciPy,_matfuncs_expm,DYLD-STUB$$_Py_BuildValue_SizeT,,1
+fast,rust,Python,python3.11,_PyObject_GC_New,,1
+fast,rust,Python,lib,DYLD-STUB$$PySet_Contains,,1
+fast,rust,Python,python3.11,long_to_decimal_string_internal,,1
+fast,rust,Python,python3.11,PyErr_CheckSignals,,1
+fast,rust,Python,python3.11,list_append,,1
+fast,rust,NumPy,_multiarray_umath,arraydescr_new,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_CreateSortedStridePerm,,1
+fast,rust,NumPy,_multiarray_umath,_npy_stride_sort_item_comparator,,1
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,flsl,,1
+fast,rust,NumPy,_multiarray_umath,npy_free_coercion_cache,,1
+fast,rust,NumPy,_multiarray_umath,mapiter_set,,1
+fast,rust,NumPy,_multiarray_umath,npyiter_copy_from_buffers,,1
+fast,rust,other,libsystem_pthread.dylib,pthread_mutex_unlock,,1
+fast,rust,NumPy,_multiarray_umath,arraymapiter_dealloc,,1
+fast,rust,NumPy,_multiarray_umath,NpyIter_GetTransferFlags,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySlice_AdjustIndices,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySlice_Unpack,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyLong_AsLong,,1
+fast,rust,NumPy,_multiarray_umath,NpyIter_GetIterNext,,1
+fast,rust,NumPy,_multiarray_umath,NpyIter_GetInnerStrideArray,,1
+fast,rust,plant in Rust,pilot_core.abi3.so,_RNvMsF_CsiDU3GiYpjCP_10pilot_coreNtB5_11PyLapKernel20___pymethod_advance__,,1
+fast,rust,plant in Rust,pilot_core.abi3.so,_RNvMs1_NtCsiDU3GiYpjCP_10pilot_core8geometryNtB5_9Footprint7corners,,1
+fast,rust,math,libsystem_m.dylib,cos,,1
+fast,rust,plant in Rust,pilot_core.abi3.so,_RNvMs_NtCsiDU3GiYpjCP_10pilot_core5trackNtB4_8Periodic2at,,1
+fast,rust,plant in Rust,pilot_core.abi3.so,_RNvNtCsiDU3GiYpjCP_10pilot_core8dynamics8st_force,,1
+fast,rust,plant in Rust,pilot_core.abi3.so,DYLD-STUB$$PyFloat_AsDouble,,1
+fast,rust,plant in Rust,pilot_core.abi3.so,DYLD-STUB$$PyTuple_SetItem,,1
+fast,rust,NumPy,_multiarray_umath,_buffer_format_string,,1
+fast,rust,Python,_cyutility,DYLD-STUB$$PyObject_GetBuffer,,1
+fast,rust,Python,_cyutility,DYLD-STUB$$PyErr_Restore,,1
+fast,rust,other,libsystem_pthread.dylib,pthread_cond_signal,,1
+fast,rust,SciPy,_cythonized_array_utils,__pyx_ff_match_signatures_single,,1
+fast,rust,SciPy,_cythonized_array_utils,__Pyx_ImportNumPyArrayTypeIfAvailable,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_DescrConverter,,1
+fast,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strncmp$VARIANT$Base,,1
+fast,rust,Python,python3.11,PyNumber_Float,,1
+fast,rust,Python,python3.11,PySequence_Fast,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyDict_GetItemWithError,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_FromStructInterface,,1
+fast,rust,memory: malloc,libsystem_malloc.dylib,calloc,,1
+fast,rust,NumPy,_multiarray_umath,npy_unlink_coercion_cache,,1
+fast,rust,NumPy,_multiarray_umath,array_empty,,1
+fast,rust,NumPy,_multiarray_umath,array_arange,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_ArangeObj,,1
+fast,rust,Python,python3.11,long_true_divide,,1
+fast,rust,Python,python3.11,PyErr_Occurred,,1
+fast,rust,NumPy,_multiarray_umath,_convert_from_any,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_IntTupleFromIntp,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyTuple_New,,1
+fast,rust,NumPy,_multiarray_umath,array_size_get,,1
+fast,rust,osqp,ext_builtin,DYLD-STUB$$PyDict_Next,,1
+fast,rust,Python,python3.11,module_getattro,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$free,,1
+fast,rust,NumPy,_multiarray_umath,gentype_dealloc,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyTraceMalloc_Untrack,,1
+fast,rust,Python,python3.11,subtype_dealloc,,1
+fast,rust,Python,python3.11,func_dealloc,,1
+fast,rust,other,libsystem_c.dylib,_qsort,,1
+fast,rust,NumPy,_multiarray_umath,PyArray_CopyConverter,,1
+fast,rust,NumPy,_multiarray_umath,array_item,,1
+fast,rust,other,libsystem_c.dylib,_vsnprintf,,1
+fast,rust,other,libsystem_c.dylib,localeconv_l,,1
+fast,rust,Python,python3.11,PyObject_GetIter,,1
+fast,rust,Python,python3.11,tuple_iter,,1
+fast,rust,Python,python3.11,range_vectorcall,,1
+fast,rust,Python,python3.11,dictiter_iternextkey,,1
+fast,rust,NumPy,_multiarray_umath,_buffer_info_free,,1
+fast,rust,Python,python3.11,PyObject_GenericSetAttr,,1
+fast,rust,osqp,ext_builtin,OSQPVectorf_ew_sqrt,setup,1
+fast,rust,NumPy,_multiarray_umath,DOUBLE_negative,,1
+fast,rust,NumPy,_multiarray_umath,can_elide_temp_unary,,1
+fast,rust,NumPy,_multiarray_umath,double_negative,,1
+fast,rust,Python,python3.11,long_neg,,1
+fast,rust,NumPy,_multiarray_umath,scalar_value,,1
+fast,rust,Python,python3.11,PyObject_LengthHint,,1
+fast,rust,osqp,ext_builtin,DYLD-STUB$$PyFloat_FromDouble,,1
+fast,rust,Python,python3.11,check_class,,1
+fast,rust,memory: malloc,libsystem_malloc.dylib,_xzm_chunk_list_slot_push,,1
+fast,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Init,,1
+fast,rust,Python,python3.11,object_richcompare,,1
+fast,rust,Python,python3.11,object_get_class,,1
+fast,rust,Python,python3.11,PyDict_Contains,,1
+fast,rust,NumPy,_multiarray_umath,bool_arrtype_nonzero,,1
+fast,rust,Python,python3.11,PyMethod_New,,1
+fast,rust,Python,python3.11,dict_get,,1
+fast,rust,Python,python3.11,DYLD-STUB$$memcpy,,1
+fast,rust,Python,python3.11,_PyObject_Calloc,,1
+fast,rust,NumPy,_multiarray_umath,LONG_remainder,,1
+fast,rust,NumPy,_multiarray_umath,array_all,,1
+fast_rl,rust,osqp,ext_builtin,QDLDL_solve,iterations,2163
+fast_rl,rust,Python,python3.11,_PyEval_EvalFrameDefault,,602
+fast_rl,rust,osqp,ext_builtin,solve_linsys_qdldl,iterations,165
+fast_rl,rust,osqp,ext_builtin,QDLDL_solve,polishing,126
+fast_rl,rust,osqp,ext_builtin,QDLDL_factor,new matrix,111
+fast_rl,rust,BLAS and LAPACK,libBLAS.dylib,???,,110
+fast_rl,rust,osqp,ext_builtin,amd_2,polishing,90
+fast_rl,rust,osqp,ext_builtin,QDLDL_factor,polishing,90
+fast_rl,rust,osqp,ext_builtin,csc_col_norm_inf,new matrix,75
+fast_rl,rust,osqp,ext_builtin,QDLDL_factor,new step size,63
+fast_rl,rust,osqp,ext_builtin,csc_lmult_diag,new matrix,60
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,,59
+fast_rl,rust,osqp,ext_builtin,csc_row_norm_inf,new matrix,57
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memmove,,56
+fast_rl,rust,math,libsystem_m.dylib,fetestexcept,,55
+fast_rl,rust,Python,python3.11,PyObject_GenericGetAttr,,54
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,iterations,47
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_add_scaled,iterations,44
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_bound_vec,iterations,41
+fast_rl,rust,Python,python3.11,tupledealloc,,39
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_add_scaled3,iterations,37
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_NewFromDescr_int,,37
+fast_rl,rust,Python,python3.11,_PyObject_Free,,37
+fast_rl,rust,osqp,ext_builtin,csc_rmult_diag,new matrix,36
+fast_rl,rust,Python,python3.11,_PyObject_Malloc,,36
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_UpdateFlags,,32
+fast_rl,rust,NumPy,_multiarray_umath,NpyIter_AdvancedNew,,31
+fast_rl,rust,osqp,ext_builtin,QDLDL_etree,polishing,30
+fast_rl,rust,Python,python3.11,_PyFunction_Vectorcall,,28
+fast_rl,rust,Python,python3.11,PyType_GenericAlloc,,28
+fast_rl,rust,NumPy,_multiarray_umath,ufunc_generic_fastcall,,28
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strcmp$VARIANT$Base,,26
+fast_rl,rust,NumPy,_multiarray_umath,prepare_index_noarray,,25
+fast_rl,rust,osqp,ext_builtin,csc_Axpy,polishing,24
+fast_rl,rust,osqp,ext_builtin,csc_Axpy,iterations,23
+fast_rl,rust,NumPy,_multiarray_umath,array_dealloc,,23
+fast_rl,rust,Python,python3.11,PyUnicode_FromFormatV,,22
+fast_rl,rust,NumPy,_multiarray_umath,PyUFunc_GenericFunctionInternal,,22
+fast_rl,rust,NumPy,_multiarray_umath,PyUFunc_DefaultLegacyInnerLoopSelector,,21
+fast_rl,rust,NumPy,_multiarray_umath,convert_ufunc_arguments,,20
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_scaled_norm_inf,iterations,19
+fast_rl,rust,Python,python3.11,PyType_IsSubtype,,19
+fast_rl,rust,NumPy,_multiarray_umath,binary_search_with_guess,,18
+fast_rl,rust,osqp,ext_builtin,csc_Atxpy,polishing,17
+fast_rl,rust,osqp,ext_builtin,csc_Atxpy,iterations,17
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_set_scalar_if_gt,new matrix,17
+fast_rl,rust,Python,python3.11,_PyFrame_Clear,,17
+fast_rl,rust,Python,python3.11,tuplecontains,,17
+fast_rl,rust,SciPy,_matfuncs_expm,pick_pade_structure_d,,17
+fast_rl,rust,SciPy,_matfuncs_expm,pade_UV_calc_d,,17
+fast_rl,rust,NumPy,_multiarray_umath,_npy_parse_arguments,,16
+fast_rl,rust,NumPy,_multiarray_umath,raw_array_assign_array,,15
+fast_rl,rust,NumPy,_multiarray_umath,get_view_from_index,,15
+fast_rl,rust,BLAS and LAPACK,libLAPACK.dylib,???,,15
+fast_rl,rust,osqp,ext_builtin,???,,14
+fast_rl,rust,osqp,ext_builtin,amd_1,polishing,14
+fast_rl,rust,osqp,ext_builtin,form_KKT,polishing,14
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,iterations,14
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_main,,14
+fast_rl,rust,NumPy,_multiarray_umath,PyUFunc_GeneralizedFunctionInternal,,14
+fast_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvMs2_NtCsiDU3GiYpjCP_10pilot_core8geometryNtB5_8Geometry5check,,14
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_DiscoverDTypeAndShape_Recursive,,13
+fast_rl,rust,NumPy,_multiarray_umath,discover_dtype_from_pyobject,,13
+fast_rl,rust,NumPy,_multiarray_umath,resolve_descriptors,,13
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_tiny,,13
+fast_rl,rust,Python,python3.11,slot_tp_getattr_hook,,13
+fast_rl,rust,osqp,ext_builtin,csc_symperm,polishing,12
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_set_scalar_if_lt,new matrix,12
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_reciprocal,new matrix,11
+fast_rl,rust,NumPy,_multiarray_umath,array_subscript,,11
+fast_rl,rust,Python,python3.11,PySlice_Unpack,,11
+fast_rl,rust,Python,python3.11,hamt_find,,11
+fast_rl,rust,BLAS and LAPACK,libBLAS.dylib,dgemv$NEWLAPACK,,11
+fast_rl,rust,osqp,ext_builtin,amd_aat,polishing,10
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_dot_prod_signed,iterations,10
+fast_rl,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,iterations,10
+fast_rl,rust,Python,python3.11,PyCapsule_GetPointer,,10
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_AssignArray,,10
+fast_rl,rust,NumPy,_multiarray_umath,PyDataMem_UserFREE,,10
+fast_rl,rust,Python,python3.11,getset_get,,10
+fast_rl,rust,other,libsystem_c.dylib,__vfprintf,,10
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,new matrix,9
+fast_rl,rust,NumPy,_multiarray_umath,promote_and_get_ufuncimpl,,9
+fast_rl,rust,Python,python3.11,dict_dealloc,,9
+fast_rl,rust,NumPy,_multiarray_umath,PyUFunc_CheckOverride,,9
+fast_rl,rust,Python,python3.11,object_vacall,,9
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_MultiplyList,,9
+fast_rl,rust,osqp,ext_builtin,csc_submatrix_byrows,polishing,8
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_minus,iterations,8
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_sqrt,new matrix,8
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,<deduplicated_symbol>,,8
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,__bzero,,8
+fast_rl,rust,NumPy,_multiarray_umath,IsAligned,,8
+fast_rl,rust,Python,python3.11,PyDict_Contains,,8
+fast_rl,rust,NumPy,_multiarray_umath,array_assign_subscript,,8
+fast_rl,rust,osqp,ext_builtin,amd_post_tree,polishing,7
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,new matrix,7
+fast_rl,rust,other,<unknown binary>,???,,7
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_GetDTypeTransferFunction,,7
+fast_rl,rust,NumPy,_multiarray_umath,init_cast_info,,7
+fast_rl,rust,Python,python3.11,method_get,,7
+fast_rl,rust,Python,python3.11,DYLD-STUB$$bzero,,7
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_CastDescrToDType,,7
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memcmp,,7
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_free,,7
+fast_rl,rust,NumPy,_multiarray_umath,npyiter_goto_iterindex,,7
+fast_rl,rust,NumPy,_multiarray_umath,npy_find_array_wrap,,7
+fast_rl,rust,NumPy,_multiarray_umath,unpack_indices,,7
+fast_rl,rust,osqp,ext_builtin,amd_valid,polishing,6
+fast_rl,rust,osqp,ext_builtin,csc_Axpy_sym_triu,polishing,6
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_project_polar_reccone,iterations,6
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_plus,iterations,6
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_NewFromDescr,,6
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyCapsule_GetPointer,,6
+fast_rl,rust,other,libsystem_pthread.dylib,pthread_mutex_lock,,6
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_CheckCastSafety,,6
+fast_rl,rust,Python,python3.11,PyDict_GetItemWithError,,6
+fast_rl,rust,Python,python3.11,list_dealloc,,6
+fast_rl,rust,NumPy,_multiarray_umath,get_array_function,,6
+fast_rl,rust,torch,libtorch_cpu.dylib,Sleef_tanhf4_u10,,6
+fast_rl,rust,other,libdyld.dylib,_tlv_get_addr,,6
+fast_rl,rust,Python,python3.11,object_recursive_isinstance,,6
+fast_rl,rust,SciPy,_matfuncs_expm,swap_cf_d,,6
+fast_rl,rust,NumPy,_multiarray_umath,mapiter_trivial_set,,6
+fast_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvMNtCsiDU3GiYpjCP_10pilot_core5trackNtB2_7RefLine7project,,6
+fast_rl,rust,Python,python3.11,cfunction_vectorcall_FASTCALL_KEYWORDS,,5
+fast_rl,rust,osqp,ext_builtin,solve_linsys_qdldl,polishing,5
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,polishing,5
+fast_rl,rust,osqp,ext_builtin,csc_Axpy_sym_triu,iterations,5
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_FromAny_int,,5
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_DiscoverDTypeAndShape,,5
+fast_rl,rust,NumPy,_multiarray_umath,arr_interp,,5
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_SetBaseObject,,5
+fast_rl,rust,Python,python3.11,PyDict_SetItem,,5
+fast_rl,rust,NumPy,_multiarray_umath,_contig_to_contig,,5
+fast_rl,rust,NumPy,_multiarray_umath,legacy_same_dtype_resolve_descriptors,,5
+fast_rl,rust,NumPy,_multiarray_umath,default_malloc,,5
+fast_rl,rust,NumPy,_multiarray_umath,DOUBLE_setitem,,5
+fast_rl,rust,Python,python3.11,cell_dealloc,,5
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Vectorcall,,5
+fast_rl,rust,math,libsystem_m.dylib,fmod,,5
+fast_rl,rust,NumPy,_multiarray_umath,npyiter_find_buffering_setup,,5
+fast_rl,rust,NumPy,_multiarray_umath,get_wrapped_legacy_ufunc_loop,,5
+fast_rl,rust,Python,python3.11,_PyArg_ParseTuple_SizeT,,5
+fast_rl,rust,Python,python3.11,type_getattro,,5
+fast_rl,rust,NumPy,_multiarray_umath,_array_fill_strides,,5
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset_pattern16,,5
+fast_rl,rust,Python,python3.11,PyObject_Free,,5
+fast_rl,rust,Python,python3.11,PyLong_AsLong,,5
+fast_rl,rust,BLAS and LAPACK,libBLAS.dylib,dgemm$NEWLAPACK,,5
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_FailUnlessWriteable,,5
+fast_rl,rust,Python,python3.11,member_get,,5
+fast_rl,rust,Python,python3.11,enum_next,,5
+fast_rl,rust,Python,python3.11,slice_dealloc,,5
+fast_rl,rust,osqp,ext_builtin,???,polishing,4
+fast_rl,rust,osqp,ext_builtin,amd_postorder,polishing,4
+fast_rl,rust,system calls,libsystem_kernel.dylib,__sigaction,iterations,4
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_max_vec,new matrix,4
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_FromAny,,4
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_ConcatenateInto,,4
+fast_rl,rust,NumPy,_multiarray_umath,PyUFunc_GenericReduction,,4
+fast_rl,rust,NumPy,_multiarray_umath,NpyIter_Deallocate,,4
+fast_rl,rust,Python,python3.11,dict_merge,,4
+fast_rl,rust,other,libsystem_c.dylib,_qsort,,4
+fast_rl,rust,NumPy,_multiarray_umath,npy_update_operand_for_scalar,,4
+fast_rl,rust,NumPy,_multiarray_umath,npy_free_cache_dim,,4
+fast_rl,rust,Python,python3.11,type_call,,4
+fast_rl,rust,Python,python3.11,_PyObject_Realloc,,4
+fast_rl,rust,NumPy,_multiarray_umath,array_array,,4
+fast_rl,rust,NumPy,_multiarray_umath,_array_fromobject_generic,,4
+fast_rl,rust,Python,python3.11,PyTuple_New,,4
+fast_rl,rust,NumPy,_multiarray_umath,DOUBLE_maximum,,4
+fast_rl,rust,Python,python3.11,_PyObject_LookupAttr,,4
+fast_rl,rust,NumPy,_multiarray_umath,should_use_min_scalar,,4
+fast_rl,rust,NumPy,_multiarray_umath,PyUFuncOverride_GetNonDefaultArrayUfunc,,4
+fast_rl,rust,NumPy,_multiarray_umath,is_anyscalar_exact,,4
+fast_rl,rust,NumPy,_multiarray_umath,"promote_and_get_info_and_ufuncimpl(_tagPyUFuncObject*, tagPyArrayObject* const*, PyArray_DTypeMeta**, PyArray_DTypeMeta**, unsigned char)",,4
+fast_rl,rust,NumPy,_multiarray_umath,PyArrayIdentityHash_GetItem,,4
+fast_rl,rust,torch,libtorch_python.dylib,"torch::FunctionSignature::parse(_object*, _object*, _object*, _object**, std::vector<_object*>&, bool)",,4
+fast_rl,rust,torch,libtorch_python.dylib,"torch::FunctionParameter::_check(_object*, std::vector<_object*>&, int, pybind11::object*)",,4
+fast_rl,rust,Python,python3.11,sm_descr_get,,4
+fast_rl,rust,Python,python3.11,module_getattro,,4
+fast_rl,rust,Python,python3.11,_PyDict_GetItem_KnownHash,,4
+fast_rl,rust,Python,python3.11,super_init_impl,,4
+fast_rl,rust,Python,python3.11,dictiter_iternextitem,,4
+fast_rl,rust,NumPy,_multiarray_umath,npyiter_new_temp_array,,4
+fast_rl,rust,NumPy,_multiarray_umath,replace_with_wrapped_result_and_return,,4
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$fetestexcept,,4
+fast_rl,rust,Python,python3.11,func_descr_get,,4
+fast_rl,rust,Python,python3.11,PyNumber_Subtract,,4
+fast_rl,rust,NumPy,_multiarray_umath,DOUBLE_subtract,,4
+fast_rl,rust,NumPy,_multiarray_umath,array_result_type,,4
+fast_rl,rust,NumPy,_multiarray_umath,NPY_traverse_info_xfree,,4
+fast_rl,rust,Python,python3.11,listiter_dealloc,,4
+fast_rl,rust,Python,python3.11,tupleiter_dealloc,,4
+fast_rl,rust,Python,python3.11,do_mkvalue,,4
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyContextVar_Get,,4
+fast_rl,rust,NumPy,_multiarray_umath,convert_to_double,,4
+fast_rl,rust,NumPy,_multiarray_umath,DOUBLE_multiply,,4
+fast_rl,rust,NumPy,_multiarray_umath,DOUBLE_add,,4
+fast_rl,rust,SciPy,_cythonized_array_utils,__pyx_fuse_9__pyx_pw_5scipy_6linalg_23_cythonized_array_utils_49bandwidth_c,,4
+fast_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvNtCsiDU3GiYpjCP_10pilot_core8geometry18segments_intersect,,4
+fast_rl,rust,math,libsystem_m.dylib,atan,,4
+fast_rl,rust,Python,python3.11,long_richcompare,,4
+fast_rl,rust,NumPy,_multiarray_umath,LONG_remainder,,4
+fast_rl,rust,osqp,ext_builtin,polish,polishing,3
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_tiny,polishing,3
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_main,polishing,3
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_scaled_norm_inf,polishing,3
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_dot_prod,iterations,3
+fast_rl,rust,NumPy,_multiarray_umath,PyDataMem_UserNEW,,3
+fast_rl,rust,NumPy,_multiarray_umath,dispatcher_vectorcall,,3
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_PrepareTwoRawArrayIter,,3
+fast_rl,rust,other,libsystem_c.dylib,_isort,,3
+fast_rl,rust,NumPy,_multiarray_umath,raw_array_is_aligned,,3
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_chunk_list_pop,,3
+fast_rl,rust,Python,python3.11,_Py_Dealloc,,3
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_NewLikeArrayWithShape,,3
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_SafeCast,,3
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$memcpy,,3
+fast_rl,rust,Python,python3.11,vgetargskeywords,,3
+fast_rl,rust,Python,python3.11,PySlice_AdjustIndices,,3
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$_Py_Dealloc,,3
+fast_rl,rust,NumPy,_multiarray_umath,npy_apply_wrap,,3
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_Scalar,,3
+fast_rl,rust,Python,python3.11,func_dealloc,,3
+fast_rl,rust,Python,python3.11,PyLong_FromLong,,3
+fast_rl,rust,Python,python3.11,listiter_next,,3
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_ResultType,,3
+fast_rl,rust,Python,python3.11,PyContextVar_Get,,3
+fast_rl,rust,NumPy,_multiarray_umath,raw_array_assign_scalar,,3
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_DescrFromType,,3
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_PyIntAsIntp_ErrMsg,,3
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyType_IsSubtype,,3
+fast_rl,rust,Python,python3.11,gen_iternext,,3
+fast_rl,rust,Python,python3.11,PyErr_Format,,3
+fast_rl,rust,NumPy,_multiarray_umath,generic_wrapped_legacy_loop,,3
+fast_rl,rust,NumPy,_multiarray_umath,_extract_pyvals,,3
+fast_rl,rust,NumPy,_multiarray_umath,python_builtins_are_known_scalar_types,,3
+fast_rl,rust,NumPy,_multiarray_umath,get_implementing_args_and_methods,,3
+fast_rl,rust,torch,libc10.dylib,c10::ThreadLocalDebugInfo::get(c10::DebugInfoKind),,3
+fast_rl,rust,other,libsystem_pthread.dylib,pthread_mutex_unlock,,3
+fast_rl,rust,Python,python3.11,subtype_dealloc,,3
+fast_rl,rust,Python,python3.11,PyObject_GenericSetAttr,,3
+fast_rl,rust,torch,libtorch_cpu.dylib,at::TensorIteratorBase::compute_types(at::TensorIteratorConfig const&),,3
+fast_rl,rust,Python,python3.11,PyUnicode_FromString,,3
+fast_rl,rust,Python,python3.11,object_issubclass,,3
+fast_rl,rust,NumPy,_multiarray_umath,_typenum_fromtypeobj,,3
+fast_rl,rust,Python,python3.11,wrap_setattr,,3
+fast_rl,rust,Python,python3.11,_PyObject_GC_New,,3
+fast_rl,rust,NumPy,_multiarray_umath,simple_legacy_resolve_descriptors,,3
+fast_rl,rust,NumPy,_multiarray_umath,ensure_native_byteorder,,3
+fast_rl,rust,Python,python3.11,PyTraceMalloc_Track,,3
+fast_rl,rust,Python,python3.11,DYLD-STUB$$free,,3
+fast_rl,rust,Python,python3.11,PyTraceMalloc_Untrack,,3
+fast_rl,rust,Python,python3.11,PyTuple_Pack,,3
+fast_rl,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dgemm$NEWLAPACK,,3
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_malloc_zone_malloc,,3
+fast_rl,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dscal$NEWLAPACK,,3
+fast_rl,rust,Python,python3.11,wrapperdescr_call,,3
+fast_rl,rust,NumPy,_multiarray_umath,NpyIter_Reset,,3
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_GetStridedCopyFn,,3
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_MapIterCheckIndices,,3
+fast_rl,rust,NumPy,_multiarray_umath,mapiter_set,,3
+fast_rl,rust,Python,_cyutility,__Pyx_BufFmt_ProcessTypeChunk,,3
+fast_rl,rust,math,libsystem_m.dylib,cos,,3
+fast_rl,rust,NumPy,_multiarray_umath,gentype_dealloc,,3
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_plus,polishing,2
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,polishing,2
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_project_polar_reccone,polishing,2
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_minus,polishing,2
+fast_rl,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,polishing,2
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_to_raw,polishing,2
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_round_to_zero,iterations,2
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,new matrix,2
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_norm_1,new matrix,2
+fast_rl,rust,osqp,ext_builtin,update_KKT_A,new matrix,2
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_from_raw,new vectors,2
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_ConcatenateArrays,,2
+fast_rl,rust,NumPy,_multiarray_umath,_aligned_contig_to_strided_size8,,2
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_freelist_outlined,,2
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_FromArray,,2
+fast_rl,rust,other,libsystem_pthread.dylib,pthread_cond_signal,,2
+fast_rl,rust,Python,python3.11,take_gil,,2
+fast_rl,rust,Python,python3.11,DYLD-STUB$$pthread_mutex_lock,,2
+fast_rl,rust,Python,python3.11,PyObject_GetAttrString,,2
+fast_rl,rust,NumPy,_multiarray_umath,npy_clear_floatstatus_barrier,,2
+fast_rl,rust,Python,python3.11,PyObject_RichCompareBool,,2
+fast_rl,rust,system calls,libsystem_kernel.dylib,__error,,2
+fast_rl,rust,other,libsystem_c.dylib,__memset_chk,,2
+fast_rl,rust,NumPy,_multiarray_umath,broadcast_strides,,2
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_PromoteDTypeSequence,,2
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_CanCastArrayTo,,2
+fast_rl,rust,NumPy,_multiarray_umath,PyDataMem_GetHandler,,2
+fast_rl,rust,Python,python3.11,contextvar_tp_hash,,2
+fast_rl,rust,Python,python3.11,PyObject_GC_Del,,2
+fast_rl,rust,NumPy,_multiarray_umath,default_free,,2
+fast_rl,rust,Python,python3.11,zip_next,,2
+fast_rl,rust,Python,python3.11,gen_dealloc,,2
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_PythonPyIntFromInt,,2
+fast_rl,rust,NumPy,_multiarray_umath,DOUBLE_remainder,,2
+fast_rl,rust,NumPy,_multiarray_umath,DOUBLE_minimum,,2
+fast_rl,rust,NumPy,_multiarray_umath,handle_scalar,,2
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_Pack,,2
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::detail::empty_generic(c10::ArrayRef<long long>, c10::Allocator*, c10::DispatchKeySet, c10::ScalarType, std::optional<c10::MemoryFormat>)",,2
+fast_rl,rust,torch,libtorch_cpu.dylib,at::OperandInfo::validate(),,2
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::TensorIteratorBase::serial_for_each(c10::function_ref<void (char**, long long const*, long long, long long)>, at::Range) const",,2
+fast_rl,rust,torch,libtorch_cpu.dylib,c10::impl::OperatorEntry::lookup(c10::DispatchKeySet) const,,2
+fast_rl,rust,torch,libtorch_cpu.dylib,"c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&), &at::(anonymous namespace)::(anonymous namespace)::wrapper_CompositeExplicitAutograd__t(at::Tensor const&)>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&>>, at::Tensor (at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&)",,2
+fast_rl,rust,other,libsystem_pthread.dylib,pthread_mutex_destroy,,2
+fast_rl,rust,torch,libtorch_python.dylib,"pybind11::cpp_function::dispatcher(_object*, _object* const*, unsigned long, _object*)",,2
+fast_rl,rust,torch,libtorch_python.dylib,THPVariable_clear(THPVariable*),,2
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_CanCastTypeTo,,2
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_DTypeOrDescrConverterRequired,,2
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::native::review_reduce_result(at::Tensor const&, int, std::bitset<64ul>, bool)",,2
+fast_rl,rust,torch,libtorch_cpu.dylib,at::TensorIteratorBase::permute_dimensions(c10::ArrayRef<long long>),,2
+fast_rl,rust,Python,python3.11,PyErr_NormalizeException,,2
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::native::DEFAULT::copy_kernel(at::TensorIterator&, bool)::$_0::operator()() const",,2
+fast_rl,rust,Python,python3.11,PyArg_ParseTupleAndKeywords,,2
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strchr,,2
+fast_rl,rust,NumPy,_multiarray_umath,npyiter_replace_axisdata,,2
+fast_rl,rust,Python,python3.11,PyObject_Call,,2
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyLong_AsLong,,2
+fast_rl,rust,Python,python3.11,PyObject_GenericGetDict,,2
+fast_rl,rust,Python,python3.11,wrapper_call,,2
+fast_rl,rust,Python,python3.11,dict_get,,2
+fast_rl,rust,NumPy,_multiarray_umath,array_add,,2
+fast_rl,rust,Python,python3.11,PyNumber_Float,,2
+fast_rl,rust,Python,python3.11,method_dealloc,,2
+fast_rl,rust,Python,python3.11,object_richcompare,,2
+fast_rl,rust,Python,python3.11,object_get_class,,2
+fast_rl,rust,Python,python3.11,DYLD-STUB$$memcpy,,2
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,os_unfair_lock_lock,,2
+fast_rl,rust,Python,python3.11,enumerate_vectorcall,,2
+fast_rl,rust,Python,python3.11,enum_dealloc,,2
+fast_rl,rust,Python,python3.11,list_extend,,2
+fast_rl,rust,Python,python3.11,PyObject_SelfIter,,2
+fast_rl,rust,math,libsystem_m.dylib,pow,,2
+fast_rl,rust,BLAS and LAPACK,libBLAS.dylib,cblas_idamax$NEWLAPACK,,2
+fast_rl,rust,Python,python3.11,list_vectorcall,,2
+fast_rl,rust,system calls,libsystem_kernel.dylib,stat,,2
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,DYLD-STUB$$_platform_strcmp,,2
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyTraceMalloc_Track,,2
+fast_rl,rust,NumPy,_multiarray_umath,NpyIter_GetTransferFlags,,2
+fast_rl,rust,NumPy,_multiarray_umath,legacy_array_method_auxdata_free,,2
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_TransferNDimToStrided,,2
+fast_rl,rust,Python,python3.11,PyObject_Malloc,,2
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$bzero,,2
+fast_rl,rust,NumPy,_multiarray_umath,double_subtract,,2
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyMem_RawFree,,2
+fast_rl,rust,NumPy,_multiarray_umath,_buffer_info_free,,2
+fast_rl,rust,NumPy,_multiarray_umath,solve_may_share_memory,,2
+fast_rl,rust,Python,python3.11,PyErr_Occurred,,2
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_MapIterNew,,2
+fast_rl,rust,Python,python3.11,_PyObject_MakeTpCall,,2
+fast_rl,rust,Python,_csparsetools,__pyx_FusedFunction_call,,2
+fast_rl,rust,Python,_cyutility,__Pyx_ValidateAndInit_memviewslice,,2
+fast_rl,rust,NumPy,_multiarray_umath,_buffer_get_info,,2
+fast_rl,rust,NumPy,_multiarray_umath,_buffer_format_string,,2
+fast_rl,rust,Python,_cyutility,__Pyx_BufFmt_CheckString,,2
+fast_rl,rust,Python,python3.11,PyErr_Fetch,,2
+fast_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvNtCsiDU3GiYpjCP_10pilot_core8dynamics8st_force,,2
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySlice_Unpack,,2
+fast_rl,rust,NumPy,_multiarray_umath,array_empty,,2
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_free_outlined,,2
+fast_rl,rust,Python,python3.11,float_dealloc,,2
+fast_rl,rust,Python,python3.11,PyErr_GivenExceptionMatches,,2
+fast_rl,rust,Python,python3.11,product_next,,2
+fast_rl,rust,Python,python3.11,dictresize,,2
+fast_rl,rust,NumPy,_multiarray_umath,DOUBLE_negative,,2
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_Malloc,,2
+fast_rl,rust,Python,python3.11,mappingproxy_dealloc,,2
+fast_rl,rust,Python,python3.11,insertdict,,2
+fast_rl,rust,osqp,ext_builtin,csc_pinv,polishing,1
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_from_freelist_chunk,polishing,1
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_round_to_zero,polishing,1
+fast_rl,rust,osqp,ext_builtin,OSQPVectori_to_raw,polishing,1
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_copy_new,polishing,1
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_malloc_zone_malloc,polishing,1
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_free,polishing,1
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_memset,iterations,1
+fast_rl,rust,osqp,ext_builtin,update_KKT_param2,new step size,1
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_set_scalar_conditional,new step size,1
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_norm_inf,new step size,1
+fast_rl,rust,osqp,ext_builtin,check_termination,iterations,1
+fast_rl,rust,osqp,ext_builtin,is_primal_infeasible,iterations,1
+fast_rl,rust,osqp,ext_builtin,DYLD-STUB$$mach_absolute_time,iterations,1
+fast_rl,rust,osqp,ext_builtin,OSQPMatrix_row_norm_inf,new matrix,1
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_set_scalar,new matrix,1
+fast_rl,rust,osqp,ext_builtin,csc_update_values,new matrix,1
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_prod,new vectors,1
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_all_leq,new vectors,1
+fast_rl,rust,osqp,ext_builtin,OSQPVectorf_ew_bounds_type,new vectors,1
+fast_rl,rust,Python,python3.11,PyUnicode_InternFromString,,1
+fast_rl,rust,Python,python3.11,PyDict_SetDefault,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_concatenate,,1
+fast_rl,rust,NumPy,_multiarray_umath,_aligned_strided_to_strided_size8,,1
+fast_rl,rust,NumPy,_multiarray_umath,handle_promotion,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_DescrConverter2,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyEval_SaveThread,,1
+fast_rl,rust,Python,python3.11,PyEval_RestoreThread,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_asarray,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_Repeat,,1
+fast_rl,rust,NumPy,_multiarray_umath,signed_integers_is_known_scalar_types,,1
+fast_rl,rust,NumPy,_multiarray_umath,npy_fastrepeat,,1
+fast_rl,rust,Python,python3.11,unicode_dealloc,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyUFunc_ReduceWrapper,,1
+fast_rl,rust,NumPy,_multiarray_umath,_convert_from_any,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_Return,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_IntTupleFromIntp,,1
+fast_rl,rust,Python,python3.11,builtin_getattr,,1
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_segment_group_find_and_allocate_chunk,,1
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_xzone_malloc_small_freelist,,1
+fast_rl,rust,NumPy,_multiarray_umath,npy_alloc_cache_dim,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_GetSubType,,1
+fast_rl,rust,NumPy,_multiarray_umath,find_descriptor_from_array,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_copyto,,1
+fast_rl,rust,NumPy,_multiarray_umath,string_converter_helper,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_AssignRawScalar,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_GetCastingImpl,,1
+fast_rl,rust,Python,python3.11,_Py_HashPointer,,1
+fast_rl,rust,Python,python3.11,method_vectorcall_VARARGS_KEYWORDS,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyNumber_Long,,1
+fast_rl,rust,Python,python3.11,PyNumber_Long,,1
+fast_rl,rust,Python,python3.11,convertitem,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_reshape,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_IntpConverter,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_IntpFromIndexSequence,,1
+fast_rl,rust,NumPy,_multiarray_umath,_reshape_with_copy_arg,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_converter_as_arrays,,1
+fast_rl,rust,Python,python3.11,PyMem_Free,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_converter_new,,1
+fast_rl,rust,Python,python3.11,_PyGen_Finalize,,1
+fast_rl,rust,Python,python3.11,gen_send_ex2,,1
+fast_rl,rust,Python,python3.11,_PyTuple_Resize,,1
+fast_rl,rust,Python,python3.11,tb_dealloc,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$fmod,,1
+fast_rl,rust,Python,python3.11,unicode_startswith,,1
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strncpy,,1
+fast_rl,rust,NumPy,_multiarray_umath,ufunc_generic_vectorcall,,1
+fast_rl,rust,torch,libtorch_python.dylib,"torch::autograd::THPVariable_tanh(_object*, _object*, _object*)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,at::TensorIteratorBase::fast_set_up(at::TensorIteratorConfig const&),,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::detail::empty_cpu(c10::ArrayRef<long long>, c10::TensorOptions const&)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,at::TensorIteratorBase::mark_resize_outputs(at::TensorIteratorConfig const&),,1
+fast_rl,rust,torch,libtorch_cpu.dylib,at::(anonymous namespace)::structured_tanh_out_functional::maybe_get_output(long long),,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"c10::function_ref<void (char**, long long const*, long long, long long)>::callback_fn<auto at::TensorIteratorBase::loop_2d_from_1d<at::native::DEFAULT::tanh_kernel(at::TensorIteratorBase&)::$_0::operator()() const::'lambda0'()::operator()() const::'lambda'(char**, long long const*, long long)>(at::native::DEFAULT::tanh_kernel(at::TensorIteratorBase&)::$_0::operator()() const::'lambda0'()::operator()() const::'lambda'(char**, long long const*, long long) const&)::'lambda'(char**, long long const*, long long, long long)>(long, char**, long long const*, long long, long long)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,DYLD-STUB$$c10::impl::ExcludeDispatchKeyGuard::ExcludeDispatchKeyGuard(c10::DispatchKeySet),,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::native::linear(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"c10::SmallVectorImpl<long long>::assign(unsigned long, long long)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,at::native::DEFAULT::direct_copy_kernel(at::TensorIteratorBase&),,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"(anonymous namespace)::copy_transpose_valid(at::Tensor const&, at::Tensor const&)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::_ops::as_strided::call(at::Tensor const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, std::optional<c10::SymInt>)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,DYLD-STUB$$bzero,,1
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,free,,1
+fast_rl,rust,other,libc++abi.dylib,operator delete(void*),,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&), &at::(anonymous namespace)::(anonymous namespace)::wrapper_CompositeImplicitAutograd__linear(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&)>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&>>, at::Tensor (at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,at::impl::torch_function_mode_enabled(),,1
+fast_rl,rust,Python,python3.11,list_traverse,,1
+fast_rl,rust,Python,python3.11,PyObject_CallOneArg,,1
+fast_rl,rust,torch,libtorch_python.dylib,torch::PythonArgs::toInt64(int),,1
+fast_rl,rust,torch,libtorch_cpu.dylib,c10::impl::raw_local_dispatch_key_set,,1
+fast_rl,rust,other,libsystem_pthread.dylib,_pthread_mutex_check_init_slow,,1
+fast_rl,rust,Python,python3.11,AttributeError_init,,1
+fast_rl,rust,torch,libtorch_python.dylib,THPVariable_dealloc(_object*),,1
+fast_rl,rust,torch,libc10.dylib,c10::StorageImpl::~StorageImpl(),,1
+fast_rl,rust,Python,python3.11,dict_length,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$__memcpy_chk,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyDict_GetItemWithError,,1
+fast_rl,rust,Python,python3.11,slot_tp_init,,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor& (at::Tensor&, c10::Scalar const&), &at::(anonymous namespace)::(anonymous namespace)::wrapper_CPU_Scalar_fill_(at::Tensor&, c10::Scalar const&)>, at::Tensor&, c10::guts::typelist::typelist<at::Tensor&, c10::Scalar const&>>, at::Tensor& (at::Tensor&, c10::Scalar const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor&, c10::Scalar const&)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::maybe_wrap_dims_n(long long*, long long, long long, bool)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::_ops::_is_all_true::redispatch(c10::DispatchKeySet, at::Tensor const&)",,1
+fast_rl,rust,torch,libtorch_python.dylib,"torch::autograd::THPVariable_broadcast_tensors(_object*, _object*, _object*)",,1
+fast_rl,rust,torch,libtorch_python.dylib,DYLD-STUB$$memset_pattern16,,1
+fast_rl,rust,torch,libtorch_python.dylib,"torch::is_tensor_and_append_overloaded(_object*, std::vector<_object*>*)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"DYLD-STUB$$c10::SymBool::guard_or_false(char const*, long long) const",,1
+fast_rl,rust,torch,libtorch_python.dylib,"THPModule_has_torch_function(_object*, _object*)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::(anonymous namespace)::wrapper_CPU_gt_Scalar(at::Tensor const&, c10::Scalar const&)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,at::getStepCallbacksUnlessEmpty(at::RecordScope),,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::native::update_result_type_state(at::Tensor const&, at::native::ResultTypeState const&)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::native::combine_categories(c10::ScalarType, c10::ScalarType)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"c10::SmallVector<at::OperandInfo, 4u>::~SmallVector()",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,DYLD-STUB$$c10::impl::ExcludeDispatchKeyGuard::~ExcludeDispatchKeyGuard(),,1
+fast_rl,rust,torch,libc10.dylib,DYLD-STUB$$posix_memalign,,1
+fast_rl,rust,torch,libtorch_cpu.dylib,at::internal::OpaqueOptionalTensorRef::~OpaqueOptionalTensorRef(),,1
+fast_rl,rust,torch,libtorch_python.dylib,DYLD-STUB$$c10::WarningUtils::get_warning_handler(),,1
+fast_rl,rust,Python,python3.11,method_vectorcall_NOARGS,,1
+fast_rl,rust,torch,libtorch_python.dylib,"torch::check_has_torch_function(_object*, bool)",,1
+fast_rl,rust,torch,libc10.dylib,"c10::SymBool::expect_true(char const*, long long) const",,1
+fast_rl,rust,Python,python3.11,DYLD-STUB$$pthread_mutex_unlock,,1
+fast_rl,rust,torch,libtorch_python.dylib,DYLD-STUB$$PyObject_GC_UnTrack,,1
+fast_rl,rust,torch,libtorch_python.dylib,"torch::utils::(anonymous namespace)::internal_new_from_data(c10::TensorOptions, c10::ScalarType, std::optional<c10::Device>, _object*, bool, bool, bool, bool)",,1
+fast_rl,rust,torch,libtorch_python.dylib,DYLD-STUB$$PyObject_HasAttrString,,1
+fast_rl,rust,torch,libtorch_python.dylib,"std::__function::__func<torch::utils::tensor_from_numpy(_object*, bool)::$_0, void (void*)>::__clone(std::__function::__base<void (void*)>*) const",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::native::to(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>)",,1
+fast_rl,rust,memory: malloc,libsystem_malloc.dylib,_xzm_malloc,,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>), &at::(anonymous namespace)::(anonymous namespace)::wrapper_CompositeExplicitAutograd__ones_like(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>)>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>>>, at::Tensor (at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>)",,1
+fast_rl,rust,torch,libtorch_python.dylib,"c10::intrusive_ptr<c10::TensorImpl, c10::UndefinedTensorImpl>::reset_not_null_(c10::TensorImpl*)",,1
+fast_rl,rust,Python,python3.11,DYLD-STUB$$__error,,1
+fast_rl,rust,system calls,libsystem_kernel.dylib,mach_absolute_time,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_CreateMultiSortedStridePerm,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_AxisConverter,,1
+fast_rl,rust,NumPy,_multiarray_umath,gentype_clip,,1
+fast_rl,rust,torch,libtorch_python.dylib,"torch::utils::tensor_to_numpy(at::Tensor const&, bool)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,at::native::detach(at::Tensor const&),,1
+fast_rl,rust,torch,libc10.dylib,"c10::TensorImpl::copy_generic_tensor_metadata(c10::TensorImpl const*, c10::TensorImpl*)",,1
+fast_rl,rust,torch,libc10.dylib,c10::TensorImpl::decref_pyobject() const,,1
+fast_rl,rust,torch,libtorch_python.dylib,DYLD-STUB$$Py_IsInitialized,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$_PyArg_VaParseTupleAndKeywords_SizeT,,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::(anonymous namespace)::structured_exp_out_functional::set_output_raw_strided(long long, c10::ArrayRef<long long>, c10::ArrayRef<long long>, c10::TensorOptions)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"c10::function_ref<void (char**, long long const*, long long, long long)>::callback_fn<auto at::TensorIteratorBase::loop_2d_from_1d<at::native::DEFAULT::exp_kernel(at::TensorIteratorBase&)::$_0::operator()() const::'lambda0'()::operator()() const::'lambda'(char**, long long const*, long long)>(at::native::DEFAULT::exp_kernel(at::TensorIteratorBase&)::$_0::operator()() const::'lambda0'()::operator()() const::'lambda'(char**, long long const*, long long) const&)::'lambda'(char**, long long const*, long long, long long)>(long, char**, long long const*, long long, long long)",,1
+fast_rl,rust,Python,python3.11,slot_tp_setattro,,1
+fast_rl,rust,Python,python3.11,super_getattro,,1
+fast_rl,rust,Python,python3.11,meth_dealloc,,1
+fast_rl,rust,Python,python3.11,wrapperdescr_get,,1
+fast_rl,rust,Python,python3.11,super_dealloc,,1
+fast_rl,rust,Python,python3.11,slot_nb_multiply,,1
+fast_rl,rust,torch,libtorch_cpu.dylib,at::TensorIteratorBase::allocate_or_resize_outputs(),,1
+fast_rl,rust,torch,libc10.dylib,c10::GetCPUAllocator(),,1
+fast_rl,rust,torch,libtorch_cpu.dylib,"at::_ops::mul_Tensor::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)",,1
+fast_rl,rust,torch,libtorch_cpu.dylib,DYLD-STUB$$c10::GradMode::is_enabled(),,1
+fast_rl,rust,Python,python3.11,PyThread_tss_get,,1
+fast_rl,rust,Python,python3.11,PyObject_CallFunctionObjArgs,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_multiply,,1
+fast_rl,rust,Python,python3.11,PyNumber_TrueDivide,,1
+fast_rl,rust,NumPy,_multiarray_umath,binop_should_defer,,1
+fast_rl,rust,Python,python3.11,PyNumber_Add,,1
+fast_rl,rust,NumPy,_multiarray_umath,npy_find_descr_for_scalar,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_subtract,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_GetPriority,,1
+fast_rl,rust,Python,python3.11,dictitems_iter,,1
+fast_rl,rust,Python,python3.11,set_add,,1
+fast_rl,rust,Python,python3.11,set_contains,,1
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,_platform_strlen,,1
+fast_rl,rust,Python,python3.11,PyMem_Malloc,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_BoolConverter,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyErr_CheckSignals,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_PromoteTypes,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_AssignFromCache_Recursive,,1
+fast_rl,rust,torch,libtorch_python.dylib,"std::__function::__func<torch::utils::tensor_from_numpy(_object*, bool)::$_0, void (void*)>::destroy()",,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyTraceMalloc_Untrack,,1
+fast_rl,rust,torch,libtorch_python.dylib,"torch::PythonArgParser::parse<1>(_object*, _object*, _object*, torch::ParsedArgs<1>&)",,1
+fast_rl,rust,Python,python3.11,iter_iternext,,1
+fast_rl,rust,other,libsystem_c.dylib,__sprintf_chk,,1
+fast_rl,rust,Python,python3.11,PyObject_GetIter,,1
+fast_rl,rust,BLAS and LAPACK,libBLAS.dylib,APPLE_NTHREADS,,1
+fast_rl,rust,SciPy,_matfuncs_expm,DYLD-STUB$$dgemv$NEWLAPACK,,1
+fast_rl,rust,Python,python3.11,PyMem_RawMalloc,,1
+fast_rl,rust,math,libsystem_m.dylib,log2,,1
+fast_rl,rust,SciPy,_matfuncs_expm,pade_UV_calc,,1
+fast_rl,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dger$NEWLAPACK,,1
+fast_rl,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dswap$NEWLAPACK,,1
+fast_rl,rust,BLAS and LAPACK,libLAPACK.dylib,dgetrf$NEWLAPACK,,1
+fast_rl,rust,BLAS and LAPACK,libBLAS.dylib,cblas_dtrsm$NEWLAPACK,,1
+fast_rl,rust,BLAS and LAPACK,libBLAS.dylib,APL_dtrsm,,1
+fast_rl,rust,Python,python3.11,va_build_value,,1
+fast_rl,rust,SciPy,_matfuncs_expm,DYLD-STUB$$_PyArg_ParseTuple_SizeT,,1
+fast_rl,rust,SciPy,_matfuncs_expm,DYLD-STUB$$_Py_BuildValue_SizeT,,1
+fast_rl,rust,Python,lib,__pyx_f_6pandas_5_libs_6tslibs_4util_is_float_object,,1
+fast_rl,rust,Python,lib,__pyx_pf_6pandas_5_libs_3lib_100maybe_convert_objects,,1
+fast_rl,rust,Python,python3.11,try_complex_special_method,,1
+fast_rl,rust,Python,python3.11,PySet_Contains,,1
+fast_rl,rust,Python,lib,__pyx_pw_6pandas_5_libs_3lib_11dicts_to_array,,1
+fast_rl,rust,Python,python3.11,dictiter_iternextkey,,1
+fast_rl,rust,Python,python3.11,_PyUnicode_XStrip,,1
+fast_rl,rust,Python,_nrt_python,NRT_MemInfo_alloc_aligned,,1
+fast_rl,rust,Python,python3.11,_PyType_Lookup,,1
+fast_rl,rust,Python,python3.11,list_iter,,1
+fast_rl,rust,Python,python3.11,lookup_method,,1
+fast_rl,rust,Python,python3.11,binary_op,,1
+fast_rl,rust,NumPy,_multiarray_umath,DOUBLE_matmul,,1
+fast_rl,rust,NumPy,_multiarray_umath,NpyIter_EnableExternalLoop,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$memset_pattern16,,1
+fast_rl,rust,other,libsystem_pthread.dylib,___chkstk_darwin,,1
+fast_rl,rust,NumPy,_multiarray_umath,NpyIter_GetOperandArray,,1
+fast_rl,rust,NumPy,_multiarray_umath,NpyIter_GetInnerStrideArray,,1
+fast_rl,rust,NumPy,_multiarray_umath,_get_fixed_signature,,1
+fast_rl,rust,NumPy,_multiarray_umath,npyiter_copy_to_buffers,,1
+fast_rl,rust,Python,python3.11,DYLD-STUB$$strcmp,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyErr_Occurred,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyLong_AsLongLong,,1
+fast_rl,rust,NumPy,_multiarray_umath,try_binary_elide,,1
+fast_rl,rust,NumPy,_multiarray_umath,npyiter_find_best_axis_ordering,,1
+fast_rl,rust,NumPy,_multiarray_umath,npyiter_coalesce_axes,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$malloc,,1
+fast_rl,rust,NumPy,_multiarray_umath,double_multiply,,1
+fast_rl,rust,Python,python3.11,float_mul,,1
+fast_rl,rust,Python,python3.11,float_div,,1
+fast_rl,rust,NumPy,_multiarray_umath,double_add,,1
+fast_rl,rust,NumPy,_multiarray_umath,can_elide_temp,,1
+fast_rl,rust,Python,python3.11,PyNumber_InPlaceAdd,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_inplace_add,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_CallFunctionObjArgs,,1
+fast_rl,rust,NumPy,_multiarray_umath,DOUBLE_divide,,1
+fast_rl,rust,NumPy,_multiarray_umath,gentype_alloc,,1
+fast_rl,rust,Python,python3.11,PyNumber_MatrixMultiply,,1
+fast_rl,rust,other,libsystem_c.dylib,qsort,,1
+fast_rl,rust,NumPy,_multiarray_umath,npy_free_coercion_cache,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySlice_AdjustIndices,,1
+fast_rl,rust,NumPy,_multiarray_umath,npyiter_allocate_buffers,,1
+fast_rl,rust,SciPy,_cythonized_array_utils,__pyx_pw_5scipy_6linalg_23_cythonized_array_utils_3bandwidth,,1
+fast_rl,rust,Python,_cyutility,__pyx_memoryview_new,,1
+fast_rl,rust,Python,_cyutility,__pyx_tp_new_memoryview,,1
+fast_rl,rust,Python,_cyutility,__pyx_tp_dealloc_memoryview,,1
+fast_rl,rust,SciPy,_cythonized_array_utils,__pyx_pw_5scipy_6linalg_23_cythonized_array_utils_5bandwidth_c,,1
+fast_rl,rust,SciPy,_cythonized_array_utils,__pyx_ff_map_fused_9b9181_2_13_8716ba__5numpy__dunder_pyx_t_5numpy_int8_t__and_5numpy__etc,,1
+fast_rl,rust,Python,python3.11,PyUnicode_FromStringAndSize,,1
+fast_rl,rust,Python,_csparsetools,__Pyx_CyFunction_CallMethod,,1
+fast_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvMs1_NtCsiDU3GiYpjCP_10pilot_core8geometryNtB5_9Footprint7corners,,1
+fast_rl,rust,math,libsystem_m.dylib,???,,1
+fast_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvNtCsiDU3GiYpjCP_10pilot_core8dynamics3rk4,,1
+fast_rl,rust,math,libsystem_m.dylib,sin,,1
+fast_rl,rust,plant in Rust,pilot_core.abi3.so,_RNvMs_NtCsiDU3GiYpjCP_10pilot_core5trackNtB4_8Periodic2at,,1
+fast_rl,rust,plant in Rust,pilot_core.abi3.so,DYLD-STUB$$PyTuple_SetItem,,1
+fast_rl,rust,NumPy,_multiarray_umath,PyArray_NewFlagsObject,,1
+fast_rl,rust,SciPy,_cythonized_array_utils,DYLD-STUB$$PyObject_GetItem,,1
+fast_rl,rust,Python,python3.11,tuplesubscript,,1
+fast_rl,rust,Python,python3.11,_PyMem_RawFree,,1
+fast_rl,rust,Python,python3.11,list_subscript,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_descr_get,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_ndim_get,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_size_get,,1
+fast_rl,rust,osqp,ext_builtin,DYLD-STUB$$PyObject_SetItem,,1
+fast_rl,rust,Python,python3.11,PyDict_Next,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PySequence_Check,,1
+fast_rl,rust,NumPy,_multiarray_umath,_array_from_array_like,,1
+fast_rl,rust,Python,python3.11,tuplelength,,1
+fast_rl,rust,NumPy,_multiarray_umath,npy_unlink_coercion_cache,,1
+fast_rl,rust,Python,python3.11,do_warn,,1
+fast_rl,rust,Python,python3.11,_PyInterpreterFrame_GetLine,,1
+fast_rl,rust,Python,python3.11,PySequence_Check,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$PyObject_IsTrue,,1
+fast_rl,rust,NumPy,_multiarray_umath,array_arange,,1
+fast_rl,rust,NumPy,_multiarray_umath,DYLD-STUB$$qsort,,1
+fast_rl,rust,"memory: copy, clear",libsystem_platform.dylib,os_unfair_lock_unlock,,1
+fast_rl,rust,other,libsystem_c.dylib,__ultoa,,1
+fast_rl,rust,Python,python3.11,_PyUnicodeWriter_WriteASCIIString,,1
+fast_rl,rust,Python,python3.11,make_range_object,,1
+fast_rl,rust,Python,python3.11,tuple_iter,,1
+fast_rl,rust,Python,python3.11,range_vectorcall,,1
+fast_rl,rust,Python,python3.11,tupleiter_next,,1
+fast_rl,rust,Python,python3.11,builtin_min,,1
+fast_rl,rust,osqp,ext_builtin,QDLDL_factor,setup,1
+fast_rl,rust,Python,python3.11,rangeiter_next,,1
+fast_rl,rust,Python,python3.11,instancemethod_descr_get,,1
+fast_rl,rust,NumPy,_multiarray_umath,double_negative,,1
+fast_rl,rust,Python,python3.11,_PyObject_Init,,1
+fast_rl,rust,Python,python3.11,builtin_any,,1
+fast_rl,rust,Python,python3.11,_PyObject_Calloc,,1
+fast_rl,rust,NumPy,_multiarray_umath,bool_arrtype_nonzero,,1
+fast_rl,rust,Python,python3.11,PyLong_AsLongLong,,1
+fast_rl,rust,Python,python3.11,long_add,,1
+fast_rl,rust,Python,python3.11,object_dealloc,,1

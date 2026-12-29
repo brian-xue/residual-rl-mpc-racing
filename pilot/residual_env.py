@@ -16,6 +16,10 @@ steering, episodes of ``episode_steps`` control steps (truncated, so values boot
 
 from __future__ import annotations
 
+import hashlib
+import io
+import pathlib
+import threading
 from collections import deque
 
 import gymnasium as gym
@@ -302,7 +306,39 @@ class ResidualRacingEnv(gym.Env):
 
 
 # ---------------------------------------------------------------------------------- evaluation-time policy
-_MODELS: dict = {}
+_MODELS: dict = {}  # path: the model that was read from it
+_READ: dict = {}  # path: SHA-256 of what was in the file then
+_LOCK = threading.Lock()
+
+
+def load_model(path, data: bytes | None = None):
+    """What evaluates the network in ``path``, with the ``predict`` of Stable-Baselines3: that, or ``pilot.policy`` for an exported policy.
+    ``data``: the content of the file, if it has been read already."""
+    from . import policy
+
+    data = pathlib.Path(path).read_bytes() if data is None else data
+    if policy.is_exported(io.BytesIO(data)):
+        return policy.load(path, data)
+    import torch
+    from stable_baselines3 import PPO
+
+    torch.set_num_threads(1)
+    return PPO.load(io.BytesIO(data), device="cpu")
+
+
+def model_in(path: str, data: bytes | None = None):
+    """``load_model``, once for every content of the file. As long as the content is the same, every caller gets the same model. Other content is read like a
+    file never seen before, whatever size and date it has. If that fails, no model is left for this path, and the old one is not used in its place.
+
+    This reads the whole file, so it belongs where a controller or the residual for a lap is made. A control step uses the model that was found there."""
+    data = pathlib.Path(path).read_bytes() if data is None else data
+    now = hashlib.sha256(data).hexdigest()
+    with _LOCK:
+        if path in _MODELS and _READ.setdefault(path, now) != now:  # setdefault: a program can put a model of its own there. It counts for the file as it is now
+            del _MODELS[path], _READ[path]
+        if path not in _MODELS:
+            _MODELS[path], _READ[path] = load_model(path, data), now
+        return _MODELS[path]
 
 
 class ResidualPolicy:
@@ -320,19 +356,14 @@ class ResidualPolicy:
         return cls(model_path, rc["r_max"], rc.get("accel_r_max", 0.0), rc.get("obs_wall_clearance", False),
                    residual_opts(rc))
 
-    def __call__(self):
-        return _LapResidual(self.model_path, self.r_max, self.ra_max, self.wall_obs, self.opts)
+    def __call__(self, data: bytes | None = None):
+        """``data``: the content of the file, if it has been read already."""
+        return _LapResidual(self.model_path, self.r_max, self.ra_max, self.wall_obs, self.opts, data)
 
 
 class _LapResidual:
-    def __init__(self, path, r_max, ra_max=0.0, wall_obs=False, opts=None):
-        if path not in _MODELS:
-            import torch
-            from stable_baselines3 import PPO
-
-            torch.set_num_threads(1)
-            _MODELS[path] = PPO.load(path, device="cpu")
-        self.model, self.r_max, self.ra_max, self.wall_obs = _MODELS[path], r_max, ra_max, wall_obs
+    def __init__(self, path, r_max, ra_max=0.0, wall_obs=False, opts=None, data=None):
+        self.model, self.r_max, self.ra_max, self.wall_obs = model_in(path, data), r_max, ra_max, wall_obs
         self.opts = opts or residual_opts({})
         self.extras = ObsExtras(self.opts)
         self.prev = self.prev_a = 0.0

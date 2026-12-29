@@ -12,7 +12,7 @@ import sys
 
 from .checkpoints import CheckpointError, find, identify
 from .closedloop import Track
-from .control import CONTROLLERS, SLIP_RL, make_controller
+from .control import BACKENDS, CONTROLLERS, SLIP_RL, backends_of, make_controller
 from .runner import CONFIG, Result, load_config, run, standard_starts
 
 LABELS = {"slip-mpc": "SlipMPC", "slip-rl": "SlipMPC + steering residual"}
@@ -27,11 +27,14 @@ def add_lap_options(ap):
     g.add_argument("--start", type=int, choices=(1, 2, 3), default=1, help="standard start position (default: %(default)s)")
     g.add_argument("--start-s", type=float, help="start at this distance along the line [m] instead")
     g.add_argument("--config", default=str(CONFIG), help="controller, plan and vehicle settings (default: configs/phase1.yaml)")
+    g.add_argument("--mpc-backend", choices=BACKENDS["mpc"], help="which code computes the MPC: fast, or the frozen reference. The lap is the same to the last bit (default: what the config says, else fast)")
     g = ap.add_argument_group("policy (slip-rl only)")
     x = g.add_mutually_exclusive_group()
     x.add_argument("--seed", type=int, help="Phase I policy 0, 1 or 2 (default: 2)")
     x.add_argument("--checkpoint", help="path of a policy file")
     g.add_argument("--checkpoint-dir", help="folder with the Phase I policy files")
+    g.add_argument("--policy-backend", choices=BACKENDS["policy"], help="who evaluates the policy: Stable-Baselines3, or NumPy with the exported files in policies/, which needs no PyTorch. The same up to rounding "
+                                                                        "(default: what the config says, else what --checkpoint is for, else sb3)")
     g = ap.add_argument_group("output")
     g.add_argument("--telemetry", action="store_true", help="save each lap as .csv.gz + .json")
     g.add_argument("--replay", action="store_true", help="save an animated GIF")
@@ -44,24 +47,25 @@ def parse(ap, argv=None):
         if not getattr(a, k) > 0:
             ap.error(f"--{k.replace('_', '-')} must be positive")
     names = a.controllers if hasattr(a, "controllers") else [a.controller]
-    if SLIP_RL not in names and (a.seed is not None or a.checkpoint or a.checkpoint_dir):
-        ap.error(f"--seed, --checkpoint and --checkpoint-dir apply to {SLIP_RL} only")
+    if SLIP_RL not in names and (a.seed is not None or a.checkpoint or a.checkpoint_dir or a.policy_backend):
+        ap.error(f"--seed, --checkpoint, --checkpoint-dir and --policy-backend apply to {SLIP_RL} only")
     return a
 
 
-def drive(a, names) -> tuple[Track, list[Result], dict]:
-    """Same track object, plan, friction and start state for every controller. Fails before driving if a policy is missing."""
+def drive(a, names) -> tuple[Track, list[Result], dict, dict]:
+    """Same track object, plan, friction and start state for every controller. Fails before driving if a policy is missing.
+    Returns the track, the results, and by controller: which policy it had, and which backends."""
     cfg = load_config(a.config, a.track)
     path = None
     if SLIP_RL in names:
-        path = pathlib.Path(a.checkpoint) if a.checkpoint else find(a.seed, a.checkpoint_dir)
-    ctrls = [make_controller(n, cfg, path if n == SLIP_RL else None) for n in names]
+        path = pathlib.Path(a.checkpoint) if a.checkpoint else find(a.seed, a.checkpoint_dir, backends_of(cfg, policy=a.policy_backend)["policy"] or "sb3")
+    ctrls = [make_controller(n, cfg, mpc_backend=a.mpc_backend, **(dict(checkpoint=path, policy_backend=a.policy_backend) if n == SLIP_RL else {})) for n in names]
     track = Track(cfg)
     if a.start_s is not None and not 0 <= a.start_s < track.ref.length:
         raise ValueError(f"--start-s must be between 0 and the lap length, {track.ref.length:.1f} m")
     s0 = a.start_s if a.start_s is not None else standard_starts(track)[a.start - 1]
     results = [run(track, c, a.a_lat, a.mu_scale, s0) for c in ctrls]
-    return track, results, {SLIP_RL: identify(path)} if path else {}
+    return track, results, {SLIP_RL: identify(path)} if path else {}, {c.name: c.backends for c in ctrls}
 
 
 def _policy(ck):
@@ -70,7 +74,7 @@ def _policy(ck):
     return f"Phase I seed {ck['phase1_seed']}" if ck["phase1_seed"] is not None else f"{ck['file']} (not a Phase I policy)"
 
 
-def table(results, checkpoints) -> str:
+def table(results, checkpoints, backends) -> str:
     q, sc, sp = results[0].cfg["qualifying"], results[0].scenario, results[0].cfg["speed_plan"]
     cap = sp.get("a_lat_cap")
     lat = sc["a_lat"] if cap is None else min(sc["a_lat"], cap)
@@ -84,6 +88,7 @@ def table(results, checkpoints) -> str:
             ("top speed", lambda r, m: f"{m['vmax']:.2f} m/s"), ("max sideslip", lambda r, m: f"{m['beta_max']:.3f} rad"),
             ("RMS steering change per step", lambda r, m: "-" if m["dsteer_rms"] is None else f"{m['dsteer_rms']:.4f} rad"),
             ("solver failures", lambda r, m: str(m["solver_failures"])),
+            ("backends", lambda r, m: ", ".join(f"{part}: {name}" for part, name in backends[r.controller].items())),
             ("controller step, median / p99", lambda r, m: f"{m['step_ms_median']:.2f} / {m['step_ms_p99']:.2f} ms")]
     cells = [[name] + [f(r, r.metrics) for r in results] for name, f in rows]
     w = [max(len(c[i]) for c in cells) for i in range(len(cells[0]))]
@@ -103,13 +108,15 @@ def name(r, checkpoints):
     return f"{sc['track']}_mu{sc['mu_scale']:g}_alat{sc['a_lat']:g}_s{sc['start_s']:g}_{r.controller}{tag}"
 
 
-def outputs(a, track, results, checkpoints):
+def outputs(a, track, results, checkpoints, backends):
     if not (a.telemetry or a.replay):
         return
     from . import telemetry
 
     out = pathlib.Path(a.out)
     tels = [telemetry.from_result(r, track, checkpoints.get(r.controller)) for r in results]
+    for r, tel in zip(results, tels):
+        tel.meta["backends"] = backends[r.controller]
     print()
     if a.telemetry:
         for r, tel in zip(results, tels):
@@ -125,11 +132,11 @@ def outputs(a, track, results, checkpoints):
 
 def execute(a, names):
     try:
-        track, results, cks = drive(a, names)
+        track, results, cks, used = drive(a, names)
     except (CheckpointError, ValueError, OSError) as err:
         sys.exit(f"error: {err}")
-    print(table(results, cks))
-    outputs(a, track, results, cks)
+    print(table(results, cks, used))
+    outputs(a, track, results, cks, used)
 
 
 def main(argv=None):

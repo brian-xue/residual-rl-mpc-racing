@@ -1,0 +1,28 @@
+group,block,unit,calls_per_step,what,ns,ns_min,ns_max,passes,inputs
+prediction,f,state,168,SlipMPC.f: one state,1495.67,1486.92,1505.53,15,4460
+prediction,"f, 160 states at once",batch,1,FastSlipMPC._f_all: 20 stages x 8,14014.6,13895.7,14078.9,15,446
+prediction,copies for a difference,pair,147,"x.copy(), np.array(u, float)",218.255,215.733,219.451,15,4460
+discretisation,"expm, one 8 x 8",stage,21,scipy.linalg.expm,4179.55,4166.98,4236.36,15,4460
+discretisation,"expm, stack of 20",batch,1,"scipy.linalg.expm on (20, 8, 8)",63231.4,63164.8,63347,15,446
+discretisation,"scalar, 1 stage",stage,20,SlipMPC._disc,26830.1,26723.9,27297.1,15,4460
+discretisation,"scalar, 20 stages",horizon,1,20 x SlipMPC._disc,540432,538011,545390,15,446
+discretisation,"batched, 1 stage",batch,0,FastSlipMPC._disc_all,28107.7,28079.4,28133.4,15,446
+discretisation,"batched, 2 stages",batch,0,FastSlipMPC._disc_all,33831,33775.8,33941.1,15,446
+discretisation,"batched, 5 stages",batch,0,FastSlipMPC._disc_all,49588.2,49533.7,50683.4,15,446
+discretisation,"batched, 10 stages",batch,0,FastSlipMPC._disc_all,75843,75640.7,77100.3,15,446
+discretisation,"batched, 20 stages",batch,1,FastSlipMPC._disc_all,128919,127000,130051,15,446
+discretisation,"batched, 40 stages",batch,0,FastSlipMPC._disc_all,230692,228561,232792,15,446
+delay,as it is (scalar),step,1,"SlipMPC.predict, the same in FastSlipMPC",28145.6,28056.6,28482.5,15,4460
+delay,"batched, 1 stage",step,1,only here: predict with FastSlipMPC._disc_all,29728.6,29640.7,29835.5,15,446
+memory,"constraint matrix, dense",step,1,"SlipMPC._build: 340 x 200 = 544 kB, 2.4% of it used",77323.3,77026.4,77855.7,15,112
+memory,read the entries for OSQP,step,1,A.T[mask.T],27342.5,27259.1,27794.3,15,64
+memory,"340 x 200 zeros, written once",array,1,np.zeros and a first write,7218.54,7196.04,7241.04,15,200
+memory,np.r_ of 12 pieces,call,1,as in the observation,5726.88,5683.12,5815.84,15,200
+memory,np.concatenate of 3 pieces,call,1,,391.875,388.75,408.125,15,200
+"plant, Python",tire forces,state,20,pilot.tires.axle_forces,2333.33,2325.03,2344.28,15,1134
+"plant, Python",state derivative,state,20,tire forces included,2688.82,2669.39,2744.01,15,1134
+"plant, Python",RK4 step,physics step,5,4 derivatives included,14761.1,14713.2,14875.4,15,1134
+"plant, Python",track limits and walls,physics step,5,TrackGeometry.check (shapely),20267,20214.7,20509.6,15,1134
+"plant, Python",projection on the line,physics step,5,Reference.project,3050.78,3043.39,3067.64,15,1134
+"plant, Python",planned speed,call,5,np.interp on the plan,922.472,915.858,927.8,15,1134
+"plant, Rust",call without work,interval,1,PyO3 call and copying the state back,1364.71,1355.5,1380.19,15,2000

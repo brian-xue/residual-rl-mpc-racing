@@ -1,0 +1,91 @@
+# Performance baseline: where does the time go? (docs/performance_baseline.md, results/performance/bench.py)
+# Measurement only. Controllers, policies, plan, tracks, friction levels and push sizes are the frozen ones of Phases I and II. Nothing is optimised here.
+# FROZEN before the benchmark run. Laps, repeats and criteria were chosen from what is needed for the answer and from whether the laps are finished, not from timings.
+# Every kind of measurement was tried once or twice before, to find mistakes in it. Those numbers are not used.
+seed: 20261228                     # order of processes, scenarios and tiers
+
+controllers:                       # name: [controller of pilot.control, pilot.fastmpc.enable()]
+  slip: [slip-mpc, false]          # SlipMPC, the frozen Phase I controller
+  slip_rl: [slip-rl, false]        # + the steering residual of Arm R
+  fast: [slip-mpc, true]           # FastSlipMPC, the same numbers computed on arrays
+  fast_rl: [slip-rl, true]
+policy: 2                          # the released policy that drives (default of pilot.checkpoints). The inference benchmark uses all three
+kernels: [rust, python]            # plant simulation. The config of Phase I says rust
+
+a_lat: 8.0                         # as in baselines/phase1, whose laps the ones without pushes must repeat
+tracks: [Austin, Catalunya, Silverstone, Spielberg]
+normal: {mu_scale: 1.0, start: 0}
+low: {mu_scale: 0.65, start: 0}    # the lowest friction of baselines/phase1 at which every controller finishes all four tracks from the first start
+pushes:                            # sizes "moderate" of benchmarks/phase2_step15: side 35 N, yaw 2.2 N m, 0.1 s each, in turn: side, yaw, side and yaw the other way round
+  side: 35.0
+  yaw: 2.2
+  tracks:                          # per track the densest schedule on the lowest friction that both controllers finish safely, out of 48 tried. Chosen by outcome:
+    Austin: {mu_scale: 0.8, start: 0, every_m: 40, sign: -1}       # these laps say nothing about how robust a controller is
+    Catalunya: {mu_scale: 0.8, start: 0, every_m: 20, sign: 1}
+    Silverstone: {mu_scale: 0.8, start: 0, every_m: 25, sign: 1}
+    Spielberg: {mu_scale: 1.0, start: 1, every_m: 25, sign: -1}
+few: [Austin normal, Catalunya pushes, Silverstone low, Spielberg pushes]   # for what depends little on the lap: the Python plant, the deep tier, other threads
+
+threads: 1                         # OMP, OpenBLAS and Accelerate, as in the evaluation programs of this repository; torch is set to 1 by the policy itself
+tiers:                             # what is added to the programs while they run. Never edited into a file, see results/performance/marks.py
+  "off": nothing                   # one timer around the lap; the time per control step is the one that pilot.closedloop logs anyway
+  stages: about 20 marks per control interval
+  deep: marks inside the discretisation, the solver's Python wrapper and the observation
+  plant: marks inside every physics step of the Python plant
+
+repeats:                           # every process is fresh, does one lap per tier to warm up (not counted), and the kinds of process take turns
+  rust: 5                          # processes per controller, 12 laps x (off, stages)
+  python: 3                        # processes per controller, 4 laps x (off, plant)
+  deep: 3                          # processes per controller, 4 laps x (off, deep)
+  paced: 2                         # processes per controller of paced_controllers, one lap in real time: the program sleeps until the next 50 ms, as on a car
+  threads_default: 2               # processes per controller without the thread limits, 4 laps
+  cold: 10                         # fresh processes per controller, from the start of the interpreter to the end of the first lap
+  first_ever: 3                    # ... with empty caches for bytecode and numba, as after an installation
+  micro: 15                        # passes over the recorded inputs per building block
+  infer: 5                         # passes over the recorded observations per implementation
+
+paced_controllers: [slip_rl, fast_rl]   # they contain everything the other two do
+
+replay:                            # the QPs of the laps "few", solved again in their order with other settings of OSQP. Offline: nobody drives with them
+  as it is: {}                     # has to give the same steering to the last bit
+  check every 5 iterations: {check_termination: 5}    # OSQP looks every 25 iterations whether it is done (its default)
+  start shifted by one stage: {shifted_start: true}   # OSQP starts from the last solution as it is, not moved on by one step
+  shifted, check every 5: {shifted_start: true, check_termination: 5}
+  without polishing: {polishing: false}
+
+quiet:                             # the rest of the machine, measured from the kernel's counters
+  wait_below_cores: 1.5            # before a process: wait until less than this is busy ...
+  wait_max_s: 60                   # ... but at most this long
+  flag_above_cores: 2.0            # laps with more than this meanwhile are marked and counted, not dropped
+
+criteria:
+  same_laps: true                  # every log bit for bit the same in all tiers, repeats, kernels, SlipMPC and FastSlipMPC, and as in baselines/phase1
+  overhead_percent: {stages: 2.0, deep: 6.0, plant: 3.0}   # added lap time, median over pairs of laps. More: the breakdown is reported as distorted
+  unattributed_percent: 1.0        # of the control step: what no stage has a name for
+  spread_percent: 5.0              # median step of the processes of one controller, largest against smallest. More: reported as unstable
+  policy_action: 1.0e-5            # largest difference of another inference implementation from SB3 to count as the same up to rounding (1 = full residual)
+
+# Written after reading docs/performance_profile.md and after a first trial of the marks on one lap (Spielberg), so H1, H2 and H4 are expectations rather than blind predictions.
+# "Typical step": the steps between the 45th and the 55th percentile of step time, their mean. Steps: tier stages, all 12 laps, without the first step of a lap (OSQP is set up there).
+hypotheses:
+  H1:
+    claim: SlipMPC spends the largest part of a typical control step, at least 40%, on linearising and discretising its 20 stages
+    read: stage mpc/dynamics, controllers slip and slip_rl
+  H2:
+    claim: with FastSlipMPC the largest part, at least half, is the OSQP solve
+    read: stage mpc/solve in the typical step, controllers fast and fast_rl
+  H3:
+    claim: solver iterations make the tail. In the slowest 1% of the steps, OSQP accounts for at least 80% of the time above the typical step
+    read: stages mpc/update and mpc/solve, mean of the slowest 1% minus typical step, each controller
+  H4:
+    claim: the residual (observation, network, clipping) takes less than 10% of a control step with SlipMPC and less than 20% with FastSlipMPC
+    read: stages rl/*, typical step
+  H5:
+    claim: the Rust plant takes less than 2% of a control interval, the Python plant more than 20%
+    read: stage plant, mean over all intervals, each controller
+  H6:
+    claim: the slowest single steps come from the machine (scheduling, garbage collection), not from the algorithm. They do not come back when the lap is repeated
+    read: of the slowest 0.1% of all measurements, fewer than half belong to a step whose median over the repeats is itself among the slowest 1% of these medians
+  H7:
+    claim: in real time, asleep between the steps, a median step takes longer than back to back, but less than twice as long
+    read: the same lap (Spielberg pushes) in the parts paced and laps, tier stages

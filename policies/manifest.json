@@ -1,0 +1,43 @@
+{
+ "name": "arm R: steering and acceleration residual on SlipMPC, trained on Austin; Phase I uses the steering output only. The same policies as baselines/phase1/checkpoints.json, exported for pilot.policy by pilot.export_policy",
+ "format": "pilot-policy",
+ "version": 1,
+ "default_seed": 2,
+ "controller": "slip-rl",
+ "controller_config": "configs/phase1.yaml",
+ "checkpoints": [
+  {
+   "seed": 0,
+   "asset": "arm-r-seed0.npz",
+   "size_bytes": 90737,
+   "sha256": "cdc48ef6b9c7570a656d7ba28642339ba3b620c34ed4413afa16e74702c2f6d1",
+   "source_asset": "arm-r-seed0.zip",
+   "source_sha256": "1ea34b2a1c3a4a52481f02eafead6e64d5e118c862d3d2c9182f06b6198b9f97"
+  },
+  {
+   "seed": 1,
+   "asset": "arm-r-seed1.npz",
+   "size_bytes": 90737,
+   "sha256": "9fba3a614981cce47604bbed26f5e2208da5e0ff6a70d180deb9766c5f29bdff",
+   "source_asset": "arm-r-seed1.zip",
+   "source_sha256": "d109b7701aca57931e1a95f1494fbea6eec087875d2b2281d53978a3af0259c8"
+  },
+  {
+   "seed": 2,
+   "asset": "arm-r-seed2.npz",
+   "size_bytes": 90737,
+   "sha256": "76dccab7eee3e7a02c842a86137ac035c86e8fb8db2fa8bc5a1043869674de6c",
+   "source_asset": "arm-r-seed2.zip",
+   "source_sha256": "3c24fff969057582cab815636ab0564906e550b645d83770bd0e979b0bd8d61c"
+  }
+ ],
+ "recorded": {
+  "file": "recorded.npz",
+  "sha256": "f819ecf635c4de25e878625239611ccd7775440036af121cbaf1d09c23dd4298",
+  "what": "observations of a lap with each policy, and the actions of Stable-Baselines3",
+  "track": "Spielberg",
+  "mu_scale": 0.65,
+  "a_lat": 8.0,
+  "every": 4
+ }
+}

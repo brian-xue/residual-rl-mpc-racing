@@ -1,0 +1,10 @@
+policy,observations,action_off,action_off_accel,where
+0,327416,1.19209e-07,1.78814e-07,recorded hard cases
+1,318076,8.9407e-08,1.49012e-07,recorded hard cases
+2,218659,1.19209e-07,1.78814e-07,recorded hard cases
+0,13332,8.9407e-08,1.19209e-07,"twelve laps, NumPy asked while SB3 drives"
+1,13343,8.9407e-08,1.04308e-07,"twelve laps, NumPy asked while SB3 drives"
+2,13334,7.45058e-08,1.19209e-07,"twelve laps, NumPy asked while SB3 drives"
+0,13332,8.9407e-08,1.19209e-07,"twelve laps, asked again afterwards"
+1,13343,8.9407e-08,1.04308e-07,"twelve laps, asked again afterwards"
+2,13334,7.45058e-08,1.19209e-07,"twelve laps, asked again afterwards"

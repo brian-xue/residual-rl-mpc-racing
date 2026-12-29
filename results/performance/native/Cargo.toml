@@ -1,0 +1,16 @@
+[package]
+name = "plant_bench"
+version = "0.1.0"
+edition = "2024"
+description = "Times the functions of pilot_core one by one, without Python around them. Benchmark only (docs/performance_baseline.md)"
+license = "MIT"
+publish = false
+
+[dependencies]
+pilot_core = { path = "../../../pilot_core" }
+
+[profile.release]  # as in pilot_core
+codegen-units = 1
+lto = "fat"
+
+[workspace]

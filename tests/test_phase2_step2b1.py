@@ -10,7 +10,7 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
-from pilot import bench, disturb, families, fastmpc, mpc, room
+from pilot import bench, disturb, families, fastmpc, room
 from pilot.control import make_controller
 from pilot.runner import run
 
@@ -21,27 +21,15 @@ class Step2b1Solver(unittest.TestCase):
     """The fast solver code against the frozen one: the same runs, to the last bit."""
 
     def pair(self, drive):
-        """What ``drive(make_controller)`` gives with the frozen and with the fast code."""
-        out = []
-        for on in (False, True):
-            with mock.patch.object(mpc, "SlipMPC", fastmpc.FastSlipMPC if on else fastmpc.SlipMPC):
-                out.append(drive())
-        return out
-
-    def test_the_frozen_code_is_the_default(self):
-        self.assertIs(mpc.SlipMPC, fastmpc.SlipMPC)
-        with mock.patch.object(mpc, "SlipMPC", mpc.SlipMPC):
-            fastmpc.enable()
-            self.assertIs(mpc.SlipMPC, fastmpc.FastSlipMPC)
-            fastmpc.enable(False)
-            self.assertIs(mpc.SlipMPC, fastmpc.SlipMPC)
+        """What ``drive(backend)`` gives with the frozen and with the fast code."""
+        return [drive(x) for x in ("reference", "fast")]
 
     def test_laps_and_disturbed_starts(self):
         n = 0
         for name, plan, mu, kw in (("Austin", "v8.4_a4_b4", 0.55, dict(start_s=0.0, duration=25.0)), ("Spielberg", "v14_a4_b4", 1.0, dict(start_s=40.0, duration=20.0)),
                                    ("Catalunya", "v12_a4_b4", 0.65, dict(start_s=120.0, duration=8.0, ey0=0.2, epsi0=-0.15, dv0=0.8)), ("Silverstone", "v10_a4_b4", 0.6, dict(start_s=300.0, duration=8.0, ey0=-0.25, epsi0=0.1, dv0=-0.5))):
             tk = bench.planned_track(name, plan)
-            a, b = self.pair(lambda: run(tk, make_controller("slip-mpc", tk.cfg), bench.requested(tk), mu, **kw))
+            a, b = self.pair(lambda x: run(tk, make_controller("slip-mpc", tk.cfg, mpc_backend=x), bench.requested(tk), mu, **kw))
             self.assertEqual({k: v for k, v in a.metrics.items() if "_ms" not in k}, {k: v for k, v in b.metrics.items() if "_ms" not in k})
             pd.testing.assert_frame_equal(a.log.drop(columns=TIMES), b.log.drop(columns=TIMES), check_exact=True)
             n += len(a.log)
@@ -53,18 +41,22 @@ class Step2b1Solver(unittest.TestCase):
         ev = [dict(kind=k, level="strong", value=v, side=i) for k, v in (("side", 55.0), ("yaw", 2.7)) for i in (1, -1)]
         case = dict(track="Austin", corner=at.name[0], place=at.name[1], turn=at.turn, s=float(at.s), plan="v14_a4_b4", controller="slip-mpc", mu_scale=0.6, events=ev)
 
-        def drive():
-            with mock.patch.dict(disturb._C):
+        def drive(backend):
+            """As the programs of Phase II do it, which are frozen: they call ``enable`` and make their controllers without choosing."""
+            with mock.patch.dict(disturb._C), mock.patch.object(fastmpc, "FOR_STUDIES", None):
                 disturb._C.pop("slip-mpc", None)
-                return pd.DataFrame(disturb.simulate(case))
+                fastmpc.enable(backend == "fast")
+                out = pd.DataFrame(disturb.simulate(case))
+                self.assertIs(type(disturb._C["slip-mpc"].mpc), dict(fast=fastmpc.FastSlipMPC, reference=fastmpc.SlipMPC)[backend])
+                return out
 
         a, b = self.pair(drive)
         pd.testing.assert_frame_equal(a, b, check_exact=True)
         self.assertEqual(len(a), 4)
 
     def test_what_it_does_not_cover_goes_to_the_frozen_code(self):
-        calls, c = [], make_controller("slip-mpc", bench.planned_track("Austin", "v8.4_a4_b4").cfg)
-        with mock.patch.object(mpc, "SlipMPC", fastmpc.FastSlipMPC), mock.patch.object(fastmpc.SlipMPC, "solve", lambda self, *a, **k: calls.append(self.speed_scale)):
+        calls, c = [], make_controller("slip-mpc", bench.planned_track("Austin", "v8.4_a4_b4").cfg, mpc_backend="fast")
+        with mock.patch.object(fastmpc.SlipMPC, "solve", lambda self, *a, **k: calls.append(self.speed_scale)):
             c.reset(None)
             c.mpc.speed_scale = 0.9
             c.mpc.solve(*[0.0] * 4, 5.0, 0.0, 0.0, 0.0, None, None, None)
@@ -111,7 +103,7 @@ class Step2b1Lines(unittest.TestCase):
         """What ``register`` puts in place of the benchmark, for both new lines; the Phase I line stays what it is."""
         old, before = bench.bench_track("Austin", line_file=""), {k: d.copy() for k, d in bench.scenarios_of("Austin").items()}
         for x in ("L1", "L2"):
-            with mock.patch.dict(bench._C), mock.patch.object(mpc, "SlipMPC", mpc.SlipMPC):
+            with mock.patch.dict(bench._C), mock.patch.object(fastmpc, "FOR_STUDIES", None):
                 families.register(x, ["Austin"])
                 new, after, plan = bench.bench_track("Austin"), bench.scenarios_of("Austin"), bench.planned_track("Austin", families.plan_on(x, "v12_a4_b4"))
                 strip = lambda c: {**c, "reference": {k: v for k, v in c["reference"].items() if k != "line_file"}}  # noqa: E731
@@ -127,7 +119,7 @@ class Step2b1Lines(unittest.TestCase):
     def test_the_phase1_line_as_a_family_is_the_benchmark(self):
         jobs = [dict(kind=k, controller="slip-mpc", track="Austin", direction="forward", mu_scale=0.8, scenario=n) for k, n in (("laps", 1), ("p2", 2), ("p2", 6))]
         want = [bench.simulate({**j, "plan": "v12_a4_b4"})[0] for j in jobs]
-        with mock.patch.dict(bench._C), mock.patch.object(mpc, "SlipMPC", mpc.SlipMPC):
+        with mock.patch.dict(bench._C), mock.patch.object(fastmpc, "FOR_STUDIES", None):
             families.register("L0", ["Austin"])
             got = [bench.simulate({**j, "plan": "v12_a4_b4"})[0] for j in jobs]
         skip = ("solve_ms_median", "solve_ms_p99", "step_ms_median", "step_ms_p99", "step_ms_max")

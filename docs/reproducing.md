@@ -18,6 +18,8 @@ uv sync
 
 With Homebrew's rustup, put it on the path first: `export PATH="/opt/homebrew/opt/rustup/bin:$PATH"`. If you installed without Rust, add `--no-group rust` to every `uv run` as well, or `uv` will try to build it. A config with `kernel: rust` then prints a warning and uses the Python loop.
 
+**Only driving, no training:** `uv sync --no-group train` leaves out PyTorch and Stable-Baselines3. The policy is then evaluated in NumPy: [Driving without PyTorch](inference.md).
+
 Gym-Khana downloads a track map the first time it is used, into `~/.gymkhana/maps/`.
 
 ## What is in the repository and what is not
@@ -26,6 +28,7 @@ Gym-Khana downloads a track map the first time it is used, into `~/.gymkhana/map
 | --- | --- | --- |
 | Source, configs, result tables, reports | yes | – |
 | Checkpoints of the early policies (`results/residual`, `results/ff_residual`, `results_st_pacejka/{residual,residual_dual,residual_dual_wall}`) | yes, one each | – |
+| The same three policies as NumPy files, `policies/` | yes | [Driving without PyTorch](inference.md) |
 | **Arm R checkpoints: the recommended steering residual** | no | release [`v1.0.0`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0); see [get the policy](#get-the-policy) |
 | Checkpoints of the multi-seed, multi-track, history and capped-plan runs | no | retrain with the script named in each report |
 | Lap GIFs | no | release [`results-v1`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/results-v1); early controllers only. [`v1.0.0`](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0) has the current one |
@@ -59,7 +62,9 @@ uv run python -m pilot.compare --track Austin --controllers slip-mpc slip-rl --m
 | `--a-lat` | requested cornering level of the speed plan [m/s²], default 8. The config caps it at 4.94, so only lower values change the lap |
 | `--start 1`, `2`, `3` or `--start-s METERS` | one of the standard start positions, or any other |
 | `--seed` or `--checkpoint FILE` | Phase I policy 0, 1 or 2 (default 2), or any compatible policy file |
+| `--policy-backend sb3` or `numpy` | [who evaluates the policy](architecture.md#backends). `numpy` uses the exported files in [policies/](../policies/), which need no download |
 | `--config` | default [configs/phase1.yaml](../configs/phase1.yaml). Copy it to try other settings |
+| `--mpc-backend fast` or `reference` | [which code computes the MPC](architecture.md#backends). The lap is the same to the last bit, `reference` takes longer |
 | `--telemetry`, `--replay`, `--out` | save the lap, save an animation, and where (default `runs/`, git-ignored) |
 
 With the default `--a-lat 8` a finished lap is reported as **not qualifying**. That is the rule of the experiments: a qualifying lap may be at most 5% slower than the *requested* plan, and the cap makes the driven plan about 11% slower than that on Austin. *Safe* is the relevant line then.
@@ -95,6 +100,7 @@ uv run python -m pilot.checkpoints
 ```
 
 - **You already have the files:** put them in `checkpoints/` as `arm-r-seed0.zip`, `arm-r-seed1.zip`, `arm-r-seed2.zip`, or point to them with `--checkpoint-dir` or `--checkpoint`. Policies chosen by seed must match their checksum.
+- **You only want to drive:** the same three policies are in the repository as [NumPy files](inference.md). Add `--policy-backend numpy`.
 - **You want your own:** [retrain](#retrain-arm-r). A retrained policy will not match the checksums; pass it with `--checkpoint`.
 
 If a policy is missing or does not fit, the commands stop with an error. They never fall back to another controller. Policy files contain pickled Python objects, so load only files you trust.
@@ -131,19 +137,21 @@ uv run python -m pilot.baseline check --full
 
 | Check | What it covers | Time |
 | --- | --- | --- |
-| unit tests (also in CI) | equality with the original experiment on a few Austin laps, resets, zero acceleration residual, equal starts, bad checkpoints, telemetry. For Phase II: starts, lines, pushes, the rules, and that the reports say what their tables say. For Phase III: that a session is an ordinary run, that branches, pushes and saved experiments are what they say, and what may be called safe. For Phases IV-A and IV-B: that nothing frozen has changed, that the cases are drawn again, and that the tables come out of the recorded runs | about 5 min |
+| unit tests (also in CI) | equality with the original experiment on a few Austin laps, resets, zero acceleration residual, equal starts, bad checkpoints, telemetry. For Phase II: starts, lines, pushes, the rules, and that the reports say what their tables say. For Phase III: that a session is an ordinary run, that branches, pushes and saved experiments are what they say, and what may be called safe. For Phases IV-A and IV-B: that nothing frozen has changed, that the cases are drawn again, and that the tables come out of the recorded runs. For Phase V-A: that both MPC backends drive the same lap, that a policy file which was replaced is noticed and one that does not fit is refused, that a comparison with noise can be repeated, and that driving needs no PyTorch | about 7 min |
 | `check` | 8 laps on Austin, driven by the packaged code and by the original [common.py](../results/analysis/generalization/common.py) | about 25 s |
 | `check --full` | 352 laps: four tracks, seven conditions, three starts, all policies, plus disturbed starts | about 5 min on 8 cores |
 
+The packaged code computes the MPC with the backend `fast`, the original with the frozen code. `--mpc-backend reference` gives both the frozen code.
+
 The two programs must agree **exactly**: start state, speed plan, policy inputs, commands, every logged state, outcome and errors. The checks also compare with saved laps. Those were made on one Mac; on other hardware or library versions small differences are likely there, and `--tolerance` sets what is accepted. Without the policy files, `check` skips those controllers and says so, and the unit tests use an untrained stand-in.
 
-**Skipped is not passed.** Ten unit tests need the real policy files. Without them they are skipped, and `tests/run.py` lists each of them with the reason at the end. `--no-skips` makes a skipped test a failure. With the files in place, this drives the [failures and branches of Phase III](console.md#a-first-tour) with the real policies (about 75 s):
+**Skipped is not passed.** 24 unit tests need the real policy files. Without them they are skipped, and `tests/run.py` lists each of them with the reason at the end. `--no-skips` makes a skipped test a failure. With the files in place, this drives the [failures and branches of Phase III](console.md#a-first-tour) with the real policies (about 3.5 min):
 
 ```bash
-uv run python tests/run.py --no-skips -k test_phase1. -k test_phase3_policies -k test_phase4a -k test_phase4b
+uv run python tests/run.py --no-skips -k test_phase1. -k test_phase3_policies -k test_phase4a -k test_phase4b -k test_performance -k test_phase5a
 ```
 
-CI does both: one job runs all tests as in a fresh clone, another one downloads the three policy files of the [release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0), compares their SHA-256 and accepts no skipped test.
+CI does both, and a third job tests the installation without PyTorch. The first runs all tests as in a fresh clone, the second downloads the three policy files of the [release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0), compares their SHA-256 and accepts no skipped test.
 
 ## Drive the Phase II configuration
 
@@ -161,7 +169,13 @@ It finishes in about 56.0 s, against 60.3 s with [configs/phase1.yaml](../config
 
 ## Repeat the final evaluation of Phase II
 
-The [protocol](phase2_step5.md#protocol), the lines, the starts and the disturbances are saved with checksums, and the program refuses to run if one of the frozen files has changed. It needs [the policy](#get-the-policy) and the maps of twelve tracks.
+The [protocol](phase2_step5.md#protocol), the lines, the starts and the disturbances are saved with checksums, and the program refuses to run if one of the frozen files has changed. That is the case since [Phase V-A](phase5a.md), which changed how controllers are made. So take the code that the study ran, in a folder of its own. The same goes for the other steps of Phase II and for Phase IV:
+
+```bash
+git worktree add ../racing-phase2 06e2e68
+```
+
+The commands below belong into that folder. They need [the policy](#get-the-policy) and the maps of twelve tracks.
 
 ```bash
 uv run python -m pilot.final check

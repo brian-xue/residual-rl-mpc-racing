@@ -682,9 +682,9 @@ class WhatIsShown(Base):
 
     def test_a_failed_solve_is_shown(self):
         """The MPC repeats its last command then, and there is no prediction."""
-        from pilot import mpc
+        from pilot.fastmpc import FastSlipMPC  # which drives if nobody chooses
 
-        real, n = mpc.SlipMPC.solve, []
+        real, n = FastSlipMPC.solve, []
 
         def solve(self, *a, **k):
             n.append(1)
@@ -693,7 +693,7 @@ class WhatIsShown(Base):
             self.guess = None
             return a[5], a[6], False, 0.001, None  # as SlipMPC.solve returns it
 
-        with mock.patch.object(mpc.SlipMPC, "solve", solve):
+        with mock.patch.object(FastSlipMPC, "solve", solve):
             s = finished(dataclasses.replace(MONZA, duration=1.0))
         f = s.frames[10]
         self.assertIn("solver_failed", f["flags"])

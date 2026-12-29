@@ -1,0 +1,35 @@
+# Phase V-A, corrections after an independent review (docs/phase5a.md, "Corrections after the review"; results/phase5a/)
+# Written when the three findings had been reproduced with the code and the saved results, and before the noise was driven again.
+#
+# The plan of the phase (configs/phase5a.yaml), its criteria, its programs and its raw results stay as they are. New results are saved beside them, under names
+# that end in "_again". Nothing here is timed.
+
+noise:                             # the variant "noise" of same_driving.recorded, once more
+  why: >-
+    same.py, which is frozen, took the seed of the noise from the first run of a group of about 24: all runs of the group had the same noise. afterwards.py looks at
+    single runs and took it from the run itself. Of the ten runs that it looked at, eight had other noise there than in the comparison
+  seed: CRC-32 of the name of the run   # noise.py, seed_of. Groups, order and number of processes have no part in it. Also for comparisons still to come
+  runs: 6496                       # all recorded runs with the residual, as before
+  size: 6.0e-8                     # as before
+  reference: fast                  # the same controller without noise, driven again beside it
+  sample: 25                       # every 25th run once more: alone instead of in a group, in random order, with another number of processes
+
+different:                         # from the run with Stable-Baselines3. Each is asked by itself, and a run that meets one of them is looked at (afterwards.py)
+  outcome: other                   # how the simulation ended, or the kind of failure by the rules of Phase II
+  verdict: other                   # safe or not, by the rules of Phase II
+  solver_failures: other
+  steps: other                     # number of control steps
+  end_time_s: 0.005                # further apart than this. Half a step of the simulation, which ends runs at whole steps of 10 ms; rounding stays below 1e-9 s
+  lap_time_s: 0.005                # the same, for runs that complete a lap
+  steering_rad: 1.0e-4             # largest difference at the same control step. As before
+
+criteria:
+  replay: 0                        # runs looked at by afterwards.py in which any value differs from what the comparison saved for them, to all six digits. With SB3, with NumPy, and with the noise of both comparisons
+  groups: 0                        # runs of the sample in which any value differs
+  reference: 0                     # runs of the reference in which any value differs from the first comparison
+
+expected:                          # known already: the first comparison, and ten runs with the new seeds, because the old afterwards.py had used them. In one of them, L2-pushes-7876, the end changes
+  E1: noise changes the outcome, the kind of failure or the verdict of at most 6 of the 6,496 runs (0.1%, the limit for NumPy). First comparison 1, NumPy 1
+  E2: noise changes a steering command by more than 1e-4 rad in 5 to 30 runs. First comparison 14, NumPy 9
+  E3: the 99th percentile of the largest steering difference is between 1e-5 and 5e-5 rad. First comparison 2.2e-5, NumPy 6.7e-6
+  E4: no criterion and no hypothesis of the phase changes its verdict. None of them uses the noise

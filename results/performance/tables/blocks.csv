@@ -1,0 +1,35 @@
+group,block,unit,calls_per_step,what,ns,ns_min,ns_max,passes,inputs,us,spread_percent,us_per_step
+prediction,f,state,168,SlipMPC.f: one state,1495.67,1486.92,1505.53,15,4460,1.49567,1.25158,251.273
+prediction,"f, 160 states at once",batch,1,FastSlipMPC._f_all: 20 stages x 8,14014.6,13895.7,14078.9,15,446,14.0146,1.31839,14.0146
+prediction,copies for a difference,pair,147,"x.copy(), np.array(u, float)",218.255,215.733,219.451,15,4460,0.218255,1.72343,32.0835
+discretisation,"expm, one 8 x 8",stage,21,scipy.linalg.expm,4179.55,4166.98,4236.36,15,4460,4.17955,1.66499,87.7706
+discretisation,"expm, stack of 20",batch,1,"scipy.linalg.expm on (20, 8, 8)",63231.4,63164.8,63347,15,446,63.2314,0.288452,63.2314
+discretisation,"scalar, 1 stage",stage,20,SlipMPC._disc,26830.1,26723.9,27297.1,15,4460,26.8301,2.1449,536.602
+discretisation,"scalar, 20 stages",horizon,1,20 x SlipMPC._disc,540432,538011,545390,15,446,540.432,1.37153,540.432
+discretisation,"batched, 1 stage",batch,0,FastSlipMPC._disc_all,28107.7,28079.4,28133.4,15,446,28.1077,0.192312,0
+discretisation,"batched, 2 stages",batch,0,FastSlipMPC._disc_all,33831,33775.8,33941.1,15,446,33.831,0.489404,0
+discretisation,"batched, 5 stages",batch,0,FastSlipMPC._disc_all,49588.2,49533.7,50683.4,15,446,49.5882,2.32105,0
+discretisation,"batched, 10 stages",batch,0,FastSlipMPC._disc_all,75843,75640.7,77100.3,15,446,75.843,1.92965,0
+discretisation,"batched, 20 stages",batch,1,FastSlipMPC._disc_all,128919,127000,130051,15,446,128.919,2.40236,128.919
+discretisation,"batched, 40 stages",batch,0,FastSlipMPC._disc_all,230692,228561,232792,15,446,230.692,1.85115,0
+delay,as it is (scalar),step,1,"SlipMPC.predict, the same in FastSlipMPC",28145.6,28056.6,28482.5,15,4460,28.1456,1.518,28.1456
+delay,"batched, 1 stage",step,1,only here: predict with FastSlipMPC._disc_all,29728.6,29640.7,29835.5,15,446,29.7286,0.657204,29.7286
+memory,"constraint matrix, dense",step,1,"SlipMPC._build: 340 x 200 = 544 kB, 2.7% of it used",77323.3,77026.4,77855.7,15,112,77.3233,1.07664,77.3233
+memory,read the entries for OSQP,step,1,A.T[mask.T],27342.5,27259.1,27794.3,15,64,27.3425,1.96338,27.3425
+memory,"340 x 200 zeros, written once",array,1,np.zeros and a first write,7218.54,7196.04,7241.04,15,200,7.21854,0.625344,7.21854
+memory,np.r_ of 12 pieces,call,1,as in the observation,5726.88,5683.12,5815.84,15,200,5.72688,2.33534,5.72688
+memory,np.concatenate of 3 pieces,call,1,,391.875,388.75,408.125,15,200,0.391875,4.98392,0.391875
+"plant, Python",tire forces,state,20,pilot.tires.axle_forces,2333.33,2325.03,2344.28,15,1134,2.33333,0.827946,46.6666
+"plant, Python",state derivative,state,20,tire forces included,2688.82,2669.39,2744.01,15,1134,2.68882,2.7954,53.7764
+"plant, Python",RK4 step,physics step,5,4 derivatives included,14761.1,14713.2,14875.4,15,1134,14.7611,1.10241,73.8055
+"plant, Python",track limits and walls,physics step,5,TrackGeometry.check (shapely),20267,20214.7,20509.6,15,1134,20.267,1.45884,101.335
+"plant, Python",projection on the line,physics step,5,Reference.project,3050.78,3043.39,3067.64,15,1134,3.05078,0.796809,15.2539
+"plant, Python",planned speed,call,5,np.interp on the plan,922.472,915.858,927.8,15,1134,0.922472,1.30391,4.61236
+"plant, Rust",call without work,interval,1,PyO3 call and copying the state back,1364.71,1355.5,1380.19,15,2000,1.36471,1.82147,1.36471
+"plant, Rust",tire forces,state,20,,54.301,51.11,62.928,15,1134,0.054301,23.1227,1.08602
+"plant, Rust",state derivative,state,20,,61.58,57.354,64.168,15,1134,0.06158,11.8806,1.2316
+"plant, Rust",RK4 step,physics step,5,,331.932,327.511,335.777,15,1134,0.331932,2.52388,1.65966
+"plant, Rust",track limits and walls,physics step,5,,535.817,534.831,626.475,15,1134,0.535817,17.1351,2.67909
+"plant, Rust",projection on the line,physics step,5,,130.94,128.906,134.601,15,1134,0.13094,4.41795,0.6547
+"plant, Rust",planned speed,call,5,,10.622,10.091,11.299,15,1134,0.010622,11.9711,0.05311
+"plant, Rust",5 physics steps,interval,1,,5711.44,5672.48,5781.39,15,1134,5.71144,1.91997,5.71144

@@ -1,0 +1,29 @@
+{
+ "scalar_and_batched_equal": [
+  1338,
+  1338
+ ],
+ "calls_per_control_step": {
+  "slip": {
+   "python": 1029.0,
+   "c": 1518.0
+  },
+  "slip_rl": {
+   "python": 1368.0,
+   "c": 1980.0
+  },
+  "fast": {
+   "python": 306.0,
+   "c": 460.0
+  },
+  "fast_rl": {
+   "python": 645.0,
+   "c": 922.0
+  }
+ },
+ "dense_matrix": [
+  340,
+  200,
+  1831
+ ]
+}

@@ -2,6 +2,7 @@
 
     uv run python -m pilot.baseline check            # quick: Austin, a few laps
     uv run python -m pilot.baseline check --full     # four tracks, every condition, three seeds (a few minutes)
+    uv run python -m pilot.baseline check --mpc-backend reference     # the frozen MPC code instead of the one that drives by default
     uv run python -m pilot.baseline freeze           # write baselines/phase1/ again (only for a new baseline version)
 
 ``check`` drives every lap twice: with ``pilot.runner``, and with the original, unchanged runner in
@@ -30,7 +31,7 @@ import pandas as pd
 
 from . import residual_env
 from .checkpoints import CheckpointError, find, manifest, sha256
-from .control import make_controller
+from .control import BACKENDS, backends_of, make_controller
 from .runner import CONFIG, ROOT, STATE, load_config, run, standard_starts
 from .telemetry import _git, versions
 
@@ -106,13 +107,18 @@ def use_policy(com, path, force=False):
     com.ResidualPolicy = types.SimpleNamespace(from_rc=from_rc)
 
 
-def pair(job, checkpoint=None):
-    """Drive one lap with both runners. Returns (key + metrics of the packaged lap, {quantity: max difference})."""
+def pair(job, checkpoint=None, mpc_backend=None):
+    """Drive one lap with both runners. Returns (key + metrics of the packaged lap, {quantity: max difference}).
+    ``mpc_backend`` is that of the packaged controller. The original runner always has the frozen MPC, ``pilot.mpc.SlipMPC``."""
     tname, arm, (a_lat, mu, i), perturbed = job
     tk, com = tracks(tname), original()
     name, _, seed = arm.partition(":")
     path = (checkpoint or find(int(seed))) if seed else None
-    ctrl = _C.setdefault(("ctrl", arm, tname, str(path)), make_controller(name, tk.cfg, path))  # reused: resets are tested too
+    ctrl = make_controller(name, tk.cfg, path, mpc_backend=mpc_backend)
+    key = ("ctrl", arm, tname, str(path), mpc_backend)
+    if seed and key in _C and _C[key].policy.model is not ctrl.policy.model:
+        del _C[key]  # there is another policy in the file now
+    ctrl = _C.setdefault(key, ctrl)  # reused: resets are tested too
     pert = PERTURBED if perturbed else {}
     start = standard_starts(tk)[i]
     with Recorder() as obs_new:
@@ -143,17 +149,17 @@ def pair(job, checkpoint=None):
     return {**row, **pert}, d
 
 
-def _pairs(js):
-    return [pair(j) for j in js]
+def _pairs(js, mpc_backend=None):
+    return [pair(j, mpc_backend=mpc_backend) for j in js]
 
 
-def drive(js, workers):
+def drive(js, workers, mpc_backend=None):
     if workers == 1:
-        return _pairs(js)
+        return _pairs(js, mpc_backend)
     chunks = [c for t in dict.fromkeys(j[0] for j in js) for tj in [[j for j in js if j[0] == t]] for c in (tj[i::4] for i in range(4)) if c]
     out = []
     with ProcessPoolExecutor(workers) as ex:
-        for f in as_completed([ex.submit(_pairs, c) for c in chunks]):
+        for f in as_completed([ex.submit(_pairs, c, mpc_backend) for c in chunks]):
             out += f.result()
             print(f"  {len(out)} of {len(js)} lap pairs", flush=True)
     return out
@@ -185,12 +191,12 @@ def available_arms():
     return tuple(arms)
 
 
-def check(full=False, workers=8, tolerance=0.0, saved=True):
+def check(full=False, workers=8, tolerance=0.0, saved=True, mpc_backend=None):
     t0, arms = time.time(), available_arms()
     js = jobs(full, arms)
-    res = drive(js, workers if full else min(workers, 2))
+    res = drive(js, workers if full else min(workers, 2), mpc_backend)
     new, diffs = pd.DataFrame([r for r, _ in res]), pd.DataFrame([d for _, d in res])
-    print(f"\n{len(new)} laps driven by both runners ({(new.outcome == 'completed').sum()} completed, "
+    print(f"\n{len(new)} laps driven by both runners, the packaged one with the MPC backend {backends_of(load_config(), mpc=mpc_backend)['mpc']} ({(new.outcome == 'completed').sum()} completed, "
           f"{(new.outcome != 'completed').sum()} not), {time.time() - t0:.0f} s\nlargest difference, packaged - original:")
     for c in diffs:
         print(f"  {c:22s} {diffs[c].max():g}")
@@ -214,7 +220,7 @@ def freeze(workers=8):
         sys.exit("error: commit the code first; the manifest records the commit it was made from")
     if available_arms() != ARMS:
         sys.exit("error: all three policies are needed")
-    res = drive(jobs(True), workers)
+    res = drive(jobs(True), workers, "reference")
     if any(v != 0 for _, d in res for v in d.values()):
         sys.exit("error: the packaged controller does not match the original runner")
     new = pd.DataFrame([r for r, _ in res]).sort_values(KEY).reset_index(drop=True)
@@ -252,12 +258,13 @@ def main():
     c.add_argument("--workers", type=int, default=8)
     c.add_argument("--tolerance", type=float, default=0.0, help="largest accepted metric difference to the SAVED laps (other machines); "
                                                                 "the two runners must always agree exactly")
+    c.add_argument("--mpc-backend", choices=BACKENDS["mpc"], help="of the packaged controller (default: fast)")
     f = sub.add_parser("freeze", help="write a new baseline manifest")
     f.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
     if a.cmd == "freeze":
         return freeze(a.workers)
-    sys.exit(not check(a.full, a.workers, a.tolerance)[0])
+    sys.exit(not check(a.full, a.workers, a.tolerance, mpc_backend=a.mpc_backend)[0])
 
 
 if __name__ == "__main__":

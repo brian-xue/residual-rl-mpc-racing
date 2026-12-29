@@ -1,0 +1,9 @@
+variant,residual,laps,same_bits,compared_with_baseline,as_baseline,other_outcome,other_safe,other_lap_time,other_solver_failures,steps,steer_off,accel_off,position_off,v_off,e_y_off,end_t_off
+all,with,36,0,12,0,0,0,0,0,40009,1.72919e-07,4.23367e-07,3.09893e-08,4.03282e-08,3.01458e-08,0
+default,with,36,36,12,12,0,0,0,0,40009,0,0,0,0,0,0
+fast,with,36,36,12,12,0,0,0,0,40009,0,0,0,0,0,0
+fast,without,12,12,12,12,0,0,0,0,13374,0,0,0,0,0,0
+numpy,with,36,0,12,0,0,0,0,0,40009,1.72919e-07,4.23367e-07,3.09893e-08,4.03282e-08,3.01458e-08,0
+original,with,36,36,12,12,0,0,0,0,40009,0,0,0,0,0,0
+original,without,12,12,12,12,0,0,0,0,13374,0,0,0,0,0,0
+wall,with,36,36,12,12,0,0,0,0,40009,0,0,0,0,0,0
