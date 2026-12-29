@@ -387,9 +387,13 @@ class Phase5bStudy(Base):
         self.assertEqual(hashlib.sha256(head.encode()).hexdigest(), PLAN)
 
     def test_the_copies_with_marks_still_fit_the_code(self):
+        """The programs with marks drive the same lap, and every stage is found. Which core a step ran on is read with a function that only macOS has: elsewhere
+        that one number is left out here. The measurements themselves need a Mac."""
         import timing
 
         m = timing.marks()
+        if not hasattr(m._lib, "pthread_cpu_number_np"):
+            self.enterContext(mock.patch.object(m, "cpu", lambda: 0))
         for scenario, name in (("Spielberg pushes", "equality-shifted"),):
             with m.Marks("stages") as tape:
                 sc = bench.scenarios()[scenario]
@@ -403,7 +407,6 @@ class Phase5bStudy(Base):
             self.assertTrue((t.n[1:-1, m.ID["mpc/attempt"]] > 0).all())
             self.assertGreater(solved.sum(), 5)
             self.assertLess(solved.sum(), len(solved) / 2)
-
 
     def test_the_programs_that_were_timed(self):
         """The measurements are those of the programs that are here."""

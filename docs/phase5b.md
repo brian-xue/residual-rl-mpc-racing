@@ -528,7 +528,7 @@ Then the closer look at every hard case that ends differently:
 PYTHONPATH=. uv run python results/phase5b/afterwards.py --out runs/phase5b
 ```
 
-The times. First what the solvers do in each step, which is not timed. Then about 70 minutes in which the computer should do nothing else:
+The times, on a Mac: the measuring programs use functions of macOS. First what the solvers do in each step, which is not timed. Then about 70 minutes in which the computer should do nothing else:
 
 ```bash
 PYTHONPATH=. uv run python results/phase5b/timing.py notes --out runs/phase5b
