@@ -130,6 +130,13 @@ class OptInSlipMPC(FastSlipMPC):
         else:
             self.solver.update(q=q, l=l, u=u, Ax=A)
 
+    def prepare(self, qp: Stages) -> float:
+        """Sets OSQP up with a problem that it does not have to solve. Returns the time for it [s], as ``FastSlipMPC`` counts it: without putting the matrix together."""
+        data = self.sparse(qp)
+        t0 = time.perf_counter()
+        self.load(data)
+        return time.perf_counter() - t0
+
     def full(self, last: tuple) -> tuple:
         """A solution as OSQP has it: all 200 variables and 340 multipliers."""
         if len(last) == 2:
@@ -165,7 +172,9 @@ class OptInSlipMPC(FastSlipMPC):
         return x, y
 
     def answer(self, qp: Stages) -> tuple:
-        """Solves the QP. (x, y) as OSQP has them or (z, u, y) of an attempt, None if there is no solution, and the time for solving [s]."""
+        """Solves the QP. (x, y) as OSQP has them or (z, u, y) of an attempt, None if there is no solution, and the time for solving [s]: the attempt with its checks,
+        and OSQP's setup or update, start and solve, whatever of it this step needed. Until c804955 the setup was missing in it where the attempt of a lap's first step
+        was accepted, so also in the "solve" of results/phase5b/raw (docs/phase5b.md, "Solver time in the first step")."""
         spent, tried, self.iterations, self.polished, self.code = 0.0, None, 0, 0, -1
         if self.first_without_limits:
             t0 = time.perf_counter()
@@ -173,7 +182,7 @@ class OptInSlipMPC(FastSlipMPC):
             spent = time.perf_counter() - t0
             if self.code == riccati.ACCEPTED:
                 if self.solver is None:  # in the first step of a lap, so that the first step with limits does not have to wait for it
-                    self.load(self.sparse(qp))
+                    spent += self.prepare(qp)
                 self.last = tried
                 return tried, spent
         data = self.sparse(qp)
