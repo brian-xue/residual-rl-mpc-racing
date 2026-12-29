@@ -102,7 +102,8 @@ def part_laps(a):
 
 
 def phase1_task(task) -> list[dict]:
-    """Some of the 352 laps of Phase I. With Stable-Baselines3 the original experiment's own program drives each of them too, as in ``pilot.baseline check``."""
+    """Some of the 352 laps of Phase I. A with Stable-Baselines3 is compared with the original experiment's own program, as in ``pilot.baseline check``, and
+    everybody with A. ``original_off`` is 0 if A is that program to the last bit: then every difference from A is one from the original."""
     from pilot import baseline
     from pilot.runner import standard_starts
 
@@ -114,11 +115,10 @@ def phase1_task(task) -> list[dict]:
             seed, tk, first = arm.partition(":")[2], baseline.tracks(tname), None
             for v in LETTERS:
                 with Counting() as count:
-                    if policy == "sb3":
-                        d = baseline.pair(job, mpc_backend=V.BACKENDS[v])[1]
-                        off = dict(original_off=max(d.values()), original_steer_off=d["steering command"], original_outcome=d["outcome"] == 0)
+                    if policy == "sb3" and v == "A":
+                        off = dict(original_off=max(baseline.pair(job, mpc_backend=V.BACKENDS[v])[1].values()))
                     else:
-                        baseline.run(tk, V.make(v, tk.cfg, int(seed), policy), a_lat, mu, standard_starts(tk)[i], **(baseline.PERTURBED if perturbed else {}))
+                        baseline.run(tk, V.make(v, tk.cfg, int(seed) if seed else None, policy if seed else None), a_lat, mu, standard_starts(tk)[i], **(baseline.PERTURBED if perturbed else {}))
                         off = {}
                 r = laps.pop()
                 first = first or r
