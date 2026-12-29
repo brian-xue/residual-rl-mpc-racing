@@ -105,3 +105,13 @@ hypotheses:                        # "times as fast": laps, against A, with the 
   H9:
     claim: in real time, asleep between the steps, the median step with C is at least 1.5 times as fast as with A
     read: timing paced. Phase V-A found these times unstable, so this is an expectation and no basis for a recommendation
+
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Everything above is as it was committed before the implementation (5e8679a). What follows was added after the offline choices and before the runs of
+# "same_driving" and "timing". Raw results: results/phase5b/raw/choose_*.csv, gains.csv
+chosen:
+  margin: 1.0e-4                   # raised from 1e-6 by the rule under "accept". The largest gain from the inputs to a limit in all 6,814 recorded hard cases is 2,976 (L2-pushes-789, a slip angle
+  #                                  while the car slides), so 10 x 2,976 x 1e-9 = 3.0e-5 is needed. Next power of ten. In the first replay no accepted attempt was false with 1e-6 either
+  implementation: compiled         # Riccati recursion compiled with Numba. Only the two recursions keep the gradient within 1e-9 on every problem
+  terminal: repeat                 # fewer iterations than "rollout" by 1%
+  fallback_start: shifted          # fewer than "attempt" by 4%. Neither is better than C's start, the last solution as it is: D is measured all the same, as planned
