@@ -238,7 +238,7 @@ Both are the same spin, noticed one 10 ms step of the simulation earlier or late
 
 *Each run counts where it first came apart. The 13 are not all independent: L0-laps-207 and -208 give the same run, and so do L0-p2-1029 and L0-recovery-209.*
 
-The largest group comes from the simulated car and not from the MPC. The car stops the wheels at 0.4189 rad inside its RK4 step. If they arrive 1e-12 rad short of it, they end there. If they arrive exactly, the last of the four stages of RK4 holds them, and they end a sixth of the step short, up to 0.005 rad. Commands that differ in the last digits decide which, and then the two cars are apart. This was tried directly on the simulated car, and a test keeps it. The plant was not changed. So any change of the MPC that rounds differently can end up elsewhere in such a case, however exact it is.
+The largest group comes from the simulated car and not from the MPC. The car stops the wheels at 0.4189 rad inside its RK4 step. If they arrive 1e-12 rad short of it, they end there. If they arrive exactly, the last of the four stages of RK4 holds them, and they end a sixth of the step short, up to 0.005 rad. Commands that differ in the last digits decide which, and then the two cars are apart. This was tried directly on the simulated car, and [a test](../tests/test_rust_plant.py) keeps it. The plant was not changed. So any change of the MPC that rounds differently can end up elsewhere in such a case, however exact it is.
 
 ## How fast it is
 
@@ -259,9 +259,12 @@ All times are measured, one process at a time, with the programs of the baseline
 
 | Median step of the processes |  |  | Processes | smallest to largest, µs | Spread |
 | --- | --- | --- | --- | --- | --- |
+| hard | C: equality (Phase V-B) | MPC only | 3 | 206 to 208 | 0.7% |
 | hard | C: equality (Phase V-B) | with the residual, NumPy | 3 | 263 to 264 | 0.4% |
-| hard | F: structured-fused | with the residual, NumPy | 3 | 73.1 to 73.8 | 1.0% |
-| hard | S: structured | with the residual, NumPy | 3 | 83.9 to 84.2 | 0.3% |
+| hard | F: structured-fused | MPC only | 3 | 23.3 to 23.5 | 0.9% |
+| hard | F: structured-fused | with the residual, NumPy | 3 | 73.3 to 74.1 | 1.0% |
+| hard | S: structured | MPC only | 3 | 33.2 to 33.8 | 1.8% |
+| hard | S: structured | with the residual, NumPy | 3 | 84.2 to 84.4 | 0.2% |
 | laps | C: equality (Phase V-B) | MPC only | 5 | 205 to 207 | 1.0% |
 | laps | C: equality (Phase V-B) | with the residual, NumPy | 5 | 261 to 263 | 0.7% |
 | laps | F: structured-fused | MPC only | 5 | 23.0 to 23.2 | 1.1% |
@@ -333,11 +336,19 @@ All times are measured, one process at a time, with the programs of the baseline
 
 ![Share of control steps that take longer than a given time](assets/phase5c/tail.png)
 
-| One in 20 recorded hard cases, NumPy | Runs | Computing time, all runs | mean of the runs | Runs slower than C | Step, median, µs | p95 | p99 that comes back | largest that comes back | Steps over 10 ms |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C: equality (Phase V-B) | 341 |  |  | 0 | 264 | 3,415 | 6,564 | 26,768 | 132 |
-| S: structured | 341 | **1.45×** | 1.55× | 0 | 84.0 | 3,234 | 6,410 | 26,654 | 130 |
-| F: structured-fused | 341 | **1.48×** | 1.60× | 0 | 73.4 | 3,223 | 6,390 | 26,617 | 130 |
+| One in 20 recorded hard cases |  | Runs | Computing time, all runs | mean of the runs | Runs slower than C | Step, median, µs | p95 | p99 that comes back | largest that comes back | Steps over 10 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| all, as recorded | C: equality (Phase V-B) | 341 |  |  | 0 | 264 | 3,415 | 6,564 | 26,768 | 132 |
+| all, as recorded | S: structured | 341 | **1.45×** | 1.55× | 0 | 84.0 | 3,234 | 6,410 | 26,654 | 130 |
+| all, as recorded | F: structured-fused | 341 | **1.48×** | 1.60× | 0 | 73.4 | 3,223 | 6,390 | 26,617 | 130 |
+| with the residual, NumPy | C: equality (Phase V-B) | 326 |  |  | 0 | 264 | 3,458 | 6,733 | 26,768 | 126 |
+| with the residual, NumPy | S: structured | 326 | **1.46×** | 1.56× | 0 | 84.3 | 3,277 | 6,567 | 26,654 | 124 |
+| with the residual, NumPy | F: structured-fused | 326 | **1.49×** | 1.62× | 0 | 73.6 | 3,269 | 6,558 | 26,617 | 124 |
+| MPC only | C: equality (Phase V-B) | 15 |  |  | 0 | 207 | 2,227 | 4,565 | 22,650 | 6 |
+| MPC only | S: structured | 15 | **1.29×** | 1.24× | 0 | 33.5 | 2,047 | 4,400 | 22,576 | 6 |
+| MPC only | F: structured-fused | 15 | **1.31×** | 1.26× | 0 | 23.5 | 2,038 | 4,346 | 22,631 | 6 |
+
+*326 of the 341 cases were driven with the residual and 15 by the MPC alone, each by the controller that it was recorded with. 15 runs, most of them short, are too few to compare the two groups with each other.*
 
 | One lap with pushes, NumPy, µs | back to back: median | back to back: p95 | back to back: p99 | in real time: median | in real time: p95 | in real time: p99 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -440,6 +451,7 @@ All of them were fixed before anything was implemented, in [configs/phase5c.yaml
 - **More exact matrices do not make better driving here.** After one second the linearised model is 2e-4 off from the nonlinear one in the median, and up to 0.5. The error of today's finite differences is about a millionth of that. S is faster, not safer.
 - **`solve_ms` means something else with F:** the time of the whole compiled call, because the attempt cannot be timed by itself there.
 - **What the reference is:** the model of the MPC in 60 digits, differentiated by itself, and not the simulated car.
+- **What was corrected after the review:** the saved timing data said "with the residual" for all 341 timed hard cases, though the MPC drove 15 of them alone. Only this label was changed, in four files. No time, digest or number of the solver was touched, nothing was measured again, and no criterion, expectation or recommendation depends on it. [What was changed, with hashes](../results/phase5c/raw/label_migration.json).
 - **What was added after results were known:** derivatives.py, the table of the block S, the follow-up of the drifting runs, and the tables of these and of the repeated timing. No criterion, rule or expectation was changed. The plan has the expectations in words. What exactly counts as "holds" is in analysis.py, which was committed before the timing, but after the prototypes and the accuracy. The plan spoke of 50 digits, 60 were used. T_6 was only timed, because T_4 and T_8 on both sides of it had already lost.
 
 ## What could come next

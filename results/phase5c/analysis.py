@@ -20,6 +20,7 @@ import pandas as pd
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import backends as V  # noqa: E402
+import labels  # noqa: E402
 
 A5B = V.load("phase5b_analysis", "results/phase5b/analysis.py")
 A5, B, C = A5B.A5, A5B.B, V.C
@@ -40,7 +41,10 @@ pairs = (("S", "C"), ("F", "C"), ("F", "S"))
 
 
 def read(raw: pathlib.Path) -> dict:
-    return A5B.read(raw)
+    """All raw tables. Refuses hard cases whose label is not that of the controller that drove them (labels.py)."""
+    D = A5B.read(raw)
+    labels.check(D)
+    return D
 
 
 def p99(x) -> float:
@@ -216,7 +220,7 @@ def fallback(D) -> pd.DataFrame:
     """Steps that are solved without limits, and those that go to OSQP. Every step counts with its median over the processes, and is compared with the same step of C."""
     rows = []
     parts = [("twelve laps", r, D["steps"][(D["steps"].part == "laps") & (D["steps"].residual == r) & (D["steps"].step > 0)].rename(columns={"scenario": "run"})) for r in RESIDUAL]
-    parts.append(("recorded hard cases", "numpy", D["hard_steps"][D["hard_steps"].step > 0].rename(columns={"case": "run"})))
+    parts.append(("recorded hard cases", "as recorded", D["hard_steps"][D["hard_steps"].step > 0].rename(columns={"case": "run"})))
     for where, r, s in parts:
         own = s.groupby(["backend", "run", "step"]).agg(act=("act", "median"), solve=("solve", "median"), code=("code", "first"), iterations=("iterations", "first"))
         t = {b: own.loc[b] for b in LETTERS}
@@ -230,14 +234,13 @@ def fallback(D) -> pd.DataFrame:
 
 
 def hard_runs(D) -> pd.DataFrame:
-    """The sample of the recorded hard cases: computing time of a whole run, and the slowest steps."""
-    w, s = D["hard"].groupby(["backend", "case"]).wall_ms.median().unstack(0), D["hard_steps"]
-    s = s[s.step > 0]
+    """The sample of the recorded hard cases: computing time of a whole run, and the slowest steps. ``as recorded``: all of them, then those with the residual and those of the MPC alone."""
     rows = []
-    for b in LETTERS:
-        x = s[s.backend == b]
+    for r, b in [(r, b) for r in ("as recorded", "numpy", "none") for b in LETTERS]:
+        h, s = (D[k] if r == "as recorded" else D[k][D[k].residual == r] for k in ("hard", "hard_steps"))
+        w, x = h.groupby(["backend", "case"]).wall_ms.median().unstack(0), s[(s.step > 0) & (s.backend == b)]
         own = x.groupby(["case", "step"]).act.median()
-        rows.append(dict(backend=b, runs=len(w), gain_mean=(w["C"] / w[b]).mean(), gain_total=w["C"].sum() / w[b].sum(), slower=int((w[b] > w["C"]).sum()), **{k: v for k, v in stats(x.act).items() if k not in ("sd", "p999")}, p99_own=p99(own), max_own=own.max(), over_10_ms=int((own > 1e4).sum())))
+        rows.append(dict(residual=r, backend=b, runs=len(w), gain_mean=(w["C"] / w[b]).mean(), gain_total=w["C"].sum() / w[b].sum(), slower=int((w[b] > w["C"]).sum()), **{k: v for k, v in stats(x.act).items() if k not in ("sd", "p999")}, p99_own=p99(own), max_own=own.max(), over_10_ms=int((own > 1e4).sum())))
     return pd.DataFrame(rows)
 
 
@@ -458,15 +461,15 @@ def report(D, T, J) -> dict:
     out["kinds"] = md(["", "Laps", "Laps: S against C", "F against C", "Step, p99, µs: C", "S", "F"], rows)
 
     F, rows = T["fallback"].set_index(["where", "residual", "backend", "steps"]), []
-    for where, r in (("twelve laps", "none"), ("twelve laps", "numpy"), ("recorded hard cases", "numpy")):
+    for where, r in (("twelve laps", "none"), ("twelve laps", "numpy"), ("recorded hard cases", "as recorded")):
         for what in ("accepted", "rejected"):
             for b in LETTERS:
                 if (where, r, b, what) in F.index:
                     x = F.loc[(where, r, b, what)]
                     rows.append([f"{where}, {RESIDUAL[r]}" if where == "twelve laps" else where, what, b, f"{x.n:,.0f}", num(x["median"]), num(x["mean"]), num(x.p99), num(x["max"]), num(x.iterations) if what == "rejected" else "–", num(x.shorter_than_c_us) if b != "C" else "–"])
     out["fallback"] = md(["Control step, µs", "Attempt", "", "Steps", "median", "mean", "p99", "largest", "Iterations", "Mean, shorter than C by"], rows)
-    out["hard"] = md(["One in 20 recorded hard cases, NumPy", "Runs", "Computing time, all runs", "mean of the runs", "Runs slower than C", "Step, median, µs", "p95", "p99 that comes back", "largest that comes back", "Steps over 10 ms"],
-                     [[NAMES[x.backend], x.runs, "" if x.backend == "C" else f"**{f2(x.gain_total)}**", "" if x.backend == "C" else f2(x.gain_mean), x.slower, num(x["median"]), num(x.p95), num(x.p99_own), num(x.max_own), x.over_10_ms] for _, x in T["hard_runs"].iterrows()])
+    out["hard"] = md(["One in 20 recorded hard cases", "", "Runs", "Computing time, all runs", "mean of the runs", "Runs slower than C", "Step, median, µs", "p95", "p99 that comes back", "largest that comes back", "Steps over 10 ms"],
+                     [[RESIDUAL.get(x.residual, "all, as recorded"), NAMES[x.backend], x.runs, "" if x.backend == "C" else f"**{f2(x.gain_total)}**", "" if x.backend == "C" else f2(x.gain_mean), x.slower, num(x["median"]), num(x.p95), num(x.p99_own), num(x.max_own), x.over_10_ms] for _, x in T["hard_runs"].iterrows()])
 
     q = T["breakdown"].set_index(["residual", "backend", "part"])
     rows = [[n if n not in ("Control interval", "Control step") else f"**{n}**", *(x for b in LETTERS for x in ((num(q.loc[("numpy", b, n)].mean_us), f"{100 * q.loc[('numpy', b, n)].share_of_interval:.1f}%") if q.loc[("numpy", b, n)].mean_us > 0 else ("–", "")))] for n in ("Control interval", "Control step", *GROUPS)]

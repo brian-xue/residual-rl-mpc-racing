@@ -4,6 +4,8 @@ name: checks
 # - kernel-equivalence: the Rust lap kernel (pilot_core) is bit-identical to the Python loop
 #   (python -m pilot.kernel_check) and the Rust unit tests pass (cargo test). Runs on macOS arm64, the platform
 #   the bit-identity was verified on (see pilot_core/README.md); other platforms may differ in libm.
+#   What needs the simulated car in Rust itself is in tests/test_rust_plant.py. It is run here once more by itself, and may not be skipped: the
+#   other jobs have no Rust.
 # - released-policies: the three Phase I policies of the release v1.0.0 are downloaded, their SHA-256 are compared, and everything that
 #   needs them is tested: the packaged controller, the saved failures of Phase II, branches, pushes, saved experiments and the performance
 #   benchmark. No skipped test is accepted there. On macOS arm64 too, because the results were saved there. GitHub's processor still rounds
@@ -61,6 +63,9 @@ jobs:
 
       - name: All tests, without the policy files (a stand-in is used; what needs the real ones is skipped and listed)
         run: uv run python tests/run.py
+
+      - name: Tests of the simulated car in Rust (a skipped test is a failure)
+        run: uv run python tests/run.py --no-skips -k test_rust_plant
 
       - name: Rust unit tests
         working-directory: pilot_core

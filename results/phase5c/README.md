@@ -11,10 +11,11 @@ The report is [docs/phase5c.md](../../docs/phase5c.md). The plan has two parts, 
 | [driving.py](driving.py) | the twelve laps, the 352 laps of Phase I and the 6,814 recorded hard cases with C, S, F and the control H. Not timed |
 | [afterwards.py](afterwards.py) | every hard case that ends differently, driven again and followed step by step, also with every QP solved exactly. With `--far` those that end alike but were far apart. This part was added after the driving was known |
 | [timing.py](timing.py) | all timed measurements, one fresh process after the other. `notes`: what the solvers do in every step of the same runs, not timed |
+| [labels.py](labels.py) | who drove a recorded hard case, and the correction of this label in the saved files. Added after the review |
 | [points.py](points.py), [backends.py](backends.py) | real inputs of the dynamics; the controllers that are compared, and the control H |
 | [analysis.py](analysis.py), [figures.py](figures.py) | tables and figures from the raw data, criteria, expectations, recommendations. The tables `drift` and `twice` were added after the timing |
 
-Laps, pushes, marks, comparisons and statistics come from the programs of the [performance baseline](../performance/README.md), [Phase V-A](../phase5a/README.md) and [Phase V-B](../phase5b/README.md), unchanged. The programs that measured times were committed before the timed run, and so was analysis.py with its rules. Their SHA-256 are in `raw/machine.json`, and a test compares them.
+Laps, pushes, marks, comparisons and statistics come from the programs of the [performance baseline](../performance/README.md), [Phase V-A](../phase5a/README.md) and [Phase V-B](../phase5b/README.md), unchanged. The programs that measured times were committed before the timed run, and so was analysis.py with its rules. Their SHA-256 are in `raw/machine.json`, and a test compares them. One of them was changed later: timing.py now sets the right label for the hard cases, after a measuring process has ended. The version that was timed is in [as_timed/timing.py](as_timed/timing.py), with the hash of machine.json.
 
 ## raw/
 
@@ -36,6 +37,7 @@ Laps, pushes, marks, comparisons and statistics come from the programs of the [p
 | stages.csv.xz | a control step in laps with marks: time per stage, and what OSQP reports |
 | hard.csv, hard_steps.csv.xz | a timed hard case, and a control step of it |
 | cold.csv | a step of a start: time, and memory after it |
+| label_migration.json | the correction of the column `residual` in hard, hard_steps, notes and notes_runs: which 15 cases, how many rows, SHA-256 of the text before and after. With `none` turned back into `numpy` for these cases the files are the original ones |
 | machine.json | computer, versions, threads, SHA-256 of the programs, once for the whole run and once for the repeated laps |
 
 | Column | |
@@ -43,7 +45,7 @@ Laps, pushes, marks, comparisons and statistics come from the programs of the [p
 | backend | C `equality`, S `structured`, F `structured-fused`, H: C with finite differences of 5e-7 instead of 1e-6, the control |
 | way | see "What was tried" in the report |
 | code | what the attempt without limits said: 0 accepted, 1 not finite, 2 dynamics, 3 gradient, 4 a limit matters or almost, -1 not asked |
-| residual, by | who evaluates the policy: `none` is the MPC alone |
+| residual, by | who evaluates the policy: `none` is the MPC alone. In the hard cases it is the controller that the case was recorded with: 326 of the 341 timed ones have the residual, 15 do not |
 | polished | 1: OSQP's polishing succeeded, -1: it failed, 0: OSQP was not asked |
 | solve | the attempt and OSQP. **For F the whole compiled call**, with the delay and the matrices. No table compares it between backends |
 | `..._off` | largest difference from C at the same control step: steering [rad], acceleration [m/s²], speed [m/s], distance from the line and position [m]. `end_t_off`: difference of the time at the end [s] |

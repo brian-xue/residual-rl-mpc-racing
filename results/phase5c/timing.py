@@ -30,6 +30,7 @@ import pandas as pd  # noqa: E402
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import backends as V  # noqa: E402
+import labels  # noqa: E402
 import points  # noqa: E402
 
 B5 = V.load("phase5b_timing", "results/phase5b/timing.py")
@@ -60,6 +61,11 @@ def marks():
 B5.marks = marks
 
 
+def measured(job) -> dict:
+    """The tables of one measuring process. When it has ended, every hard case gets the label of the controller that drove it: Phase V-B's program writes ``numpy`` for all (labels.py)."""
+    return {name: labels.corrected(x, labels.who_drove(points.same5a.recorded_rows())) if "case" in x else x for name, x in B5.process(job).items()}
+
+
 def cmd_run(a):
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -88,7 +94,7 @@ def cmd_run(a):
             else:
                 for job in B5.plan(part, a.few):
                     say(part, job["round"], job["backend"], job["residual"])
-                    for name, x in B5.process(job).items():
+                    for name, x in measured(job).items():
                         tables[name].append(x)
             for name, x in tables.items():
                 d, path = pd.concat(x, ignore_index=True), out / f"{name}.csv{'.gz' * (name in ('steps', 'stages', 'hard_steps'))}"
@@ -104,7 +110,7 @@ def cmd_run(a):
 def cmd_notes(a):
     T = V.C["timing"]
     tasks = [("laps", b, r, t) for b in V.BACKENDS for r in T["laps"]["residual"] for t in base.C["tracks"]] + [("hard", b, rows) for rows in B5.hard_tasks(a.few) for b in V.BACKENDS]
-    d = pd.concat(points.same5a.spread(B5.notes_task, tasks, a.workers, "notes")).sort_values(["residual", "run", "backend", "step"])
+    d = labels.corrected(pd.concat(points.same5a.spread(B5.notes_task, tasks, a.workers, "notes")), labels.who_drove(points.same5a.recorded_rows())).sort_values(["residual", "run", "backend", "step"])
     d.groupby(["backend", "residual", "run"], as_index=False).digest.first().to_csv(pathlib.Path(a.out) / "notes_runs.csv", index=False)
     d.drop(columns="digest").to_csv(pathlib.Path(a.out) / "notes.csv.xz", index=False)
     print(f"notes: {len(d)} steps")

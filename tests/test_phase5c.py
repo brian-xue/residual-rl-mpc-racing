@@ -6,14 +6,20 @@ What they promise: nobody gets them who does not ask, the matrices are those of 
 number is rejected as before. No test looks at how long something takes.
 """
 
+import contextlib
 import copy
+import difflib
 import functools
 import hashlib
 import importlib.util
+import io
 import json
+import pathlib
 import subprocess
 import sys
+import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 import numpy as np
@@ -309,11 +315,91 @@ class Phase5cStudy(Base):
         self.assertEqual(hashlib.sha256((ROOT / "configs/phase5c.yaml").read_bytes()).hexdigest(), PLAN)
 
     def test_the_programs_that_were_timed(self):
-        """The measurements are those of the programs that are here."""
-        for r in json.loads((RAW / "machine.json").read_text()):
-            for name, sha in r["source_sha256"].items():
-                if "/" in name:
-                    self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), sha, name)
+        """The measurements are those of the programs that are here. One was changed afterwards, and the record says so: there the version that was timed is kept, and has the hash of the
+        measurement. What it does in a measuring process is the same, only the lines that collect the tables differ."""
+        changed = json.loads((RAW / "label_migration.json").read_text())["programs"]
+        self.assertEqual(set(changed), {"results/phase5c/timing.py"})
+        sha = lambda name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()  # noqa: E731
+        runs = json.loads((RAW / "machine.json").read_text())
+        self.assertEqual(len(runs), 2)
+        for r in runs:
+            self.assertLessEqual(set(changed), set(r["source_sha256"]))
+            for name, timed in r["source_sha256"].items():
+                if name in changed:
+                    self.assertEqual((sha(changed[name]["timed"]), changed[name]["sha256_timed"], sha(name)), (timed, timed, changed[name]["sha256_now"]), name)
+                elif "/" in name:
+                    self.assertEqual(sha(name), timed, name)
+        old, new = ((ROOT / f).read_text().splitlines() for f in (changed["results/phase5c/timing.py"]["timed"], "results/phase5c/timing.py"))
+        gone = [x[2:].strip() for x in difflib.ndiff(old, new) if x.startswith("- ")]
+        self.assertEqual([x.split("(")[0] for x in gone], ["for name, x in B5.process", "d = pd.concat"])
+
+    def test_who_drove_the_timed_hard_cases(self):
+        """In all four files the label is that of the controller in driving_recorded.csv.xz: 15 cases by the MPC alone and 326 with the residual. The digests say that these are the same runs."""
+        drove = pd.read_csv(RAW / "driving_recorded.csv.xz", low_memory=False)
+        alone = drove.controller == "slip-mpc"
+        self.assertTrue((alone | drove.controller.str.fullmatch(r"slip-rl:[012]")).all())
+        self.assertTrue((drove.by == np.where(alone, "none", "numpy")).all())
+        who, T = drove.groupby("case").by.first(), {}
+        for name, key, repeats in (("hard.csv", "case", 9), ("hard_steps.csv.xz", "case", None), ("notes.csv.xz", "run", None), ("notes_runs.csv", "run", 3)):
+            d = pd.read_csv(RAW / name, low_memory=False, keep_default_na=False)
+            T[name] = d = d.rename(columns={key: "case"})[d[key].isin(who.index)]
+            with self.subTest(file=name):
+                self.assertTrue((d.residual == d.case.map(who)).all())
+                self.assertEqual(d.groupby("residual").case.nunique().to_dict(), dict(none=15, numpy=326))
+                self.assertEqual(d.groupby("backend").case.nunique().to_dict(), dict(C=341, F=341, S=341))
+                if repeats:
+                    self.assertEqual(set(d.groupby("case").size()), {repeats})
+        self.assertEqual(len({frozenset(d.case) for d in T.values()}), 1)
+        digest = drove.set_index(["case", "backend"]).digest
+        for name in ("hard.csv", "notes_runs.csv"):
+            self.assertTrue((T[name].set_index(["case", "backend"]).digest == digest.loc[list(zip(T[name].case, T[name].backend))].to_numpy()).all(), name)
+
+    def test_only_the_label_was_corrected(self):
+        """With the old word in these rows, the files have the hashes of the measurement again: every time, digest and number of the solver is as it was."""
+        labels, r = program("labels"), json.loads((RAW / "label_migration.json").read_text())
+        self.assertEqual((r["column"], r["before"], r["after"], len(set(r["cases"]))), ("residual", "numpy", "none", 15))
+        self.assertEqual({f.split(".")[0] for f in r["files"]}, set(labels.TABLES))
+        self.assertEqual(hashlib.sha256((RAW / r["reference"]["file"]).read_bytes()).hexdigest(), r["reference"]["sha256"])
+        for f, x in r["files"].items():
+            text = labels.text_of(RAW / f)
+            before, n = labels.relabelled(text, labels.TABLES[f.split(".")[0]], r["cases"], r["after"], r["before"])
+            self.assertEqual((labels.sha(text), labels.sha(before), n), (x["text_sha256_after"], x["text_sha256_before"], x["rows_changed"]), f)
+
+    def test_a_wrong_label_is_refused(self):
+        """In any of the four tables, and in both directions."""
+        labels, D = program("labels"), {}
+        for name in (*labels.TABLES, labels.REFERENCE):
+            D[name] = pd.read_csv(labels.file_of(RAW, name), low_memory=False, keep_default_na=False)
+        labels.check(D)
+        for name, key in labels.TABLES.items():
+            for case in ("L2-p2-5724", "L0-p2-6241"):
+                d = D[name].copy()
+                at = d[key] == case
+                self.assertTrue(at.any())
+                d.loc[at, "residual"] = d.loc[at, "residual"].map(dict(none="numpy", numpy="none"))
+                self.assertEqual(labels.wrong({**D, name: d}), {k: [case] if k == name else [] for k in labels.TABLES})
+                with self.assertRaisesRegex(ValueError, "label"):
+                    labels.check({**D, name: d})
+
+    def test_a_new_measurement_has_the_right_labels(self):
+        """Phase V-B's program says ``numpy`` for every hard case. What is written says who drove, and nothing else is changed. Laps keep their labels."""
+        timing, cases = program("timing"), dict(zip(("L2-p2-5724", "L0-p2-6241"), ("none", "numpy")))
+        who = dict(part="hard", backend="F", residual="numpy", round=0)
+        found = dict(hard=pd.DataFrame([{**who, "case": c, "wall_ms": 1.5 + i, "digest": f"d{i}"} for i, c in enumerate(cases)]),
+                     hard_steps=pd.DataFrame([{**who, "case": c, "step": k, "act": 7 * k, "solve": k} for c in cases for k in range(3)]))
+        notes = pd.DataFrame([dict(backend="F", residual=r, run=n, digest="d", step=0, code=0, iterations=0, polished=0) for r, n in (("none", "Austin low"), ("numpy", "Austin low"), *(("numpy", c) for c in cases))])
+        with tempfile.TemporaryDirectory() as out, contextlib.redirect_stdout(io.StringIO()), mock.patch.object(timing.B5, "process", lambda job: {k: d.copy() for k, d in found.items()}), \
+                mock.patch.object(timing.B5, "plan", lambda part, few: [who]), mock.patch.object(timing.base, "machine", lambda: dict(source_sha256={})), mock.patch.object(timing.subprocess, "Popen"), \
+                mock.patch.object(timing.B5, "hard_tasks", lambda few: []), mock.patch.object(timing.points.same5a, "spread", lambda *a: [notes.copy()]), mock.patch.dict(timing.base.C["quiet"]):
+            timing.cmd_run(SimpleNamespace(out=out, few=True, parts=["hard"]))
+            timing.cmd_notes(SimpleNamespace(out=out, few=True, workers=1))
+            got = {f: pd.read_csv(pathlib.Path(out) / f, keep_default_na=False) for f in ("hard.csv", "hard_steps.csv.gz", "notes.csv.xz", "notes_runs.csv")}
+        for name in found:
+            d = got[f"{name}.csv" + ".gz" * (name == "hard_steps")]
+            self.assertEqual(d.residual.tolist(), d.case.map(cases).tolist())
+            pd.testing.assert_frame_equal(d.drop(columns="residual"), found[name].drop(columns="residual"), check_dtype=False)
+        for d in (got["notes.csv.xz"], got["notes_runs.csv"]):
+            self.assertEqual(sorted(zip(d.run, d.residual)), sorted([("Austin low", "none"), ("Austin low", "numpy"), *cases.items()]))
 
     def test_the_marks_still_fit_the_code(self):
         """The program with marks drives the same lap, and every stage is found. Which core a step ran on is read with a function that only macOS has: elsewhere it is left out here."""
@@ -424,19 +510,6 @@ class Phase5cStudy(Base):
         x = far[far.backend.isin(["S", "F", "H"])].merge(d[["case", "backend", "position_off"]], on=["case", "backend"], suffixes=("", "_saved"))
         self.assertEqual(len(x), 3 * len(want))
         self.assertLess((x.position_off / x.position_off_saved - 1).abs().max(), 1e-3)  # driven again, they are the same runs
-
-    @unittest.skipUnless(KERNEL == "rust", "the simulated car in Rust")
-    def test_the_simulated_car_sets_two_runs_apart_at_the_steering_stop(self):
-        """Not a property of the MPC, and nothing to change here: it explains why no other rounding reproduces every hard case (docs/phase5c.md)."""
-        import pilot_core
-
-        from pilot.sim import vehicle_params
-
-        p, dt, sv = vehicle_params(0.8), 0.01, 1.5
-        x = np.array([0.0, 0.0, p["s_max"] - dt * sv, 4.0, 0.1, -1.5, 0.5])
-        short, there = (p["s_max"] - pilot_core.rk4_step(x, np.array([sv + e / dt, -1.5]), dt, p)[2] for e in (-1e-12, 1e-12))
-        self.assertLess(short, 1e-11)
-        self.assertAlmostEqual(there, dt * sv / 6, places=9)
 
     def test_recorded_hard_cases_end_as_saved(self):
         """A few of the 6,814, with many fallbacks and little grip, among those that all end in the same way: outcome, verdict and number of control steps."""
