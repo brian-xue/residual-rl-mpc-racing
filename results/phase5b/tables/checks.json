@@ -208,6 +208,17 @@
    "met": true
   }
  },
+ "deviations": {
+  "runs": 36,
+  "cases": 12,
+  "begins_in_accepted": 0,
+  "begins_with_inexact_osqp": 36,
+  "before_max": 3.95941e-09,
+  "attempts_only_max": 5.16025e-06,
+  "accepted_error_max": 2.73382e-16,
+  "one_step_is_enough": 18,
+  "a_further_from_exact": 10
+ },
  "hypotheses": {
   "H1": {
    "laps": 1.262350486796752,
@@ -300,6 +311,7 @@
    "tail_longer": [
     "largest, none"
    ],
+   "unstable": [],
    "by_the_rule": "optional",
    "C_against_it": {
     "none": 2.349800984273825,
@@ -334,6 +346,7 @@
     "largest, numpy",
     "largest, sb3"
    ],
+   "unstable": [],
    "by_the_rule": "optional"
   },
   "D": {
@@ -363,6 +376,7 @@
     "largest, numpy",
     "largest, sb3"
    ],
+   "unstable": [],
    "by_the_rule": "not worth it",
    "adds_to_C": {
     "none": 1.0047474525122955,

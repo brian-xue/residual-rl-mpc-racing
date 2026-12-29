@@ -6,6 +6,7 @@ What they promise: nobody gets them who does not ask, the problem is the one of 
 solution, and whatever is uncertain goes to OSQP with everything OSQP needs. No test looks at how long something takes.
 """
 
+import copy
 import functools
 import hashlib
 import json
@@ -30,6 +31,7 @@ sys.path[:0] = [str(ROOT / "results/phase5b"), str(ROOT / "results/performance")
 import bench  # noqa: E402, the laps of the performance baseline
 import replay  # noqa: E402
 
+RAW = ROOT / "results/phase5b/raw"
 KERNEL = "rust" if rust_available() else "python"
 ROUNDING = 0.0 if (platform.system(), platform.machine()) == ("Darwin", "arm64") else 1e-6  # where bits are compared. As in tests/test_phase5a.py
 COMMAND = 1e-3  # [rad, or m/s^2 x 0.01] what two solvers of the same problem may differ by in a short lap: OSQP's own tolerance where polishing fails
@@ -56,6 +58,17 @@ def problems():
         mpc = drive("Spielberg pushes", of("fast"), 20.0)[3]
     exact = replay.Exact(mpc)
     return mpc, exact, [exact.solve(qp) for qp in mpc.kept]
+
+
+@functools.lru_cache(maxsize=1)
+def everything():
+    """(results/phase5b/analysis.py, its tables, its verdicts, the tables of the report), from the raw results."""
+    analysis = replay.V.load("phase5b_analysis", "results/phase5b/analysis.py")  # by its path: earlier phases have an analysis.py too
+    return analysis, *analysis.everything(analysis.read(RAW))
+
+
+def results():
+    return everything()[:3]
 
 
 class Base(unittest.TestCase):
@@ -332,6 +345,101 @@ class Phase5bFallback(Base):
             pd.testing.assert_frame_equal(a[0], b[0], check_exact=True)
 
 
+class Clock:
+    """Stands for the clock of the solvers. It moves only when one of the parts below is called, each by an amount of its own, so the sum says which parts were counted
+    and how often. The parts themselves are the real ones."""
+
+    PARTS = dict(attempt=1, sparse=10, setup=100, update=1_000, warm_start=10_000, solve=100_000)
+
+    def __init__(self, test):
+        self.now, self.called = 0, []
+        for part, owner in (("attempt", riccati), ("sparse", optin.OptInSlipMPC), ("setup", osqp.OSQP), ("update", osqp.OSQP), ("warm_start", osqp.OSQP), ("solve", osqp.OSQP)):
+            test.enterContext(mock.patch.object(owner, part, self.part(part, getattr(owner, part))))
+        for module in (optin, fastmpc):
+            test.enterContext(mock.patch.object(module, "time", SimpleNamespace(perf_counter=lambda: self.now)))
+
+    def part(self, name, real):
+        def call(*a, **k):
+            self.now += self.PARTS[name]
+            self.called.append(name)
+            return real(*a, **k)
+
+        return call
+
+    def of(self, *parts):
+        return sum(self.PARTS[p] for p in parts)
+
+
+class Phase5bSolverTime(Base):
+    """What ``solve_ms`` counts: as in FastSlipMPC everything OSQP is asked for in the step, its setup too, and not the assembly of the matrix. And the attempt."""
+
+    def answer(self, mpc, i, clock):
+        """(time, parts that were called) for problem ``i``."""
+        clock.called.clear()
+        found, spent = mpc.answer(self.mpc.kept[i].copy())
+        self.assertIsNotNone(found)
+        return spent, clock.called.copy()
+
+    def test_first_step_accepted(self):
+        for cls in (optin.EqualitySlipMPC, optin.EqualityShiftedSlipMPC):
+            with self.subTest(cls=cls.__name__):
+                mpc, clock = self.solver(cls), Clock(self)
+                spent, called = self.answer(mpc, self.free[0], clock)
+                self.assertEqual((mpc.code, mpc.iterations), (riccati.ACCEPTED, 0))
+                self.assertEqual(called, ["attempt", "sparse", "setup"])
+                self.assertEqual(spent, clock.of("attempt", "setup"))
+
+    def test_first_step_rejected(self):
+        for cls in (optin.EqualitySlipMPC, optin.EqualityShiftedSlipMPC):
+            with self.subTest(cls=cls.__name__):
+                mpc, clock = self.solver(cls), Clock(self)
+                spent, called = self.answer(mpc, self.bound[0], clock)
+                self.assertNotEqual(mpc.code, riccati.ACCEPTED)
+                self.assertEqual(called, ["attempt", "sparse", "setup", "solve"])  # set up once, and nothing to begin with yet
+                self.assertEqual(spent, clock.of("attempt", "setup", "solve"))
+
+    def test_later_steps(self):
+        """Accepted ones cost the attempt and nothing else. Rejected ones never set up again, whichever kind the first step was."""
+        for first in (self.free[0], self.bound[0]):
+            for cls in (optin.EqualitySlipMPC, optin.EqualityShiftedSlipMPC):
+                with self.subTest(cls=cls.__name__, first="accepted" if first == self.free[0] else "rejected"):
+                    mpc, clock = self.solver(cls), Clock(self)
+                    self.answer(mpc, first, clock)
+                    for i in (self.free[1], self.free[2]):
+                        spent, called = self.answer(mpc, i, clock)
+                        self.assertEqual((mpc.code, called, spent), (riccati.ACCEPTED, ["attempt"], clock.of("attempt")))
+                    for i in (self.bound[1], self.bound[2]):
+                        spent, called = self.answer(mpc, i, clock)
+                        self.assertNotEqual(mpc.code, riccati.ACCEPTED)
+                        self.assertEqual(called, ["attempt", "sparse", "update", "warm_start", "solve"])
+                        self.assertEqual(spent, clock.of("attempt", "update", "warm_start", "solve"))
+                    self.assertEqual(self.answer(mpc, self.free[3], clock), (clock.of("attempt"), ["attempt"]))
+
+    def test_the_convention_is_that_of_fastslipmpc(self):
+        """In whole laps, as the log has it. FastSlipMPC: setup and solve in the first step, then update and solve. With the attempt its time is added, and what is not
+        asked for is not counted. Every new lap sets OSQP up again."""
+        clock = Clock(self)
+        for backend in ("fast", "shifted", "equality", "equality-shifted"):
+            sc = bench.scenarios()["Spielberg pushes"]
+            track = bench.tracks_of(["Spielberg pushes"], KERNEL)[sc["track"]]
+            c = of(backend)(track.cfg)
+            for lap in range(2):
+                codes, real = [], optin.OptInSlipMPC.answer
+                with mock.patch.object(optin.OptInSlipMPC, "answer", lambda mpc, qp: (real(mpc, qp), codes.append(mpc.code))[0]):  # noqa: B023
+                    log = bench.one(runner.run, track, c, sc, duration=12.0)[0].log
+                got, tried = np.round(log.solve_ms.to_numpy() / 1e3).astype(int), backend.startswith("equality")
+                self.assertEqual(len(codes), 0 if backend == "fast" else len(log))
+                asked = np.array(codes) != riccati.ACCEPTED if tried else np.ones(len(log), bool)
+                later = clock.of("update", "solve") + (clock.of("warm_start") if backend != "fast" else 0)
+                want = np.where(asked, later, 0) + (clock.of("attempt") if tried else 0)
+                want[0] = clock.of("setup") + (clock.of("solve") if asked[0] else 0) + (clock.of("attempt") if tried else 0)
+                with self.subTest(backend=backend, lap=lap):
+                    np.testing.assert_array_equal(got, want)
+                    if tried:
+                        self.assertFalse(asked[0])  # the case that was not counted
+                        self.assertGreater(asked.sum(), 5)
+
+
 class Phase5bShift(Base):
     def test_every_block_moves_by_one_stage(self):
         """Variables: states, inputs, slacks. Multipliers: dynamics, limits, steps, slip angles, slacks."""
@@ -416,10 +524,76 @@ class Phase5bStudy(Base):
                 if "/" in name:
                     self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), sha, name)
 
+    def test_a_missed_margin_is_a_missed_criterion(self):
+        """Of C and D, which rest on it. B has no attempt."""
+        analysis, T, J = results()
+        J = copy.deepcopy(J)
+        J["criteria"]["margin"]["met"] = False
+        r = analysis.recommend(T, J)
+        for b in "CD":
+            self.assertEqual((r[b]["correct"], r[b]["missed"], r[b]["by_the_rule"]), (False, ["margin"], "research"))
+        self.assertEqual(r["B"], J["recommend"]["B"])
+
+    def test_any_other_missed_criterion(self):
+        analysis, T, J = results()
+        for b in "BCD":
+            for k in J["criteria"][b]:
+                x = copy.deepcopy(J)
+                x["criteria"][b][k]["met"] = False
+                r = analysis.recommend(T, x)
+                with self.subTest(backend=b, criterion=k):
+                    # where only D misses one, C is still there to be chosen instead. Where only C does, D has to be judged by itself
+                    self.assertEqual({x: r[x]["by_the_rule"] for x in "BCD"}, dict(B=dict(B="research", C="optional", D="not worth it"), C=dict(B="optional", C="research", D="optional"), D=dict(B="optional", C="optional", D="not worth it"))[b])
+                    self.assertEqual({x: r[x]["missed"] for x in "BCD"}, {x: [k] if x == b else [] for x in "BCD"})
+                    self.assertFalse(r[b]["correct"])
+
+    def test_times_that_are_not_stable_support_nothing(self):
+        """configs/phase5b.yaml, "stable": more than 5% between the processes is "used for no verdict". A comparison has two sides."""
+        analysis, T, J = results()
+        limit = analysis.C["stable"]["spread_percent"]
+        self.assertEqual((limit, J["unstable"]), (5.0, []))
+
+        def verdicts(value, *who):
+            s = T["spread"].copy()
+            at = [tuple(k) in who for k in s[["part", "backend", "residual"]].to_numpy()]
+            self.assertEqual(sum(at), len(who))
+            s.loc[at, "spread_percent"] = value
+            r = analysis.recommend({**T, "spread": s}, J)
+            return {b: r[b]["by_the_rule"] for b in "BCD"}, r
+
+        valid = {b: J["recommend"][b]["by_the_rule"] for b in "BCD"}
+        for residual in analysis.RESIDUAL:
+            for who, hit in (("A", "BCD"), ("B", "B"), ("C", "CD"), ("D", "D")):  # A is the baseline of all, and D is weighed against C too
+                for value in (limit + 0.1, np.nan):
+                    with self.subTest(who=who, residual=residual, spread=value):
+                        got, r = verdicts(value, ("laps", who, residual))
+                        self.assertEqual(got, {b: "no verdict" if b in hit else v for b, v in valid.items()})
+                        for b in hit:
+                            self.assertEqual(r[b]["unstable"], [f"laps {who} {residual}"])
+        self.assertEqual(verdicts(limit, ("laps", "A", "numpy"))[0], valid)  # the limit itself is allowed
+        self.assertEqual(verdicts(50.0, ("paced", "A", "numpy"), ("hard", "C", "numpy"))[0], valid)  # no recommendation uses them
+        s = T["spread"]
+        gone = analysis.recommend({**T, "spread": s[~((s.part == "laps") & (s.backend == "A") & (s.residual == "none"))]}, J)
+        self.assertEqual({b: gone[b]["by_the_rule"] for b in "BCD"}, dict.fromkeys("BCD", "no verdict"))  # never measured is not stable
+
+    def test_not_stable_never_hides_a_missed_criterion(self):
+        """Both at once: no verdict, and the criterion is still named."""
+        analysis, T, J = results()
+        s, J = T["spread"].copy(), copy.deepcopy(J)
+        s["spread_percent"], J["criteria"]["margin"]["met"] = 9.0, False
+        r = analysis.recommend({**T, "spread": s}, J)
+        self.assertEqual({b: (r[b]["by_the_rule"], r[b]["missed"]) for b in "BCD"}, dict(B=("no verdict", []), C=("no verdict", ["margin"]), D=("no verdict", ["margin"])))
+
+    def test_the_recommendations_of_the_report(self):
+        """The measurements as they are."""
+        _, _, J = results()
+        self.assertEqual({b: J["recommend"][b]["by_the_rule"] for b in "BCD"}, dict(B="optional", C="optional", D="not worth it"))
+        for b in "BCD":
+            self.assertEqual((J["recommend"][b]["correct"], J["recommend"][b]["missed"], J["recommend"][b]["unstable"]), (True, [], []))
+
     def test_the_report_says_what_the_tables_say(self):
         """Every table with measured numbers comes out of the raw results again, and the verdicts are those that were saved."""
-        analysis = replay.V.load("phase5b_analysis", "results/phase5b/analysis.py")  # by its path: earlier phases have an analysis.py too
-        _, verdicts, tables = analysis.everything(analysis.read(RAW))
+        _, _, verdicts, tables = everything()
         text = (ROOT / "docs/phase5b.md").read_text()
         for name, t in tables.items():
             with self.subTest(table=name):
@@ -436,6 +610,33 @@ class Phase5bStudy(Base):
                 self.assertTrue(same(a, b), (at, a, b))
 
         compare(json.loads(json.dumps(verdicts, default=float)), saved)
+
+    def test_no_table_uses_the_solver_time_of_the_first_step(self):
+        """In the measurements it lacks OSQP's setup where C and D accepted the first attempt (results/phase5b/README.md, "solve")."""
+        analysis, T, _ = results()
+        D = analysis.read(RAW)
+        for k in ("steps", "hard_steps"):
+            D[k].loc[D[k].step == 0, "solve"] = np.nan
+        for name in ("fallback", "latency", "spread", "hard_runs", "paced"):  # those made from the two files
+            pd.testing.assert_frame_equal(getattr(analysis, name)(D), T[name], check_exact=True)
+
+    def test_far_apart_but_the_same_end(self):
+        """deviations.csv has exactly the runs that it should have, with the distances of the comparison, and the report says what is in it."""
+        analysis, _, J = results()
+        got = pd.read_csv(RAW / "deviations.csv").set_index(["case", "by", "backend"]).sort_index()
+        want = []
+        for p in ("sb3", "numpy"):
+            d = pd.read_csv(RAW / f"driving_recorded_{p}.csv.xz", low_memory=False)
+            d["failure"] = d.failure.fillna("")
+            want.append(d[~analysis.what_differs(d).drop(columns="steering").any(axis=1) & (d.position_off > 0.03)])
+        want = pd.concat(want).set_index(["case", "by", "backend"]).sort_index()
+        self.assertEqual(list(got.index), list(want.index))
+        for c in ("position_off", "steer_off"):
+            np.testing.assert_allclose(got[c], want[c], rtol=1e-4)
+        x = J["deviations"]
+        self.assertEqual((x["runs"], x["cases"], x["begins_in_accepted"], x["begins_with_inexact_osqp"], x["one_step_is_enough"], x["a_further_from_exact"]), (36, 12, 0, 36, 18, 10))
+        self.assertLess(x["attempts_only_max"], 5.5e-6)
+        self.assertLess(x["before_max"], 4e-9)
 
     def test_recorded_hard_cases_end_as_saved(self):
         """A few of the 6,814, with many fallbacks and little grip, among those that all four end in the same way: outcome, verdict and number of control steps."""
@@ -461,7 +662,6 @@ class Phase5bStudy(Base):
                         self.assertEqual((got["outcome"], got["safe"], got["solver_failures"], len(r.log)), (want.outcome, want.safe, want.solver_failures, want.steps))
 
 
-RAW = ROOT / "results/phase5b/raw"
 PLAN = "e500421d002763af53ba1a342a898ad225294523ceaa237721321f56f8aa699f"
 
 if __name__ == "__main__":

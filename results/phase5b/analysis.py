@@ -142,6 +142,16 @@ def against_exact(D) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def deviations(D) -> tuple[pd.DataFrame, dict]:
+    """(one row per case and backend, the policy backend with the larger distance; what holds for all runs), for the runs that end alike and are far apart (deviations.py)."""
+    d = D["deviations"]
+    wrong = lambda x, s: (x[f"first_polished{s}"] != 1) | (x[f"first_iterations{s}"] >= 4000)  # noqa: E731, OSQP's answer: not polished, or stopped at its limit
+    one = (d[["first_alone", "worst_alone"]].sub(d.position_off, axis=0).abs().min(axis=1) / d.position_off) < 0.05
+    J = dict(runs=len(d), cases=int(d.case.nunique()), begins_in_accepted=int((d.first_code == 0).sum()), begins_with_inexact_osqp=int(np.where(d.first_error_a > d.first_error, wrong(d, "_a"), wrong(d, "")).sum()), before_max=float(d.first_before.max()),
+             attempts_only_max=float(d.attempts_only.max()), accepted_error_max=float(d.accepted_error.max()), one_step_is_enough=int(one.sum()), a_further_from_exact=int((d.from_exact_a > d.from_exact).sum()))
+    return d.loc[d.groupby(["case", "backend"]).position_off.idxmax()].sort_values("position_off", ascending=False).reset_index(drop=True), J
+
+
 def acceptance(D) -> pd.DataFrame:
     """How many steps need no limit, by kind of run and friction."""
     rows = []
@@ -334,21 +344,35 @@ def criteria(D, T) -> dict:
     return out
 
 
+def unstable(T) -> list[tuple]:
+    """Variants whose processes differ by more than configs/phase5b.yaml, "stable", allows: (part, backend, residual). A spread that is not a number is not stable either."""
+    s = T["spread"]
+    return list(s[~(s.spread_percent <= C["stable"]["spread_percent"])][["part", "backend", "residual"]].itertuples(index=False, name=None))
+
+
 def recommend(T, J) -> dict:
-    """The rules of configs/phase5b.yaml, "recommend", in their order."""
-    g, out = T["gains"][T["gains"].laps == "all"].set_index(["residual", "new", "old"]), {}
+    """The rules of configs/phase5b.yaml, "recommend", in their order. Before them come two rules that stand elsewhere in that file. The margin of the attempt
+    ("accept") is a correctness criterion of C and D, the two that use it. And times that are not stable are "used for no verdict" ("stable"): not for a good one
+    and not for a bad one. Then the answer is "no verdict", and the times have to be measured again. A comparison needs both of its sides to be stable."""
+    g, out, shaky = T["gains"][T["gains"].laps == "all"].set_index(["residual", "new", "old"]), {}, set(unstable(T))
+    measured = set(T["spread"][["part", "backend", "residual"]].itertuples(index=False, name=None))
+    doubtful = lambda *backends: [" ".join(k) for b in backends for r in RESIDUAL for k in [("laps", b, r)] if k in shaky or k not in measured]  # noqa: E731
     for b in "BCD":
         x = g.xs((b, "A"), level=("new", "old"))
-        right = all(v["met"] for v in J["criteria"][b].values())
+        missed = [k for k, v in J["criteria"][b].items() if not v["met"]] + (["margin"] if b in "CD" and not J["criteria"]["margin"]["met"] else [])
+        right, bad = not missed, doubtful("A", b)
         tail = {r: dict(p99=float(1 / v.step_p99), largest=float(1 / v.step_max_own)) for r, v in x.iterrows()}
         slow = [f"{k}, {r}" for r, v in tail.items() for k, q in v.items() if q > 1.05]
         laps = {r: float(v) for r, v in x.lap.items()}
         says = "default" if right and min(laps.values()) >= 1.10 and not slow else "optional" if right and min(laps.values()) >= 1.05 else "research" if min(laps.values()) >= 1.05 else "not worth it"
-        out[b] = dict(correct=right, missed=[k for k, v in J["criteria"][b].items() if not v["met"]], laps=laps, longer=tail, tail_longer=slow, by_the_rule=says)
+        out[b] = dict(correct=right, missed=missed, laps=laps, longer=tail, tail_longer=slow, unstable=bad, by_the_rule="no verdict" if bad else says)
     adds = {r: float(g.loc[(r, "D", "C"), "lap"]) for r in RESIDUAL}
     out["D"]["adds_to_C"] = adds
-    if max(adds.values()) < 1.02 and out["C"]["by_the_rule"] in ("default", "optional"):
-        out["D"]["by_the_rule"] = "not worth it"
+    if out["D"]["by_the_rule"] != "no verdict" and out["C"]["correct"]:  # is there a better one that has to be chosen instead of D?
+        if out["C"]["unstable"]:
+            out["D"].update(unstable=out["C"]["unstable"], by_the_rule="no verdict")
+        elif max(adds.values()) < 1.02 and out["C"]["by_the_rule"] in ("default", "optional"):
+            out["D"]["by_the_rule"] = "not worth it"
     adds = {r: float(g.loc[(r, "C", "B"), "lap"]) for r in RESIDUAL}
     out["B"]["C_against_it"] = adds
     return out
@@ -466,6 +490,9 @@ def report(D, T, J) -> dict:
         for b in LETTERS:
             x, y, w, t = (L.loc[(r, b, "all", k)] for k in ("control step", "control interval", "lap", "times real time"))
             rows.append([RESIDUAL[r], b, f"**{num(x['median'])}**", num(x["mean"]), num(x.p95), num(x.p99), num(x["max"]), num(x.p99_own), num(x.max_own), num(y["median"]), f"{w['median'] / 1e3:.2f} s", f"{t['median']:.0f}×"])
+    x = T["deviations"][T["deviations"].position_off > 0.1]
+    out["deviations"] = md(["Hard case", "", "Farthest apart, m", "Steering, rad", "Inexact steps: A", "the other", "Largest error in one step, rad", "at", "Slip there", "Iterations there: A", "the other", "This one step alone, m", "All accepted attempts, m"],
+                           [[y.case, y.backend, f"**{y.position_off:.3f}**", f"{y.steer_off:.3f}", y.inexact_a, y.inexact, e(max(y.worst_error_a, y.worst_error)), f"{y.worst_t:.2f} s", f"{np.degrees(y.worst_slip):.0f}°", num(y.worst_iterations_a), num(y.worst_iterations), f"{y.worst_alone:.3f}", "–" if pd.isna(y.attempts_only) else e(y.attempts_only)] for y in x.itertuples()])
     out["latency"] = md(["Rust plant, µs", "", "Step, median", "mean", "p95", "p99", "largest", "p99 that comes back", "largest that comes back", "Interval, median", "Lap, median", "Real time"], rows)
 
     rows = []
@@ -536,9 +563,10 @@ def report(D, T, J) -> dict:
 def everything(D) -> tuple[dict, dict, dict]:
     """(tables, verdicts, tables of the report as Markdown)."""
     same, others = same_driving(D)
-    T = dict(ways=ways(D), starts=starts(D), replayed=replayed(D), same_driving=same, other_endings=others, against_exact=against_exact(D), acceptance=acceptance(D), latency=latency(D), gains=gains(D), fallback=fallback(D), hard_runs=hard_runs(D), spread=spread(D), breakdown=breakdown(D), slow=slow(D), solver=solver(D), paced=paced(D), cold=cold(D))
-    J = dict(consistent=consistent(D), criteria=criteria(D, T))
-    J.update(hypotheses=hypotheses(D, T), recommend=recommend(T, J), unstable=[" ".join(x) for x in T["spread"][T["spread"].spread_percent > C["stable"]["spread_percent"]][["part", "backend", "residual"]].to_numpy()])
+    far, about = deviations(D)
+    T = dict(ways=ways(D), starts=starts(D), replayed=replayed(D), same_driving=same, other_endings=others, against_exact=against_exact(D), deviations=far, acceptance=acceptance(D), latency=latency(D), gains=gains(D), fallback=fallback(D), hard_runs=hard_runs(D), spread=spread(D), breakdown=breakdown(D), slow=slow(D), solver=solver(D), paced=paced(D), cold=cold(D))
+    J = dict(consistent=consistent(D), criteria=criteria(D, T), deviations=about)
+    J.update(hypotheses=hypotheses(D, T), recommend=recommend(T, J), unstable=[" ".join(x) for x in unstable(T)])
     return T, J, report(D, T, J)
 
 
