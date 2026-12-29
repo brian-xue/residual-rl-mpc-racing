@@ -1,0 +1,389 @@
+{
+ "consistent": {
+  "timed_runs": 5116,
+  "not_as_noted": 0,
+  "a_against_phase5a": {
+   "sb3": {
+    "runs": 6814,
+    "other": 0
+   },
+   "numpy": {
+    "runs": 6496,
+    "other": 0
+   }
+  }
+ },
+ "criteria": {
+  "B": {
+   "not_solved": {
+    "found": 0,
+    "of": 55414,
+    "met": true
+   },
+   "inexact_ratio": {
+    "found": 1.0725806451612903,
+    "ours": 133,
+    "a": 124,
+    "met": true
+   },
+   "inexact_command": {
+    "found": 0.0003293,
+    "a": 0.0008353,
+    "met": true
+   },
+   "inputs_changed": {
+    "found": 0,
+    "of": 221656,
+    "met": true
+   },
+   "laps": {
+    "found": 0,
+    "of": 84,
+    "met": true
+   },
+   "phase1": {
+    "found": 0,
+    "of": 616,
+    "met": true
+   },
+   "recorded_percent": {
+    "found": 0.046182266009852216,
+    "sb3": 0.0440270032286469,
+    "numpy": 0.046182266009852216,
+    "runs": {
+     "none": 0,
+     "sb3": 3,
+     "numpy": 3
+    },
+    "verdicts": {
+     "none": 0,
+     "sb3": 1,
+     "numpy": 1
+    },
+    "met": true
+   },
+   "recorded_failures": {
+    "found": 0,
+    "met": true
+   }
+  },
+  "C": {
+   "false_acceptance": {
+    "found": 0,
+    "of": 47563,
+    "met": true
+   },
+   "accepted_command": {
+    "found": 2.183e-14,
+    "met": true
+   },
+   "accepted_kkt": {
+    "found": 6.614e-13,
+    "violation": 1.784e-15,
+    "met": true
+   },
+   "not_solved": {
+    "found": 0,
+    "of": 55414,
+    "met": true
+   },
+   "inexact_ratio": {
+    "found": 1.0403225806451613,
+    "ours": 129,
+    "a": 124,
+    "met": true
+   },
+   "inexact_command": {
+    "found": 0.0003633,
+    "a": 0.0008353,
+    "met": true
+   },
+   "inputs_changed": {
+    "found": 0,
+    "of": 221656,
+    "met": true
+   },
+   "laps": {
+    "found": 0,
+    "of": 84,
+    "met": true
+   },
+   "phase1": {
+    "found": 0,
+    "of": 616,
+    "met": true
+   },
+   "recorded_percent": {
+    "found": 0.0146756677428823,
+    "sb3": 0.0146756677428823,
+    "numpy": 0.0,
+    "runs": {
+     "none": 0,
+     "sb3": 1,
+     "numpy": 0
+    },
+    "verdicts": {
+     "none": 0,
+     "sb3": 0,
+     "numpy": 0
+    },
+    "met": true
+   },
+   "recorded_failures": {
+    "found": 0,
+    "met": true
+   }
+  },
+  "D": {
+   "false_acceptance": {
+    "found": 0,
+    "of": 47563,
+    "met": true
+   },
+   "accepted_command": {
+    "found": 2.183e-14,
+    "met": true
+   },
+   "accepted_kkt": {
+    "found": 6.614e-13,
+    "violation": 1.784e-15,
+    "met": true
+   },
+   "not_solved": {
+    "found": 0,
+    "of": 55414,
+    "met": true
+   },
+   "inexact_ratio": {
+    "found": 1.0887096774193548,
+    "ours": 135,
+    "a": 124,
+    "met": true
+   },
+   "inexact_command": {
+    "found": 0.0004749,
+    "a": 0.0008353,
+    "met": true
+   },
+   "inputs_changed": {
+    "found": 0,
+    "of": 221656,
+    "met": true
+   },
+   "laps": {
+    "found": 0,
+    "of": 84,
+    "met": true
+   },
+   "phase1": {
+    "found": 0,
+    "of": 616,
+    "met": true
+   },
+   "recorded_percent": {
+    "found": 0.03078817733990148,
+    "sb3": 0.0293513354857646,
+    "numpy": 0.03078817733990148,
+    "runs": {
+     "none": 0,
+     "sb3": 2,
+     "numpy": 2
+    },
+    "verdicts": {
+     "none": 0,
+     "sb3": 1,
+     "numpy": 1
+    },
+    "met": true
+   },
+   "recorded_failures": {
+    "found": 0,
+    "met": true
+   }
+  },
+  "margin": {
+   "gain": 2975.88,
+   "needed": 2.9758800000000004e-05,
+   "used": 0.0001,
+   "met": true
+  }
+ },
+ "deviations": {
+  "runs": 36,
+  "cases": 12,
+  "begins_in_accepted": 0,
+  "begins_with_inexact_osqp": 36,
+  "before_max": 3.95941e-09,
+  "attempts_only_max": 5.16025e-06,
+  "accepted_error_max": 2.73382e-16,
+  "one_step_is_enough": 18,
+  "a_further_from_exact": 10
+ },
+ "hypotheses": {
+  "H1": {
+   "laps": 1.262350486796752,
+   "mpc_only": 1.2815807986764078,
+   "holds": false
+  },
+  "H2": {
+   "laps": 2.7541948952181396,
+   "mpc_only": 3.02481028382978,
+   "holds": false
+  },
+  "H3": {
+   "residual_all_policies": 95.26356569771801,
+   "residual_policy_2": 98.08759562021899,
+   "mpc_only": 96.53805892029311,
+   "hard": 74.65677337157597,
+   "holds": false
+  },
+  "H4": {
+   "p99_percent": {
+    "none": 0.4561192589192631,
+    "numpy": -7.394141503017249
+   },
+   "rejected_percent": {
+    "none": -3.752091613481401,
+    "numpy": 1.900105705864319
+   },
+   "holds": false
+  },
+  "H5": {
+   "ratio": 0.9018640572775273,
+   "us": {
+    "A": 2457.826179400432,
+    "C": 2546.0632283150076,
+    "D": 2823.111984305986
+   },
+   "holds": false
+  },
+  "H6": {
+   "pushes": 2.509049142875897,
+   "calm": 2.8739116358525454,
+   "holds": true
+  },
+  "H7": {
+   "verdicts": 4,
+   "ends": {
+    "B, numpy": 3,
+    "C, numpy": 0,
+    "D, numpy": 2,
+    "B, sb3": 3,
+    "C, sb3": 1,
+    "D, sb3": 2
+   },
+   "holds": false
+  },
+  "H8": {
+   "osqp": 0.06176532125947806,
+   "linearise": 0.45522080786118146,
+   "largest": "Linearise and discretise 20 stages",
+   "holds": true
+  },
+  "H9": {
+   "ratio": 1.8655669921703175,
+   "holds": true
+  }
+ },
+ "recommend": {
+  "B": {
+   "correct": true,
+   "missed": [],
+   "laps": {
+    "none": 1.2815807986764078,
+    "numpy": 1.262350486796752,
+    "sb3": 1.2462868631512156
+   },
+   "longer": {
+    "none": {
+     "p99": 0.8962826926764528,
+     "largest": 1.1568489749732442
+    },
+    "numpy": {
+     "p99": 0.9988190814811247,
+     "largest": 0.8930632981457319
+    },
+    "sb3": {
+     "p99": 0.9947334914390273,
+     "largest": 0.8885088052704928
+    }
+   },
+   "tail_longer": [
+    "largest, none"
+   ],
+   "unstable": [],
+   "by_the_rule": "optional",
+   "C_against_it": {
+    "none": 2.349800984273825,
+    "numpy": 2.1786191821228784,
+    "sb3": 1.981279541177244
+   }
+  },
+  "C": {
+   "correct": true,
+   "missed": [],
+   "laps": {
+    "none": 3.02481028382978,
+    "numpy": 2.7541948952181396,
+    "sb3": 2.4718520787447518
+   },
+   "longer": {
+    "none": {
+     "p99": 1.0045611925891926,
+     "largest": 1.2619174320819626
+    },
+    "numpy": {
+     "p99": 0.9260585849698275,
+     "largest": 1.2735242952595578
+    },
+    "sb3": {
+     "p99": 0.9355510881255812,
+     "largest": 1.278786461226598
+    }
+   },
+   "tail_longer": [
+    "largest, none",
+    "largest, numpy",
+    "largest, sb3"
+   ],
+   "unstable": [],
+   "by_the_rule": "optional"
+  },
+  "D": {
+   "correct": true,
+   "missed": [],
+   "laps": {
+    "none": 3.0393454378462077,
+    "numpy": 2.7433973121140287,
+    "sb3": 2.469093018106956
+   },
+   "longer": {
+    "none": {
+     "p99": 1.0103394393417404,
+     "largest": 1.2613378068008048
+    },
+    "numpy": {
+     "p99": 0.872428142647149,
+     "largest": 1.315235440635749
+    },
+    "sb3": {
+     "p99": 0.8801624377489994,
+     "largest": 1.3141342377374303
+    }
+   },
+   "tail_longer": [
+    "largest, none",
+    "largest, numpy",
+    "largest, sb3"
+   ],
+   "unstable": [],
+   "by_the_rule": "not worth it",
+   "adds_to_C": {
+    "none": 1.0047474525122955,
+    "numpy": 0.9958654145503655,
+    "sb3": 0.9984744546030412
+   }
+  }
+ },
+ "unstable": []
+}

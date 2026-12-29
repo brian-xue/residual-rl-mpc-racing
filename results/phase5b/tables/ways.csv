@@ -1,0 +1,6 @@
+way,median_us,p99_us,inputs_off,gradient,dynamics,other_verdict
+dense,852.8,890.5,,,,
+banded,123.5,135.9,2.441e-14,1.289e-07,1.066e-14,0
+condensed,153.6,168.3,2.564e-09,7.794e-08,1.155e-14,0
+recursion,307.5,328.6,1.468e-14,2.42e-11,9.77e-15,0
+compiled,5.333,6.711,2.183e-14,3.951e-11,1.421e-14,0

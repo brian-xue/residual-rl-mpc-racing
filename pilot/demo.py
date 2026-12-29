@@ -12,7 +12,7 @@ import sys
 
 from .checkpoints import CheckpointError, find, identify
 from .closedloop import Track
-from .control import BACKENDS, CONTROLLERS, SLIP_RL, backends_of, make_controller
+from .control import BACKENDS, CONTROLLERS, OPT_IN, SLIP_RL, backends_of, make_controller
 from .runner import CONFIG, Result, load_config, run, standard_starts
 
 LABELS = {"slip-mpc": "SlipMPC", "slip-rl": "SlipMPC + steering residual"}
@@ -27,7 +27,8 @@ def add_lap_options(ap):
     g.add_argument("--start", type=int, choices=(1, 2, 3), default=1, help="standard start position (default: %(default)s)")
     g.add_argument("--start-s", type=float, help="start at this distance along the line [m] instead")
     g.add_argument("--config", default=str(CONFIG), help="controller, plan and vehicle settings (default: configs/phase1.yaml)")
-    g.add_argument("--mpc-backend", choices=BACKENDS["mpc"], help="which code computes the MPC: fast, or the frozen reference. The lap is the same to the last bit (default: what the config says, else fast)")
+    g.add_argument("--mpc-backend", choices=(*BACKENDS["mpc"], *OPT_IN["mpc"]), help="which code computes the MPC: fast, or the frozen reference. The lap is the same to the last bit "
+                   "(default: what the config says, else fast). The others are experiments, the same up to the solver's tolerance (docs/phase5b.md)")
     g = ap.add_argument_group("policy (slip-rl only)")
     x = g.add_mutually_exclusive_group()
     x.add_argument("--seed", type=int, help="Phase I policy 0, 1 or 2 (default: 2)")

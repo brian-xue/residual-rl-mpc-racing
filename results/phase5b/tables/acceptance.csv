@@ -1,0 +1,81 @@
+runs,by,policy,backend,kind,steps,accepted_percent
+twelve laps,none,none,C,low,4459,98.9011
+twelve laps,none,none,C,normal,4455,99.7082
+twelve laps,none,none,C,pushes,4460,91.009
+twelve laps,none,none,C,all,13374,96.5381
+twelve laps,numpy,0,C,low,4446,98.9654
+twelve laps,numpy,0,C,normal,4441,98.5364
+twelve laps,numpy,0,C,pushes,4445,93.2508
+twelve laps,numpy,0,C,all,13332,96.9172
+twelve laps,numpy,1,C,low,4450,92.2022
+twelve laps,numpy,1,C,normal,4444,91.9667
+twelve laps,numpy,1,C,pushes,4449,88.1996
+twelve laps,numpy,1,C,all,13343,90.7892
+twelve laps,numpy,2,C,low,4448,99.8651
+twelve laps,numpy,2,C,normal,4441,99.8649
+twelve laps,numpy,2,C,pushes,4445,94.5332
+twelve laps,numpy,2,C,all,13334,98.0876
+twelve laps,sb3,0,C,low,4446,98.9654
+twelve laps,sb3,0,C,normal,4441,98.5364
+twelve laps,sb3,0,C,pushes,4445,93.2508
+twelve laps,sb3,0,C,all,13332,96.9172
+twelve laps,sb3,1,C,low,4450,92.2022
+twelve laps,sb3,1,C,normal,4444,91.9667
+twelve laps,sb3,1,C,pushes,4449,88.1996
+twelve laps,sb3,1,C,all,13343,90.7892
+twelve laps,sb3,2,C,low,4448,99.8651
+twelve laps,sb3,2,C,normal,4441,99.8649
+twelve laps,sb3,2,C,pushes,4445,94.5332
+twelve laps,sb3,2,C,all,13334,98.0876
+"recorded hard cases, by set",sb3 or none,,C,close,215449,79.1514
+"recorded hard cases, by set",sb3 or none,,C,failed,421885,72.3614
+"recorded hard cases, by kind",sb3 or none,,C,laps,180485,85.9429
+"recorded hard cases, by kind",sb3 or none,,C,p2,25699,21.9853
+"recorded hard cases, by kind",sb3 or none,,C,pushes,368855,71.0786
+"recorded hard cases, by kind",sb3 or none,,C,recovery,25750,86.2097
+"recorded hard cases, by kind",sb3 or none,,C,stints,36545,83.9321
+"recorded hard cases, by mu_scale",sb3 or none,,C,0.55,155370,86.2174
+"recorded hard cases, by mu_scale",sb3 or none,,C,0.6,240314,71.2098
+"recorded hard cases, by mu_scale",sb3 or none,,C,0.65,121819,69.1354
+"recorded hard cases, by mu_scale",sb3 or none,,C,0.8,76277,71.8552
+"recorded hard cases, by mu_scale",sb3 or none,,C,1.0,43554,72.7855
+twelve laps,none,none,D,low,4459,98.9011
+twelve laps,none,none,D,normal,4455,99.7082
+twelve laps,none,none,D,pushes,4460,91.009
+twelve laps,none,none,D,all,13374,96.5381
+twelve laps,numpy,0,D,low,4446,98.9654
+twelve laps,numpy,0,D,normal,4441,98.5364
+twelve laps,numpy,0,D,pushes,4445,93.2508
+twelve laps,numpy,0,D,all,13332,96.9172
+twelve laps,numpy,1,D,low,4450,92.2022
+twelve laps,numpy,1,D,normal,4444,91.9667
+twelve laps,numpy,1,D,pushes,4449,88.1996
+twelve laps,numpy,1,D,all,13343,90.7892
+twelve laps,numpy,2,D,low,4448,99.8651
+twelve laps,numpy,2,D,normal,4441,99.8649
+twelve laps,numpy,2,D,pushes,4445,94.5332
+twelve laps,numpy,2,D,all,13334,98.0876
+twelve laps,sb3,0,D,low,4446,98.9654
+twelve laps,sb3,0,D,normal,4441,98.5364
+twelve laps,sb3,0,D,pushes,4445,93.2508
+twelve laps,sb3,0,D,all,13332,96.9172
+twelve laps,sb3,1,D,low,4450,92.2022
+twelve laps,sb3,1,D,normal,4444,91.9667
+twelve laps,sb3,1,D,pushes,4449,88.1996
+twelve laps,sb3,1,D,all,13343,90.7892
+twelve laps,sb3,2,D,low,4448,99.8651
+twelve laps,sb3,2,D,normal,4441,99.8649
+twelve laps,sb3,2,D,pushes,4445,94.5332
+twelve laps,sb3,2,D,all,13334,98.0876
+"recorded hard cases, by set",sb3 or none,,D,close,215462,79.1355
+"recorded hard cases, by set",sb3 or none,,D,failed,421959,72.3551
+"recorded hard cases, by kind",sb3 or none,,D,laps,180479,85.9446
+"recorded hard cases, by kind",sb3 or none,,D,p2,25699,21.9814
+"recorded hard cases, by kind",sb3 or none,,D,pushes,368947,71.0655
+"recorded hard cases, by kind",sb3 or none,,D,recovery,25750,86.2136
+"recorded hard cases, by kind",sb3 or none,,D,stints,36546,83.897
+"recorded hard cases, by mu_scale",sb3 or none,,D,0.55,155364,86.2195
+"recorded hard cases, by mu_scale",sb3 or none,,D,0.6,240298,71.2116
+"recorded hard cases, by mu_scale",sb3 or none,,D,0.65,121911,69.0766
+"recorded hard cases, by mu_scale",sb3 or none,,D,0.8,76288,71.8619
+"recorded hard cases, by mu_scale",sb3 or none,,D,1.0,43560,72.7916

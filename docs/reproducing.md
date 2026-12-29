@@ -137,7 +137,7 @@ uv run python -m pilot.baseline check --full
 
 | Check | What it covers | Time |
 | --- | --- | --- |
-| unit tests (also in CI) | equality with the original experiment on a few Austin laps, resets, zero acceleration residual, equal starts, bad checkpoints, telemetry. For Phase II: starts, lines, pushes, the rules, and that the reports say what their tables say. For Phase III: that a session is an ordinary run, that branches, pushes and saved experiments are what they say, and what may be called safe. For Phases IV-A and IV-B: that nothing frozen has changed, that the cases are drawn again, and that the tables come out of the recorded runs. For Phase V-A: that both MPC backends drive the same lap, that a policy file which was replaced is noticed and one that does not fit is refused, that a comparison with noise can be repeated, and that driving needs no PyTorch | about 7 min |
+| unit tests (also in CI) | equality with the original experiment on a few Austin laps, resets, zero acceleration residual, equal starts, bad checkpoints, telemetry. For Phase II: starts, lines, pushes, the rules, and that the reports say what their tables say. For Phase III: that a session is an ordinary run, that branches, pushes and saved experiments are what they say, and what may be called safe. For Phases IV-A and IV-B: that nothing frozen has changed, that the cases are drawn again, and that the tables come out of the recorded runs. For Phase V-A: that both MPC backends drive the same lap, that a policy file which was replaced is noticed and one that does not fit is refused, that a comparison with noise can be repeated, and that driving needs no PyTorch. For Phase V-B: that nobody gets an experimental solver without asking, and that what it accepts is the exact solution | about 8 min |
 | `check` | 8 laps on Austin, driven by the packaged code and by the original [common.py](../results/analysis/generalization/common.py) | about 25 s |
 | `check --full` | 352 laps: four tracks, seven conditions, three starts, all policies, plus disturbed starts | about 5 min on 8 cores |
 
@@ -148,7 +148,7 @@ The two programs must agree **exactly**: start state, speed plan, policy inputs,
 **Skipped is not passed.** 24 unit tests need the real policy files. Without them they are skipped, and `tests/run.py` lists each of them with the reason at the end. `--no-skips` makes a skipped test a failure. With the files in place, this drives the [failures and branches of Phase III](console.md#a-first-tour) with the real policies (about 3.5 min):
 
 ```bash
-uv run python tests/run.py --no-skips -k test_phase1. -k test_phase3_policies -k test_phase4a -k test_phase4b -k test_performance -k test_phase5a
+uv run python tests/run.py --no-skips -k test_phase1. -k test_phase3_policies -k test_phase4a -k test_phase4b -k test_performance -k test_phase5a -k test_phase5b
 ```
 
 CI does both, and a third job tests the installation without PyTorch. The first runs all tests as in a fresh clone, the second downloads the three policy files of the [release](https://github.com/brian-xue/residual-rl-mpc-racing/releases/tag/v1.0.0), compares their SHA-256 and accepts no skipped test.

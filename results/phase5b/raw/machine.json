@@ -1,0 +1,78 @@
+[
+ {
+  "parts": [
+   "laps",
+   "stages",
+   "hard",
+   "paced",
+   "cold",
+   "first_ever"
+  ],
+  "date": "2026-12-28 22:38",
+  "git": {
+   "commit": "d3b92cd16d2fa1ee6f0668f13dd57385a0fb7b73",
+   "modified": true
+  },
+  "chip": "Apple M4",
+  "model": "Mac16,12",
+  "performance_cores": 4,
+  "efficiency_cores": 6,
+  "memory_gb": 16,
+  "macos": "27.2.1",
+  "power": [
+   "AC Power"
+  ],
+  "low_power_mode": [
+   "0"
+  ],
+  "python": "3.11.18",
+  "versions": {
+   "gymkhana": "1.2.0",
+   "gymnasium": "0.29.1",
+   "numpy": "2.4.6",
+   "osqp": "1.1.3",
+   "scipy": "1.17.1",
+   "shapely": "2.2.0",
+   "stable-baselines3": "2.9.2",
+   "torch": "2.15.0",
+   "pilot-core": "0.1.0",
+   "pandas": "3.1.1",
+   "numba": "0.68.1"
+  },
+  "backends": {
+   "plant_rust": true,
+   "numpy_blas": "accelerate",
+   "scipy_blas": "Accelerate",
+   "osqp_algebra": "builtin",
+   "osqp_linear_solver": "QDLDL (direct, builtin)",
+   "torch_blas": [
+    "accelerate"
+   ],
+   "torch_mkldnn": false,
+   "torch_device": "cpu",
+   "torch_threads": 1
+  },
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "source_sha256": {
+   "pilot": "a0401fa98f89587a823af8b8262b77d08fb894bda5c706882dd204968e99cc79",
+   "pilot_core": "e3380e348649784f4b991ef9904c50b19d89f6a5737be447d0215cf0b58048a0",
+   "configs/performance.yaml": "9104e93db630512419f44fa883c433ab597bf8829f1e2285d40d891b87aab60f",
+   "results/performance/bench.py": "3b7dcd37b0ad76cb3c80c32d7fa6de5390551640d6797031d724e3b5fde225b9",
+   "results/performance/marks.py": "ad78379e9302764484472615d8bdca0330cfbb5133a34bcffc81c8543f2f6d91",
+   "results/performance/cold.py": "7d361c9a9a75c6966f2ec07636208be4b30c8a137db3796ea5a6effc4241d85c",
+   "results/performance/actors.py": "25ad6660348a2804876c9c88aeacf1414453481ec5f51d31ac8b0ad189018bf6",
+   "results/performance/native/src/main.rs": "f1bdfe668de51c7f34af7f56826bef9c9bb9f82a75fc003bbc89b99e4668f241",
+   "configs/phase5b.yaml": "4fe055c6590ac32c720b3ff3b0e10330f2f850322812a4c091c8e3475b689e70",
+   "results/phase5b/backends.py": "e8916d08e9c33a37e41920424c0ab379a385c58ae3c16590a879d3d5d7e733d5",
+   "results/phase5b/replay.py": "8619f965ee23abb0564e2021822b1fdc8d0db3f9d6aef7d9b8c3385cde346422",
+   "results/phase5b/driving.py": "73009f8d93020a726269a34a4f2749ef964b8db11cac9e3ec2eb5d277bf0846d",
+   "results/phase5b/timing.py": "6b9d8df39047f64518238d5155563e41a2e24b86b2af28be30510fdc16d3e418",
+   "results/phase5b/start.py": "015621c2a97e7f1f15417452820d8d8ae465298eb748a4462198d3fcf3752111"
+  },
+  "rust_binary_sha256": "0d0f95bc2b9739e2461a26be7a10d349ea85a02f169dddb4f2ffa1f6340e9ca8"
+ }
+]

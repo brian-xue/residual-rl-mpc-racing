@@ -1,0 +1,117 @@
+# Phase V-B: the QP of the MPC solved faster. Plan, criteria and expectations (docs/phase5b_plan.md has the mathematics, docs/phase5b.md the results, results/phase5b/)
+# Written before anything was implemented. Known at that time: the performance baseline and Phase V-A with their saved raw results, nothing of the new code.
+#
+# The problem stays what it is: formulation, horizon, weights, limits, slack penalties, control rate, linearisation, discretisation, OSQP's settings, polishing.
+# What changes is only who finds its solution, and where OSQP begins. Phase V-A's FastSlipMPC stays the default, and its file is not edited.
+seed: 20261230                     # order of processes, laps and variants
+
+baseline: {commit: 7c40f98, laps: configs/performance.yaml, before: configs/phase5a.yaml}   # laps, starts, pushes, warm-up, quiet rule and statistics are taken from there, unchanged
+
+backends:                          # names for mpc_backend. Only who asks for one of the last three gets it
+  A: fast                          # FastSlipMPC of Phase V-A. OSQP begins with its last solution as it is
+  B: shifted                       # the same, but OSQP begins with the last solution moved on by one stage, primal and dual
+  C: equality                      # first the QP with its dynamics only, slacks zero. Accepted only if it is proven to be the solution, else OSQP, which begins with the last step's solution as it is
+  D: equality-shifted              # C, and OSQP begins with the start chosen below ("choose", fallback_start)
+
+accept:                            # an attempt without limits is taken only if all of these hold. Otherwise OSQP gets the whole problem
+  finite: true                     # every number of the solution and of the checks
+  dynamics: 1.0e-12                # largest residual of the dynamics, computed from the matrices and not from the way to the solution
+  gradient: 1.0e-9                 # Euclidean norm of the reduced gradient. The reduced cost is strongly convex with modulus min(r_du, r_da) = 1, so this is also a bound for the error of the inputs
+  margin: 1.0e-6                   # every one of the limits of all 20 stages must be kept with at least this to spare, in its own unit. Not "violated by at most": the sign is the safe one
+  # margin >= 10 x (largest gain from an input to a limit) x gradient must hold on all recorded problems. If it does not, the margin is raised, never lowered
+
+choose:                            # decided offline before anything is driven, by these rules
+  problems: >-
+    the QPs of the four laps "few" of the baseline, driven by A with and without the residual (policy 2), and those of every 20th recorded hard case (sorted by name)
+  implementation:                  # of the attempt without limits
+    candidates: [banded KKT system with LAPACK, condensed with NumPy and LAPACK, Riccati recursion in NumPy, Riccati recursion compiled with Numba]   # and the dense KKT system as the reference
+    accuracy: 1.0e-9               # inputs against the dense reference, on every problem, and the gradient within accept.gradient
+    rule: the smallest median time of a whole attempt, checks included, among those that are accurate enough. One without compiling is preferred if it needs at most 1.2 times as long
+  terminal: >-
+    B's last stage: "repeat" copies the last stage of the old solution, "rollout" holds the last commands, lets the new model run one stage further and takes the multipliers
+    that make the last stage stationary. Fewest iterations on average. Within 2%: "repeat", the simpler one
+  fallback_start: >-
+    where OSQP begins in D after a rejected attempt: "shifted", as B, or "attempt", the rejected solution of the same problem with its multipliers. Fewest iterations on average
+    over the rejected steps of the recorded hard cases. Within 2%: "shifted"
+
+replay:                            # level 1: the same QPs, solved by all four. Every solver gets its own copies, and the copies are compared with the originals afterwards
+  problems: the QPs of the twelve laps driven by A, with and without the residual (policy 2), and those of every 20th recorded hard case
+  compared: [objective, violation of the limits, KKT residuals, first command, whole solution, status, iterations]
+  reference: A, and the exact solution (dense linear system, active limits from OSQP at 1e-11), as in results/performance/afterwards.py
+
+same_driving:                      # levels 2 and 3. Not timed. Several processes at once, never while something is timed
+  policies: [sb3, numpy]           # A to D with the same one. A with it is the reference
+  laps: the twelve laps of the baseline, without the residual and with the policies 0, 1, 2
+  phase1: the 352 laps of `pilot.baseline check --full`, against the original experiment's program
+  recorded: 6814                   # all hard cases of Phase V-A: 5,684 failed, 1,130 came close
+  different: configs/phase5a_review.yaml   # seven things, each asked by itself: outcome, verdict, solver failures, steps, time at the end, lap time, steering by more than 1e-4 rad
+  noise: results/phase5a/raw/noise_again.csv.xz   # what a rounding error of the policy does to the same runs. For comparison only, no criterion uses it
+
+criteria:                          # correctness. None of them depends on a time
+  false_acceptance: 0              # accepted attempts whose exact solution touches or breaks a limit
+  accepted_command: 1.0e-9         # largest difference of an accepted first command from the exact one [rad, m/s^2]
+  accepted_kkt: 1.0e-8             # largest KKT residual of an accepted solution, multipliers included. Violation of a limit: 0
+  not_solved: 0                    # QPs of the replay that A solves and another one does not
+  inexact_ratio: 1.5               # steps with a command more than 1e-6 rad from the exact one: at most this many times as many as with A
+  inexact_command: 1.0e-3          # largest difference of any first steering command from the exact one [rad]. With A it is 3e-4 rad where polishing fails
+  inputs_changed: 0                # inputs of a solver that are not what they were
+  laps: 0                          # of the twelve laps: other outcome, verdict, number of solver failures or of control steps, or a lap time that differs by more than 5 ms
+  phase1: 0                        # of the 352 laps: the same
+  recorded_percent: 0.1            # of the recorded runs: at most this share with another outcome or verdict, the limit of Phase V-A
+  recorded_failures: 0             # recorded runs with more solver failures than A
+  # Every changed verdict and every solver failure is looked at step by step and reported, whatever the count
+
+timing:                            # every process is fresh and the kinds take turns, as in the baseline. Marks only in "stages"
+  laps: {backends: [A, B, C, D], residual: [none, numpy, sb3], processes: 5}    # twelve laps
+  stages: {backends: [A, B, C, D], residual: [none, numpy], processes: 3}       # the same laps with marks: setup, update, solve, iterations, where the time goes
+  hard: {backends: [A, B, C, D], residual: as recorded, evaluated with numpy, processes: 3}   # every 20th recorded hard case: disturbances, sliding, many fallbacks
+  paced: {backends: [A, B, C, D], residual: [numpy], processes: 4}              # one lap in real time, asleep between the steps. Reported by itself
+  cold: {backends: [A, D], residual: [numpy], processes: 10, first_ever: 3}     # the first control step of a process, and what compiling costs
+
+stable:                            # as in the baseline
+  spread_percent: 5.0              # median step of the processes of one variant, largest against smallest. More: reported as unstable, and used for no verdict
+
+recommend:                         # the first that fits. "Laps": mean over the twelve laps of the ratio of the medians, against A with the same policy backend
+  default: all correctness criteria met, laps at least 1.10 times as fast with and without the residual, and neither the 99th percentile nor the largest step that comes back more than 5% longer
+  optional: all correctness criteria met, and laps at least 1.05 times as fast
+  research: faster by that much, but a correctness criterion is missed for a reason that can be named and removed
+  not worth it: everything else. Also a candidate that adds less than 1.02 to a better one that has to be chosen instead of it
+
+hypotheses:                        # "times as fast": laps, against A, with the residual in NumPy if nothing else is said
+  H1:
+    claim: starting OSQP from the shifted solution (B) makes the laps 1.10 to 1.25 times as fast. The baseline projected 1.18
+    read: timing laps
+  H2:
+    claim: the attempt without limits (C) makes them at least 1.65 times as fast, the projection of the baseline, and at most 2.6 times, which is what is left if a step without limits cost nothing in the solver
+    read: timing laps
+  H3:
+    claim: C accepts at least 98% of the steps with the residual and 96.5% of those without it in the twelve laps, but less than 90% in the recorded hard cases
+    read: replay and same_driving
+  H4:
+    claim: slow steps do not get faster with C. Its 99th percentile is within 5% of A's, and a step with a rejected attempt takes at most 5% longer than the same step with A
+    read: timing laps and stages
+  H5:
+    claim: a better start (D) makes the steps with a rejected attempt at least 1.10 times as fast as with C, on average
+    read: timing hard, steps that both reject
+  H6:
+    claim: with pushes C gains less than on calm laps, but at least 1.5 times
+    read: timing laps, by kind
+  H7:
+    claim: no safety verdict changes in any of the 6,814 recorded runs, and at most 3 runs end with another outcome, for each of B, C and D and each policy backend
+    read: same_driving, recorded
+  H8:
+    claim: with C, OSQP takes less than 10% of the control interval, and linearising and discretising is the largest part with more than 35%
+    read: timing stages
+  H9:
+    claim: in real time, asleep between the steps, the median step with C is at least 1.5 times as fast as with A
+    read: timing paced. Phase V-A found these times unstable, so this is an expectation and no basis for a recommendation
+
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Everything above is as it was committed before the implementation (5e8679a). What follows was added after the offline choices and before the runs of
+# "same_driving" and "timing". Raw results: results/phase5b/raw/choose_*.csv, gains.csv
+chosen:
+  margin: 1.0e-4                   # raised from 1e-6 by the rule under "accept". The largest gain from the inputs to a limit in all 6,814 recorded hard cases is 2,976 (L2-pushes-789, a slip angle
+  #                                  while the car slides), so 10 x 2,976 x 1e-9 = 3.0e-5 is needed. Next power of ten. In the first replay no accepted attempt was false with 1e-6 either
+  implementation: compiled         # Riccati recursion compiled with Numba. Only the two recursions keep the gradient within 1e-9 on every problem
+  terminal: repeat                 # fewer iterations than "rollout" by 1%
+  fallback_start: shifted          # fewer than "attempt" by 4%. Neither is better than C's start, the last solution as it is: D is measured all the same, as planned

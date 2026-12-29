@@ -34,7 +34,7 @@ flowchart LR
 | Track geometry | [geometry.py](../pilot/geometry.py) |
 | Reference line and speed plan | [reference.py](../pilot/reference.py), `Track` in [closedloop.py](../pilot/closedloop.py) |
 | Controller decisions | [control.py](../pilot/control.py) |
-| The MPC: the frozen code, and the same MPC computed faster | [mpc.py](../pilot/mpc.py), [fastmpc.py](../pilot/fastmpc.py). See [Backends](#backends) |
+| The MPC: the frozen code, and the same MPC computed faster | [mpc.py](../pilot/mpc.py), [fastmpc.py](../pilot/fastmpc.py). Experimental solvers: [optin.py](../pilot/optin.py), [riccati.py](../pilot/riccati.py). See [Backends](#backends) |
 | Actuators: angle and rate limits, delay | `SteeringServo` in [sim.py](../pilot/sim.py) |
 | Stepping and validity checks | `LapSim` in [closedloop.py](../pilot/closedloop.py) |
 | One lap, start positions, metrics | [runner.py](../pilot/runner.py) |
@@ -103,6 +103,14 @@ backends: {mpc: reference, policy: numpy}
 ```
 
 What the caller says counts first, then the config, then the default. The file must fit: a policy file for the other backend is an error, and so is an unknown name. `controller.backends` says what was chosen, and so do the table and the saved laps of `pilot.demo`.
+
+**Three more names are experiments** ([Phase V-B](phase5b.md)). They solve the same problem as `fast` and find the same solution up to the solver's tolerance, not to the last bit. Nobody gets one who does not ask for it by name:
+
+| Name | Code in [optin.py](../pilot/optin.py) |
+| --- | --- |
+| `shifted` | OSQP begins with its last solution, moved on by one stage |
+| `equality` | the problem without its limits first, in about 5 µs ([riccati.py](../pilot/riccati.py)). The result is used only if it is proven to be the solution of the whole problem. Otherwise OSQP solves it, as in `fast` |
+| `equality-shifted` | both |
 
 `LapSim` without a controller, the original experiment and the training always use the frozen code. `fastmpc.enable()` remains only because the programs of finished studies call it; it sets the default of one process.
 
