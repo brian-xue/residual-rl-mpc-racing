@@ -3,8 +3,8 @@
 ``SlipMPC`` differentiates its model with seven finite differences and takes the exponential of an 8 x 8 matrix. Written out, the model is a chain: the speed
 depends on the acceleration alone, sideslip and yaw rate on each other and on the speed, the heading error integrates the yaw rate, the lateral error integrates
 the course. So the zero-order hold needs one 2 x 2 matrix S and four integrals of its exponential, T^k phi_k(T S), and by Cayley-Hamilton each of these is
-alpha + beta T S with two numbers. All of them come out of one Horner loop, ``phis``, which divides by nothing and asks for no eigenvalues: S is singular, or has
-two equal eigenvalues, in normal driving.
+alpha + beta T S with two numbers. All of them come out of one Horner loop, ``phis``, which divides by nothing and asks for no eigenvalues: S has two equal
+eigenvalues in every lap, and is singular under strong braking in hard cases.
 
     stages(X, U, kap, T, par, Phi, Gam, w)    x_k+1 = Phi x_k + Gam u_k + w for every stage: what ``FastSlipMPC._disc_all`` gives, with exact derivatives
     delay(x, delta, a, kap, tau, par, out)    the state after tau: what ``SlipMPC.predict`` gives. One step of the exponential Rosenbrock-Euler method

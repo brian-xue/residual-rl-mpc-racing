@@ -391,6 +391,11 @@ def report(D, T, J) -> dict:
 
     rows = [[WAYS.get(w, w).replace("**", ""), *(e(x[k]) for k in ("stage_1_median", "stage_1_max", "stage_20_median", "stage_20_max", "largest_max"))] for w, x in T["horizon"].set_index("way").loc[["today", "N1", "S", "T_4", "T_8", "nonlinear model"]].iterrows()]
     out["horizon"] = md(["State in the horizon", "after stage 1, median", "largest", "after stage 20, median", "largest", "largest anywhere"], rows)
+    x, f = D["block"].set_index("set"), lambda v: f"{v:.2f}" if v < 100 else f"{v:,.0f}"  # noqa: E731
+    out["block"] = md(["Recorded linearisation points", "twelve laps, with and without the residual", "one in 20 hard cases"], [[n, *(g(x.loc[k, c]) for k in ("laps", "hard cases"))] for n, c, g in (
+        ("Control steps, with 20 stages each", "control_steps", lambda v: f"{v:,.0f}"), ("Lowest speed, m/s", "slowest", f), ("1-norm of the 8 × 8 matrix, median", "norm_8x8_median", f), ("1-norm of the block TS, median", "norm_median", f), ("largest", "norm_max", f), ("Spectral radius of TS, median", "radius_median", f), ("largest", "radius_max", f),
+        ("Stages that need a halving", "halved_percent", lambda v: f"{v:.2f}%"), ("Stages where S has two complex eigenvalues", "complex_percent", lambda v: f"{v:.0f}%"), ("Control steps whose horizon passes equal eigenvalues", "through_equal_percent", lambda v: f"{v:.0f}%"), ("Stages where S has an unstable eigenvalue", "unstable_percent", lambda v: f"{v:.1f}%"),
+        ("Control steps whose horizon passes a singular S", "through_singular_percent", lambda v: f"{v:.0f}%"))])
     x = D["derivatives"].set_index("exact_derivative")
     out["derivatives"] = md(["Made exact", "Error, median", "largest"], [[n, e(x.entry_median[k]), e(x.entry_max[k])] for k, n in (("none", "nothing (today)"), ("v", "only the derivative in v"), ("e_psi", "only the one in the heading"), ("r", "only the one in the yaw rate"), ("all", "all seven (N1)"))])
 
@@ -473,7 +478,7 @@ def report(D, T, J) -> dict:
 def everything(D) -> tuple[dict, dict, dict]:
     """(tables, verdicts, tables of the report as Markdown)."""
     same, others = same_driving(D)
-    T = dict(prototypes=prototypes(D), go_on=go_on(D), accuracy=accuracy(D), horizon=horizon(D), problems=problems(D), same_driving=same, other_endings=others, endings=endings(D), latency=latency(D), gains=gains(D), fallback=fallback(D), hard_runs=hard_runs(D), spread=A5B.spread(D),
+    T = dict(block=D["block"], prototypes=prototypes(D), go_on=go_on(D), accuracy=accuracy(D), horizon=horizon(D), problems=problems(D), same_driving=same, other_endings=others, endings=endings(D), latency=latency(D), gains=gains(D), fallback=fallback(D), hard_runs=hard_runs(D), spread=A5B.spread(D),
              breakdown=breakdown(D), stages=stages(D), slow=slow(D), paced=paced(D), cold=A5B.cold(D))
     J = dict(consistent=consistent(D), criteria=criteria(D, T))
     J.update(hypotheses=hypotheses(D, T, J), recommend=recommend(T, J), unstable=[" ".join(x) for x in unstable(T)])
