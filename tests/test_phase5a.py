@@ -808,6 +808,19 @@ class Phase5aResults(unittest.TestCase):
         self.assertEqual((d.index.unique("case").size, "L2-pushes-9950" in d.index.unique("case")), (10, False))
         self.assertEqual({v: int((d.xs(v, level="variant") != first.loc[d.index].xs(v, level="variant")).sum()) for v in ("original", "all", "noise")}, dict(original=0, all=0, noise=8))
 
+    def test_exported_seeds_have_every_digit(self):
+        """tables/other_endings.csv says which noise a run had. The other runs have no seed. Because of these gaps pandas once made the column a float, and 176059229
+        was written as 1.76059e+08."""
+        raw = pd.read_csv(self.HERE / "raw/noise_again.csv.xz", dtype={"noise_seed": "Int64"}).set_index("case").noise_seed
+        now = self.an.same_recorded(self.D)[1].to_csv(index=False, float_format="%.6g")  # as analysis.py writes it
+        for where, file in (("tables/", self.HERE / "tables/other_endings.csv"), ("written now", io.StringIO(now))):
+            with self.subTest(where):
+                t = pd.read_csv(file, dtype={"noise_seed": str})
+                own = t.variant == "noise_again"
+                self.assertIn("L2-pushes-7876", set(t.case[own]))
+                self.assertEqual([int(x) for x in t.noise_seed[own]], raw.loc[t.case[own]].tolist())  # int() accepts whole numbers only
+                self.assertTrue(t.noise_seed[~own].isna().all())
+
     def test_the_tables_and_the_report_come_out_of_the_raw_results(self):
         tables, verdicts, text = self.an.everything(self.D)
         for name, t in tables.items():
@@ -819,6 +832,9 @@ class Phase5aResults(unittest.TestCase):
                 saved = pd.read_csv(f)
                 self.assertEqual((list(saved), len(saved)), (list(t), len(t)))
                 for c in saved.select_dtypes("number"):
+                    if pd.api.types.is_integer_dtype(t[c]):  # counts and seeds: no digit may be missing
+                        pd.testing.assert_series_equal(saved[c].astype("Int64"), t[c].astype("Int64").reset_index(drop=True), check_exact=True)
+                        continue
                     np.testing.assert_allclose(saved[c].to_numpy(float), pd.to_numeric(t[c]).to_numpy(float), rtol=2e-5, atol=1e-9, err_msg=c)
         saved = json.loads((self.HERE / "tables/checks.json").read_text())
         flags = lambda j: {(a, k): v.get("met", v.get("holds")) for a, d in j.items() for k, v in d.items()}  # noqa: E731

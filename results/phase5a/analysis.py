@@ -177,6 +177,8 @@ def what_differs(d: pd.DataFrame) -> pd.DataFrame:
 def same_recorded(D) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(numbers per variant and set, every run that ends differently). "noise_again" is the control with noise after the review, from noise.py."""
     d = pd.concat([D["same_recorded"], *([D["noise_again"]] if "noise_again" in D else [])], ignore_index=True)
+    if "noise_seed" in d:  # only noise_again has seeds. With the gaps of the other runs pandas makes them floats, and of those only six digits would be written
+        d["noise_seed"] = d.noise_seed.astype("Int64")
     f, o = what_differs(d), d[d.variant == "original"].set_index("case")
     d = d.join(o[["failure", "safe", "outcome", "solver_failures", "max_ey", "time_s"]], on="case", rsuffix="_original").join(f.add_prefix("other_"))
     d["other_end"], d["different"], d["as_saved"] = f.outcome | f.verdict, f.any(axis=1), d.failure == d.saved_failure
