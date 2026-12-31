@@ -35,8 +35,14 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from gymkhana.envs.dynamic_models.single_track import vehicle_dynamics_st
-from gymkhana.envs.dynamic_models.utils import accl_constraints, steering_constraint
+
+from .runtime import runtime
+
+if runtime is None:
+    from gymkhana.envs.dynamic_models.single_track import vehicle_dynamics_st
+    from gymkhana.envs.dynamic_models.utils import accl_constraints, steering_constraint
+else:
+    from .single_track import accl_constraints, steering_constraint, vehicle_dynamics_st
 
 G = 9.81
 TIRE_MODELS = ("linear", "pacejka", "fiala")

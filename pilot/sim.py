@@ -28,17 +28,23 @@ from __future__ import annotations
 import copy
 import warnings
 
-import gymnasium as gym
 import numpy as np
 
 warnings.filterwarnings("ignore")
 
-from gymkhana.envs.dynamic_models import DynamicModel  # noqa: E402
-from gymkhana.envs.gymkhana_env import GKEnv  # noqa: E402
+from .runtime import runtime
 
 from .tires import TIRE_MODELS, vehicle_dynamics_st_tire  # noqa: E402
 
-NOMINAL_PARAMS = GKEnv.f1tenth_vehicle_params()  # geometry (lf, lr, width, length) is identical in ST and STD
+if runtime is None:
+    import gymnasium as gym
+    from gymkhana.envs.dynamic_models import DynamicModel
+    from gymkhana.envs.gymkhana_env import GKEnv
+
+    NOMINAL_PARAMS = GKEnv.f1tenth_vehicle_params()
+else:
+    NOMINAL_PARAMS = runtime.vehicle
+
 # ST tire options (config ``tire:``, a model name or a mapping of these keys; see pilot.tires)
 TIRE_DEFAULTS = {
     "model": "linear",                  # "linear" (gymkhana ST), "pacejka" or "fiala"
@@ -117,6 +123,8 @@ def vehicle_params(mu_scale: float = 1.0, model: str | None = None) -> dict:
                  tire_drive_split_front=t["drive_split_front"], tire_brake_split_front=t["brake_split_front"],
                  tire_derate=t["derate"])
         return p
+    if runtime is not None:
+        raise ValueError("runtime v1 only supports ST")
     p = GKEnv.f1tenth_std_vehicle_params()
     p["tire_p_dy1"] *= mu_scale
     p["tire_p_dx1"] *= mu_scale
@@ -125,6 +133,8 @@ def vehicle_params(mu_scale: float = 1.0, model: str | None = None) -> dict:
 
 
 def make_env(track: str, mu_scale: float, steer_mode: str, dt: float = 0.01, max_steps: int = 100_000):
+    if runtime is not None:
+        raise RuntimeError("Gym sessions require the research installation")
     cfg = {
         "map": track,
         "num_agents": 1,

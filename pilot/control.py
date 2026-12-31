@@ -177,7 +177,7 @@ class SteeringResidualController:
     def prepare(self, ref):
         """What can be computed as soon as the track is known: the distances to the walls, if the policy observes them. About 0.1 s for a new track, which
         then keeps them. ``reset`` calls this, so that no control step has to wait for it; who loads a track ahead of the start can call it then."""
-        from .residual_env import WALL_CAP
+        from .inference import WALL_CAP
 
         if self.policy.wall_obs:
             ref.wall_clearance(WALL_CAP)

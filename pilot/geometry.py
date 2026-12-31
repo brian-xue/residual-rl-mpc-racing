@@ -21,7 +21,6 @@ import pathlib
 
 import numpy as np
 import shapely
-from gymkhana.envs.track.track_utils import find_track_dir
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
@@ -37,7 +36,12 @@ def _rect(cx, cy, yaw, length, width):
 class TrackGeometry:
     def __init__(self, env_track, vehicle: dict, geo_cfg: dict):
         # raw CSV points (before Gym-Khana's spline resampling)
-        d = find_track_dir(geo_cfg["track"])
+        from .runtime import runtime
+        if runtime is None:
+            from gymkhana.envs.track.track_utils import find_track_dir
+            d = find_track_dir(geo_cfg["track"])
+        else:
+            d = runtime.map_dir(geo_cfg["track"])
         raw = np.loadtxt(pathlib.Path(d) / f"{geo_cfg['track']}_centerline.csv", delimiter=",", comments="#")
         xs, ys, wr, wl = raw[:, 0], raw[:, 1], raw[:, 2], raw[:, 3]
         if not np.allclose(wl, wr):
