@@ -71,6 +71,20 @@ class Phase1(unittest.TestCase):
         self.assertEqual(a.end, b.end)
 
     # ---- equivalence with the original experiment
+    def test_recorder_captures_the_observation_used_by_the_policy(self):
+        from pilot import inference
+
+        observation = np.arange(38, dtype=np.float32)
+        model = mock.Mock()
+        model.predict.return_value = (np.zeros(2), None)
+        with mock.patch.object(inference, "model_in", return_value=model), \
+                mock.patch.object(inference, "build_obs", return_value=observation):
+            policy = inference._LapResidual(None, 0.1)
+            with baseline.Recorder() as seen:
+                policy(None)
+        self.assertEqual(len(seen), 1)
+        self.assertIs(seen[0], model.predict.call_args.args[0])
+
     def test_config_matches_the_experiment(self):
         ours, theirs = load_config(), baseline.original().CFG
         for k in ours:

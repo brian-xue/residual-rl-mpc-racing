@@ -29,7 +29,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np
 import pandas as pd
 
-from . import residual_env
+from . import inference, residual_env
 from .checkpoints import CheckpointError, find, manifest, sha256
 from .control import BACKENDS, backends_of, make_controller
 from .runner import CONFIG, ROOT, STATE, load_config, run, standard_starts
@@ -77,15 +77,15 @@ def jobs(full: bool, arms=ARMS):
 
 
 class Recorder:
-    """Records every policy input built by ``residual_env.build_obs`` (both runners use that function)."""
+    """Records every policy input built by ``inference.build_obs`` (both runners use that function)."""
 
     def __enter__(self):
-        self.seen, self.f = [], residual_env.build_obs
-        residual_env.build_obs = lambda *a, **k: self.seen.append(self.f(*a, **k)) or self.seen[-1]
+        self.seen, self.f = [], inference.build_obs
+        inference.build_obs = lambda *a, **k: self.seen.append(self.f(*a, **k)) or self.seen[-1]
         return self.seen
 
     def __exit__(self, *_):
-        residual_env.build_obs = self.f
+        inference.build_obs = self.f
 
 
 def max_diff(a, b) -> float:
@@ -128,6 +128,8 @@ def pair(job, checkpoint=None, mpc_backend=None):
         use_policy(com, path, force=checkpoint is not None)
     with Recorder() as obs_old:
         old, tr = com.drive(j, trace=True)
+    if seed and (not obs_new or not obs_old):
+        raise RuntimeError("Missing policy input observations for a residual lap")
     log = r.log
     tk_old, cap = com.track(tname)[1], tk.cfg["speed_plan"]["a_lat_cap"]
     d = {
