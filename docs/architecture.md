@@ -104,13 +104,15 @@ backends: {mpc: reference, policy: numpy}
 
 What the caller says counts first, then the config, then the default. The file must fit: a policy file for the other backend is an error, and so is an unknown name. `controller.backends` says what was chosen, and so do the table and the saved laps of `pilot.demo`.
 
-**Three more names are experiments** ([Phase V-B](phase5b.md)). They solve the same problem as `fast` and find the same solution up to the solver's tolerance, not to the last bit. Nobody gets one who does not ask for it by name:
+**Five more names are experiments** ([Phase V-B](phase5b.md) and [Phase V-C](phase5c.md)). They solve the same problem as `fast` and find the same solution up to the solver's tolerance, not to the last bit. Nobody gets one who does not ask for it by name:
 
-| Name | Code in [optin.py](../pilot/optin.py) |
+| Name | The first three are in [optin.py](../pilot/optin.py) |
 | --- | --- |
 | `shifted` | OSQP begins with its last solution, moved on by one stage |
 | `equality` | the problem without its limits first, in about 5 µs ([riccati.py](../pilot/riccati.py)). The result is used only if it is proven to be the solution of the whole problem. Otherwise OSQP solves it, as in `fast` |
 | `equality-shifted` | both |
+| `structured` | `equality`, with the model linearised and discretised in closed form ([dynamics.py](../pilot/dynamics.py), [structured.py](../pilot/structured.py)). Its derivatives are exact and not finite differences, so its matrices differ from those of all others by up to 1e-6 |
+| `structured-fused` | the same numbers as `structured`, to the last bit, with everything from the measured state to the attempt without limits in one compiled call |
 
 `LapSim` without a controller, the original experiment and the training always use the frozen code. `fastmpc.enable()` remains only because the programs of finished studies call it; it sets the default of one process.
 

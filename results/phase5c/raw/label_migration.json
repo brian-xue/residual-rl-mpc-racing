@@ -1,0 +1,73 @@
+{
+ "what": "The label `residual` of 15 recorded hard cases, which the MPC drove alone. Phase V-B's timing program writes numpy for every hard case. Nothing was measured or driven again, and no other column changed",
+ "date": "2026-12-29",
+ "made_by": "results/phase5c/labels.py migrate",
+ "files_before": "commit fa4f31358b2eda0d7794de5805431045e9095f91",
+ "reference": {
+  "file": "driving_recorded.csv.xz",
+  "column": "controller",
+  "sha256": "f9064e89628c903cd3248e0b633999684189088bb8e7c43723db09211891af21"
+ },
+ "column": "residual",
+ "before": "numpy",
+ "after": "none",
+ "cases": [
+  "L0-laps-718",
+  "L0-laps-807",
+  "L0-p2-4749",
+  "L0-p2-4991",
+  "L0-p2-5217",
+  "L0-p2-5520",
+  "L2-laps-704",
+  "L2-laps-777",
+  "L2-p2-4345",
+  "L2-p2-4679",
+  "L2-p2-4887",
+  "L2-p2-5141",
+  "L2-p2-5320",
+  "L2-p2-5586",
+  "L2-p2-5724"
+ ],
+ "files": {
+  "hard.csv": {
+   "rows": 3069,
+   "rows_changed": 135,
+   "cases_changed": 15,
+   "text_sha256_before": "36fc915078dbb2cedf4192985db4edb847bff4c92c8309305016a5bda617352d",
+   "text_sha256_after": "0d8c74a0981ab5d3793b2303297ac3a363b223ce0a2ec907fed078b8a2840e87",
+   "file_sha256_before": "36fc915078dbb2cedf4192985db4edb847bff4c92c8309305016a5bda617352d"
+  },
+  "hard_steps.csv.xz": {
+   "rows": 258399,
+   "rows_changed": 25434,
+   "cases_changed": 15,
+   "text_sha256_before": "bcaf6ebf2907dcddc27633c6709482cfbaec3d1c8661038f8f0ac81be2ee3c95",
+   "text_sha256_after": "bf42aee0deb15b699f5429ca728cfc34ed8d23de56135c4419f601e0320e2236",
+   "file_sha256_before": "c38d8a47e3fb707d00b289bfb7bfc183295f3efde54879f6f3f3296d63b7bc5d"
+  },
+  "notes.csv.xz": {
+   "rows": 166257,
+   "rows_changed": 8478,
+   "cases_changed": 15,
+   "text_sha256_before": "8673d89013c377885290fbec9f4fd6bbafabab3a56e2791fc2a21cabd23692c4",
+   "text_sha256_after": "eae2b0da603db373f11cb20a0cf00af7e0a69bd922362c5de001f06e7bb92946",
+   "file_sha256_before": "8e8a85dbbbcfa39b7b0716ff58db57ab86cabaa2a50d3707b45413138037a4c1"
+  },
+  "notes_runs.csv": {
+   "rows": 1095,
+   "rows_changed": 45,
+   "cases_changed": 15,
+   "text_sha256_before": "f31470cf48672c691eb7b9514babf483d0348f9f4a628b83d0e6f812d0da2249",
+   "text_sha256_after": "72d52470efa9d246779ad8d4c680eb7ed4dd22197220c1e94effdb1bb15d2527",
+   "file_sha256_before": "f31470cf48672c691eb7b9514babf483d0348f9f4a628b83d0e6f812d0da2249"
+  }
+ },
+ "programs": {
+  "results/phase5c/timing.py": {
+   "why": "it sets the label when a measuring process has ended",
+   "timed": "results/phase5c/as_timed/timing.py",
+   "sha256_timed": "897cf47a583d9570971729b6c41f3d28e58b7288d99dc5484f5bc55a59ec0530",
+   "sha256_now": "452baf6d310927f07323cd9a131092a740d1e730c1673b6778687e0ac33b92e7"
+  }
+ }
+}

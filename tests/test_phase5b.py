@@ -97,7 +97,7 @@ class Phase5bNames(Base):
     def test_the_default_is_as_before(self):
         cfg = load_config()
         self.assertEqual(BACKENDS["mpc"], ("fast", "reference"))
-        self.assertEqual(set(OPT_IN["mpc"]), set(optin.BACKENDS))
+        self.assertLessEqual(set(optin.BACKENDS), set(OPT_IN["mpc"]))  # Phase V-C added names of its own
         for c in (make_controller("slip-mpc", cfg), make_controller("slip-rl", cfg, checkpoints.find(2, backend="numpy"))):
             self.assertEqual(c.backends["mpc"], "fast")
             self.assertIs(getattr(c, "base", c).mpc_class, fastmpc.FastSlipMPC)

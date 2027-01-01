@@ -1,0 +1,466 @@
+block,round,us,part
+T_6,1,1.1925,20 stages
+E eigenvalues,1,2.2448,20 stages
+E inverse,1,1.9152,20 stages
+N1,1,91.732,20 stages
+T_12,1,1.2485,20 stages
+S,1,1.6617,20 stages
+T_4,1,1.1623,20 stages
+today,1,130.34,20 stages
+N2,1,88.477,20 stages
+T_8,1,1.2026,20 stages
+S,2,1.703,20 stages
+T_6,2,1.2109,20 stages
+T_8,2,1.1882,20 stages
+N1,2,93.199,20 stages
+E inverse,2,1.9577,20 stages
+T_4,2,1.208,20 stages
+N2,2,87.629,20 stages
+E eigenvalues,2,2.2548,20 stages
+today,2,132.06,20 stages
+T_12,2,1.2639,20 stages
+today,3,133.31,20 stages
+T_6,3,1.2353,20 stages
+E inverse,3,1.9456,20 stages
+T_8,3,1.2101,20 stages
+T_4,3,1.1981,20 stages
+N2,3,88.667,20 stages
+N1,3,93.388,20 stages
+S,3,1.6912,20 stages
+T_12,3,1.2765,20 stages
+E eigenvalues,3,2.2914,20 stages
+N2,4,89.401,20 stages
+E inverse,4,1.9708,20 stages
+E eigenvalues,4,2.2514,20 stages
+N1,4,92.381,20 stages
+T_4,4,1.2004,20 stages
+S,4,1.7376,20 stages
+T_8,4,1.219,20 stages
+T_12,4,1.2911,20 stages
+T_6,4,1.2194,20 stages
+today,4,130.57,20 stages
+E inverse,5,1.9511,20 stages
+T_4,5,1.178,20 stages
+N1,5,92.847,20 stages
+T_8,5,1.2309,20 stages
+today,5,131.73,20 stages
+T_12,5,1.2544,20 stages
+N2,5,87.515,20 stages
+S,5,1.7127,20 stages
+T_6,5,1.2033,20 stages
+E eigenvalues,5,2.2694,20 stages
+S,6,1.7186,20 stages
+T_4,6,1.1661,20 stages
+N1,6,91.055,20 stages
+T_12,6,1.2781,20 stages
+T_6,6,1.2085,20 stages
+E inverse,6,1.9453,20 stages
+T_8,6,1.225,20 stages
+N2,6,89.197,20 stages
+E eigenvalues,6,2.2841,20 stages
+today,6,132.87,20 stages
+T_6,7,1.221,20 stages
+E inverse,7,1.9669,20 stages
+today,7,130.77,20 stages
+T_8,7,1.2257,20 stages
+E eigenvalues,7,2.276,20 stages
+T_4,7,1.1772,20 stages
+T_12,7,1.2624,20 stages
+N1,7,92.151,20 stages
+N2,7,89.57,20 stages
+S,7,1.7463,20 stages
+S,8,1.7399,20 stages
+N2,8,87.927,20 stages
+E inverse,8,1.9625,20 stages
+T_12,8,1.2783,20 stages
+today,8,133.58,20 stages
+N1,8,93.279,20 stages
+T_6,8,1.217,20 stages
+T_8,8,1.2333,20 stages
+T_4,8,1.1998,20 stages
+E eigenvalues,8,2.2479,20 stages
+E eigenvalues,9,2.228,20 stages
+N2,9,88.086,20 stages
+T_8,9,1.2316,20 stages
+E inverse,9,1.9186,20 stages
+today,9,131.2,20 stages
+T_12,9,1.2391,20 stages
+T_4,9,1.1866,20 stages
+T_6,9,1.2034,20 stages
+S,9,1.6806,20 stages
+N1,9,92.939,20 stages
+T_4,10,1.1964,20 stages
+E inverse,10,1.9349,20 stages
+today,10,129.44,20 stages
+N1,10,92.553,20 stages
+E eigenvalues,10,2.2676,20 stages
+T_6,10,1.2018,20 stages
+S,10,1.7105,20 stages
+T_12,10,1.2702,20 stages
+N2,10,89.563,20 stages
+T_8,10,1.208,20 stages
+E eigenvalues,11,2.2818,20 stages
+T_12,11,1.27,20 stages
+N1,11,93.004,20 stages
+T_6,11,1.202,20 stages
+E inverse,11,1.9716,20 stages
+T_8,11,1.2311,20 stages
+T_4,11,1.1765,20 stages
+N2,11,88.889,20 stages
+S,11,1.7423,20 stages
+today,11,132.89,20 stages
+T_4,12,1.1924,20 stages
+N1,12,92.408,20 stages
+E inverse,12,1.966,20 stages
+S,12,1.7416,20 stages
+today,12,133.74,20 stages
+T_12,12,1.2918,20 stages
+E eigenvalues,12,2.2736,20 stages
+T_8,12,1.216,20 stages
+T_6,12,1.2017,20 stages
+N2,12,89.042,20 stages
+today,13,131.4,20 stages
+N2,13,89.112,20 stages
+E inverse,13,1.9459,20 stages
+T_12,13,1.2776,20 stages
+T_4,13,1.1896,20 stages
+T_8,13,1.2185,20 stages
+E eigenvalues,13,2.2785,20 stages
+N1,13,93.912,20 stages
+T_6,13,1.2164,20 stages
+S,13,1.6807,20 stages
+T_6,14,1.1935,20 stages
+E eigenvalues,14,2.2518,20 stages
+today,14,132.87,20 stages
+N2,14,89.687,20 stages
+S,14,1.6975,20 stages
+E inverse,14,1.9464,20 stages
+T_4,14,1.1875,20 stages
+T_8,14,1.2017,20 stages
+N1,14,92.498,20 stages
+T_12,14,1.28,20 stages
+T_8,15,1.2406,20 stages
+N2,15,88.666,20 stages
+T_6,15,1.2092,20 stages
+S,15,1.7439,20 stages
+today,15,131.7,20 stages
+E eigenvalues,15,2.2574,20 stages
+T_4,15,1.191,20 stages
+T_12,15,1.2789,20 stages
+N1,15,92.898,20 stages
+E inverse,15,1.965,20 stages
+today,1,29.947,delay
+T_4,1,0.2888,delay
+N1,1,30.257,delay
+E inverse,1,0.32833,delay
+S,1,0.31794,delay
+T_6,1,0.28303,delay
+T_12,1,0.29413,delay
+E eigenvalues,1,0.34759,delay
+N2,1,82.053,delay
+T_8,1,0.30251,delay
+N1,2,29.986,delay
+today,2,30.533,delay
+T_12,2,0.29974,delay
+T_8,2,0.29413,delay
+E inverse,2,0.32503,delay
+E eigenvalues,2,0.34185,delay
+T_6,2,0.28655,delay
+S,2,0.32047,delay
+T_4,2,0.28782,delay
+N2,2,82.396,delay
+T_8,3,0.29131,delay
+S,3,0.32551,delay
+today,3,30.169,delay
+T_4,3,0.28654,delay
+E inverse,3,0.32721,delay
+T_12,3,0.29359,delay
+N2,3,82.946,delay
+T_6,3,0.29743,delay
+E eigenvalues,3,0.34354,delay
+N1,3,31.064,delay
+T_4,4,0.2881,delay
+N2,4,83.048,delay
+T_12,4,0.30438,delay
+S,4,0.33227,delay
+T_6,4,0.29416,delay
+N1,4,29.744,delay
+today,4,29.598,delay
+E inverse,4,0.33491,delay
+T_8,4,0.28982,delay
+E eigenvalues,4,0.3396,delay
+N2,5,81.754,delay
+today,5,29.916,delay
+E inverse,5,0.32392,delay
+E eigenvalues,5,0.33932,delay
+T_6,5,0.28274,delay
+N1,5,30.507,delay
+S,5,0.32525,delay
+T_4,5,0.29318,delay
+T_8,5,0.29788,delay
+T_12,5,0.29875,delay
+today,6,30.96,delay
+T_12,6,0.29164,delay
+N1,6,30.268,delay
+E eigenvalues,6,0.35344,delay
+T_4,6,0.28859,delay
+T_8,6,0.29202,delay
+S,6,0.32189,delay
+E inverse,6,0.33269,delay
+T_6,6,0.28785,delay
+N2,6,83.113,delay
+S,7,0.32641,delay
+T_6,7,0.28142,delay
+N1,7,30.111,delay
+E eigenvalues,7,0.34087,delay
+T_8,7,0.28677,delay
+today,7,30.468,delay
+T_4,7,0.28654,delay
+E inverse,7,0.32992,delay
+N2,7,83.351,delay
+T_12,7,0.29193,delay
+T_8,8,0.28976,delay
+today,8,30.622,delay
+N2,8,82.549,delay
+E eigenvalues,8,0.35239,delay
+E inverse,8,0.32752,delay
+N1,8,31.041,delay
+T_6,8,0.29468,delay
+T_4,8,0.28637,delay
+S,8,0.34339,delay
+T_12,8,0.29409,delay
+T_6,9,0.29,delay
+E inverse,9,0.32729,delay
+T_12,9,0.29858,delay
+T_4,9,0.29236,delay
+N1,9,31.098,delay
+N2,9,83.905,delay
+T_8,9,0.2901,delay
+E eigenvalues,9,0.3393,delay
+today,9,31.055,delay
+S,9,0.3223,delay
+N2,10,83.813,delay
+E eigenvalues,10,0.35447,delay
+today,10,30.681,delay
+T_4,10,0.2924,delay
+T_12,10,0.3141,delay
+T_8,10,0.2964,delay
+E inverse,10,0.3244,delay
+S,10,0.32458,delay
+N1,10,31.028,delay
+T_6,10,0.29441,delay
+today,11,30.359,delay
+T_6,11,0.29207,delay
+S,11,0.32394,delay
+E eigenvalues,11,0.34806,delay
+N2,11,83.241,delay
+T_8,11,0.29313,delay
+T_12,11,0.29751,delay
+T_4,11,0.28804,delay
+E inverse,11,0.3226,delay
+N1,11,29.992,delay
+N1,12,30.572,delay
+T_12,12,0.30831,delay
+E eigenvalues,12,0.34375,delay
+T_6,12,0.29474,delay
+today,12,68.482,delay
+E inverse,12,0.54653,delay
+T_4,12,0.30396,delay
+N2,12,128.32,delay
+T_8,12,0.29861,delay
+S,12,0.32403,delay
+T_4,13,0.2878,delay
+N1,13,30.572,delay
+S,13,0.32048,delay
+E eigenvalues,13,0.34111,delay
+today,13,30.529,delay
+T_8,13,0.2897,delay
+T_12,13,0.29319,delay
+E inverse,13,0.33019,delay
+N2,13,82.592,delay
+T_6,13,0.29554,delay
+E eigenvalues,14,0.34736,delay
+N2,14,82.265,delay
+T_4,14,0.29697,delay
+S,14,0.32291,delay
+N1,14,30.546,delay
+T_8,14,0.28736,delay
+today,14,30.199,delay
+E inverse,14,0.32252,delay
+T_6,14,0.28838,delay
+T_12,14,0.30078,delay
+T_8,15,0.28758,delay
+S,15,0.32152,delay
+T_6,15,0.28747,delay
+today,15,30.15,delay
+E eigenvalues,15,0.35187,delay
+T_12,15,0.29642,delay
+E inverse,15,0.32592,delay
+T_4,15,0.28527,delay
+N2,15,82.909,delay
+N1,15,30.662,delay
+today: copies,1,5.3902,inside
+"today: exponential, 20 of 8 x 8",1,64.593,inside
+today: differences and affine term,1,40.697,inside
+"delay today: exponential, one 8 x 8",1,4.5271,inside
+"today: model, 160 states",1,14.73,inside
+"closed form: phi functions, degree 4",1,0.15059,inside
+"closed form: phi functions, 20 stages",1,0.32874,inside
+"closed form: compiled call, 20 stages",1,1.3469,inside
+closed form: a compiled call that does nothing,1,0.24395,inside
+"delay today: model, one state",1,1.3669,inside
+"closed form: derivatives, 20 stages",1,0.28843,inside
+"delay today: exponential, one 8 x 8",2,4.5095,inside
+"delay today: model, one state",2,1.2596,inside
+today: copies,2,5.4429,inside
+"closed form: phi functions, 20 stages",2,0.33715,inside
+"today: model, 160 states",2,14.233,inside
+"closed form: derivatives, 20 stages",2,0.29289,inside
+closed form: a compiled call that does nothing,2,0.23874,inside
+today: differences and affine term,2,40.353,inside
+"closed form: phi functions, degree 4",2,0.15599,inside
+"today: exponential, 20 of 8 x 8",2,64.827,inside
+"closed form: compiled call, 20 stages",2,1.3334,inside
+"delay today: model, one state",3,1.3464,inside
+today: copies,3,5.2003,inside
+closed form: a compiled call that does nothing,3,0.23997,inside
+"closed form: phi functions, 20 stages",3,0.33527,inside
+"closed form: compiled call, 20 stages",3,1.2933,inside
+"today: exponential, 20 of 8 x 8",3,64.533,inside
+today: differences and affine term,3,40.068,inside
+"closed form: derivatives, 20 stages",3,0.28954,inside
+"today: model, 160 states",3,14.823,inside
+"closed form: phi functions, degree 4",3,0.15301,inside
+"delay today: exponential, one 8 x 8",3,4.5262,inside
+"delay today: model, one state",4,1.3359,inside
+today: differences and affine term,4,40.47,inside
+"closed form: phi functions, degree 4",4,0.15084,inside
+"today: model, 160 states",4,14.267,inside
+"delay today: exponential, one 8 x 8",4,4.2458,inside
+"today: exponential, 20 of 8 x 8",4,64.719,inside
+closed form: a compiled call that does nothing,4,0.24086,inside
+"closed form: compiled call, 20 stages",4,1.3137,inside
+"closed form: phi functions, 20 stages",4,0.32721,inside
+"closed form: derivatives, 20 stages",4,0.29075,inside
+today: copies,4,5.2935,inside
+"closed form: derivatives, 20 stages",5,0.29269,inside
+"delay today: exponential, one 8 x 8",5,4.462,inside
+"closed form: phi functions, degree 4",5,0.14863,inside
+"closed form: phi functions, 20 stages",5,0.32315,inside
+"today: model, 160 states",5,14.53,inside
+today: copies,5,5.1982,inside
+today: differences and affine term,5,40.277,inside
+"closed form: compiled call, 20 stages",5,1.2986,inside
+"delay today: model, one state",5,1.3393,inside
+closed form: a compiled call that does nothing,5,0.24389,inside
+"today: exponential, 20 of 8 x 8",5,64.463,inside
+"delay today: exponential, one 8 x 8",6,4.2609,inside
+today: differences and affine term,6,39.793,inside
+"today: exponential, 20 of 8 x 8",6,64.78,inside
+"delay today: model, one state",6,1.3355,inside
+"closed form: derivatives, 20 stages",6,0.29293,inside
+"closed form: phi functions, 20 stages",6,0.33533,inside
+"today: model, 160 states",6,14.657,inside
+"closed form: phi functions, degree 4",6,0.15076,inside
+"closed form: compiled call, 20 stages",6,1.3342,inside
+today: copies,6,5.0683,inside
+closed form: a compiled call that does nothing,6,0.2408,inside
+today: differences and affine term,7,40.093,inside
+"closed form: phi functions, 20 stages",7,0.32925,inside
+"delay today: model, one state",7,1.3609,inside
+closed form: a compiled call that does nothing,7,0.24178,inside
+"closed form: compiled call, 20 stages",7,1.3435,inside
+"today: model, 160 states",7,16.307,inside
+"today: exponential, 20 of 8 x 8",7,64.78,inside
+"closed form: derivatives, 20 stages",7,0.2938,inside
+today: copies,7,5.3009,inside
+"delay today: exponential, one 8 x 8",7,4.4435,inside
+"closed form: phi functions, degree 4",7,0.15644,inside
+"today: exponential, 20 of 8 x 8",8,64.228,inside
+"delay today: exponential, one 8 x 8",8,4.3861,inside
+"today: model, 160 states",8,14.579,inside
+today: copies,8,5.3578,inside
+"closed form: derivatives, 20 stages",8,0.2899,inside
+"delay today: model, one state",8,1.3211,inside
+"closed form: phi functions, degree 4",8,0.15627,inside
+"closed form: compiled call, 20 stages",8,1.3402,inside
+today: differences and affine term,8,40.483,inside
+closed form: a compiled call that does nothing,8,0.24316,inside
+"closed form: phi functions, 20 stages",8,0.33311,inside
+"today: model, 160 states",9,14.628,inside
+"today: exponential, 20 of 8 x 8",9,64.781,inside
+"closed form: derivatives, 20 stages",9,0.28501,inside
+"delay today: model, one state",9,1.2928,inside
+closed form: a compiled call that does nothing,9,0.24155,inside
+today: differences and affine term,9,40.491,inside
+"closed form: phi functions, 20 stages",9,0.33004,inside
+"closed form: phi functions, degree 4",9,0.14892,inside
+today: copies,9,5.1749,inside
+"closed form: compiled call, 20 stages",9,1.3018,inside
+"delay today: exponential, one 8 x 8",9,4.3989,inside
+today: differences and affine term,10,40.045,inside
+"closed form: phi functions, 20 stages",10,0.33003,inside
+"closed form: compiled call, 20 stages",10,1.332,inside
+"closed form: derivatives, 20 stages",10,0.28991,inside
+today: copies,10,5.0426,inside
+"today: model, 160 states",10,14.206,inside
+"closed form: phi functions, degree 4",10,0.1474,inside
+"delay today: exponential, one 8 x 8",10,4.2683,inside
+"today: exponential, 20 of 8 x 8",10,63.845,inside
+"delay today: model, one state",10,1.3115,inside
+closed form: a compiled call that does nothing,10,0.23593,inside
+"closed form: derivatives, 20 stages",11,0.29039,inside
+closed form: a compiled call that does nothing,11,0.23452,inside
+"delay today: exponential, one 8 x 8",11,4.4465,inside
+"today: model, 160 states",11,14.467,inside
+"closed form: phi functions, degree 4",11,0.14844,inside
+"closed form: compiled call, 20 stages",11,1.3187,inside
+"closed form: phi functions, 20 stages",11,0.32075,inside
+"today: exponential, 20 of 8 x 8",11,64.342,inside
+today: copies,11,5.3858,inside
+today: differences and affine term,11,40.942,inside
+"delay today: model, one state",11,1.2821,inside
+"closed form: compiled call, 20 stages",12,1.3063,inside
+"closed form: phi functions, degree 4",12,0.1526,inside
+today: copies,12,5.188,inside
+closed form: a compiled call that does nothing,12,0.23514,inside
+"delay today: exponential, one 8 x 8",12,4.5371,inside
+today: differences and affine term,12,40.326,inside
+"today: exponential, 20 of 8 x 8",12,64.943,inside
+"closed form: derivatives, 20 stages",12,0.28835,inside
+"delay today: model, one state",12,1.2985,inside
+"closed form: phi functions, 20 stages",12,0.33153,inside
+"today: model, 160 states",12,14.746,inside
+closed form: a compiled call that does nothing,13,0.23928,inside
+"delay today: exponential, one 8 x 8",13,4.5031,inside
+"delay today: model, one state",13,1.2653,inside
+"closed form: compiled call, 20 stages",13,1.3166,inside
+today: differences and affine term,13,40.907,inside
+"closed form: phi functions, degree 4",13,0.14999,inside
+"closed form: derivatives, 20 stages",13,0.286,inside
+"today: model, 160 states",13,14.623,inside
+"today: exponential, 20 of 8 x 8",13,64.766,inside
+today: copies,13,5.285,inside
+"closed form: phi functions, 20 stages",13,0.33439,inside
+"closed form: phi functions, 20 stages",14,0.33041,inside
+today: copies,14,5.1336,inside
+"closed form: derivatives, 20 stages",14,0.29326,inside
+"delay today: exponential, one 8 x 8",14,4.4835,inside
+"closed form: phi functions, degree 4",14,0.15116,inside
+"today: model, 160 states",14,14.625,inside
+"delay today: model, one state",14,1.4511,inside
+"today: exponential, 20 of 8 x 8",14,64.485,inside
+"closed form: compiled call, 20 stages",14,1.2818,inside
+closed form: a compiled call that does nothing,14,0.24039,inside
+today: differences and affine term,14,39.814,inside
+closed form: a compiled call that does nothing,15,0.23572,inside
+"closed form: derivatives, 20 stages",15,0.2897,inside
+"closed form: phi functions, degree 4",15,0.15851,inside
+"today: model, 160 states",15,14.758,inside
+"today: exponential, 20 of 8 x 8",15,63.984,inside
+"delay today: exponential, one 8 x 8",15,4.5539,inside
+"closed form: phi functions, 20 stages",15,0.33275,inside
+"closed form: compiled call, 20 stages",15,1.2966,inside
+today: copies,15,5.2533,inside
+"delay today: model, one state",15,1.3581,inside
+today: differences and affine term,15,40.353,inside
