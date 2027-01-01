@@ -1029,12 +1029,21 @@ class Apart(unittest.TestCase):
         return out
 
     def test_who_knows_whom(self):
-        study = "counterfactual"  # Phase IV-A is a study made with the tool, so it knows the tool. Nothing may depend on the study
+        # Studies and the build-time exporter are leaf programs. No simulation,
+        # console or session module may start depending on either of them.
+        leaves = r"counterfactual|export_runtime"
         for f in (ROOT / "pilot").glob("*.py"):
-            if f.stem != study:
-                self.assertFalse({x for x in self.imports(f) if re.search(rf"\b(session|console|{study})\b", x)}, f.name)
+            if f.stem == "counterfactual":
+                self.assertFalse({x for x in self.imports(f) if re.search(r"\bexport_runtime\b", x)}, f.name)
+                continue
+            blocked = {x for x in self.imports(f) if re.search(rf"\b(session|console|{leaves})\b", x)}
+            if f.stem == "export_runtime":
+                # The exporter reads the authoritative session setup, never the UI.
+                self.assertEqual(blocked, {".session", ".session.setup"}, f.name)
+            else:
+                self.assertFalse(blocked, f.name)
         for f in [*(ROOT / "pilot/session").glob("*.py"), *(ROOT / "pilot/console").glob("*.py")]:
-            self.assertFalse({x for x in self.imports(f) if re.search(rf"\b{study}\b", x)}, f.name)
+            self.assertFalse({x for x in self.imports(f) if re.search(rf"\b({leaves})\b", x)}, f.name)
         for f in (ROOT / "pilot/session").glob("*.py"):
             self.assertFalse({x for x in self.imports(f) if re.search(r"console|http|socket|webbrowser|matplotlib", x)}, f.name)
 
