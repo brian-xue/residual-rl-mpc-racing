@@ -27,3 +27,20 @@ RUNTIME_V1 = {
 def runtime_sources():
     root = Path(__file__).resolve().parents[1]
     return {f for f, expected in RUNTIME_V1.items() if hashlib.sha256((root / f).read_bytes()).hexdigest() == expected}
+
+
+def measured_hash(name, actual):
+    """Compare the profiler with the measured source after undoing only the inference import move.
+
+    Require the exact current digest too. The historical manifests remain untouched
+    and even one other change to marks.py must still fail all four studies.
+    """
+    if name != "results/performance/marks.py":
+        return actual
+    if actual != "528af7c06f10ac39572102ea261328e16f496154145030a251cfed0d2729d06f":
+        raise AssertionError(f"Profiler source changed: {actual}")
+    data = (Path(__file__).resolve().parents[1] / name).read_bytes()
+    old = (data.replace(b"fastmpc, inference, mpc,", b"fastmpc, mpc, residual_env,")
+               .replace(b"(inference.", b"(residual_env.")
+               .replace(b"(inference,", b"(residual_env,"))
+    return hashlib.sha256(old).hexdigest()

@@ -518,11 +518,13 @@ class Phase5bStudy(Base):
 
     def test_the_programs_that_were_timed(self):
         """The measurements are those of the programs that are here."""
+        from changed_since import measured_hash
+
         runs = json.loads((RAW / "machine.json").read_text())
         for r in runs:
             for name, sha in r["source_sha256"].items():
                 if "/" in name:
-                    self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), sha, name)
+                    self.assertEqual(measured_hash(name, hashlib.sha256((ROOT / name).read_bytes()).hexdigest()), sha, name)
 
     def test_a_missed_margin_is_a_missed_criterion(self):
         """Of C and D, which rest on it. B has no attempt."""

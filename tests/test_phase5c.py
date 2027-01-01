@@ -317,6 +317,8 @@ class Phase5cStudy(Base):
     def test_the_programs_that_were_timed(self):
         """The measurements are those of the programs that are here. One was changed afterwards, and the record says so: there the version that was timed is kept, and has the hash of the
         measurement. What it does in a measuring process is the same, only the lines that collect the tables differ."""
+        from changed_since import measured_hash
+
         changed = json.loads((RAW / "label_migration.json").read_text())["programs"]
         self.assertEqual(set(changed), {"results/phase5c/timing.py"})
         sha = lambda name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()  # noqa: E731
@@ -328,7 +330,7 @@ class Phase5cStudy(Base):
                 if name in changed:
                     self.assertEqual((sha(changed[name]["timed"]), changed[name]["sha256_timed"], sha(name)), (timed, timed, changed[name]["sha256_now"]), name)
                 elif "/" in name:
-                    self.assertEqual(sha(name), timed, name)
+                    self.assertEqual(measured_hash(name, sha(name)), timed, name)
         old, new = ((ROOT / f).read_text().splitlines() for f in (changed["results/phase5c/timing.py"]["timed"], "results/phase5c/timing.py"))
         gone = [x[2:].strip() for x in difflib.ndiff(old, new) if x.startswith("- ")]
         self.assertEqual([x.split("(")[0] for x in gone], ["for name, x in B5.process", "d = pd.concat"])

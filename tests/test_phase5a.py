@@ -763,10 +763,12 @@ class Phase5aResults(unittest.TestCase):
 
     def test_the_freeze_holds(self):
         """Settings and programs are those of the measured run."""
+        from changed_since import measured_hash
+
         for run in [r for f in (self.HERE / "raw").glob("machine*.json") for r in json.loads(f.read_text())]:
             for f, h in run["source_sha256"].items():
                 if "/" in f:
-                    self.assertEqual(checkpoints.sha256(ROOT / f), h, f)
+                    self.assertEqual(measured_hash(f, checkpoints.sha256(ROOT / f)), h, f)
 
     def test_the_timed_laps_are_the_laps_of_the_baseline(self):
         """Bit for bit in every process, except with the NumPy policy: there every process gives the same laps, and they are not those of Stable-Baselines3."""

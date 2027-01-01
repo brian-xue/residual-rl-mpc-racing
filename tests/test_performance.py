@@ -157,7 +157,9 @@ class PerformanceResults(unittest.TestCase):
 
     def test_the_freeze_holds(self):
         """Settings and programs are those of the measured run."""
-        now = {k: v for k, v in bench.source_hashes().items() if "/" in k}
+        from changed_since import measured_hash
+
+        now = {k: measured_hash(k, v) for k, v in bench.source_hashes().items() if "/" in k}
         for run in json.loads((HERE / "raw/machine.json").read_text()):
             self.assertEqual({k: run["source_sha256"][k] for k in now}, now)
 
