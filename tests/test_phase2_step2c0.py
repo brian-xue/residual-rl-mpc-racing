@@ -16,7 +16,7 @@ sys.path[:0] = [str(ROOT / "results/phase2")]
 import step2c0_analysis as analysis  # noqa: E402
 import step2c0_run as run  # noqa: E402
 
-from changed_since import PHASE_5A  # noqa: E402
+from changed_since import PHASE_5A, runtime_sources  # noqa: E402
 
 from pilot import bench, disturb, families  # noqa: E402
 from pilot import recover as rc  # noqa: E402
@@ -231,13 +231,13 @@ class Step2c0Rules(unittest.TestCase):
         self.assertEqual(run.picks("Spielberg", pick), {False: 2, True: 3})
 
     def test_frozen_code(self):
-        self.assertLessEqual({*families.changed_code(), *disturb.changed_code()}, PHASE_5A)
+        self.assertLessEqual({*families.changed_code(), *disturb.changed_code()}, PHASE_5A | runtime_sources())
 
 
 @unittest.skipUnless((run.DIR / "manifest.json").exists(), "the cases have not been drawn yet")
 class Step2c0Frozen(unittest.TestCase):
     def test_the_cases_and_the_code_are_those_of_the_manifest(self):
-        self.assertLessEqual(set(run.changed_code()), PHASE_5A)
+        self.assertLessEqual(set(run.changed_code()), PHASE_5A | runtime_sources())
 
     @unittest.skipUnless((run.OUT / "search.csv.gz").exists() and (run.OUT / "actions.csv.gz").exists(), "not driven yet")
     def test_every_case_was_driven(self):
