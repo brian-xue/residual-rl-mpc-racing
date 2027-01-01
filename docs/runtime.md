@@ -1,5 +1,14 @@
 # Pilot runtime v1
 
+From a full Git checkout, use `uv sync --locked --no-group train --no-group rust` for the research-side export checks. The first run needs the 22 map archives or a populated Gym-Khana map cache. To exercise the same checks as CI use a new, empty destination outside the repository.
+
+```sh
+uv run --no-group train --no-group rust python -m pilot.export_runtime ../pilot-v1 --engine jit
+uv run --no-group train --no-group rust python -IB tests/check_runtime.py ../pilot-v1
+```
+
+The exporter checks the frozen ancestor and rejects dirty source trees. The runtime checks the package versions, ABI, inputs and engine before use. This export covers the original ST backends in the frozen revision. Later optional research backends require separate validation before inclusion.
+
 This branch extends research revision `220e956b42337531c3985464a332da0d8ff13b26`. It has no dependency on the game. Full sessions continue to use Gym-Khana and JIT. The game pins the unmodified revision for development and a separate exact exporter commit for its local build.
 
 Run `python -m pilot.export_runtime OUTPUT --engine jit` in a clean research checkout with the locked simulation dependencies and maps. For `--engine cython --native-dir DIR` first compile `pilot/constraints.py` and `pilot/riccati_core.py` as complete CPython extensions named after those modules, using their augmenting declarations and strict floating point. The consuming build pins the compiler, CPU, OS target and Python, records the flags, and validates the binary dependencies. Never install JIT and native into the same directory.
