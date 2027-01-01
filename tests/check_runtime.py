@@ -32,9 +32,22 @@ def main(folder):
         shutil.copytree(folder, scratch)
         manifest = scratch / "runtime.json"
         original = json.loads(manifest.read_bytes())
-        for field, bad in (("abi", "other"), ("version", -1), ("engine", "other"), ("tracks", {})):
+        for field, bad in (("abi", "other"), ("version", -1), ("engine", "other"), ("tracks", {}), ("versions", {})):
             manifest.write_text(json.dumps({**original, field: bad}))
             reject(Runtime, scratch, field)
+        for name in original["versions"]:
+            versions = dict(original["versions"])
+            del versions[name]
+            manifest.write_text(json.dumps({**original, "versions": versions}))
+            reject(Runtime, scratch, f"missing {name} version")
+        files = dict(original["files"])
+        del files["maps/Austin/Austin_centerline.csv"]
+        manifest.write_text(json.dumps({**original, "files": files}))
+        reject(Runtime, scratch, "missing centerline digest")
+        tracks = dict(original["tracks"])
+        tracks["Austin"] = {**tracks["Austin"], "lines": {}, "configs": {"forward": {}, "reverse": {}}}
+        manifest.write_text(json.dumps({**original, "tracks": tracks}))
+        reject(Runtime, scratch, "empty lines and configs")
         manifest.write_text(json.dumps(original))
         (scratch / "maps/Austin/track.npz").write_bytes(b"bad")
         reject(Runtime, scratch, "corrupt map")

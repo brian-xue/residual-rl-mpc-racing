@@ -31,6 +31,11 @@ class Runtime:
         if self.engine not in ("jit", "cython") or data["abi"] != sys.implementation.cache_tag:
             raise ValueError("Incompatible pilot engine or Python ABI")
         versions = data["versions"]
+        required = {"numpy", "scipy", "osqp", "shapely"}
+        if self.engine == "jit":
+            required.update(("numba", "llvmlite"))
+        if not required.issubset(versions):
+            raise ValueError("Missing package versions in pilot export")
         for name, expected in versions.items():
             if importlib.metadata.version(name) != expected:
                 raise ValueError(f"Expected {name} {expected}")
@@ -52,7 +57,8 @@ class Runtime:
             if not path.is_relative_to(root) or digest(path) != expected:
                 raise ValueError(f"Invalid runtime file {name}")
         for track, spec in self.tracks.items():
-            if not track.isalnum() or f"maps/{track}/track.npz" not in files:
+            if (not track.isalnum() or f"maps/{track}/track.npz" not in files
+                    or f"maps/{track}/{track}_centerline.csv" not in files or "L0" not in spec["lines"]):
                 raise ValueError(f"Invalid track {track}")
             for direction in self.directions:
                 if set(spec["configs"][direction]) != set(spec["lines"]) or direction not in spec["starts"]:

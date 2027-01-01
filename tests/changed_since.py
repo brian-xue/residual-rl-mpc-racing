@@ -19,7 +19,7 @@ RUNTIME_V1 = {
     "pilot/closedloop.py": "dbbf7b360769b2216d00bc362a38c6c9df932cede2390467546111baecb772b3",
     "pilot/tires.py": "d319e2065fda8f4602b4a306bbdd268851e7d36b1a8e170fb8206343cb3c577f",
     "pilot/inference.py": "e7bcad9e88343ed939dee2cb4d47dbff5b7ca3057c6896dbde581fcca70eda72",
-    "pilot/runtime.py": "baaeef910ed3813ad02fdfcee420ac61d5a3833653194c124491741b813b3bee",
+    "pilot/runtime.py": "1f493eae8f45cdee14466543dca275e0b150b443bcce77562222bf33be5d00e9",
     "pilot/track.py": "91307326863c0a6e993337307f34f58f9ff59866025fb8540945852bfb8ca695",
 }
 
