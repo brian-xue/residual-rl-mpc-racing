@@ -14,6 +14,7 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
+from changed_since import runtime_sources
 from pilot import bench, disturb, families, fastmpc, final, room
 from pilot.closedloop import Track
 from pilot.control import make_controller
@@ -50,7 +51,7 @@ class Step5Settings(unittest.TestCase):
         code = "import sys; sys.path.insert(0, 'results/phase2'); import step5_analysis; print(*{m.split('.')[1] for m in sys.modules if m.startswith('pilot.')})"
         out = subprocess.run([sys.executable, "-W", "ignore", "-c", code], cwd=bench.ROOT, capture_output=True, text=True, check=True).stdout.split()
         self.assertIn("mpc", out)
-        self.assertEqual({f"pilot/{m}.py" for m in out} - set(final.FROZEN), set())
+        self.assertEqual({f"pilot/{m}.py" for m in out} - set(final.FROZEN) - runtime_sources(), set())
 
     def test_protocol_settings_and_verdict_are_still_the_frozen_ones(self):
         """The rest of the code may change after Phase II. ``pilot.final`` refuses to drive then, and the saved runs record what they were driven with."""

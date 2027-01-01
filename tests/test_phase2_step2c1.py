@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "results/phase2"), str(ROOT / "tests")]
 import step2c0_run as old  # noqa: E402
 import step2c1_run as run  # noqa: E402
-from changed_since import PHASE_5A  # noqa: E402
+from changed_since import PHASE_5A, runtime_sources  # noqa: E402
 from test_phase2_step2c0 import a_push  # noqa: E402
 
 from pilot import control, disturb, replan  # noqa: E402
@@ -142,7 +142,7 @@ class Step2c1Frame(unittest.TestCase):
                 self.assertNotIn("replan", f.read_text(), f.name)
 
     def test_the_cases_are_the_frozen_ones(self):
-        self.assertLessEqual(set(old.changed_code()), PHASE_5A)
+        self.assertLessEqual(set(old.changed_code()), PHASE_5A | runtime_sources())
         frozen = pd.read_csv(old.DIR / "cases.csv", keep_default_na=False)
         self.assertEqual(frozen.role.value_counts().to_dict(), {"failed": 173, "safe": 134})
         t = run.tuning_draw()

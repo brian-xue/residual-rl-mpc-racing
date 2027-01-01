@@ -76,7 +76,7 @@ def identify(path) -> dict:
 def interface(rc: dict) -> dict:
     """What gives the numbers of a policy their meaning: how its input is built and how its output is scaled. From a config's ``residual`` block and from
     ``pilot.residual_env``. An exported policy carries it."""
-    from .residual_env import PREVIEW_T, WALL_CAP, WALL_OBS_SCALE, WALL_PREVIEW_T, residual_opts
+    from .inference import PREVIEW_T, WALL_CAP, WALL_OBS_SCALE, WALL_PREVIEW_T, residual_opts
 
     return json.loads(json.dumps(dict(r_max=float(rc["r_max"]), accel_r_max=float(rc.get("accel_r_max", 0.0)), obs_wall_clearance=bool(rc.get("obs_wall_clearance", False)), **residual_opts(rc),
                                       preview_s=PREVIEW_T, wall_preview_s=WALL_PREVIEW_T, wall_scale_m=WALL_OBS_SCALE, wall_cap_m=WALL_CAP)))
@@ -90,7 +90,7 @@ def load_compatible(path, rc: dict, backend: str | None = None):
 
     The file is read once, so what is returned is what was checked, also if another file takes its place at that moment."""
     from . import policy
-    from .residual_env import ObsExtras, ResidualPolicy, obs_dim, residual_opts
+    from .inference import ObsExtras, ResidualPolicy, obs_dim, residual_opts
 
     path = pathlib.Path(path)
     if not path.is_file():

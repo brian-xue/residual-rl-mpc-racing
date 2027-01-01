@@ -24,7 +24,7 @@ import numpy as np
 import osqp
 from gymkhana.envs import base_classes
 
-from pilot import closedloop, control, fastmpc, mpc, residual_env, runner
+from pilot import closedloop, control, fastmpc, inference, mpc, runner
 
 # ------------------------------------------------------------------------------------------------------------- stages
 STAGES = {  # a name with a slash belongs to the part before it. The order is that of a control interval
@@ -104,7 +104,7 @@ TABLE = {
         (closedloop.LapSim, "_plan_controller"): [("t0 = time.perf_counter()", "act/enter"), ("self.act_times.append(", "plan/record")],
         (control.SlipMPCController, "act"): [("self.steer_prev, self.accel_prev = steer, accel", "act/command")],
         (control.SteeringResidualController, "act"): [("d_res, _ = self.policy(", "rl/view"), ("self.policy.prev_a = 0.0", "rl/residual")],
-        (residual_env._LapResidual, "__call__"): [("obs = build_obs(", "rl/observation"), ("a, _ = self.model.predict(", "rl/predict"), ('if self.opts["kind"] == "speed":', "rl/residual")],
+        (inference._LapResidual, "__call__"): [("obs = build_obs(", "rl/observation"), ("a, _ = self.model.predict(", "rl/predict"), ('if self.opts["kind"] == "speed":', "rl/residual")],
         (Slip, "solve"): [
             ("N, Ts, nz, w = ", "mpc/state"), ("if tau > 0:", "mpc/delay"), ("if self.guess is None:", "mpc/warm"), ("pos = s0 + Ts", "mpc/preview"), ("Ads, Bds, cds = [], [], []", "mpc/dynamics"),
             ("z0 = np.r_[x0", "mpc/vectors"), ("A = self._build(Ads", "mpc/matrix"), ("t0 = time.perf_counter()", "mpc/update"), ("res = self.solver.solve()", "mpc/solve"),
@@ -124,9 +124,9 @@ TABLE = {
         (osqp.OSQP, "update"): [("q, l, u = kwargs.get('q')", "osqp/update"), ("self._solver.update_data_vec(", "osqp/update_vec"), ("if 'Px' in kwargs", "osqp/update"), ("self._solver.update_data_mat(", "osqp/update_mat"),
                                 ("if q is not None:", "osqp/update")],
         (osqp.OSQP, "solve"): [("if raise_error is None:", "osqp/warn"), ("self._solver.solve()", "osqp/native"), ("info = self._solver.info", "osqp/copy")],
-        (residual_env, "residual_obs"): [("x, y, delta, v, yaw, r, beta = sim.st[:7]", "obs/preview"), ("o = np.r_[$", "obs/base"), ("if ra_max > 0:", "obs/accel"), ("if wall:", "obs/wall"),
+        (inference, "residual_obs"): [("x, y, delta, v, yaw, r, beta = sim.st[:7]", "obs/preview"), ("o = np.r_[$", "obs/base"), ("if ra_max > 0:", "obs/accel"), ("if wall:", "obs/wall"),
                                          ("return np.clip(o, -5.0, 5.0)", "obs/clip")],
-        (residual_env, "build_obs"): [("return np.r_[o, extras(sim)]", "obs/extra")],
+        (inference, "build_obs"): [("return np.r_[o, extras(sim)]", "obs/extra")],
     },
     "plant": {
         (closedloop.LapSim, "advance_interval"): [("self.push = push", "phys/loop"), ("if self._physics() or self._pre():", "phys/loop")],

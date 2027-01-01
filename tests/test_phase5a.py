@@ -27,7 +27,7 @@ import osqp
 import pandas as pd
 import yaml
 
-from pilot import checkpoints, closedloop, demo, fastmpc, mpc, policy, residual_env, runner
+from pilot import checkpoints, closedloop, demo, fastmpc, mpc, policy, inference, runner
 from pilot.checkpoints import CheckpointError
 from pilot.closedloop import ROOT
 from pilot.control import BACKENDS, ReferenceData, SteeringResidualController, make_controller
@@ -447,8 +447,8 @@ class Phase5aReplacedPolicy(Base):
         super().setUp()
         self.file, self.cfg = self.folder() / "policy", load_config()
         self.x = np.random.default_rng(0).normal(size=38).astype(np.float32)
-        self.enterContext(mock.patch.dict(residual_env._MODELS))  # what these tests leave there is gone afterwards
-        self.enterContext(mock.patch.dict(residual_env._READ))
+        self.enterContext(mock.patch.dict(inference._MODELS))  # what these tests leave there is gone afterwards
+        self.enterContext(mock.patch.dict(inference._READ))
 
     def released(self, seed, backend) -> bytes:
         return checkpoints.find(seed, backend=backend).read_bytes()
@@ -468,11 +468,11 @@ class Phase5aReplacedPolicy(Base):
 
     def lap(self):
         """What ``run_lap`` of the experiments gets for a lap."""
-        return residual_env.ResidualPolicy.from_rc(str(self.file), self.cfg["residual"])()
+        return inference.ResidualPolicy.from_rc(str(self.file), self.cfg["residual"])()
 
     def assertSays(self, model, seed, backend):
         """``model`` answers as the released policy, read by itself."""
-        want = residual_env.load_model(checkpoints.find(seed, backend=backend)).predict(self.x, deterministic=True)[0]
+        want = inference.load_model(checkpoints.find(seed, backend=backend)).predict(self.x, deterministic=True)[0]
         np.testing.assert_array_equal(model.predict(self.x, deterministic=True)[0], want)
 
     def test_another_seed_under_the_same_name(self):
@@ -550,7 +550,7 @@ class Phase5aReplacedPolicy(Base):
     def test_an_unchanged_file_is_read_into_one_model(self):
         for backend in self.BACKENDS:
             self.put(self.released(2, backend))
-            with self.subTest(backend=backend), mock.patch.object(residual_env, "load_model", wraps=residual_env.load_model) as load:
+            with self.subTest(backend=backend), mock.patch.object(inference, "load_model", wraps=inference.load_model) as load:
                 model = self.controller().policy.model
                 for change in (lambda: None, lambda: os.utime(self.file), lambda: self.put(self.released(2, backend)), lambda: self.file.unlink() or self.put(self.released(2, backend))):  # noqa: B023
                     change()  # new dates, written again, a new file: the same content
@@ -565,7 +565,7 @@ class Phase5aReplacedPolicy(Base):
         track = bench.tracks_of(["Spielberg pushes"], KERNEL)["Spielberg"]
         want = runner.run(track, c, 8.0, 0.8, 0.0, duration=1.0).log
         self.file.unlink()
-        with mock.patch.object(residual_env, "model_in", side_effect=AssertionError), mock.patch.object(residual_env.hashlib, "sha256", side_effect=AssertionError):
+        with mock.patch.object(inference, "model_in", side_effect=AssertionError), mock.patch.object(inference.hashlib, "sha256", side_effect=AssertionError):
             log = runner.run(track, c, 8.0, 0.8, 0.0, duration=1.0).log
         self.assertEqual(len(log), 20)
         np.testing.assert_array_equal(log.delta_cmd, want.delta_cmd)
@@ -582,9 +582,9 @@ class Phase5aReplacedPolicy(Base):
     def test_several_threads(self):
         """As in the console: one reads the file, the others wait for it."""
         self.put(self.released(2, "numpy"))
-        real = residual_env.load_model
-        with mock.patch.object(residual_env, "load_model", side_effect=lambda *a: time.sleep(0.05) or real(*a)) as load, ThreadPoolExecutor(8) as pool:
-            models = [f.result() for f in [pool.submit(residual_env.model_in, str(self.file)) for _ in range(8)]]
+        real = inference.load_model
+        with mock.patch.object(inference, "load_model", side_effect=lambda *a: time.sleep(0.05) or real(*a)) as load, ThreadPoolExecutor(8) as pool:
+            models = [f.result() for f in [pool.submit(inference.model_in, str(self.file)) for _ in range(8)]]
         self.assertEqual((load.call_count, len(set(map(id, models)))), (1, 1))
 
     def test_the_baseline_check(self):
@@ -607,7 +607,7 @@ class Phase5aReplacedPolicy(Base):
         """They put a model of their own in the place of the one that was read. It is used until the file has other content."""
         self.put(self.released(2, "numpy"))
         for known in (False, True):  # before anybody has read the file (cold.py), and after (bench.py)
-            residual_env._MODELS[str(self.file)] = own = policy.NumpyPolicy([*(p := policy.load(self.file)).hidden, p.last], p.meta)
+            inference._MODELS[str(self.file)] = own = policy.NumpyPolicy([*(p := policy.load(self.file)).hidden, p.last], p.meta)
             with self.subTest(known=known):
                 self.assertIs(self.controller().policy.model, own)
         self.put(self.released(1, "numpy"))
@@ -763,10 +763,12 @@ class Phase5aResults(unittest.TestCase):
 
     def test_the_freeze_holds(self):
         """Settings and programs are those of the measured run."""
+        from changed_since import measured_hash
+
         for run in [r for f in (self.HERE / "raw").glob("machine*.json") for r in json.loads(f.read_text())]:
             for f, h in run["source_sha256"].items():
                 if "/" in f:
-                    self.assertEqual(checkpoints.sha256(ROOT / f), h, f)
+                    self.assertEqual(measured_hash(f, checkpoints.sha256(ROOT / f)), h, f)
 
     def test_the_timed_laps_are_the_laps_of_the_baseline(self):
         """Bit for bit in every process, except with the NumPy policy: there every process gives the same laps, and they are not those of Stable-Baselines3."""
